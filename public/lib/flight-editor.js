@@ -1,6 +1,7 @@
 /** Compact flight editor. Optional V14 metadata is guarded by the account capability flag.
  * Tabs only hide DOM panels: changing tabs never rebuilds inputs or drops a draft.
  */
+import {mountFormNavigation,flightEntryOrder} from './form-navigation.js';
 import {minutes,duration,isWaderCsvFlight} from './domain.js';
 import {flightTimeInput,readUTCInput} from './utc-input.js';
 import {icaoFor} from './parsers.js';
@@ -11,7 +12,7 @@ import {airportLocation} from './flight-night.js';
 import {mapAirports} from '../ui/airport-map-data.js';
 
 const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-const field=(name,label,value='',type='text',attrs='')=>`<label class="fe-field"><span>${esc(label)}</span><input name="${name}" type="${type}" aria-label="${esc(label)}" value="${esc(value)}" ${attrs}></label>`;
+const field=(name,label,value='',type='text',attrs='')=>`<label class="fe-field"><span>${esc(label)}</span><input name="${name}" type="${type}" ${type==='number'?'inputmode="numeric"':''} aria-label="${esc(label)}" value="${esc(value)}" ${attrs}></label>`;
 const choice=(name,label,value,options)=>`<label class="fe-field"><span>${esc(label)}</span><select name="${name}" aria-label="${esc(label)}">${options.map(([key,text])=>`<option value="${esc(key)}"${key===value?' selected':''}>${esc(text)}</option>`).join('')}</select></label>`;
 const performerOptions=[['','Chưa ghi'],['self','Tôi'],['captain','Captain'],['fo','First Officer'],['other','Crew khác']];
 const safePhoto=value=>/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(value||'')?value:'';
@@ -335,6 +336,7 @@ export function mountFlightEditor(modal,{title='Chi tiết chuyến bay',icon=()
   countFields.forEach((field,index)=>{field.classList.add('nv-count-field');field.dataset.countPeriod=index<2?'day':'night';field.dataset.countOperation=index%2?'landing':'takeoff';field.firstElementChild.hidden=true;});
   card.querySelector('.nv-count-grid').append(...countFields);form.querySelector('[data-fe-counter-slot]').replaceWith(card);
  }
+ const inputNavigation=mountFormNavigation(form,{order:()=>form.querySelector('[data-flight-panel=log]:not([hidden])')?flightEntryOrder(isNew&&wide.matches):[],saveButton:save,toolbar:true});
  function setSaveState(state){
   const disabled=state==='saving'||[...form.elements].some(input=>input.willValidate&&!input.validity.valid);
   for(const button of modal.querySelectorAll('.fe-action-save')){
@@ -344,6 +346,7 @@ export function mountFlightEditor(modal,{title='Chi tiết chuyến bay',icon=()
   save.textContent=({saving:'Đang lưu…',saved:'Đã lưu',error:'Thử lưu lại'})[state]||'Save';
  }
  return{show,setSaveState,dispose(){
+  inputNavigation.dispose();
   for(const layout of [wide,mobile])layout.removeEventListener('change',syncLayout);
   modal.removeEventListener('click',click);modal.removeEventListener('keydown',keydown);
   form.removeEventListener('invalid',invalid,true);form.removeEventListener('input',updateDates);form.removeEventListener('change',updateDates);

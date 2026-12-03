@@ -9,7 +9,7 @@ export function flightTimeInput(name,label,previous,{date:flightDate=todayInputD
  return `<div class="fe-time-cell">
   <span class="fe-web-label">${esc(placeholder)}</span>
   <span class="fe-time-icon" aria-hidden="true">${icon}</span>
-  <input type="text" name="${name}" aria-label="${esc(label)} · giờ UTC 24h" value="${esc(clock)}" data-utc-clock inputmode="numeric" autocomplete="off" placeholder="${esc(placeholder)}" maxlength="5" pattern="([01][0-9]|2[0-3]):?[0-5][0-9]">
+  <input type="text" name="${name}" aria-label="${esc(label)} · giờ UTC 24h" value="${esc(clock)}" data-utc-clock inputmode="numeric" enterkeyhint="next" autocomplete="off" placeholder="${esc(placeholder)}" maxlength="5" pattern="([01][0-9]|2[0-3]):?[0-5][0-9]">
   <label class="fe-time-date"><span aria-hidden="true" data-utc-date-caption>UTC</span><input type="date" name="${name}_date" aria-label="${esc(label)} · ngày UTC" value="${esc(date)}" data-utc-event-date${previous?' data-explicit-date':''}></label>
  </div>`;
 }
