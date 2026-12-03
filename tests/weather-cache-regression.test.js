@@ -77,8 +77,9 @@ test('a lagging tab cannot label the newer shared cache report stale or age its 
  assert.deepEqual(merged.staleProducts,{});
 });
 test('server cache cannot regress or re-date retained TAF on older replies, empty replies or restart',async()=>{
- let next=bulletin();const provider={name:'Fixture',fetch:async()=>{if(next instanceof Error)throw next;return next;}},service=new WeatherService(provider,-1);
- const first=await service.get('VVPC');next={...bulletin('30',new Date().toISOString()),taf:null};const older=await service.get('VVPC');assert.equal(older.metar,first.metar);assert.equal(older.taf,first.taf);assert.equal(older.productFetchedAt.taf,first.productFetchedAt.taf);
+ const now=()=>new Date('2026-11-06T06:42:00Z');
+ let next=bulletin();const provider={name:'Fixture',fetch:async()=>{if(next instanceof Error)throw next;return next;}},service=new WeatherService(provider,-1,{now});
+ const first=await service.get('VVPC');next={...bulletin('30',now().toISOString()),taf:null};const older=await service.get('VVPC');assert.equal(older.metar,first.metar);assert.equal(older.taf,first.taf);assert.equal(older.productFetchedAt.taf,first.productFetchedAt.taf);
  next={metar:null,taf:null};const empty=await service.get('VVPC');assert.equal(empty.metar,first.metar);assert.equal(empty.stale,true);
  // A cold server has no durable reports and must not invent a successful empty cache.
  const restarted=new WeatherService(provider);await assert.rejects(()=>restarted.get('VVPC'),error=>error.status===502);
