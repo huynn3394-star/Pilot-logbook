@@ -1,3 +1,4 @@
+import {mountFormNavigation} from './lib/form-navigation.js';
 import {navigationItems,renderNavigation,renderBottomNavigation} from './ui/navigation.js';
 import {setupCompanionNavigation,companionReady} from './ui/companion-navigation.js';
 import {lookupFlights,normalizeFlightCode,prepareScanDraft,scanComparison} from './lib/flight-assist.js';
@@ -395,6 +396,8 @@ function navyFilterDialog(){
  openModal('Bộ lọc chuyến bay',renderFilters(draft,{flights:state.flights,people:state.people,month,query}));
  modal.classList.add('nv-filter-modal');modal._navySheet=mountSheet(modal);
  const form=modal.querySelector('[data-navy-filter-form]'),apply=form.querySelector('[data-navy-filter-apply]'),error=form.querySelector('[data-filter-error]');
+ const inputNavigation=mountFormNavigation(form,{saveButton:apply});
+ const disposeSheet=modal._navySheet.dispose;modal._navySheet.dispose=()=>{inputNavigation.dispose();disposeSheet();};
  function review(){
   for(const name of ['from','to'])form.elements[name].disabled=form.elements.period.value!=='range';
   form.querySelector('[data-filter-range]').hidden=form.elements.period.value!=='range';
