@@ -25,6 +25,7 @@
     "test:navy-ui": "node scripts/verify-navy-v2.cjs",
     "test:study-ui": "node scripts/verify-study-shell.cjs",
     "test:flight-night": "node scripts/verify-flight-night.cjs",
+    "test:logbook-input": "node scripts/verify-logbook-input.cjs",
     "test:weather-account": "node scripts/workspace-emulators.cjs weather"
   },
   "dependencies": {
