@@ -1,5 +1,6 @@
 import {mountStudyShell} from '../ui/study-shell.js';
 import {mountQuickReview} from './quick-review.js';
+import {mountSubjectHints} from './subject-hints.js';
 import {mountMeteoHints} from './meteo-hints.js';
 import {replaceEmbeddedStudy} from '../ui/companion-navigation.js';
 import {appearance,applyAppearance,setAppearance} from '../lib/appearance.js';
@@ -16,6 +17,7 @@ removeEdition();new MutationObserver(removeEdition).observe(document.querySelect
 const studyShell=mountStudyShell(document.querySelector('.app'),{bank:true});
 const choose=document.getElementById('choose-subject');choose.textContent='Môn học';choose.addEventListener('click',()=>{if(!replaceEmbeddedStudy('/atpl/'))location.assign('/atpl/');});
 mountMeteoHints();
+mountSubjectHints();
 const bankStore=await window.ATPL_ACCOUNT_READY;
 mountQuickReview();
 const button=document.createElement('button');button.type='button';button.id='atpl-offline-button';button.textContent='Tải offline';manage.lastElementChild.append(button);
