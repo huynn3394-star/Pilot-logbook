@@ -19,7 +19,7 @@ const choose=document.getElementById('choose-subject');choose.textContent='Môn 
 mountMeteoHints();
 mountSubjectHints();
 const bankStore=await window.ATPL_ACCOUNT_READY;
-mountQuickReview();
+mountQuickReview({uid:bankStore.uid,writable:bankStore.writable});
 const button=document.createElement('button');button.type='button';button.id='atpl-offline-button';button.textContent='Tải offline';manage.lastElementChild.append(button);
 const line=document.createElement('div');line.id='atpl-offline-status';line.className='storage-line';line.setAttribute('role','status');manage.lastElementChild.append(line);
 let active,bank,preparing;

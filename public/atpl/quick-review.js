@@ -59,36 +59,72 @@ export function questionRow(q,media={},lessons={}){
  }).join('')}</ul>${questionExplanation(q,media,lessons)}${conflict?'<p class="quick-review-note">Có điểm cần đối chiếu trong đề hoặc đáp án nguồn.</p>':''}</article></li>`;
 }
 
-export function mountQuickReview(){
+// Separate, device-local bookmark for quick review; never touches scored sessions.
+export function quickReviewKey(subject,uid=null){
+ return 'avilog.quickReview.v1:'+encodeURIComponent(subject)+':'+(uid?'user:'+encodeURIComponent(uid):'guest');
+}
+export function resumeReview(questions,saved){
+ const search=typeof saved?.search==='string'?saved.search:'',topic=typeof saved?.topic==='string'?saved.topic:'';
+ let list=questionList(questions,{search,topic}),filters={search,topic};
+ if(!list.length){filters={search:'',topic:''};list=questionList(questions,filters);}
+ const index=list.findIndex(q=>String(q.uid||q.id)===String(saved?.question??''));
+ return {list,index:Math.max(0,index),...filters};
+}
+export function readReviewPosition(storage,key){
+ try{const value=JSON.parse(storage?.getItem(key)||'null');return value&&typeof value==='object'?value:null;}catch{return null;}
+}
+export function saveReviewPosition(storage,key,question,filters){
+ if(!storage||!question)return false;
+ try{storage.setItem(key,JSON.stringify({question:String(question.uid||question.id),search:filters.search,topic:filters.topic}));return true;}catch{return false;}
+}
+export function mountQuickReview({uid=null,writable=true}={}){
  const view=document.getElementById('view');
  const data=JSON.parse(document.getElementById('bank-data').textContent)[window.ATPL_SUBJECT];
  const media=JSON.parse(document.getElementById('media-data').textContent);
  const panel=document.createElement('section');panel.id='quick-review';panel.hidden=true;panel.setAttribute('aria-labelledby','quick-review-title');view.after(panel);
  const topics=[...new Set(data.questions.filter(q=>q.valid).map(q=>q.topic).filter(Boolean))];
  const total=data.questions.filter(q=>q.valid).length;
- panel.innerHTML=`<div class="quick-review-header"><button type="button" class="quiet" data-review-back>← Luyện tập</button><div class="eyebrow">QUICK REVIEW</div><h1 id="quick-review-title" tabindex="-1">Ôn nhanh · ${esc(data.info.name)}</h1><p>Toàn bộ ${total} câu hỏi · Đáp án theo bộ đề được in đậm · Bấm Giải thích dưới từng câu để xem lời giải.</p><p class="quick-review-note">${window.ATPL_SUBJECT==='MBR'?'Bộ tham khảo hiệu chỉnh.':'Giữ nguyên đáp án gốc dùng để chấm thi.'} Các điểm cần đối chiếu được ghi dưới từng câu.</p></div><div class="quick-review-filters"><label>Tìm câu hỏi<input type="search" data-review-search placeholder="Mã câu, nội dung hoặc đáp án…" autocomplete="off"></label><label>Chủ đề<select data-review-topic><option value="">Tất cả chủ đề</option>${topics.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('')}</select></label><button type="button" class="quiet" data-review-clear>Xóa bộ lọc</button><p data-review-count role="status" aria-live="polite"></p></div><ol class="quick-review-list" aria-label="Danh sách câu hỏi"></ol><p data-review-empty hidden>Không tìm thấy câu hỏi phù hợp. Hãy thử từ khóa khác hoặc xóa bộ lọc.</p>`;
- const search=panel.querySelector('[data-review-search]'),topic=panel.querySelector('[data-review-topic]');
- let rendered=false,previousScroll=0,opener;
- function render(){
-  const questions=questionList(data.questions,{search:search.value,topic:topic.value});
-  panel.querySelector('.quick-review-list').innerHTML=questions.map(q=>questionRow(q,media,data.lessons||{})).join('');
-  panel.querySelector('[data-review-count]').textContent=`${questions.length} / ${total} câu hỏi`;
-  panel.querySelector('[data-review-empty]').hidden=questions.length>0;
+ const key=quickReviewKey(window.ATPL_SUBJECT,uid);
+ let storage=null;try{storage=window.localStorage;}catch{}
+ let transitioning=false;window.addEventListener('atpl-account-changing',()=>{transitioning=true;});
+ panel.innerHTML=`<div class="quick-review-header"><button type="button" class="quiet" data-review-back>← Luyện tập</button><div class="eyebrow">QUICK REVIEW</div><h1 id="quick-review-title" tabindex="-1">Ôn nhanh · ${esc(data.info.name)}</h1><p>Đáp án gốc in đậm · Bấm Giải thích để xem lời giải.</p></div><details class="quick-review-filter-box"><summary>Tìm câu hỏi / Chủ đề</summary><div class="quick-review-filters"><label>Tìm câu hỏi<input type="search" data-review-search placeholder="Mã câu, nội dung hoặc đáp án…" autocomplete="off"></label><label>Chủ đề<select data-review-topic><option value="">Tất cả chủ đề</option>${topics.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('')}</select></label><button type="button" class="quiet" data-review-clear>Xóa bộ lọc</button></div></details><div class="quick-review-position"><p data-review-count role="status" aria-live="polite"></p><form data-review-jump><label for="quick-review-number">Đến câu</label><input id="quick-review-number" type="number" min="1" inputmode="numeric" required aria-label="Số thứ tự trong danh sách đang ôn"><button type="submit" class="quiet">Đi</button></form></div><ol class="quick-review-list" aria-label="Câu hỏi hiện tại"></ol><p data-review-empty hidden>Không tìm thấy câu hỏi phù hợp. Hãy thử từ khóa khác hoặc xóa bộ lọc.</p><nav class="quick-review-nav" aria-label="Chuyển câu"><button type="button" class="quiet" data-review-prev>← Câu trước</button><button type="button" data-review-next>Câu tiếp →</button></nav><p data-review-save role="status" class="quick-review-note"></p>`;
+ const search=panel.querySelector('[data-review-search]'),topic=panel.querySelector('[data-review-topic]'),number=panel.querySelector('#quick-review-number'),prev=panel.querySelector('[data-review-prev]'),next=panel.querySelector('[data-review-next]'),jump=panel.querySelector('[data-review-jump]');
+ const filterBox=panel.querySelector('.quick-review-filter-box'),saveLabel=panel.querySelector('[data-review-save]');
+ let questions=[],index=0,previousScroll=0,opener;
+ function draw({move=false}={}){
+  const q=questions[index];
+  panel.querySelector('.quick-review-list').innerHTML=q?questionRow(q,media,data.lessons||{}):'';
+  panel.querySelector('[data-review-count]').textContent=q?`Câu ${index+1} / ${questions.length}${questions.length!==total?' · lọc từ '+total+' câu':''}`:'0 / '+total+' câu';
+  panel.querySelector('[data-review-empty]').hidden=Boolean(q);
+  prev.disabled=!q||index===0;next.disabled=!q||index>=questions.length-1;
+  number.max=String(Math.max(1,questions.length));number.value=q?String(index+1):'';number.disabled=!q;jump.querySelector('button').disabled=!q;
+  if(q){const saved=writable&&!transitioning&&saveReviewPosition(storage,key,q,{search:search.value,topic:topic.value});saveLabel.textContent=saved?'Đã lưu vị trí ôn trên thiết bị này.':'Chưa lưu được vị trí trên thiết bị này.';}
+  else saveLabel.textContent='Vị trí ôn trước đó được giữ nguyên.';
+  if(move&&q){const heading=panel.querySelector('.quick-review-question h2');heading.tabIndex=-1;heading.focus({preventScroll:true});window.scrollTo(0,0);}
+ }
+ function filter(){
+  const current=questions[index],id=current&&String(current.uid||current.id);
+  questions=questionList(data.questions,{search:search.value,topic:topic.value});
+  index=Math.max(0,questions.findIndex(q=>String(q.uid||q.id)===id));draw();
  }
  function open(button){
   opener=button;previousScroll=window.scrollY;
-  if(!rendered){render();rendered=true;}
-  else panel.querySelectorAll('[data-review-explanation][open]').forEach(details=>{details.open=false;});
-  view.hidden=true;panel.hidden=false;
+  const restored=resumeReview(data.questions,readReviewPosition(storage,key));
+  search.value=restored.search;topic.value=restored.topic;
+  if(topic.value!==restored.topic){topic.value='';questions=questionList(data.questions,{search:search.value,topic:''});index=Math.max(0,questions.findIndex(q=>String(q.uid||q.id)===String(restored.list[restored.index]?.uid||restored.list[restored.index]?.id)));}else{questions=restored.list;index=restored.index;}
+  filterBox.open=false;view.hidden=true;panel.hidden=false;draw();
   panel.querySelector('h1').focus({preventScroll:true});window.scrollTo(0,0);
  }
  function addEntry(){
   const modes=view.querySelector('.modes');if(!modes||modes.querySelector('[data-quick-review]'))return;
-  const button=document.createElement('button');button.type='button';button.className='mode';button.dataset.quickReview='';button.innerHTML='<strong>Ôn nhanh</strong><small>Toàn bộ câu hỏi · Đáp án in đậm · Bấm xem lời giải.</small>';button.addEventListener('click',()=>open(button));modes.prepend(button);
+  const button=document.createElement('button');button.type='button';button.className='mode';button.dataset.quickReview='';button.innerHTML='<strong>Ôn nhanh</strong><small>Từng câu · Đáp án in đậm · Tự lưu vị trí ôn.</small>';button.addEventListener('click',()=>open(button));modes.prepend(button);
  }
  addEntry();new MutationObserver(addEntry).observe(view,{childList:true});
  panel.querySelector('[data-review-back]').addEventListener('click',()=>{panel.hidden=true;view.hidden=false;opener?.focus({preventScroll:true});window.scrollTo(0,previousScroll);});
- search.addEventListener('input',render);topic.addEventListener('change',render);
- panel.querySelector('[data-review-clear]').addEventListener('click',()=>{search.value='';topic.value='';render();search.focus();});
+ search.addEventListener('input',filter);topic.addEventListener('change',filter);
+ panel.querySelector('[data-review-clear]').addEventListener('click',()=>{search.value='';topic.value='';filter();search.focus();});
+ prev.addEventListener('click',()=>{if(index>0){index--;draw({move:true});}});
+ next.addEventListener('click',()=>{if(index+1<questions.length){index++;draw({move:true});}});
+ jump.addEventListener('submit',event=>{event.preventDefault();const target=Number(number.value)-1;if(Number.isInteger(target)&&target>=0&&target<questions.length){index=target;draw({move:true});}});
  panel.addEventListener('error',event=>{const img=event.target;if(img.tagName!=='IMG')return;img.hidden=true;img.closest('figure').querySelector('figcaption').textContent='Chưa tải được hình. Kết nối mạng hoặc tải offline môn này.';},true);
 }

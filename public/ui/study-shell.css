@@ -319,3 +319,17 @@ html[data-theme] .study-shell .study-header .library-account-menu>summary{width:
 .quick-review-explanation[data-review-explanation]>.quick-review-explanation-body{padding:4px 14px 14px;border-top:1px solid var(--ui-line)}
 .quick-review-explanation[data-review-explanation]:not([open])>.quick-review-explanation-body{display:none}
 .quick-review-explanation-warning[data-review-explanation]{border-left:3px solid var(--ui-error)}
+
+/* One question at a time, independent from scored practice. */
+.quick-review-filter-box{margin-bottom:12px;border:1px solid var(--ui-line);border-radius:12px;background:var(--ui-surface)}
+.quick-review-filter-box>summary{padding:12px 14px;min-height:44px;cursor:pointer;color:var(--ui-muted);font-size:13px;box-sizing:border-box}
+.quick-review-filter-box .quick-review-filters{border:0;margin:0;padding:0 14px 14px;border-radius:0}
+.quick-review-position{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0;color:var(--ui-muted);font-size:13px}
+.quick-review-position p{margin:0;font-weight:650;color:var(--ui-ink)}
+.quick-review-position form{display:flex;align-items:center;gap:6px;margin:0}
+.quick-review-position input{width:64px;min-width:0;padding:8px;min-height:40px;border:1px solid var(--ui-line);border-radius:9px;background:var(--ui-bg);color:var(--ui-ink);font:inherit;box-sizing:border-box}
+.quick-review-nav{display:flex;gap:10px;margin-top:14px;position:static;width:100%;background:none;box-shadow:none;padding:0}
+.quick-review-nav button{flex:1;min-height:44px;min-width:0}
+.quick-review-nav button:disabled{opacity:.45;cursor:default}
+.quick-review-question h2:focus{outline:none}
+.quick-review-question:only-child{content-visibility:visible;contain-intrinsic-size:none}
