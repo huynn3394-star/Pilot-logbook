@@ -12,7 +12,41 @@ function figure(url,caption){
  return `<figure><a href="${esc(url)}" target="_blank" rel="noopener" aria-label="Mở hình: ${esc(caption)}"><img src="${esc(url)}" alt="${esc(caption)}" loading="lazy" decoding="async"></a><figcaption>${esc(caption)} · Chạm để mở hình</figcaption></figure>`;
 }
 
-export function questionRow(q,media={}){
+
+function clean(value){return typeof value==='string'?value.trim():'';}
+function paragraphs(value){return clean(value).split(/\n+/).filter(Boolean).map(p=>'<p>'+esc(p)+'</p>').join('');}
+function safeUrl(value){return typeof value==='string'&&/^https?:\/\//i.test(value)?value:'';}
+function mathLine(label,value){const text=typeof value==='object'&&value!==null?[value.value,value.unit].filter(v=>v!==undefined&&v!==null).join(' '):String(value??'');return text?'<p class="quick-review-math"><b>'+esc(label)+':</b> '+esc(text)+'</p>':'';}
+export function questionExplanation(q,media={},lessons={}){
+ const a=q.resolution||q.massAudit||q.audit||q.review||{},r=q.review||{},lesson=lessons[r.lesson]||{};
+ const vi=clean(a.vi)||clean(r.vi),en=clean(a.en)||clean(r.en);
+ const steps=Array.isArray(a.steps)?a.steps:[],calc=a.calculation;
+ const note=clean(a.noteVi)||clean(r.noteVi),pitfall=clean(a.pitfallVi);
+ const conclusion=a.bookAnswer||a.answer;
+ const status=a.kind||a.status||r.status;
+ const labels={supported:'Có chứng cứ hỗ trợ',verified:'Có chứng cứ hỗ trợ',reviewed:'Đã đối chiếu',derived:'Suy luận từ nguyên lý / công thức',calculation:'Tính theo công thức',limited:'Cần đối chiếu thêm',ambiguous:'Đề hoặc nguồn còn mơ hồ',insufficient:'Chưa đủ căn cứ',conflict:'Có xung đột với đáp án gốc',key_conflict:'Có xung đột với đáp án gốc',key_corrected:'Kết luận bổ sung khác key gốc',key_supported:'Có chứng cứ hỗ trợ key gốc',key_confirmed:'Có chứng cứ hỗ trợ key gốc',stem_defect:'Đề có lỗi hoặc thiếu điều kiện',source_missing:'Chưa đủ nguồn'};
+ const warn=['limited','ambiguous','insufficient','conflict','key_conflict','key_corrected','stem_defect','source_missing'].includes(status)||q.sourceKeyAudit?.status==='conflict'||(conclusion&&conclusion!==q.answer);
+ const seen=new Set(),body=[];
+ function add(value,label=''){const text=clean(value);if(!text||seen.has(text))return;seen.add(text);body.push((label?'<h4>'+esc(label)+'</h4>':'')+paragraphs(text));}
+ add(lesson.vi,'Nguyên lý');
+ add(vi,lesson.vi?'Áp dụng vào câu này':'');
+ for(const step of steps){add(step.vi||step.en,step.labelVi||step.labelEn||'Phân tích');const math=mathLine('Công thức',step.formula)+mathLine('Thay số',step.substitution)+mathLine('Kết quả',step.result);if(math)body.push(math);}
+ if(calc){const inputs=Array.isArray(calc.inputs)?calc.inputs.map(x=>[x.label,x.value,x.unit].filter(v=>v!==undefined&&v!==null).join(' ')).join(' · '):'';const math=mathLine('Dữ kiện',inputs)+mathLine('Công thức',calc.formula)+mathLine('Thay số',calc.substitution)+mathLine('Kết quả',calc.result);if(math)body.push('<h4>Dữ kiện và phép tính</h4>'+math);}
+ add(pitfall,'Điểm dễ nhầm');add(note,'Lưu ý');add(a.missing,'Điểm chưa đủ căn cứ');
+ if(q.sourceKeyAudit?.status==='conflict')add(q.sourceKeyAudit.vi,'Word và Excel có key khác nhau');
+ if(a.currentRule?.noteVi)add(a.currentRule.noteVi,'Phạm vi đối chiếu');
+ const english=[clean(lesson.en),en,...steps.map(s=>clean(s.en)),clean(a.pitfallEn),clean(a.noteEn||r.noteEn)].filter(Boolean);
+ const englishBody=[...new Set(english)].map(paragraphs).join('');
+ const evidence=Array.isArray(a.evidence)?a.evidence:Array.isArray(q.reference?.evidence)?q.reference.evidence:[];
+ const refs=Array.isArray(r.referenceRecords)?r.referenceRecords:[];
+ const sources=evidence.map(e=>{const title=[e.title||e.book||e.source,e.chapter,e.section,e.pdfPage?'PDF '+e.pdfPage:'',e.printedPage?'trang in '+e.printedPage:''].filter(Boolean).join(' · ');const link=safeUrl(e.url);return '<div class="quick-review-source"><p><b>'+esc(title)+'</b></p>'+paragraphs(e.finding||e.explanation)+(e.imageKey&&media[e.imageKey]?'<details><summary>Xem ảnh trang nguồn</summary>'+figure(media[e.imageKey],title)+'</details>':'')+(link?'<p><a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Mở nguồn</a></p>':'')+'</div>';}).join('');
+ const links=refs.map(e=>{const link=safeUrl(e.url);const label=esc([e.title,e.section].filter(Boolean).join(' · '));return '<p>'+(link?'<a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>':label)+'</p>';}).join('');
+ const lessonSource=lesson.pages?.length?'<p>'+esc(lesson.book||'CAE Oxford Principles of Flight (2014)')+' · '+esc(lesson.chapter||'')+' · Trang sách '+esc(lesson.pages.join(', '))+'</p>':'';
+ const simpleSource=!sources&&!lessonSource&&q.reference?.source?'<p>'+esc(q.reference.source)+(q.reference.pdfPage?' · PDF '+esc(q.reference.pdfPage):'')+'</p>':'';
+ return '<section class="quick-review-explanation'+(warn?' quick-review-explanation-warning':'')+'" aria-label="Giải thích câu hỏi"><h3>Giải thích</h3>'+(labels[status]?'<p class="quick-review-explanation-status">'+esc(labels[status])+'</p>':'')+(conclusion&&conclusion!==q.answer?'<p class="quick-review-explanation-status"><b>Kết luận đối chiếu: '+esc(conclusion)+'</b> · Key gốc: '+esc(q.answer)+'. Không thay đáp án chấm điểm.</p>':'')+(body.join('')||(!englishBody?'<p>Chưa có lời giải chi tiết trong bộ đề.</p>':''))+(englishBody?'<details'+(!body.length?' open':'')+'><summary>English explanation</summary><div lang="en">'+englishBody+'</div></details>':'')+(sources||links||lessonSource||simpleSource?'<details><summary>Tài liệu đối chiếu</summary>'+sources+links+lessonSource+simpleSource+'</details>':'')+'</section>';
+}
+
+export function questionRow(q,media={},lessons={}){
  const figures=q.questionFigures||[],stemFigures=figures.filter(f=>f.role!=='option');
  const images=stemFigures.map(f=>figure(media[f.imageKey],f.captionVi||f.captionEn||f.title||'Hình câu hỏi'));
  if(q.figure&&!stemFigures.some(f=>f.imageKey===q.figure))images.push(figure(media[q.figure],'Hình nguồn · '+q.uid));
@@ -22,7 +56,7 @@ export function questionRow(q,media={}){
   const content=`<span class="quick-review-letter">${esc(key)}.</span> <span lang="en">${esc(text)}</span>`;
   const optionFigures=figures.filter(f=>f.role==='option'&&f.option===key).map(f=>figure(media[f.imageKey],'Hình đáp án '+key)).join('');
   return `<li${key===q.answer?' class="quick-review-correct"':''}>${key===q.answer?`<strong>${content}<span class="quick-review-answer-label"> ✓ Đáp án theo đề</span></strong>`:content}${optionFigures}</li>`;
- }).join('')}</ul>${conflict?'<p class="quick-review-note">Có điểm cần đối chiếu trong đề hoặc đáp án nguồn.</p>':''}</article></li>`;
+ }).join('')}</ul>${questionExplanation(q,media,lessons)}${conflict?'<p class="quick-review-note">Có điểm cần đối chiếu trong đề hoặc đáp án nguồn.</p>':''}</article></li>`;
 }
 
 export function mountQuickReview(){
@@ -32,12 +66,12 @@ export function mountQuickReview(){
  const panel=document.createElement('section');panel.id='quick-review';panel.hidden=true;panel.setAttribute('aria-labelledby','quick-review-title');view.after(panel);
  const topics=[...new Set(data.questions.filter(q=>q.valid).map(q=>q.topic).filter(Boolean))];
  const total=data.questions.filter(q=>q.valid).length;
- panel.innerHTML=`<div class="quick-review-header"><button type="button" class="quiet" data-review-back>← Luyện tập</button><div class="eyebrow">QUICK REVIEW</div><h1 id="quick-review-title" tabindex="-1">Ôn nhanh · ${esc(data.info.name)}</h1><p>Toàn bộ ${total} câu hỏi · Đáp án theo bộ đề được in đậm.</p><p class="quick-review-note">${window.ATPL_SUBJECT==='MBR'?'Bộ tham khảo hiệu chỉnh.':'Giữ nguyên đáp án gốc dùng để chấm thi.'} Các điểm cần đối chiếu được ghi dưới từng câu.</p></div><div class="quick-review-filters"><label>Tìm câu hỏi<input type="search" data-review-search placeholder="Mã câu, nội dung hoặc đáp án…" autocomplete="off"></label><label>Chủ đề<select data-review-topic><option value="">Tất cả chủ đề</option>${topics.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('')}</select></label><button type="button" class="quiet" data-review-clear>Xóa bộ lọc</button><p data-review-count role="status" aria-live="polite"></p></div><ol class="quick-review-list" aria-label="Danh sách câu hỏi"></ol><p data-review-empty hidden>Không tìm thấy câu hỏi phù hợp. Hãy thử từ khóa khác hoặc xóa bộ lọc.</p>`;
+ panel.innerHTML=`<div class="quick-review-header"><button type="button" class="quiet" data-review-back>← Luyện tập</button><div class="eyebrow">QUICK REVIEW</div><h1 id="quick-review-title" tabindex="-1">Ôn nhanh · ${esc(data.info.name)}</h1><p>Toàn bộ ${total} câu hỏi · Đáp án theo bộ đề được in đậm · Lời giải ngay dưới từng câu.</p><p class="quick-review-note">${window.ATPL_SUBJECT==='MBR'?'Bộ tham khảo hiệu chỉnh.':'Giữ nguyên đáp án gốc dùng để chấm thi.'} Các điểm cần đối chiếu được ghi dưới từng câu.</p></div><div class="quick-review-filters"><label>Tìm câu hỏi<input type="search" data-review-search placeholder="Mã câu, nội dung hoặc đáp án…" autocomplete="off"></label><label>Chủ đề<select data-review-topic><option value="">Tất cả chủ đề</option>${topics.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('')}</select></label><button type="button" class="quiet" data-review-clear>Xóa bộ lọc</button><p data-review-count role="status" aria-live="polite"></p></div><ol class="quick-review-list" aria-label="Danh sách câu hỏi"></ol><p data-review-empty hidden>Không tìm thấy câu hỏi phù hợp. Hãy thử từ khóa khác hoặc xóa bộ lọc.</p>`;
  const search=panel.querySelector('[data-review-search]'),topic=panel.querySelector('[data-review-topic]');
  let rendered=false,previousScroll=0,opener;
  function render(){
   const questions=questionList(data.questions,{search:search.value,topic:topic.value});
-  panel.querySelector('.quick-review-list').innerHTML=questions.map(q=>questionRow(q,media)).join('');
+  panel.querySelector('.quick-review-list').innerHTML=questions.map(q=>questionRow(q,media,data.lessons||{})).join('');
   panel.querySelector('[data-review-count]').textContent=`${questions.length} / ${total} câu hỏi`;
   panel.querySelector('[data-review-empty]').hidden=questions.length>0;
  }
@@ -49,7 +83,7 @@ export function mountQuickReview(){
  }
  function addEntry(){
   const modes=view.querySelector('.modes');if(!modes||modes.querySelector('[data-quick-review]'))return;
-  const button=document.createElement('button');button.type='button';button.className='mode';button.dataset.quickReview='';button.innerHTML='<strong>Ôn nhanh</strong><small>Danh sách toàn bộ câu hỏi · In đậm đáp án theo đề.</small>';button.addEventListener('click',()=>open(button));modes.prepend(button);
+  const button=document.createElement('button');button.type='button';button.className='mode';button.dataset.quickReview='';button.innerHTML='<strong>Ôn nhanh</strong><small>Toàn bộ câu hỏi · Đáp án in đậm và lời giải.</small>';button.addEventListener('click',()=>open(button));modes.prepend(button);
  }
  addEntry();new MutationObserver(addEntry).observe(view,{childList:true});
  panel.querySelector('[data-review-back]').addEventListener('click',()=>{panel.hidden=true;view.hidden=false;opener?.focus({preventScroll:true});window.scrollTo(0,previousScroll);});
