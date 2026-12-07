@@ -1,5 +1,6 @@
 // Source-format observations: retrospective only, not knowledge or grading.
-// Rules matched >=95% of at least 15 applicable questions in these exact bank versions.
+// Generalized rules matched >=95% of at least 15 applicable questions in these exact bank versions.
+// MET retains its curated hints; library rates are a separate unfiltered scan of the same question texts.
 export const HINT_BANKS={
   "COM": {
     "url": "/atpl/banks/COM-fc42112256529341.html",
@@ -33,7 +34,7 @@ export const HINT_BANKS={
   },
   "MET": {
     "url": "/atpl/banks/MET-3e51693bc4f6f38b.html",
-    "rules": {}
+    "rules": {"dots":[310,324],"period":[570,575],"space":[51,54]}
   },
   "RNAV": {
     "url": "/atpl/banks/RNAV-d5035a0b3d2b628f.html",
