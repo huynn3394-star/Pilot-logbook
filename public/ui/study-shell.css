@@ -308,3 +308,14 @@ html[data-theme] .study-shell .study-header .library-account-menu>summary{width:
 .quick-review-explanation summary{cursor:pointer;font-size:12px;font-weight:650;color:var(--ui-accent)}
 .quick-review-source{padding:6px 0}.quick-review-math{font-variant-numeric:tabular-nums}
 @media(max-width:720px){.quick-review-explanation{padding:11px 12px;font-size:13px}}
+
+/* Collapsed by default; native details supports touch, keyboard and offline. */
+.quick-review-explanation[data-review-explanation]{padding:0;border-left-width:1px}
+.quick-review-explanation[data-review-explanation]>summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:10px 14px;list-style:none;font-size:13px;font-weight:650;color:var(--ui-accent);cursor:pointer;box-sizing:border-box}
+.quick-review-explanation[data-review-explanation]>summary::-webkit-details-marker{display:none}
+.quick-review-explanation[data-review-explanation]>summary::after{content:"";width:8px;height:8px;margin-left:auto;margin-right:2px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);flex:none}
+.quick-review-explanation[data-review-explanation][open]>summary::after{transform:rotate(225deg)}
+.quick-review-explanation[data-review-explanation]>summary:focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px;border-radius:9px}
+.quick-review-explanation[data-review-explanation]>.quick-review-explanation-body{padding:4px 14px 14px;border-top:1px solid var(--ui-line)}
+.quick-review-explanation[data-review-explanation]:not([open])>.quick-review-explanation-body{display:none}
+.quick-review-explanation-warning[data-review-explanation]{border-left:3px solid var(--ui-error)}

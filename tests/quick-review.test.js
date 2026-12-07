@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {questionList,questionRow} from '../public/atpl/quick-review.js';
+import {questionList,questionRow,questionExplanation} from '../public/atpl/quick-review.js';
 
 test('quick review includes every usable question and bolds the original key across all banks',async()=>{
  const catalog=JSON.parse(await readFile('public/atpl/catalog.json','utf8'));
@@ -21,4 +21,17 @@ test('quick review includes every usable question and bolds the original key acr
   assert.equal(questionList(data.questions,{search:'no-such-question-xyz98765'}).length,0);
   assert.equal(JSON.stringify(data),before,'review does not mutate '+bank.code);
  }
+});
+
+test('quick review explanations are independently collapsed by default, retaining warnings and source text',()=>{
+ const q={id:1,uid:'MET-1',valid:true,question:'Example?',options:{A:'Yes',B:'No'},answer:'A',review:{vi:'Giải thích mẫu',en:'Example explanation',status:'conflict',referenceRecords:[{title:'Oxford ATPL',url:'https://example.com/book'}]}};
+ const html=questionExplanation(q);
+ assert.match(html,/^<details class="quick-review-explanation quick-review-explanation-warning" data-review-explanation><summary>Giải thích – Explanation/);
+ assert.match(html,/Cần đối chiếu/);
+ assert.match(html,/Giải thích mẫu/);
+ assert.match(html,/English explanation/);
+ assert.match(html,/Oxford ATPL/);
+ assert.match(html,/<\/div><\/details>$/);
+ assert.match(questionRow(q),/<\/ul><details class="quick-review-explanation/);
+ assert.match(questionExplanation({answer:'A'}),/Chưa có lời giải chi tiết/);
 });
