@@ -87,7 +87,7 @@ export function mountQuickReview({uid=null,writable=true}={}){
  const key=quickReviewKey(window.ATPL_SUBJECT,uid);
  let storage=null;try{storage=window.localStorage;}catch{}
  let transitioning=false;window.addEventListener('atpl-account-changing',()=>{transitioning=true;});
- panel.innerHTML=`<div class="quick-review-header"><button type="button" class="quiet" data-review-back>← Luyện tập</button><div class="eyebrow">QUICK REVIEW</div><h1 id="quick-review-title" tabindex="-1">Ôn nhanh · ${esc(data.info.name)}</h1><p>Đáp án gốc in đậm · Bấm Giải thích để xem lời giải.</p></div><details class="quick-review-filter-box"><summary>Tìm câu hỏi / Chủ đề</summary><div class="quick-review-filters"><label>Tìm câu hỏi<input type="search" data-review-search placeholder="Mã câu, nội dung hoặc đáp án…" autocomplete="off"></label><label>Chủ đề<select data-review-topic><option value="">Tất cả chủ đề</option>${topics.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('')}</select></label><button type="button" class="quiet" data-review-clear>Xóa bộ lọc</button></div></details><div class="quick-review-position"><p data-review-count role="status" aria-live="polite"></p><form data-review-jump><label for="quick-review-number">Đến câu</label><input id="quick-review-number" type="number" min="1" inputmode="numeric" required aria-label="Số thứ tự trong danh sách đang ôn"><button type="submit" class="quiet">Đi</button></form></div><ol class="quick-review-list" aria-label="Câu hỏi hiện tại"></ol><p data-review-empty hidden>Không tìm thấy câu hỏi phù hợp. Hãy thử từ khóa khác hoặc xóa bộ lọc.</p><nav class="quick-review-nav" aria-label="Chuyển câu"><button type="button" class="quiet" data-review-prev>← Câu trước</button><button type="button" data-review-next>Câu tiếp →</button></nav><p data-review-save role="status" class="quick-review-note"></p>`;
+ panel.innerHTML=`<div class="quick-review-header"><button type="button" class="quiet" data-review-back aria-label="Trở về luyện tập">← Thoát</button><h1 id="quick-review-title" tabindex="-1">Ôn nhanh</h1><p data-review-save role="status" class="quick-review-note"></p></div><details class="quick-review-filter-box"><summary>Tìm / Chủ đề</summary><div class="quick-review-filters"><label>Tìm câu hỏi<input type="search" data-review-search placeholder="Mã câu, nội dung hoặc đáp án…" autocomplete="off"></label><label>Chủ đề<select data-review-topic><option value="">Tất cả chủ đề</option>${topics.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('')}</select></label><button type="button" class="quiet" data-review-clear>Xóa bộ lọc</button></div></details><div class="quick-review-position"><p data-review-count role="status" aria-live="polite"></p><form data-review-jump><label for="quick-review-number">Đến câu</label><input id="quick-review-number" type="number" min="1" inputmode="numeric" required aria-label="Số thứ tự trong danh sách đang ôn"><button type="submit" class="quiet">Đi</button></form></div><ol class="quick-review-list" aria-label="Câu hỏi hiện tại"></ol><p data-review-empty hidden>Không tìm thấy câu hỏi phù hợp. Hãy thử từ khóa khác hoặc xóa bộ lọc.</p><nav class="quick-review-nav" aria-label="Chuyển câu"><button type="button" class="quiet" data-review-prev>← Câu trước</button><button type="button" data-review-next>Câu tiếp →</button></nav>`;
  const search=panel.querySelector('[data-review-search]'),topic=panel.querySelector('[data-review-topic]'),number=panel.querySelector('#quick-review-number'),prev=panel.querySelector('[data-review-prev]'),next=panel.querySelector('[data-review-next]'),jump=panel.querySelector('[data-review-jump]');
  const filterBox=panel.querySelector('.quick-review-filter-box'),saveLabel=panel.querySelector('[data-review-save]');
  let questions=[],index=0,previousScroll=0,opener;
@@ -98,8 +98,8 @@ export function mountQuickReview({uid=null,writable=true}={}){
   panel.querySelector('[data-review-empty]').hidden=Boolean(q);
   prev.disabled=!q||index===0;next.disabled=!q||index>=questions.length-1;
   number.max=String(Math.max(1,questions.length));number.value=q?String(index+1):'';number.disabled=!q;jump.querySelector('button').disabled=!q;
-  if(q){const saved=writable&&!transitioning&&saveReviewPosition(storage,key,q,{search:search.value,topic:topic.value});saveLabel.textContent=saved?'Đã lưu vị trí ôn trên thiết bị này.':'Chưa lưu được vị trí trên thiết bị này.';}
-  else saveLabel.textContent='Vị trí ôn trước đó được giữ nguyên.';
+  if(q){const saved=writable&&!transitioning&&saveReviewPosition(storage,key,q,{search:search.value,topic:topic.value});saveLabel.textContent=saved?'✓ Đã lưu':'Chưa lưu được vị trí';}
+  else saveLabel.textContent='Giữ vị trí trước đó';
   if(move&&q){const heading=panel.querySelector('.quick-review-question h2');heading.tabIndex=-1;heading.focus({preventScroll:true});window.scrollTo(0,0);}
  }
  function filter(){
@@ -112,7 +112,7 @@ export function mountQuickReview({uid=null,writable=true}={}){
   const restored=resumeReview(data.questions,readReviewPosition(storage,key));
   search.value=restored.search;topic.value=restored.topic;
   if(topic.value!==restored.topic){topic.value='';questions=questionList(data.questions,{search:search.value,topic:''});index=Math.max(0,questions.findIndex(q=>String(q.uid||q.id)===String(restored.list[restored.index]?.uid||restored.list[restored.index]?.id)));}else{questions=restored.list;index=restored.index;}
-  filterBox.open=false;view.hidden=true;panel.hidden=false;draw();
+  filterBox.open=false;view.hidden=true;panel.hidden=false;document.body.classList.add('quick-review-active');draw();
   panel.querySelector('h1').focus({preventScroll:true});window.scrollTo(0,0);
  }
  function addEntry(){
@@ -120,7 +120,7 @@ export function mountQuickReview({uid=null,writable=true}={}){
   const button=document.createElement('button');button.type='button';button.className='mode';button.dataset.quickReview='';button.innerHTML='<strong>Ôn nhanh</strong><small>Từng câu · Đáp án in đậm · Tự lưu vị trí ôn.</small>';button.addEventListener('click',()=>open(button));modes.prepend(button);
  }
  addEntry();new MutationObserver(addEntry).observe(view,{childList:true});
- panel.querySelector('[data-review-back]').addEventListener('click',()=>{panel.hidden=true;view.hidden=false;opener?.focus({preventScroll:true});window.scrollTo(0,previousScroll);});
+ panel.querySelector('[data-review-back]').addEventListener('click',()=>{panel.hidden=true;view.hidden=false;document.body.classList.remove('quick-review-active');opener?.focus({preventScroll:true});window.scrollTo(0,previousScroll);});
  search.addEventListener('input',filter);topic.addEventListener('change',filter);
  panel.querySelector('[data-review-clear]').addEventListener('click',()=>{search.value='';topic.value='';filter();search.focus();});
  prev.addEventListener('click',()=>{if(index>0){index--;draw({move:true});}});

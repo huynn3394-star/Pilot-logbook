@@ -333,3 +333,50 @@ html[data-theme] .study-shell .study-header .library-account-menu>summary{width:
 .quick-review-nav button:disabled{opacity:.45;cursor:default}
 .quick-review-question h2:focus{outline:none}
 .quick-review-question:only-child{content-visibility:visible;contain-intrinsic-size:none}
+
+/* Compact quick-review reading layout: no fixed-height or truncated question text. */
+.study-shell .app #quick-review{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;min-width:0}
+.study-shell .app #quick-review[hidden]{display:none}
+.quick-review-header{grid-column:1/-1;display:flex;align-items:center;gap:9px;padding:4px 0;min-width:0}
+.study-shell .app .quick-review-header h1{font-size:19px;line-height:1.3;margin:0;flex:1;min-width:0}
+.quick-review-header [data-review-back]{min-height:40px;padding:7px 10px;white-space:nowrap;font-size:12px}
+.study-shell .app .quick-review-header [data-review-save]{font-size:11px;line-height:1.3;margin:0;text-align:right;max-width:100px;overflow-wrap:anywhere}
+.quick-review-position{grid-column:1;grid-row:2;min-width:0;margin:0;gap:6px;font-size:12px}
+.quick-review-position p{font-variant-numeric:tabular-nums}
+.quick-review-position form{gap:4px}
+.quick-review-position form label{font-size:11px;white-space:nowrap}
+.quick-review-position input{width:55px;min-height:40px;padding:5px;font-size:14px}
+.quick-review-position form button{min-height:40px;padding:5px 9px;font-size:12px}
+.quick-review-filter-box{grid-column:2;grid-row:2;margin:0;justify-self:end;max-width:100%}
+.quick-review-filter-box>summary{min-height:40px;padding:10px;white-space:nowrap;font-size:12px}
+.quick-review-filter-box[open]{grid-column:1/-1;grid-row:3;width:100%;justify-self:stretch}
+.quick-review-filter-box[open]>summary{white-space:normal}
+.quick-review-filter-box[open] .quick-review-filters{padding:0 10px 10px;gap:8px}
+.quick-review-list,.quick-review-nav,[data-review-empty]{grid-column:1/-1;min-width:0}
+.quick-review-question{padding:12px 14px}
+.quick-review-meta{gap:4px 10px;line-height:1.35}
+.study-shell .app .quick-review-question h2{margin:8px 0 10px;font-size:16px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;max-height:none;overflow:visible;display:block;-webkit-line-clamp:unset}
+.quick-review-options{font-size:14px;line-height:1.45}
+.quick-review-options>li{padding:6px 8px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:none;overflow:visible;display:block;-webkit-line-clamp:unset}
+.quick-review-answer-label{white-space:normal}
+.quick-review-explanation{margin-top:8px}
+.quick-review-explanation[data-review-explanation]>summary{min-height:44px;padding:8px 10px}
+.quick-review-question figure{margin:8px 0}
+.quick-review-question img{max-height:min(38dvh,420px);width:auto;object-fit:contain;object-position:left center}
+.quick-review-question figcaption{margin-top:4px;line-height:1.3}
+.quick-review-nav{margin:0;gap:8px}
+.quick-review-nav button{min-height:44px;padding:7px 10px}
+body.quick-review-active .study-shell .app>.footer{display:none}
+@media(max-width:720px){
+ body.quick-review-active .study-shell .app{padding-inline:10px}
+ body.quick-review-active .study-shell .app>.topbar{margin-inline:-10px;min-height:calc(52px + env(safe-area-inset-top,0px));padding:calc(4px + env(safe-area-inset-top,0px)) 10px 4px;gap:6px}
+ body.quick-review-active .study-shell .app>.topbar .top-tools{gap:5px}
+ .study-shell .app .quick-review-header h1{font-size:17px}
+ .quick-review-question{padding:10px}
+ .study-shell .app .quick-review-question h2{font-size:15px;line-height:1.45}
+ .quick-review-options{font-size:14px;line-height:1.4}
+ .quick-review-options>li{padding:5px 7px}
+ .quick-review-position form label{display:none}
+ .quick-review-filter-box>summary{padding-inline:8px}
+}
+@media(max-width:350px){.quick-review-position{gap:3px}.quick-review-position input{width:48px}.quick-review-position form button{padding-inline:6px}.quick-review-filter-box>summary{font-size:11px;padding-inline:6px}}
