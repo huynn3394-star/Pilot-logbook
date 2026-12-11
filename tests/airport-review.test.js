@@ -96,3 +96,14 @@ test('frequencies render in a shared grid with complete escaped labels and value
  assert(html.includes('APP · Approach &lt;test&gt;'));
  for(const value of [118.1,120.3,121.9])assert(html.includes(value+' MHz'));
 });
+
+test('one METAR banner for multiple runways, no visible true heading jargon; reciprocal values retained',()=>{
+ const r={leIdent:'07',heIdent:'25',leHeadingTrue:70,heHeadingTrue:250,lengthFt:10000,widthFt:148};
+ const data={station:'TEST',name:'Test',runways:[r,r],frequencies:[],fetchedAt:'2026-12-11T00:00:00Z'};
+ const html=airportReviewHTML('TEST',{data},escape,{wind:parseAirportWind('TEST 110500Z 22015G25KT'),issue:'05:00 UTC'});
+ assert.equal((html.match(/22015G25KT/g)||[]).length,1);
+ assert(html.includes('TW 13.0 kt'));assert(html.includes('HW 13.0 kt'));assert(html.includes('XW 7.5 kt R'));assert(html.includes('XW 7.5 kt L'));assert(html.includes('Gust:'));
+ assert(!html.includes('True headings'));
+ const vrb=airportReviewHTML('TEST',{data},escape,{wind:parseAirportWind('TEST 110500Z VRB05KT')});
+ assert(vrb.includes('VRB05KT'));assert(!vrb.includes('airport-wind-values'));
+});

@@ -57,17 +57,22 @@ export function runwayWindGraphic(r,context,esc){
  const vertical=present(y)?line(0,dy)+tip(ox,oy+dy,0,sy)+label(ox,oy+dy+(sy<0?-6:13),fmt(y)):'';
  const sock=w.speed>0?'<g transform="translate(46 44) rotate('+angle+') scale(.75)"><path d="M0 -10 L48 -4 L48 4 L0 10 Z" fill="#f97316" stroke="#78350f" stroke-width=".6"/><path d="M10 -8.75 L20 -7.5 L20 7.5 L10 8.75 Z M30 -6.25 L40 -5 L40 5 L30 6.25 Z" fill="#fff"/></g><circle cx="46" cy="44" r="3" fill="#64748b"/>':'<circle cx="46" cy="44" r="3" fill="#64748b"/>';
  const title='Wind flow relative to runway '+reference+': '+(c.head<0?'tailwind ':'headwind ')+fmt(c.head)+' kt, crosswind '+fmt(c.cross)+' kt'+(present(c.cross)?(c.cross>0?' from right':' from left'):'');
- return '<div style="text-align:center;margin:0 auto 2px"><svg role="img" aria-label="'+esc(title)+'" viewBox="0 0 200 88" style="display:block;width:100%;max-width:200px;height:auto;margin:auto" xmlns="http://www.w3.org/2000/svg">'+sock+horizontal+vertical+'<circle cx="'+ox+'" cy="'+oy+'" r="3" fill="#16a34a"/>'+(!present(x)&&!present(y)?label(158,48,'0.0'):'')+'</svg><small>Wind flow · kt · nominal</small></div>';
+ return '<div class="airport-wind-vector"><svg role="img" aria-label="'+esc(title)+'" viewBox="0 0 200 88" style="display:block;width:100%;max-width:200px;height:auto;margin:auto" xmlns="http://www.w3.org/2000/svg">'+sock+horizontal+vertical+'<circle cx="'+ox+'" cy="'+oy+'" r="3" fill="#16a34a"/>'+(!present(x)&&!present(y)?label(158,48,'0.0'):'')+'</svg><small>Wind flow · kt</small></div>';
 }
 export function runwayWindHTML(r,context,esc){
  const w=context?.wind;
- if(!w)return '<small style="display:block;text-align:center">Wind component: chưa có METAR/SPECI hợp lệ.</small>';
- if(w.dir===null)return '<small style="display:block;text-align:center">Wind '+esc(w.code)+' · VRB: không xác định component theo hướng.</small>';
+ if(!w||w.dir===null)return '';
  const fmt=v=>Math.abs(v).toFixed(1)+' kt';
  const signed=(value,kind)=>kind==='head'?(value<0?'TW ':'HW ')+fmt(value):'XW '+fmt(value)+(Math.abs(value)<0.05?'':value>0?' R':' L');
- const end=(ident,heading)=>{if(!ident)return '';const c=windComponents(w,heading);return '<div style="padding:5px 0"><strong>'+esc(ident)+'</strong> · '+(c?esc(signed(c.head,'head')+' · '+signed(c.cross,'cross'))+(c.gust?'<small style="display:block">Gust: '+esc(signed(c.gust.head,'head')+' · '+signed(c.gust.cross,'cross'))+'</small>':''):'<small>Thiếu true heading</small>')+'</div>';};
+ const end=(ident,heading)=>{if(!ident)return '';const c=windComponents(w,heading);
+ return '<div class="airport-wind-end"><strong>RWY '+esc(ident)+'</strong>'+(c?'<div class="airport-wind-values"><span class="'+(c.head<0?'airport-wind-tail':'airport-wind-head')+'">'+esc(signed(c.head,'head'))+'</span><span>'+esc(signed(c.cross,'cross'))+'</span></div>'+(c.gust?'<small>Gust: '+esc(signed(c.gust.head,'head')+' · '+signed(c.gust.cross,'cross'))+'</small>':''):'<small>Không đủ dữ liệu hướng runway</small>')+'</div>';};
  const left=end(r.leIdent??String(r.ends||'').split('/')[0],r.leHeadingTrue),right=end(r.heIdent??String(r.ends||'').split('/')[1],r.heHeadingTrue);
- return '<div style="font-size:12px;margin:3px 0 8px"><strong>Wind component</strong><small style="display:block">'+esc(w.code)+' · METAR/SPECI '+esc(context.issue||'')+(context.saved?' · BẢN LƯU / CŨ':'')+(w.range?' · '+esc(w.range)+' · nominal only, not worst case':'')+'</small><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">'+left+right+'</div><small>True headings · estimated only; verify actual wind and runway data.</small></div>';
+ return '<div class="airport-wind-ends" aria-label="Wind component">'+left+right+'</div>';
+}
+export function airportWindBanner(context,esc){
+ const w=context?.wind;
+ if(!w)return '<div class="airport-wind-banner"><small>Chưa có METAR/SPECI hợp lệ để tính gió.</small></div>';
+ return '<div class="airport-wind-banner"><span>METAR / SPECI</span><strong>'+esc(w.code)+'</strong><small>'+esc(context.issue||'')+(context.saved?' · BẢN LƯU / CŨ':'')+'</small>'+(w.dir===null?'<small>VRB · Không xác định thành phần theo hướng</small>':w.range?'<small>'+esc(w.range)+' · Chỉ tính hướng trung bình, không phải trường hợp xấu nhất</small>':'')+'</div>';
 }
 export function airportWindContext(report,{now=Date.now(),offline=false,error=false}={}){
  const f=weatherProductFreshness(report,'metar',{now});
@@ -106,7 +111,7 @@ export function runwayGraphic(r,esc){
  const dashes=[80,101,122,143,264,285,306,327].map(x=>'<rect x="'+x+'" y="36" width="12" height="2" fill="#fff"/>').join('');
  const aim=[74,335].map(x=>'<rect x="'+x+'" y="17" width="11" height="5" fill="#fff"/><rect x="'+x+'" y="52" width="11" height="5" fill="#fff"/>').join('');
  const text=(x,size,value)=>'<text x="'+x+'" y="44" font-family="system-ui,sans-serif" font-size="'+size+'" font-weight="700" text-anchor="middle" fill="#fff">'+value+'</text>';
- return '<figure style="margin:4px 0 6px"><svg role="img" aria-label="'+label+'" viewBox="0 0 420 74" style="display:block;width:100%;max-width:320px;height:auto;margin:auto" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="412" height="66" rx="3" fill="#30343b"/><rect x="8" y="8" width="404" height="58" rx="1" fill="none" stroke="#e5e7eb" stroke-width="1"/>'+thresholds+dashes+aim+text(51,23,a)+text(210,22,length)+text(369,23,b)+'</svg><figcaption style="text-align:center;font-size:12px;margin-top:3px">'+esc(meters(r.widthFt))+(r.surface?' · '+esc(r.surface):'')+'</figcaption></figure>';
+ return '<figure class="airport-runway-figure"><svg role="img" aria-label="'+label+'" viewBox="0 0 420 74" style="display:block;width:100%;max-width:380px;height:auto;margin:auto" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="412" height="66" rx="3" fill="#30343b"/><rect x="8" y="8" width="404" height="58" rx="1" fill="none" stroke="#e5e7eb" stroke-width="1"/>'+thresholds+dashes+aim+text(51,23,a)+text(210,22,length)+text(369,23,b)+'</svg><figcaption>'+esc(meters(r.widthFt))+(r.surface?' · '+esc(r.surface):'')+'</figcaption></figure>';
 }
 export function airportReviewHTML(station,state,esc,windContext){
  const wrap=html=>'<section class="weather-product" style="margin-top:12px;padding-top:12px"><h3>Airport Quick Review</h3><small style="display:block;margin-bottom:8px">Reference only · Verify with current mLido / AIP. Not for navigation or performance.</small>'+html+'</section>';
@@ -114,7 +119,10 @@ export function airportReviewHTML(station,state,esc,windContext){
  if(state.error)return wrap('<small>'+esc(state.error)+'</small>');
  const a=state.data,show=v=>v==null||v===''?'—':esc(v);
  const row=(k,v)=>'<div style="display:flex;justify-content:space-between;gap:12px;padding:3px 0;overflow-wrap:anywhere"><span>'+esc(k)+'</span><strong style="text-align:right">'+v+'</strong></div>';
- const runway=a.runways.map(r=>'<div class="airport-runway-row"><div class="airport-runway-diagram">'+runwayGraphic(r,esc)+'</div><div class="airport-runway-wind">'+runwayWindGraphic(r,windContext,esc)+runwayWindHTML(r,windContext,esc)+'</div></div>').join('');
+ const runway=a.runways.map(r=>{
+ const graphic=runwayWindGraphic(r,windContext,esc),components=runwayWindHTML(r,windContext,esc);
+ return '<div class="airport-runway-row"><div class="airport-runway-diagram">'+runwayGraphic(r,esc)+'</div>'+(graphic?'<div class="airport-runway-wind">'+graphic+'</div>':'')+components+'</div>';
+ }).join('');
  const freqs=a.frequencies.map(f=>'<div class="airport-frequency-item"><span class="airport-frequency-label">'+esc([f.type,f.description].filter(Boolean).join(' · ')||'—')+'</span><strong class="airport-frequency-value">'+show(f.mhz)+' MHz</strong></div>').join('');
- return wrap('<strong>'+show(a.name)+'</strong><small style="display:block">'+esc(station)+(a.iata?' / '+esc(a.iata):'')+(a.country?' · '+esc(a.country):'')+'</small>'+row('Elevation',a.elevationFt==null?'—':show(a.elevationFt)+' ft')+'<h4 style="margin:10px 0 4px">Runways</h4>'+(runway?runway+'<small style="display:block;text-align:center">Illustrative · Not to scale</small>':'<small>Chưa có dữ liệu</small>')+'<h4 style="margin:10px 0 4px">Frequencies</h4>'+ (freqs?'<div class="airport-frequency-grid">'+freqs+'</div>':'<small>Chưa có dữ liệu</small>')+'<small style="display:block;margin-top:8px"><a href="https://ourairports.com/data/" target="_blank" rel="noopener noreferrer">OurAirports</a> · Retrieved '+esc(a.fetchedAt.slice(0,16).replace('T',' '))+' UTC'+(a.stale?' · STALE SNAPSHOT':'')+'</small>');
+ return wrap('<strong>'+show(a.name)+'</strong><small style="display:block">'+esc(station)+(a.iata?' / '+esc(a.iata):'')+(a.country?' · '+esc(a.country):'')+'</small>'+row('Elevation',a.elevationFt==null?'—':show(a.elevationFt)+' ft')+'<h4 style="margin:10px 0 4px">Runways</h4>'+(runway?airportWindBanner(windContext,esc)+runway+'<small style="display:block;text-align:center">Illustrative · Not to scale · Wind estimates only</small>':'<small>Chưa có dữ liệu</small>')+'<h4 style="margin:10px 0 4px">Frequencies</h4>'+ (freqs?'<div class="airport-frequency-grid">'+freqs+'</div>':'<small>Chưa có dữ liệu</small>')+'<small style="display:block;margin-top:8px"><a href="https://ourairports.com/data/" target="_blank" rel="noopener noreferrer">OurAirports</a> · Retrieved '+esc(a.fetchedAt.slice(0,16).replace('T',' '))+' UTC'+(a.stale?' · STALE SNAPSHOT':'')+'</small>');
 }

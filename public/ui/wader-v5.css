@@ -1063,25 +1063,40 @@ html[data-theme] #app [data-screen=weather] .weather-watch-status { margin:4px 0
  html[data-theme] #app [data-screen=weather] .weather-row-brief { line-height:1.45; }
 }
 
-/* Airport Quick Review: runway left, wind right; stack automatically on narrow cards. */
-html[data-theme] #app .airport-runway-row {
- display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
- gap:4px 12px;margin:4px 0 10px;padding:4px 0;
-}
-html[data-theme] #app .airport-runway-diagram {
- flex:1 1 280px;min-width:0;max-width:320px;
-}
-html[data-theme] #app .airport-runway-wind {
- flex:1 1 240px;min-width:0;max-width:360px;overflow-wrap:anywhere;
-}
-html[data-theme] #app .airport-runway-row+.airport-runway-row {
- border-top:1px solid var(--ui-line);padding-top:8px;
-}
-@media(max-width:720px) {
- html[data-theme] #app .airport-runway-row {flex-direction:column;gap:4px}
- html[data-theme] #app .airport-runway-row>div {flex:0 1 auto;width:100%}
-}
 
+/* Compact runway cards: one observation, aligned runway/vector, two reciprocal ends. */
+html[data-theme] #app .airport-wind-banner {
+ display:flex;align-items:center;flex-wrap:wrap;gap:4px 9px;padding:6px 9px;margin:0 0 7px;
+ border:1px solid var(--ui-line);border-radius:9px;background:var(--ui-soft);font-size:11px;color:var(--ui-muted);
+}
+html[data-theme] #app .airport-wind-banner strong {color:var(--ui-ink);font-size:13px;font-variant-numeric:tabular-nums}
+html[data-theme] #app .airport-wind-banner small {font-size:10px}
+html[data-theme] #app .airport-runway-row {
+ display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:center;
+ gap:4px 10px;margin:0 0 7px;padding:8px;border:1px solid var(--ui-line);
+ border-radius:12px;background:var(--ui-surface);
+}
+html[data-theme] #app .airport-runway-diagram {min-width:0}
+html[data-theme] #app .airport-runway-diagram:only-child,
+html[data-theme] #app .airport-runway-diagram:has(+.airport-wind-ends) {grid-column:1/-1}
+html[data-theme] #app .airport-runway-figure {margin:0;text-align:center}
+html[data-theme] #app .airport-runway-figure figcaption {font-size:11px;color:var(--ui-muted);margin-top:3px}
+html[data-theme] #app .airport-runway-wind {min-width:0;border-left:1px solid var(--ui-line);padding-left:8px}
+html[data-theme] #app .airport-wind-vector {text-align:center}
+html[data-theme] #app .airport-wind-vector small {font-size:10px;color:var(--ui-muted)}
+html[data-theme] #app .airport-wind-ends {display:grid;grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:3px}
+html[data-theme] #app .airport-wind-end {min-width:0;padding:6px 8px;border-radius:8px;background:var(--ui-soft);font-size:11px}
+html[data-theme] #app .airport-wind-end>strong {display:block;font-size:11px;color:var(--ui-muted);margin-bottom:3px}
+html[data-theme] #app .airport-wind-values {display:flex;flex-wrap:wrap;gap:3px 10px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+html[data-theme] #app .airport-wind-head {color:var(--ui-accent)}
+html[data-theme] #app .airport-wind-tail {color:var(--ui-error)}
+html[data-theme] #app .airport-wind-end small {display:block;font-size:10px;overflow-wrap:anywhere;margin-top:2px;color:var(--ui-muted)}
+@media(max-width:420px){
+ html[data-theme] #app .airport-runway-row {gap:4px 5px;padding:5px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+ html[data-theme] #app .airport-runway-wind {padding-left:4px}
+ html[data-theme] #app .airport-wind-end {padding:5px}
+ html[data-theme] #app .airport-wind-values {font-size:12px;gap:2px 6px}
+}
 /* ATPL rail is the single navigation design for all screens. */
 html[data-theme] {
  --avilog-rail-width:88px;--avilog-rail-left:14px;--avilog-rail-top:18px;
