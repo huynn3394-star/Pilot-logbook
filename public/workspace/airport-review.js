@@ -1,4 +1,22 @@
 import {weatherProductFreshness} from './weather-report.js';
+// Static airport reference cache; weather and personal notes are independent.
+export const AIRPORT_REVIEW_TTL_MS=10*24*60*60*1000;
+export function airportReviewCacheState(data,station,now=Date.now()){
+ const fetched=Date.parse(data?.fetchedAt);
+ if(!/^[A-Z]{4}$/.test(station)||data?.station!==station||data.source!=='https://ourairports.com/data/'||!Array.isArray(data.runways)||!Array.isArray(data.frequencies)||!Number.isFinite(fetched)||fetched>now)return null;
+ const stale=Boolean(data.stale)||now-fetched>=AIRPORT_REVIEW_TTL_MS;
+ return {data:{...data,stale},at:stale?0:fetched,retryAt:0};
+}
+const airportReviewKey=station=>'avilog-airport-reference-v2:'+station;
+export function readAirportReviewCache(storage,station,now=Date.now()){
+ try{return airportReviewCacheState(JSON.parse(storage.getItem(airportReviewKey(station))||'null'),station,now);}catch{return null;}
+}
+export function saveAirportReviewCache(storage,station,data,now=Date.now()){
+ const state=airportReviewCacheState(data,station,now);
+ if(!state||state.data.stale)return false;
+ try{storage.setItem(airportReviewKey(station),JSON.stringify(state.data));return true;}catch{return false;}
+}
+
 // METAR directions and supplied runway headings are both TRUE. Never infer
 // heading from a magnetic runway designator or from a missing data field.
 export function parseAirportWind(raw){

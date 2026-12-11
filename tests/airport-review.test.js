@@ -44,3 +44,23 @@ test('wind flow arrows point downwind on horizontal runway; no fabricated variab
  assert.equal(runwayWindGraphic(r,{wind:parseAirportWind('VVTS 110500Z VRB05KT')},escape),'');
  assert.equal(runwayWindGraphic({...r,leHeadingTrue:null,heHeadingTrue:null},ctx,escape),'');
 });
+
+import {AIRPORT_REVIEW_TTL_MS,airportReviewCacheState,readAirportReviewCache,saveAirportReviewCache} from '../public/workspace/airport-review.js';
+test('airport snapshot reused for ten days, independent of weather refresh',async()=>{
+ let now=Date.parse('2026-12-01T00:00:00Z'),calls=0;
+ const csv=['id,icao_code,name,elevation_ft\n1,TEST,Example,0\n','airport_ref,closed,le_ident,he_ident\n1,0,01,19\n','airport_ref,type,frequency_mhz\n1,TWR,118.1\n'];
+ const service=new AirportReviewService({now:()=>now,fetchImpl:async url=>{calls++;return {ok:true,text:async()=>csv[url.endsWith('/airports.csv')?0:url.endsWith('/runways.csv')?1:2]};}});
+ const first=await service.get('TEST');assert.equal(calls,3);
+ now+=AIRPORT_REVIEW_TTL_MS-1;assert.equal((await service.get('TEST')).fetchedAt,first.fetchedAt);assert.equal(calls,3);
+ now++;assert.notEqual((await service.get('TEST')).fetchedAt,first.fetchedAt);assert.equal(calls,6);
+});
+test('persistent static cache preserves source age and expires exactly after ten days',()=>{
+ const m=new Map(),storage={getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v)};
+ const now=Date.parse('2026-12-01T00:00:00Z'),data={station:'TEST',source:'https://ourairports.com/data/',fetchedAt:new Date(now).toISOString(),runways:[],frequencies:[]};
+ assert.equal(saveAirportReviewCache(storage,'TEST',data,now),true);
+ assert.equal(readAirportReviewCache(storage,'TEST',now+AIRPORT_REVIEW_TTL_MS-1).data.stale,false);
+ assert.equal(readAirportReviewCache(storage,'TEST',now+AIRPORT_REVIEW_TTL_MS).data.stale,true);
+ assert.equal(readAirportReviewCache(storage,'ABCD',now),null);
+ assert.equal(saveAirportReviewCache(storage,'TEST',{...data,stale:true},now),false);
+ assert.equal(airportReviewCacheState(data,'TEST',now-1),null);
+});

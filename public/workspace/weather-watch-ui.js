@@ -1,4 +1,4 @@
-import {airportReviewHTML,airportWindContext,airportNoteCategories,readAirportNotes,writeAirportNote,airportNotesHTML} from './airport-review.js';
+import {airportReviewHTML,airportWindContext,airportNoteCategories,readAirportNotes,writeAirportNote,airportNotesHTML,AIRPORT_REVIEW_TTL_MS,airportReviewCacheState,readAirportReviewCache,saveAirportReviewCache} from './airport-review.js';
 import {normalizeAirports} from './weather-watch.js';
 import {icaoFor} from '../lib/parsers.js';
 import {weatherProductFreshness} from './weather-report.js';
@@ -26,15 +26,16 @@ export function mountWeatherWatch({element,watch,getGroups,onGroups,viewState={}
   for(const node of cards.querySelectorAll('[data-airport-review]')){
    const row=node.closest('[data-weather-station]'),station=row?.dataset.weatherStation;
    if(!station||!row.open||row.hidden||row.closest('[data-weather-group]')?.hidden||!row.closest('[data-weather-group]')?.querySelector(':scope>details')?.open)continue;
-   const snapshot=watch.snapshot(),state=airportReviews.get(station),context=airportWindContext(snapshot.reports[station],{offline:navigator.onLine===false,error:snapshot.errors[station]}),html=airportReviewHTML(station,state,esc,context);
+   if(!airportReviews.has(station)){let cached=null;try{cached=readAirportReviewCache(window.localStorage,station);}catch{}if(cached)airportReviews.set(station,cached);}
+   const snapshot=watch.snapshot(),state=airportReviews.get(station),now=Date.now(),context=airportWindContext(snapshot.reports[station],{offline:navigator.onLine===false,error:snapshot.errors[station]}),display=state?.data?{...state,data:{...state.data,stale:state.data.stale||now-Date.parse(state.data.fetchedAt)>=AIRPORT_REVIEW_TTL_MS}}:state,html=airportReviewHTML(station,display|| (navigator.onLine===false?{error:'Chưa có dữ liệu sân bay lưu trên thiết bị. Xem mLido/AIP.'}:null),esc,context);
    const noteHost=row.querySelector('[data-airport-notes]');if(noteHost&&notesScope){let notes={};try{notes=readAirportNotes(window.localStorage,notesScope,station);}catch{}const noteHTML=airportNotesHTML(notes,esc);if(noteHost.innerHTML!==noteHTML)noteHost.innerHTML=noteHTML;}
    if(node.innerHTML!==html)node.innerHTML=html;
-   if(airportPending.has(station)||state&&Date.now()-state.at<(state.error?60000:86400000))continue;
+   if(airportPending.has(station)||navigator.onLine===false||state&&(now<(state.retryAt||0)||state.data&&!display.data.stale))continue;
    airportPending.add(station);
    fetch('/api/airport-review?station='+encodeURIComponent(station),{signal:AbortSignal.timeout(30000)})
     .then(async r=>{if(!r.ok)throw Error('No airport data');const data=await r.json();if(data.station!==station||!Array.isArray(data.runways)||!Array.isArray(data.frequencies)||typeof data.fetchedAt!=='string')throw Error('Invalid airport data');return data;})
-    .then(data=>airportReviews.set(station,{data,at:Date.now()}))
-    .catch(()=>airportReviews.set(station,state?.data?{data:{...state.data,stale:true},at:Date.now()-86400000+60000}:{error:'Chưa có dữ liệu sân bay hoặc đang offline. Xem mLido/AIP.',at:Date.now()}))
+    .then(data=>{const next=airportReviewCacheState(data,station);if(!next)throw Error('Invalid airport reference');if(next.data.stale)next.retryAt=Date.now()+60000;else try{saveAirportReviewCache(window.localStorage,station,data);}catch{}airportReviews.set(station,next);})
+    .catch(()=>airportReviews.set(station,state?.data?{data:{...state.data,stale:true},at:0,retryAt:Date.now()+60000}:{error:'Chưa có dữ liệu sân bay hoặc đang offline. Xem mLido/AIP.',at:0,retryAt:Date.now()+60000}))
     .finally(()=>{airportPending.delete(station);if(!disposed&&isCurrent())renderAirportReviews();});
   }
  }
