@@ -24,3 +24,11 @@ test('adaptive watch uses one request, retains unchanged data and schedules next
  const watch=createWeatherWatch({adaptive:true,airports:['VVTS','VVNB'],now:()=>new Date(time),readCache:async()=>null,writeCache:async()=>{writes++;},fetchImpl:async url=>{calls++;return {ok:true,json:()=>weatherBatchResponse(service,new URL(url,'https://qa.test').searchParams)};}});
  await watch.refresh();assert.equal(calls,1);assert.equal(watch.nextRefreshAt(),time+60000);assert.equal(writes,1);time+=60000;await watch.refresh();assert.equal(calls,2);assert.equal(writes,1);assert.equal(watch.snapshot().reports.VVNB.metar,metar('VVNB'));watch.dispose();
 });
+
+test('failed provider refresh stays stale for subsequent devices within the polling interval',async()=>{
+ let time=now().getTime(),fail=false;
+ const service=new WeatherService({name:'fixture',fetch:async()=>{if(fail)throw Error('unavailable');return {metar:metar('VVTS'),taf:null,sources:{metar:'https://aviationweather.gov/api/data/metar?ids=VVTS&format=raw'}};}},60000,{now:()=>new Date(time)});
+ await service.get('VVTS',{poll:true});time+=60000;fail=true;
+ assert.equal((await service.get('VVTS',{poll:true})).stale,true);
+ assert.equal((await service.get('VVTS',{poll:true})).stale,true);
+});
