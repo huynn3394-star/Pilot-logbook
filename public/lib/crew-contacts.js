@@ -87,3 +87,19 @@ export function resolveCrewContact(saved,note,{hasStored=false}={}){
 export function hasCrewContactOverride(storage,scope,id){
  try{return JSON.parse(storage.getItem(key(scope,id))||'{}').noteOverride===true;}catch{return false;}
 }
+
+export function normalizeCrewSearch(value){
+ return String(value??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/đ/g,'d').trim().replace(/\s+/g,' ');
+}
+export function crewMatchesSearch(person,contact,query){
+ const q=normalizeCrewSearch(query);if(!q)return true;
+ const name=normalizeCrewSearch(person?.name),code=normalizeCrewSearch(contact?.crewCode),email=normalizeCrewSearch(contact?.email),phone=String(contact?.phone??'').replace(/\D/g,'');
+ const text=[name,code,email,normalizeCrewSearch(contact?.phone)].join(' ');
+ if(q.split(' ').every(term=>text.includes(term)))return true;
+ if(/^\+?[\d ().-]+$/.test(q)){
+  const digits=q.replace(/\D/g,'');if(!digits)return false;
+  const local=phone.replace(/^0084/,'0').replace(/^84(?=\d{9}$)/,'0');
+  return phone.includes(digits)||local.includes(digits)||local.includes(digits.replace(/^0084/,'0').replace(/^84(?=\d{9}$)/,'0'));
+ }
+ return false;
+}

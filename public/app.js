@@ -1,5 +1,5 @@
 import {navigationItems,renderSidebar,renderBottomNavigation} from './ui/navigation.js';
-import {normalizeCrewContact,readCrewContact,writeCrewContact,crewContactHTML,crewCodeHTML,resolveCrewContact,hasCrewContactOverride} from './lib/crew-contacts.js';
+import {normalizeCrewContact,readCrewContact,writeCrewContact,crewContactHTML,crewCodeHTML,resolveCrewContact,hasCrewContactOverride,crewMatchesSearch} from './lib/crew-contacts.js';
 import {setupCompanionNavigation,companionReady} from './ui/companion-navigation.js';
 import {lookupFlights,normalizeFlightCode,prepareScanDraft,scanComparison} from './lib/flight-assist.js';
 import {mountFlightAssist} from './lib/flight-v14-ui.js';
@@ -260,6 +260,7 @@ function mountPageLayout(){
  }
  if(tab==='settings')app.querySelectorAll('.settings-card').forEach((card,index)=>{const section=document.createElement('details');section.className=card.className+' settings-section';section.setAttribute('style',card.getAttribute('style')||'');section.dataset.settingsSection='';section.dataset.layoutKey='settings:'+index;const summary=document.createElement('summary');summary.textContent=['Hồ sơ và nhắc lịch','Dữ liệu, backup và offline','Duty / Rest & FTL','Thông tin ứng dụng'][index];const body=document.createElement('div');body.className='settings-section-content';body.append(...card.childNodes);section.append(summary,body);card.replaceWith(section);});
  for(const node of app.querySelectorAll('[data-layout-key]'))node.open=Boolean(pageViewState[node.dataset.layoutKey]);
+ if(tab==='crew')applyCrewSearch();
 }
 
 function metrics(s) {
@@ -417,7 +418,8 @@ function navyBackup(){
 function crewContactScope(){return workspaceSession?.uid?'uid:'+workspaceSession.uid:'guest';}
 function getCrewContact(id){const note=state.people.find(p=>p.id===id)?.note||'';try{const storage=window.localStorage,scope=crewContactScope();return resolveCrewContact(readCrewContact(storage,scope,id),note,{hasStored:hasCrewContactOverride(storage,scope,id)});}catch{return resolveCrewContact({},note);}}
 function crew() {
-  return `<div class="crew-book-intro"><span>Danh bạ tổ bay · ${state.people.length} hồ sơ</span><small>Liên hệ tự đọc từ Note · chỉnh sửa riêng trên thiết bị · Actual đã xác nhận.</small></div><div class="crew-grid">${
+  const search=pageViewState.crewSearch||"";
+  return `<div class="crew-book-intro"><span>Danh bạ tổ bay · ${state.people.length} hồ sơ</span><small>Liên hệ tự đọc từ Note · chỉnh sửa riêng trên thiết bị · Actual đã xác nhận.</small></div><div class="crew-search-toolbar"><div class="crew-search-field"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" data-crew-search value="${e(search)}" placeholder="Tìm tên, Crew Code, số điện thoại…" aria-label="Tìm kiếm Crew Book" autocomplete="off" maxlength="120"><button type="button" data-crew-search-clear aria-label="Xóa tìm kiếm" ${search?"":"hidden"}>×</button></div><small data-crew-search-count role="status" aria-live="polite"></small></div><div class="crew-grid">${
     state.people
       .map((p) => {
         const fs = state.flights.filter((f) =>
@@ -428,7 +430,7 @@ function crew() {
             .filter((f) => f.confirmed)
             .sort((a, b) => b.date.localeCompare(a.date))[0];
         const contact=getCrewContact(p.id);
-        return `<article class="crew-card crew-profile-card"><div class="crew-profile-head"><div class="avatar">${e(
+        return `<article class="crew-card crew-profile-card" data-crew-person="${e(p.id)}" ${crewMatchesSearch(p,contact,search)?"":"hidden"}><div class="crew-profile-head"><div class="avatar">${e(
           p.name
             .split(" ")
             .map((x) => x[0])
@@ -437,8 +439,23 @@ function crew() {
         )}</div><button class="iconbtn" data-action="edit-person" data-id="${e(p.id)}" aria-label="Sửa ${e(p.name)}">${icon("edit")}</button></div><h3>${e(p.name)}</h3><div class="crew-profile-meta"><span class="pill gray">${e(p.rank)}</span>${crewCodeHTML(contact,p.id)}</div>${crewContactHTML(contact,p.id)}<div class="crew-stats"><span><b>${s.sectors}</b>sectors</span><span><b class="mono">${duration(s.block)}</b>block hrs</span></div><p>${last ? "Lần gần nhất: " + shortDate(last.date) + " · " + e(last.dep) + " → " + e(last.dest) : "Chưa có chuyến đã xác nhận cùng nhau."}<br>${e(p.note || "")}</p>${btn("crew-history", "Xem lịch sử ↗", null, "small ghost", `data-id="${e(p.id)}"`)}</article>`;
       })
       .join("") || '<div class="empty">Chưa có người trong Crew Book.</div>'
-  }</div>`;
+  }</div><div class="empty crew-search-empty" data-crew-search-empty hidden>Không tìm thấy hồ sơ phù hợp.</div>`;
 }
+function applyCrewSearch(){
+ const field=app.querySelector('[data-crew-search]');if(!field)return;
+ const search=field.value;pageViewState.crewSearch=search;
+ const people=new Map(state.people.map(p=>[p.id,p]));let visible=0;
+ for(const card of app.querySelectorAll('[data-crew-person]')){
+  const p=people.get(card.dataset.crewPerson);
+  const matches=Boolean(p&&crewMatchesSearch(p,getCrewContact(p.id),search));card.hidden=!matches;if(matches)visible++;
+ }
+ const count=app.querySelector('[data-crew-search-count]');if(count)count.textContent=search.trim()?visible+' / '+state.people.length+' hồ sơ':'';
+ const clear=app.querySelector('[data-crew-search-clear]');if(clear)clear.hidden=!search;
+ const empty=app.querySelector('[data-crew-search-empty]');if(empty)empty.hidden=!(search.trim()&&state.people.length&&!visible);
+}
+app.addEventListener('input',event=>{if(event.target.matches('[data-crew-search]'))applyCrewSearch();});
+app.addEventListener('search',event=>{if(event.target.matches('[data-crew-search]'))applyCrewSearch();},true);
+app.addEventListener('click',event=>{if(!event.target.closest('[data-crew-search-clear]'))return;const field=app.querySelector('[data-crew-search]');if(field){field.value='';applyCrewSearch();field.focus();}});
 function bars(entries, format = duration) {
   const max = Math.max(1, ...entries.map((x) => x[1]));
   return `<div class="bars">${entries.map(([name, n]) => `<div class="bar-row"><span>${e(name)}</span><div class="bar-track"><div style="width:${Math.round((n / max) * 100)}%"></div></div><b class="mono">${format(n)}</b></div>`).join("") || '<div class="empty">Chưa có Actual đã xác nhận.</div>'}</div>`;

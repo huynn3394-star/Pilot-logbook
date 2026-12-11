@@ -41,3 +41,11 @@ test('ambiguous note values are not guessed, and saved contact fields have prior
  const m=new Map(),s={getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};
  writeCrewContact(s,'uid:a','p1',{}, {noteOverride:true});assert.equal(hasCrewContactOverride(s,'uid:a','p1'),true);assert.equal(hasCrewContactOverride(s,'uid:b','p1'),false);
 });
+
+import {crewMatchesSearch} from '../public/lib/crew-contacts.js';
+test('crew search supports Vietnamese accents, word order, code, phone and email',()=>{
+ const p={name:'Nguyễn Văn Đức'},c={crewCode:'00123',phone:'+84 900 000 000',email:'pilot@example.test'};
+ for(const q of ['nguyen van duc','Đức','duc nguyen','00123','0900000000','+84 900','pilot@example',''])assert.equal(crewMatchesSearch(p,c,q),true,q);
+ assert.equal(crewMatchesSearch(p,c,'tran van'),false);
+ assert.equal(crewMatchesSearch(p,c,'9999'),false);
+});

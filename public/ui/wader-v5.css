@@ -1056,3 +1056,15 @@ html[data-theme] #app .crew-code-label{font-size:12px;color:var(--ui-muted);over
 html[data-theme] #app .crew-code-label strong{color:var(--ui-ink);font-variant-numeric:tabular-nums}
 html[data-theme] #app .crew-code-label button{color:var(--ui-accent);border:0;background:none;min-height:44px;padding:0 4px;font-size:12px}
 
+
+/* Crew directory search: local filtering, no network request or layout shift. */
+html[data-theme] #app .crew-search-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:0 0 12px}
+html[data-theme] #app .crew-search-field{display:flex;align-items:center;gap:8px;flex:1 1 260px;max-width:540px;min-width:0;padding:0 10px;border:1px solid var(--ui-line);border-radius:12px;background:var(--ui-surface);color:var(--ui-muted)}
+html[data-theme] #app .crew-search-field:focus-within{border-color:var(--ui-accent)}
+html[data-theme] #app .crew-search-field svg{flex:none}
+html[data-theme] #app .crew-search-field input{width:100%;min-width:0;min-height:44px;border:0;background:transparent;box-shadow:none;padding:8px 0;color:var(--ui-ink);font-size:16px}
+html[data-theme] #app .crew-search-field input::-webkit-search-cancel-button{-webkit-appearance:none}
+html[data-theme] #app .crew-search-field button{flex:none;width:36px;min-height:44px;padding:0;border:0;background:transparent;color:var(--ui-muted);font-size:23px}
+html[data-theme] #app [data-crew-search-count]{font-size:12px;color:var(--ui-muted)}
+html[data-theme] #app :is([data-crew-person],[data-crew-search-clear],[data-crew-search-empty])[hidden]{display:none!important}
+@media(max-width:720px){html[data-theme] #app .crew-search-field{max-width:none;flex-basis:100%}}
