@@ -1,5 +1,5 @@
 /** Put the existing library/quiz DOM in the Avilog frame. Never opens a workspace writer. */
-import {navigationIcon,renderNavigation,renderBottomNavigation} from './navigation.js';
+import {navigationIcon,renderNavigation,renderBottomNavigation,renderSidebar} from './navigation.js';
 import {applyAppearance} from '../lib/appearance.js';
 import {setupCompanionNavigation,companionReady} from './companion-navigation.js';
 
@@ -7,7 +7,7 @@ export function mountStudyShell(content,{bank=false}={}){
  if(content.closest('.study-shell'))return;
  setupCompanionNavigation({area:'study',onNavigate:()=>applyAppearance()});
  const shell=document.createElement('div');shell.className='app-shell study-shell';
- shell.innerHTML=`<aside class="sidebar study-sidebar"><a href="/?tab=logbook" class="brand" aria-label="AviLog · về Logbook"><span class="brandmark">${navigationIcon('plane')}</span><span>AviLog</span></a><button type="button" class="sidebar-toggle" data-action="appearance-sidebar" aria-label="Thu gọn hoặc mở rộng thanh điều hướng">☰</button><div class="nav-caption">YOUR FLIGHT COMPANION</div><nav class="nav" aria-label="Điều hướng">${renderNavigation({active:'atpl',links:true})}</nav><a href="/?tab=logbook&compose=flight" class="study-sidebar-add" aria-label="Thêm chuyến bay">${navigationIcon('plus')}</a><div class="study-sidebar-note">Ôn thi cùng Avilog<small>Tiến độ và bản offline được giữ theo tài khoản đang chọn.</small></div></aside><section class="workspace study-workspace"></section>${renderBottomNavigation({active:'atpl',links:true})}`;
+ shell.innerHTML=`${renderSidebar({active:'atpl',links:true})}<section class="workspace study-workspace"></section>${renderBottomNavigation({active:'atpl',links:true})}`;
  content.before(shell);shell.querySelector('.study-workspace').append(content);document.body.classList.add('avilog-study-page');
  if(!bank){const header=content.querySelector('.atpl-header');shell.querySelector('.study-workspace').prepend(header);header.classList.add('study-header');header.querySelector('.ui-back').textContent='A';header.querySelector('.ui-back').setAttribute('aria-label','AviLog · về Logbook');header.querySelector('.atpl-tag').textContent='Ôn thi';header.querySelector('.ui-back').href='/?tab=logbook';header.querySelector('[data-account-menu]>summary').textContent='☰';}
  else{

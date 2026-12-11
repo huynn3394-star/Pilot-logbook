@@ -34,22 +34,7 @@ html[data-theme] #app :is(.metric,.person-card,.settings-section,.weather-group)
 html[data-theme] #app .btn.primary{background:var(--ui-accent);color:var(--ui-on-accent);border-color:var(--ui-accent)}
 html[data-theme] #app .metric-value{font-weight:500;letter-spacing:-.04em}
 html[data-theme] #app :is(.metric-top,.metric-foot){color:var(--ui-muted)}
-/* Floating tablet rail. Every destination remains a real AviLog action. */
-html[data-theme] #app .sidebar{width:88px;position:fixed;left:14px;top:18px;bottom:94px;height:auto;padding:14px 7px;border:1px solid var(--ui-line);border-radius:28px;background:var(--w5-glass);backdrop-filter:blur(22px);overflow:visible;box-shadow:0 6px 20px #0000000d;z-index:35}
-html[data-theme] #app .sidebar :is(.brand,.nav-caption,.sidebar-toggle,.plan-card,.profile){display:none}
-html[data-theme] #app .w5-sidebar-profile{display:grid;place-items:center;gap:4px;background:none;color:var(--ui-muted);margin:0 auto 14px;padding:0;min-height:56px}
-html[data-theme] #app .w5-sidebar-profile>span{display:grid;place-items:center;width:36px;height:36px;border:2px solid var(--ui-accent);border-radius:50%;background:#688b44;color:#fff;font-size:14px}
-html[data-theme] #app .w5-sidebar-profile>small{font-size:9px;letter-spacing:.02em}
-html[data-theme] #app .sidebar .nav{display:grid;gap:4px;overflow-y:auto;max-height:calc(100dvh - 220px)}
-html[data-theme] #app .sidebar .nav button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-height:58px;width:100%;padding:7px 2px;border-radius:16px;border:0;color:var(--ui-muted);background:transparent;font-size:9px;line-height:1.3;text-align:center;font-weight:450}
-html[data-theme] #app .sidebar .nav button>svg{width:20px;height:20px;stroke-width:1.5}
-html[data-theme] #app .sidebar .nav button.active{background:var(--ui-accent-soft);color:var(--ui-accent)}
-html[data-theme] #app .sidebar .nav .num{display:none}
-html[data-theme] #app .sidebar-bottom{position:static;margin:0;padding:0}
-html[data-theme] #app .w5-sidebar-add{position:fixed;left:14px;bottom:18px;width:88px;height:64px;border:1px solid var(--ui-line);border-radius:24px;background:var(--w5-glass);backdrop-filter:blur(20px);color:var(--ui-accent);display:grid;place-items:center}
-html[data-theme] #app .w5-sidebar-add svg{width:26px;height:26px}
 html[data-theme] #app .app-shell{display:block}
-html[data-theme] #app .workspace{margin-left:114px}
 html[data-theme] #app .bottom-nav{display:none}
 /* Compact logbook, matching the reference card hierarchy. */
 html[data-theme] #app .nv-logbook{max-width:none;margin:0}
@@ -403,7 +388,6 @@ html[data-theme] #modal .fe-time-caption{display:none}
 .w5-fleet-row{display:flex;align-items:center;gap:16px;padding:15px 0 0}.w5-fleet-row>span{font-size:15px;min-width:52px}.w5-fleet-row>i{flex:1;height:5px;border-radius:999px;background:linear-gradient(to right,var(--ui-accent) var(--fleet-width),var(--ui-soft) var(--fleet-width))}.w5-fleet-row>strong{font-size:16px;font-weight:450}.w5-fleet-row small{font-size:10px;color:var(--ui-muted)}
 #modal .w5-route-map.is-full{border-radius:0}.w5-route-map.is-full>svg{max-height:70dvh;min-height:320px}
 @media(max-width:720px){.w5-route-map{min-height:200px;border-radius:20px}.w5-route-map>svg{min-height:240px;max-height:350px}.w5-briefing-summary{flex-wrap:wrap;gap:14px;padding:16px}.w5-briefing-identity{flex:1 1 45%}.w5-briefing-time{flex:1 1 40%;text-align:right}.w5-briefing-actions{flex:1 1 100%}.w5-briefing-actions .btn{flex:1}.w5-dashboard-top{grid-template-columns:1fr;gap:12px}.w5-total-card,.w5-activity-card,.w5-fleet{padding:16px}.w5-activity-metrics{margin:20px 0 12px}.w5-total-main>strong{font-size:38px}.w5-pilot-card{padding:16px}.w5-pilot-avatar{width:46px;height:46px;font-size:17px}.w5-pilot-card h2{font-size:18px}}
-html[data-theme] #app .w5-sidebar-add{position:absolute;left:-1px;bottom:-78px}
 
 /* Flight entry follows the compact app form and the four-column Wader web form. */
 html[data-theme] #modal.flight-editor-modal {
@@ -1079,29 +1063,6 @@ html[data-theme] #app [data-screen=weather] .weather-watch-status { margin:4px 0
  html[data-theme] #app [data-screen=weather] .weather-row-brief { line-height:1.45; }
 }
 
-/* Compact tablet navigation rail: preserve every destination and 44px touch targets. */
-@media (min-width:721px) and (max-width:1366px) {
- html[data-theme] #app .sidebar {
-  box-sizing:border-box;width:60px;left:8px;top:10px;bottom:66px;
-  padding:6px 3px;border-radius:15px;
- }
- html[data-theme] #app .workspace {margin-left:76px}
- html[data-theme] #app .w5-sidebar-profile {min-height:44px;margin:0 auto 4px;gap:2px}
- html[data-theme] #app .w5-sidebar-profile>span {width:30px;height:30px;font-size:12px}
- html[data-theme] #app .w5-sidebar-profile>small {font-size:8px}
- html[data-theme] #app .sidebar .nav {gap:2px;max-height:calc(100dvh - 136px);min-height:0}
- html[data-theme] #app .sidebar .nav button {
-  box-sizing:border-box;min-height:44px;padding:4px 1px;gap:2px;
-  border-radius:9px;font-size:8px;line-height:1.15;white-space:normal;
- }
- html[data-theme] #app .sidebar .nav button>svg {width:20px;height:20px;flex-shrink:0}
- html[data-theme] #app .sidebar .nav button>span {max-width:100%;overflow-wrap:anywhere}
- html[data-theme] #app .w5-sidebar-add {
-  width:60px;height:44px;bottom:-55px;left:-1px;border-radius:13px;
- }
- html[data-theme] #app .w5-sidebar-add svg {width:22px;height:22px}
-}
-
 /* Airport Quick Review: runway left, wind right; stack automatically on narrow cards. */
 html[data-theme] #app .airport-runway-row {
  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
@@ -1119,4 +1080,66 @@ html[data-theme] #app .airport-runway-row+.airport-runway-row {
 @media(max-width:720px) {
  html[data-theme] #app .airport-runway-row {flex-direction:column;gap:4px}
  html[data-theme] #app .airport-runway-row>div {flex:0 1 auto;width:100%}
+}
+
+/* ATPL rail is the single navigation design for all screens. */
+html[data-theme] {
+ --avilog-rail-width:88px;--avilog-rail-left:14px;--avilog-rail-top:18px;
+ --avilog-rail-offset:114px;--avilog-rail-bottom:94px;--avilog-rail-pad:14px 7px;
+ --avilog-rail-radius:28px;--avilog-rail-item:58px;--avilog-rail-gap:4px;
+ --avilog-rail-label:9px;--avilog-rail-logo:36px;--avilog-rail-brand-gap:5px;
+ --avilog-rail-brand-margin:14px;--avilog-rail-add-height:64px;--avilog-rail-add-offset:-77px;
+ --avilog-rail-add-radius:24px;--avilog-rail-add-icon:26px;
+}
+html[data-theme] :is(#app,.study-shell) .avilog-rail {
+ display:flex;flex-direction:column;box-sizing:border-box;position:fixed;
+ top:var(--avilog-rail-top);left:var(--avilog-rail-left);bottom:var(--avilog-rail-bottom);
+ width:var(--avilog-rail-width);height:auto;padding:var(--avilog-rail-pad);
+ background:var(--w5-glass);border:1px solid var(--ui-line);border-radius:var(--avilog-rail-radius);
+ backdrop-filter:blur(22px);color:var(--ui-ink);z-index:35;overflow:visible;box-shadow:0 6px 20px #0000000d;
+}
+html[data-theme] :is(#app,.study-shell) .avilog-rail-brand {
+ display:flex;flex-direction:column;align-items:center;justify-content:center;flex:0 0 auto;
+ gap:var(--avilog-rail-brand-gap);margin:0 auto var(--avilog-rail-brand-margin);padding:0;
+ background:none;border:0;min-height:44px;color:var(--ui-muted);text-decoration:none;
+ font:400 var(--avilog-rail-label)/1.3 var(--ui-font);
+}
+html[data-theme] :is(#app,.study-shell) .avilog-rail-brand .brandmark {
+ display:grid;place-items:center;width:var(--avilog-rail-logo);height:var(--avilog-rail-logo);
+ margin:0;background:#688b44;color:#fff;border:2px solid var(--ui-accent);border-radius:50%;
+}
+html[data-theme] :is(#app,.study-shell) .avilog-rail-brand .brandmark svg {width:18px;height:18px}
+html[data-theme] :is(#app,.study-shell) .avilog-rail .nav {
+ display:grid;gap:var(--avilog-rail-gap);overflow-y:auto;min-height:0;flex:0 1 auto;
+}
+html[data-theme] :is(#app,.study-shell) .avilog-rail .nav :is(a,button) {
+ display:flex;box-sizing:border-box;flex-direction:column;align-items:center;justify-content:center;
+ gap:var(--avilog-rail-gap);width:100%;min-height:var(--avilog-rail-item);padding:4px 1px;
+ border:0;border-radius:12px;background:none;color:var(--ui-muted);
+ font:450 var(--avilog-rail-label)/1.3 var(--ui-font);text-align:center;text-decoration:none;white-space:normal;
+}
+html[data-theme] :is(#app,.study-shell) .avilog-rail .nav :is(a,button)>svg {width:20px;height:20px;stroke-width:1.5;flex-shrink:0}
+html[data-theme] :is(#app,.study-shell) .avilog-rail .nav :is(a,button)>span {display:block;max-width:100%;overflow-wrap:anywhere}
+html[data-theme] :is(#app,.study-shell) .avilog-rail .nav :is(a,button).active {color:var(--ui-accent);background:var(--ui-accent-soft);box-shadow:none}
+html[data-theme] :is(#app,.study-shell) .avilog-rail-add {
+ position:absolute;bottom:var(--avilog-rail-add-offset);left:-1px;display:grid;place-items:center;
+ box-sizing:border-box;width:var(--avilog-rail-width);height:var(--avilog-rail-add-height);padding:0;
+ background:var(--w5-glass);border:1px solid var(--ui-line);border-radius:var(--avilog-rail-add-radius);
+ backdrop-filter:blur(22px);color:var(--ui-accent);text-decoration:none;
+}
+html[data-theme] :is(#app,.study-shell) .avilog-rail-add svg {width:var(--avilog-rail-add-icon);height:var(--avilog-rail-add-icon)}
+html[data-theme] #app .workspace {margin-left:var(--avilog-rail-offset)}
+@media(min-width:721px) and (max-width:1366px) {
+ html[data-theme] {
+  --avilog-rail-width:60px;--avilog-rail-left:8px;--avilog-rail-top:10px;
+  --avilog-rail-offset:76px;--avilog-rail-bottom:66px;--avilog-rail-pad:6px 3px;
+  --avilog-rail-radius:15px;--avilog-rail-item:44px;--avilog-rail-gap:2px;
+  --avilog-rail-label:8px;--avilog-rail-logo:30px;--avilog-rail-brand-gap:2px;
+  --avilog-rail-brand-margin:4px;--avilog-rail-add-height:44px;--avilog-rail-add-offset:-55px;
+  --avilog-rail-add-radius:13px;--avilog-rail-add-icon:22px;
+ }
+}
+@media(max-width:720px) {
+ html[data-theme] {--avilog-rail-offset:0px}
+ html[data-theme] :is(#app,.study-shell) .avilog-rail {display:none}
 }

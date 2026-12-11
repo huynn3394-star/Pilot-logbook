@@ -19,3 +19,11 @@ export function renderBottomNavigation({active,icon=navigationIcon,links=false}=
   <button type="button" ${links?'data-study-more':'data-action="navy-more"'} class="${['atpl','crew','statistics','settings'].includes(active)?'active':''}" aria-haspopup="dialog" aria-label="Khác · Điều hướng">${item(navigationIcon('more'),'Khác')}</button>
  </nav>`;
 }
+
+/** One rail for workspace and study; only navigation actions differ. */
+export function renderSidebar({active,links=false}={}){
+ const tag=links?'a':'button';
+ const brandAction=links?'href="/?tab=logbook"':'type="button" data-action="tab" data-tab="logbook"';
+ const addAction=links?'href="/?tab=logbook&compose=flight"':'type="button" data-action="add"';
+ return `<aside class="sidebar avilog-rail${links?' study-sidebar':''}"><${tag} ${brandAction} class="avilog-rail-brand" aria-label="AviLog · về Logbook"><span class="brandmark">${navigationIcon('plane')}</span><span>AviLog</span></${tag}><nav class="nav" aria-label="Điều hướng">${renderNavigation({active,links})}</nav><${tag} ${addAction} class="avilog-rail-add ${links?'study-sidebar-add':'w5-sidebar-add'}" aria-label="Thêm chuyến bay">${navigationIcon('plus')}</${tag}></aside>`;
+}

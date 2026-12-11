@@ -1,20 +1,8 @@
 @import url("/ui/wader-v5.css");
 /* Same frame and surfaces as the live Logbook. Source-bank DOM and storage stay owned by the engine. */
-body.avilog-study-page{--study-rail:114px;--study-control-height:64px;--study-control-bottom:18px;margin:0;background:var(--ui-bg);color:var(--ui-ink);font:400 14px/1.55 var(--ui-font)}
+body.avilog-study-page{--study-rail:var(--avilog-rail-offset,114px);--study-control-height:64px;--study-control-bottom:18px;margin:0;background:var(--ui-bg);color:var(--ui-ink);font:400 14px/1.55 var(--ui-font)}
 body.avilog-study-page .study-shell{display:block;min-height:100dvh;background:var(--ui-bg)}
 body.avilog-study-page .study-workspace{min-width:0;margin-left:var(--study-rail);background:var(--ui-bg)}
-body.avilog-study-page .study-sidebar{display:flex;flex-direction:column;position:fixed;top:18px;left:14px;bottom:calc(var(--study-control-bottom) + var(--study-control-height) + 12px);width:88px;height:auto;padding:14px 7px;background:var(--w5-glass);border:1px solid var(--ui-line);border-radius:28px;backdrop-filter:blur(22px);color:var(--ui-ink);z-index:35;overflow:visible;box-shadow:0 6px 20px #0000000d}
-.study-sidebar :is(.nav-caption,.sidebar-toggle,.study-sidebar-note){display:none}
-.study-sidebar .brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;margin:0 auto 14px;padding:0;color:var(--ui-muted);text-decoration:none;font:400 9px/1.3 var(--ui-font)}
-.study-sidebar .brandmark{display:grid;place-items:center;width:36px;height:36px;background:#688b44;color:#fff;border:2px solid var(--ui-accent);border-radius:50%}
-.study-sidebar .brandmark svg{width:18px;height:18px}
-.study-sidebar .nav{display:grid;gap:4px;overflow-y:auto;max-height:calc(100dvh - 220px)}
-.study-sidebar .nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-height:58px;padding:7px 2px;border:0;border-radius:16px;background:none;color:var(--ui-muted);font:450 9px/1.3 var(--ui-font);text-align:center;text-decoration:none}
-.study-sidebar .nav a>svg{width:20px;height:20px;stroke-width:1.5}
-.study-sidebar .nav a.active{color:var(--ui-accent);background:var(--ui-accent-soft);box-shadow:none}
-/* Include the rail border in the offset so both controls share the same bottom edge. */
-.study-sidebar .study-sidebar-add{position:absolute;bottom:calc(-1 * (var(--study-control-height) + 13px));left:-1px;display:grid;place-items:center;width:88px;height:var(--study-control-height);background:var(--w5-glass);border:1px solid var(--ui-line);border-radius:24px;backdrop-filter:blur(22px);color:var(--ui-accent);text-decoration:none}
-.study-sidebar-add svg{width:26px;height:26px}
 .study-shell .study-header{position:sticky;top:0;z-index:30;background:var(--ui-bg);color:var(--ui-ink);border:0;box-shadow:none;min-height:72px}
 .study-shell .atpl-header{display:flex;align-items:center;flex-wrap:nowrap;gap:12px;min-height:72px;margin:0;padding:10px 24px;background:var(--ui-bg)}
 .study-shell .atpl-header .ui-back{display:grid;place-items:center;width:40px;height:40px;min-width:40px;padding:0;border:2px solid var(--ui-accent);border-radius:50%;background:#688b44;color:white;text-decoration:none;font-size:16px;font-weight:550}
@@ -381,22 +369,3 @@ body.quick-review-active .study-shell .app>.footer{display:none}
 }
 @media(max-width:350px){.quick-review-position{gap:3px}.quick-review-position input{width:48px}.quick-review-position form button{padding-inline:6px}.quick-review-filter-box>summary{font-size:11px;padding-inline:6px}}
 
-/* Match the workspace compact rail in ATPL on tablet; keep quiz controls unchanged. */
-@media (min-width:721px) and (max-width:1366px) {
- body.avilog-study-page {--study-rail:76px}
- body.avilog-study-page .study-sidebar {
-  box-sizing:border-box;width:60px;left:8px;top:10px;bottom:66px;
-  padding:6px 3px;border-radius:15px;
- }
- .study-sidebar .brand {margin:0 auto 4px;gap:2px;min-height:44px;font-size:8px}
- .study-sidebar .brandmark {width:30px;height:30px}
- .study-sidebar .nav {gap:2px;max-height:calc(100dvh - 136px);min-height:0}
- .study-sidebar .nav a {
-  box-sizing:border-box;min-height:44px;padding:4px 1px;gap:2px;
-  border-radius:9px;font-size:8px;line-height:1.15;white-space:normal;
- }
- .study-sidebar .nav a>svg {width:20px;height:20px;flex-shrink:0}
- .study-sidebar .nav a>span {max-width:100%;overflow-wrap:anywhere}
- .study-sidebar .study-sidebar-add {width:60px;height:44px;bottom:-55px;left:-1px;border-radius:13px}
- .study-sidebar-add svg {width:22px;height:22px}
-}

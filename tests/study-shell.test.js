@@ -15,3 +15,15 @@ test('study frame adapters preserve the existing quiz/store ownership and source
  assert.match(bridge,/setupAccountUI\(\{element:studyShell.accountElement,bankStore\}\)/);
  const worker=await readFile('public/sw.js','utf8');for(const name of ['navigation.js','study-shell.js','study-shell.css'])assert(worker.includes('"/ui/'+name+'"'));
 });
+
+import {renderSidebar} from '../public/ui/navigation.js';
+test('study and workspace share rail markup, icon set and destinations',()=>{
+ const main=renderSidebar({active:'weather'}),study=renderSidebar({active:'atpl',links:true});
+ for(const html of [main,study]){
+  assert(html.includes('avilog-rail-brand'));assert(html.includes('avilog-rail-add'));
+  for(const [id] of navigationItems)assert(html.includes('data-tab="'+id+'"'));
+ }
+ assert(main.includes('data-action="add"'));assert(study.includes('href="/?tab=logbook&compose=flight"'));
+ assert(main.includes('data-tab="weather" title="Thời tiết" class="active"'));
+ assert(study.includes('data-tab="atpl" title="Ôn thi" class="active"'));
+});
