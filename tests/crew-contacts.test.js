@@ -56,3 +56,13 @@ test('compact directory keeps validated quick links and hides missing contact ac
  for(const link of ['tel:0900000000','https://zalo.me/0900000000','viber://chat?number=%2B84900000000','mailto:pilot@example.test'])assert(html.includes(link));
  assert(!crewQuickActionsHTML({}).includes('<a '));
 });
+
+import {indexCrewFlights,makeCrewSearchIndex,matchesCrewSearchIndex} from '../public/lib/crew-contacts.js';
+test('crew flight index preserves order and does not double count duplicate crew references',()=>{
+ const a={id:'a',captainId:'p1',foId:'p2',crewIds:['p1','p3']},b={id:'b',foId:'p1'};
+ const result=indexCrewFlights([a,b]);assert.deepEqual(result.get('p1'),[a,b]);assert.deepEqual(result.get('p2'),[a]);assert.deepEqual(result.get('p3'),[a]);
+});
+test('precomputed search retains accent-insensitive matching and phone lookup',()=>{
+ const entry=makeCrewSearchIndex({name:'Nguyễn Văn Đức'},{phone:'+84 900 000 000',crewCode:'00123'});
+ assert(matchesCrewSearchIndex(entry,'duc nguyen'));assert(matchesCrewSearchIndex(entry,'0900000000'));assert(matchesCrewSearchIndex(entry,'00123'));assert(!matchesCrewSearchIndex(entry,'not found'));
+});

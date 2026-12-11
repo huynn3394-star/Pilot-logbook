@@ -91,19 +91,27 @@ export function hasCrewContactOverride(storage,scope,id){
 export function normalizeCrewSearch(value){
  return String(value??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/đ/g,'d').trim().replace(/\s+/g,' ');
 }
-export function crewMatchesSearch(person,contact,query){
+export function makeCrewSearchIndex(person,contact){
+ const phone=String(contact?.phone??'').replace(/\D/g,'');
+ return {text:[person?.name,contact?.crewCode,contact?.email,contact?.phone].map(normalizeCrewSearch).join(' '),phone,local:phone.replace(/^0084/,'0').replace(/^84(?=\d{9}$)/,'0')};
+}
+export function matchesCrewSearchIndex(index,query){
  const q=normalizeCrewSearch(query);if(!q)return true;
- const name=normalizeCrewSearch(person?.name),code=normalizeCrewSearch(contact?.crewCode),email=normalizeCrewSearch(contact?.email),phone=String(contact?.phone??'').replace(/\D/g,'');
- const text=[name,code,email,normalizeCrewSearch(contact?.phone)].join(' ');
- if(q.split(' ').every(term=>text.includes(term)))return true;
+ if(q.split(' ').every(term=>index.text.includes(term)))return true;
  if(/^\+?[\d ().-]+$/.test(q)){
   const digits=q.replace(/\D/g,'');if(!digits)return false;
-  const local=phone.replace(/^0084/,'0').replace(/^84(?=\d{9}$)/,'0');
-  return phone.includes(digits)||local.includes(digits)||local.includes(digits.replace(/^0084/,'0').replace(/^84(?=\d{9}$)/,'0'));
+  return index.phone.includes(digits)||index.local.includes(digits)||index.local.includes(digits.replace(/^0084/,'0').replace(/^84(?=\d{9}$)/,'0'));
  }
  return false;
 }
-
+export function crewMatchesSearch(person,contact,query){return matchesCrewSearchIndex(makeCrewSearchIndex(person,contact),query);}
+export function indexCrewFlights(flights){
+ const result=new Map();
+ for(const f of flights)for(const id of new Set([f.captainId,f.foId,...(f.crewIds||[])].filter(Boolean))){
+  if(!result.has(id))result.set(id,[]);result.get(id).push(f);
+ }
+ return result;
+}
 export function crewQuickActionsHTML(value){
  const links=crewContactLinks(value);
  const icons={tel:'<path d="M7 3H4a1 1 0 0 0-1 1c0 9 8 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a14 14 0 0 1-7-7l2-2z"/>',email:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/>'};

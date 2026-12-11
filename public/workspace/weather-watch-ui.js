@@ -177,7 +177,7 @@ export function mountWeatherWatch({element,watch,getGroups,onGroups,viewState={}
   clearTimeout(timer);if(disposed||!isViewVisible()||watch.snapshot().loading.length)return;
   const at=watch.nextRefreshAt();if(!Number.isFinite(at))return;
   const remaining=at-Date.now();
-  const delay=navigator.onLine===false?60000:remaining;
+  const delay=navigator.onLine===false?Math.min(60000,remaining>0?remaining:60000):remaining;
   timer=setTimeout(autoRefresh,Math.max(100,Math.min(2147483647,delay)));
  };
  const autoRefresh=()=>{if(disposed||!isCurrent())return;if(!isViewVisible()){schedule();return;}paint(watch.snapshot());return watch.refresh().finally(schedule);};

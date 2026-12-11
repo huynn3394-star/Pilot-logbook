@@ -1,5 +1,5 @@
 import {navigationItems,renderSidebar,renderBottomNavigation} from './ui/navigation.js';
-import {normalizeCrewContact,readCrewContact,writeCrewContact,crewContactHTML,crewCodeHTML,resolveCrewContact,hasCrewContactOverride,crewMatchesSearch,crewQuickActionsHTML} from './lib/crew-contacts.js';
+import {normalizeCrewContact,readCrewContact,writeCrewContact,crewContactHTML,crewCodeHTML,resolveCrewContact,hasCrewContactOverride,crewMatchesSearch,crewQuickActionsHTML,indexCrewFlights,makeCrewSearchIndex,matchesCrewSearchIndex} from './lib/crew-contacts.js';
 import {setupCompanionNavigation,companionReady} from './ui/companion-navigation.js';
 import {lookupFlights,normalizeFlightCode,prepareScanDraft,scanComparison} from './lib/flight-assist.js';
 import {mountFlightAssist} from './lib/flight-v14-ui.js';
@@ -224,11 +224,12 @@ const timeInput = (name, label, t) =>
   input(name, label, t?.slice(0, 16) || "", "datetime-local");
 function render() {
   if(!workspaceSession||!state)return;
+  if(tab!=='crew'){crewDirectoryIndex.clear();crewFlightIndex.clear();}
   if(app.dataset.layoutUid===(workspaceSession.uid||'guest'))for(const node of app.querySelectorAll('[data-layout-key]'))pageViewState[node.dataset.layoutKey]=node.open;
   accountUI?.dispose();backupUI?.dispose();weatherWatchUI?.dispose();renderCapture=workspaceSession.captureForm();
   applyAppearance();
-  const fs = getFlights(),
-    s = statistics(fs);
+  const fs = ['schedule','statistics'].includes(tab)?getFlights():[],
+    s = ['schedule','statistics'].includes(tab)?statistics(fs):null;
   app.innerHTML = `<div data-screen="${tab}" class="app-shell w5-shell${tab==='logbook'?' nv-logbook-shell':''}">${renderSidebar({active:tab})}<section class="workspace"><header class="topbar"><div class="topbar-main"><button type="button" class="iconbtn nv-avatar" data-action="navy-account" aria-label="Mở tài khoản và đồng bộ">${e((state.settings.name||"P").slice(0,2).toUpperCase())}</button><div class="breadcrumbs">Workspace <span>/</span> <strong>${titles[tab]}</strong></div><div class="mobile-brand"><span class="brandmark">${icon("plane")}</span>AviLog.</div><div class="top-actions"><button type="button" class="iconbtn w5-theme-button" data-action="appearance-theme" aria-label="Chuyển sang ban đêm">☾</button><button type="button" class="iconbtn w5-refresh" data-action="w5-refresh" aria-label="Cập nhật dữ liệu">↻</button><span class="utc-clock mono" id="utc-clock">${new Date().toISOString().slice(11, 16)} <b>UTC</b></span><button class="iconbtn notification-btn" data-action="reminders" aria-label="Thông báo">${icon("bell")}</button><div data-page-tools></div><section class="workspace-account" data-workspace-account aria-label="Tài khoản AviLog"></section></div></div></header><main class="main${tab === "weather" ? " weather-main" : ""}"><div class="page-heading"><div><div style="display:flex;gap:10px;align-items:center"><h1>${titles[tab]}</h1><span class="badge-preview">PREVIEW</span></div><p>${{ schedule: "Mỗi hành trình, một câu chuyện. Sẵn sàng cho chuyến bay tiếp theo.", logbook: "Ghi lại hành trình. Giữ trọn từng phút bay.", crew: "Những người đồng hành trên mỗi chuyến bay.", statistics: "Một góc nhìn rõ hơn về hành trình của bạn.", weather: "Theo dõi METAR / SPECI và TAF nguyên văn của các sân bay bạn chọn.", settings: "Thiết lập không gian bay của riêng bạn." }[tab]}</p></div><div class="actions">${["schedule", "logbook"].includes(tab) ? `${btn("import", "Import roster", "upload")}${btn("add", "Thêm chuyến bay", "plus", "primary")}` : tab === "crew" ? btn("add-person", "Thêm người", "plus", "primary") : tab === "statistics" ? btn("csv", "Xuất CSV", "download") : ""}</div></div>${tab === "schedule" ? schedule(fs, s) : tab === "logbook" ? logbook() : tab === "crew" ? crew() : tab === "statistics" ? statsPage(fs, s) : tab === "weather" ? '<div data-weather-watch></div>' : settingsPage()}<footer class="footer"><span>${icon("shield")} Lưu offline theo không gian đang chọn · All times in UTC · AviLog</span><span>Made for the journey, logged for you.</span></footer></main></section>${renderBottomNavigation({active:tab,icon})}</div>`;
   mountPageLayout();applyAppearance();mountWorkspaceControls();
   // Navy V2.1.5 mobile header: reuse existing management action and real account controls.
@@ -284,13 +285,16 @@ function calendar(fs) {
           ).getUTCDate()) /
           7,
       ) * 7;
+  const flightsByDate=new Map(),dutiesByDate=new Map();
+  for(const f of state.flights){if(!flightsByDate.has(f.date))flightsByDate.set(f.date,[]);flightsByDate.get(f.date).push(f);}
+  for(const a of state.duties){if(a.type==='FLIGHT')continue;if(!dutiesByDate.has(a.date))dutiesByDate.set(a.date,[]);dutiesByDate.get(a.date).push(a);}
   let html = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"]
     .map((d) => `<div class="weekday">${d}</div>`)
     .join("");
   for (let n = 0; n < count; n++) {
     const d = new Date(+start + n * 86400000).toISOString().slice(0, 10),
-      flights = state.flights.filter((f) => f.date === d),
-      duties = state.duties.filter((a) => a.date === d && a.type !== "FLIGHT");
+      flights = flightsByDate.get(d)||[],
+      duties = dutiesByDate.get(d)||[];
     html += `<button class="day ${!d.startsWith(month) ? "outside" : ""} ${d === day ? "selected" : ""} ${d === today ? "today" : ""}" data-action="day" data-day="${d}" aria-label="${d}, ${flights.length} chuyến bay" ${d === day ? 'aria-pressed="true"' : ""}><span class="day-number">${Number(d.slice(-2))}</span>${flights
       .slice(0, 2)
       .map(
@@ -358,15 +362,15 @@ function flightTable(fs) {
     : `<div class="empty">${icon("book")}<p>Không có chuyến bay phù hợp.</p></div>`;
 }
 function logbook() {
-  const month = getLogbookMonth();
-  return `${state.demo?'<p class="nv-demo-note" role="note">Dữ liệu mẫu · chỉ trong kho khách trên thiết bị. <button type="button" class="text-button" data-action="fresh">Bắt đầu logbook riêng</button></p>':''}${renderLogbook({flights:state.flights,people:state.people,month,query,filters:navyFilters,limit:navyLimit,icon})}<details class="nv-logbook-summary"><summary>Thống kê các chuyến đang lọc</summary><div data-navy-metrics>${metrics(statistics(selectFlights(state.flights,{month,query,filters:navyFilters,people:state.people})))}</div></details><div class="nv-collection-actions">${btn('navy-management','Quản lý Logbook','settings')}${btn('add','Thêm chuyến bay','plus','primary')}</div>`;
+  const month = getLogbookMonth(),selected=selectFlights(state.flights,{month,query,filters:navyFilters,people:state.people}),totals=statistics(selected);
+  return `${state.demo?'<p class="nv-demo-note" role="note">Dữ liệu mẫu · chỉ trong kho khách trên thiết bị. <button type="button" class="text-button" data-action="fresh">Bắt đầu logbook riêng</button></p>':''}${renderLogbook({flights:state.flights,people:state.people,month,query,filters:navyFilters,limit:navyLimit,icon,selectedFlights:selected,totals})}<details class="nv-logbook-summary"><summary>Thống kê các chuyến đang lọc</summary><div data-navy-metrics>${metrics(totals)}</div></details><div class="nv-collection-actions">${btn('navy-management','Quản lý Logbook','settings')}${btn('add','Thêm chuyến bay','plus','primary')}</div>`;
 }
 
 function refreshLogbook(){
  const host=app.querySelector('[data-navy-logbook]');if(!host)return;
- const month = getLogbookMonth();
- host.outerHTML=renderLogbook({flights:state.flights,people:state.people,month,query,filters:navyFilters,limit:navyLimit,icon});
- const summary=app.querySelector('[data-navy-metrics]');if(summary)summary.innerHTML=metrics(statistics(selectFlights(state.flights,{month,query,filters:navyFilters,people:state.people})));
+ const month = getLogbookMonth(),selected=selectFlights(state.flights,{month,query,filters:navyFilters,people:state.people}),totals=statistics(selected);
+ host.outerHTML=renderLogbook({flights:state.flights,people:state.people,month,query,filters:navyFilters,limit:navyLimit,icon,selectedFlights:selected,totals});
+ const summary=app.querySelector('[data-navy-metrics]');if(summary)summary.innerHTML=metrics(totals);
 }
 
 function refreshLogbookMonth() {
@@ -416,33 +420,34 @@ function navyBackup(){
  target?.scrollIntoView({block:'center'});
 }
 function crewContactScope(){return workspaceSession?.uid?'uid:'+workspaceSession.uid:'guest';}
-function getCrewContact(id){const note=state.people.find(p=>p.id===id)?.note||'';try{const storage=window.localStorage,scope=crewContactScope();return resolveCrewContact(readCrewContact(storage,scope,id),note,{hasStored:hasCrewContactOverride(storage,scope,id)});}catch{return resolveCrewContact({},note);}}
+function getCrewContact(id,person){const note=(person||state.people.find(p=>p.id===id))?.note||'';try{const storage=window.localStorage,scope=crewContactScope();return resolveCrewContact(readCrewContact(storage,scope,id),note,{hasStored:hasCrewContactOverride(storage,scope,id)});}catch{return resolveCrewContact({},note);}}
+let crewDirectoryIndex=new Map(),crewFlightIndex=new Map();
 function crew() {
   const search=pageViewState.crewSearch||"";
+  crewFlightIndex=indexCrewFlights(state.flights);
+  crewDirectoryIndex=new Map(state.people.map(p=>{const contact=getCrewContact(p.id,p);return [p.id,{person:p,contact,search:makeCrewSearchIndex(p,contact)}];}));
   return `<div class="crew-search-toolbar"><div class="crew-search-field"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" data-crew-search value="${e(search)}" placeholder="Tìm tên, Crew Code, số điện thoại…" aria-label="Tìm kiếm Crew Book" autocomplete="off" maxlength="120"><button type="button" data-crew-search-clear aria-label="Xóa tìm kiếm" ${search?"":"hidden"}>×</button></div><small data-crew-search-count role="status" aria-live="polite">${state.people.length} hồ sơ</small></div><div class="crew-grid crew-directory">${
     state.people
       .map((p) => {
-        const fs = state.flights.filter((f) =>
-            [f.captainId, f.foId, ...(f.crewIds || [])].includes(p.id),
-          ),
-          s = statistics(fs),
-          last = fs
-            .filter((f) => f.confirmed)
-            .sort((a, b) => b.date.localeCompare(a.date))[0];
-        const contact=getCrewContact(p.id);
+        const entry=crewDirectoryIndex.get(p.id),contact=entry.contact;
         const expanded=Boolean(pageViewState['crew-detail:'+p.id]);
-        return `<article class="crew-card crew-profile-card crew-compact-card" data-crew-person="${e(p.id)}" ${crewMatchesSearch(p,contact,search)?"":"hidden"}><div class="crew-compact-row"><button type="button" class="crew-identity-button" data-crew-expand="${e(p.id)}" aria-expanded="${expanded}" aria-label="Chi tiết ${e(p.name)}"><span class="avatar">${e(p.name.split(" ").map(x=>x[0]).slice(0,2).join(""))}</span><span class="crew-identity"><strong>${e(p.name)}</strong><small>${e(p.rank)}${contact.crewCode?' · '+e(contact.crewCode):''}</small></span><svg class="crew-expand-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>${crewQuickActionsHTML(contact)}</div><div class="crew-compact-detail" data-crew-detail ${expanded?'':'hidden'}><div class="crew-profile-meta">${crewCodeHTML(contact,p.id)}<button class="iconbtn" data-action="edit-person" data-id="${e(p.id)}" aria-label="Sửa ${e(p.name)}">${icon("edit")}</button></div>${crewContactHTML(contact,p.id)}<div class="crew-stats"><span><b>${s.sectors}</b>sectors</span><span><b class="mono">${duration(s.block)}</b>block hrs</span></div><p>${last?"Lần gần nhất: "+shortDate(last.date)+" · "+e(last.dep)+" → "+e(last.dest):"Chưa có chuyến đã xác nhận cùng nhau."}</p>${p.note?'<details class="crew-original-note"><summary>Note gốc</summary><p>'+e(p.note)+'</p></details>':''}${btn("crew-history","Xem lịch sử ↗",null,"small ghost",`data-id="${e(p.id)}"`)}</div></article>`;
+        return `<article class="crew-card crew-profile-card crew-compact-card" data-crew-person="${e(p.id)}" ${matchesCrewSearchIndex(entry.search,search)?"":"hidden"}><div class="crew-compact-row"><button type="button" class="crew-identity-button" data-crew-expand="${e(p.id)}" aria-expanded="${expanded}" aria-label="Chi tiết ${e(p.name)}"><span class="avatar">${e(p.name.split(" ").map(x=>x[0]).slice(0,2).join(""))}</span><span class="crew-identity"><strong>${e(p.name)}</strong><small>${e(p.rank)}${contact.crewCode?' · '+e(contact.crewCode):''}</small></span><svg class="crew-expand-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>${crewQuickActionsHTML(contact)}</div><div class="crew-compact-detail" data-crew-detail ${expanded?'':'hidden'}>${expanded?renderCrewDetail(entry):''}</div></article>`;
       })
       .join("") || '<div class="empty">Chưa có người trong Crew Book.</div>'
   }</div><div class="empty crew-search-empty" data-crew-search-empty hidden>Không tìm thấy hồ sơ phù hợp.</div>`;
 }
+function renderCrewDetail(entry){
+ const {person:p,contact}=entry,fs=crewFlightIndex.get(p.id)||[],s=statistics(fs);
+ let last=null;for(const flight of fs)if(flight.confirmed&&(!last||flight.date>last.date))last=flight;
+ return `<div class="crew-profile-meta">${crewCodeHTML(contact,p.id)}<button class="iconbtn" data-action="edit-person" data-id="${e(p.id)}" aria-label="Sửa ${e(p.name)}">${icon("edit")}</button></div>${crewContactHTML(contact,p.id)}<div class="crew-stats"><span><b>${s.sectors}</b>sectors</span><span><b class="mono">${duration(s.block)}</b>block hrs</span></div><p>${last?"Lần gần nhất: "+shortDate(last.date)+" · "+e(last.dep)+" → "+e(last.dest):"Chưa có chuyến đã xác nhận cùng nhau."}</p>${p.note?'<details class="crew-original-note"><summary>Note gốc</summary><p>'+e(p.note)+'</p></details>':''}${btn("crew-history","Xem lịch sử ↗",null,"small ghost",`data-id="${e(p.id)}"`)}`;
+}
 function applyCrewSearch(){
  const field=app.querySelector('[data-crew-search]');if(!field)return;
  const search=field.value;pageViewState.crewSearch=search;
- const people=new Map(state.people.map(p=>[p.id,p]));let visible=0;
+ let visible=0;
  for(const card of app.querySelectorAll('[data-crew-person]')){
-  const p=people.get(card.dataset.crewPerson);
-  const matches=Boolean(p&&crewMatchesSearch(p,getCrewContact(p.id),search));card.hidden=!matches;if(matches)visible++;
+  const entry=crewDirectoryIndex.get(card.dataset.crewPerson);
+  const matches=Boolean(entry&&matchesCrewSearchIndex(entry.search,search));if(card.hidden===matches)card.hidden=!matches;if(matches)visible++;
  }
  const count=app.querySelector('[data-crew-search-count]');if(count)count.textContent=search.trim()?visible+' / '+state.people.length+' hồ sơ':state.people.length+' hồ sơ';
  const clear=app.querySelector('[data-crew-search-clear]');if(clear)clear.hidden=!search;
@@ -451,7 +456,9 @@ function applyCrewSearch(){
 app.addEventListener('click',event=>{
  const button=event.target.closest('[data-crew-expand]');if(!button)return;
  const detail=button.closest('[data-crew-person]')?.querySelector('[data-crew-detail]');if(!detail)return;
- const expanded=detail.hidden;detail.hidden=!expanded;button.setAttribute('aria-expanded',String(expanded));pageViewState['crew-detail:'+button.dataset.crewExpand]=expanded;
+ const expanded=detail.hidden;
+ if(expanded&&!detail.hasChildNodes()){const entry=crewDirectoryIndex.get(button.dataset.crewExpand);if(!entry)return;detail.innerHTML=renderCrewDetail(entry);}
+ detail.hidden=!expanded;button.setAttribute('aria-expanded',String(expanded));pageViewState['crew-detail:'+button.dataset.crewExpand]=expanded;
 });
 app.addEventListener('input',event=>{if(event.target.matches('[data-crew-search]'))applyCrewSearch();});
 app.addEventListener('search',event=>{if(event.target.matches('[data-crew-search]'))applyCrewSearch();},true);

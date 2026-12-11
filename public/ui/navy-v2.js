@@ -71,8 +71,8 @@ export function renderFlightCard(f){
   <button type="button" class="nv-card-scan flight-scan-shortcut" data-flight-scan-shortcut="list" data-action="image" data-id="${e(f.id)}" aria-label="Scan Flight Log · ${e(f.flightNo)}" title="Scan Flight Log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h5l2-3h4l2 3h5v15H3Z M12 9a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg><span>Scan Flight Log</span></button>
  </article>`;
 }
-export function renderLogbook({flights,people,month,query,filters,limit=80,icon=()=>''}){
- const selected=selectFlights(flights,{month,query,filters,people}),shown=selected.slice(-limit),visibleIds=new Set(shown.map(f=>f.id)),groups=flightGroups(selected).reverse(),total=statistics(selected);
+export function renderLogbook({flights,people,month,query,filters,limit=80,icon=()=>'',selectedFlights,totals}){
+ const selected=selectedFlights??selectFlights(flights,{month,query,filters,people}),shown=selected.slice(-limit),visibleIds=new Set(shown.map(f=>f.id)),visibleMonths=new Set(shown.map(f=>f.date.slice(0,7))),groups=flightGroups(selected.filter(f=>visibleMonths.has(f.date.slice(0,7)))).reverse(),total=totals??statistics(selected);
  return `<section class="nv-logbook w5-logbook" data-navy-logbook><div class="w5-logbook-layout"><div class="w5-list-pane">
   <div class="nv-logbook-tools"><label class="nv-search">${icon('search')}<input type="search" data-filter="search" value="${e(query)}" placeholder="Search logbook" aria-label="Tìm chuyến bay"></label><button type="button" class="iconbtn nv-filter-button" data-action="navy-filters" aria-label="Bộ lọc chuyến bay${filterCount(filters)?' · '+filterCount(filters)+' điều kiện':''}">${icon('filter')}${filterCount(filters)?'<b>'+filterCount(filters)+'</b>':''}</button></div>
   <div class="nv-wader-month-switch" aria-label="Chọn tháng và phạm vi logbook">
