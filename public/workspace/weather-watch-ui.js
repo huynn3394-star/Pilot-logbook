@@ -1,4 +1,4 @@
-import {airportReviewHTML} from './airport-review.js';
+import {airportReviewHTML,airportWindContext,airportNoteCategories,readAirportNotes,writeAirportNote,airportNotesHTML} from './airport-review.js';
 import {normalizeAirports} from './weather-watch.js';
 import {icaoFor} from '../lib/parsers.js';
 import {weatherProductFreshness} from './weather-report.js';
@@ -18,7 +18,7 @@ export function weatherGroupProduct(viewState,groupId){
 export function weatherProductState(report,product,{now=Date.now(),offline=false,error=false}={}){
  return weatherProductFreshness(report,product,{now});
 }
-export function mountWeatherWatch({element,watch,getGroups,onGroups,viewState={},isCurrent=()=>true,onError=()=>{}}){
+export function mountWeatherWatch({element,watch,getGroups,onGroups,viewState={},notesScope=null,isCurrent=()=>true,onError=()=>{}}){
  let disposed=false,optionsKey='',cardsHTML='',searchActive=false,timer;
  const airportReviews=new Map(),airportPending=new Set();
  function renderAirportReviews(){
@@ -26,7 +26,8 @@ export function mountWeatherWatch({element,watch,getGroups,onGroups,viewState={}
   for(const node of cards.querySelectorAll('[data-airport-review]')){
    const row=node.closest('[data-weather-station]'),station=row?.dataset.weatherStation;
    if(!station||!row.open||row.hidden||row.closest('[data-weather-group]')?.hidden||!row.closest('[data-weather-group]')?.querySelector(':scope>details')?.open)continue;
-   const state=airportReviews.get(station),html=airportReviewHTML(station,state,esc);
+   const snapshot=watch.snapshot(),state=airportReviews.get(station),context=airportWindContext(snapshot.reports[station],{offline:navigator.onLine===false,error:snapshot.errors[station]}),html=airportReviewHTML(station,state,esc,context);
+   const noteHost=row.querySelector('[data-airport-notes]');if(noteHost&&notesScope){let notes={};try{notes=readAirportNotes(window.localStorage,notesScope,station);}catch{}const noteHTML=airportNotesHTML(notes,esc);if(noteHost.innerHTML!==noteHTML)noteHost.innerHTML=noteHTML;}
    if(node.innerHTML!==html)node.innerHTML=html;
    if(airportPending.has(station)||state&&Date.now()-state.at<(state.error?60000:86400000))continue;
    airportPending.add(station);
@@ -93,7 +94,7 @@ export function mountWeatherWatch({element,watch,getGroups,onGroups,viewState={}
     return '<section class="weather-product"><h3>'+(name==='metar'&&hasSpeci?'SPECI':name.toUpperCase())+'</h3>'+(flags.length?'<p class="weather-error">'+esc(flags.join(' · '))+'</p>':'')+'<pre class="weather-report">'+highlightWeatherReport(display)+'</pre></section>';};
    const previewRaw=r?.[preview],previewText=previewRaw?(preview==='taf'?formatTAFReport(previewRaw):formatMETARReport(previewRaw)):'Chưa có '+preview.toUpperCase()+' đã lưu';
    const button=(action,label,text,disabled=false)=>'<button class="btn small ghost" type="button" data-weather-action="'+action+'" data-group-id="'+esc(group.id)+'" data-station="'+station+'" aria-label="'+esc(label)+'"'+(disabled?' disabled':'')+'>'+text+'</button>';
-   return '<details class="weather-station-row'+(hasSpeci?' weather-has-speci':'')+'" data-weather-station="'+station+'" data-open-key="'+esc(key)+'"><summary>'+renderWeatherStationIdentity(station,{saved,hasSpeci,current:Boolean(r?.[preview])&&!saved})+'<span class="weather-row-brief" data-weather-preview="'+preview+'">'+highlightWeatherReport(previewText)+'</span></summary><div class="weather-station-detail">'+(viewState.editing?'<div class="weather-row-actions">'+button('station-up','Đưa '+station+' lên','↑',index===0)+button('station-down','Đưa '+station+' xuống','↓',index===group.airports.length-1)+button('station-remove','Bỏ theo dõi '+station,'Bỏ khỏi nhóm')+(groups.length>1?'<label>Chuyển tới<select aria-label="Chuyển '+station+' tới nhóm" data-weather-transfer data-group-id="'+esc(group.id)+'" data-station="'+station+'"><option value="">Chọn nhóm…</option>'+groups.filter(g=>g.id!==group.id).map(g=>'<option value="'+esc(g.id)+'">'+esc(g.name)+'</option>').join('')+'</select></label>':'')+'</div>':'')+(data.errors[station]?'<p class="weather-error" role="status">'+esc(data.errors[station])+' Bản đã lưu được giữ lại.</p>':'')+product('metar')+product('taf')+'<div data-airport-review></div></div></details>';
+   return '<details class="weather-station-row'+(hasSpeci?' weather-has-speci':'')+'" data-weather-station="'+station+'" data-open-key="'+esc(key)+'"><summary>'+renderWeatherStationIdentity(station,{saved,hasSpeci,current:Boolean(r?.[preview])&&!saved})+'<span class="weather-row-brief" data-weather-preview="'+preview+'">'+highlightWeatherReport(previewText)+'</span></summary><div class="weather-station-detail">'+(viewState.editing?'<div class="weather-row-actions">'+button('station-up','Đưa '+station+' lên','↑',index===0)+button('station-down','Đưa '+station+' xuống','↓',index===group.airports.length-1)+button('station-remove','Bỏ theo dõi '+station,'Bỏ khỏi nhóm')+(groups.length>1?'<label>Chuyển tới<select aria-label="Chuyển '+station+' tới nhóm" data-weather-transfer data-group-id="'+esc(group.id)+'" data-station="'+station+'"><option value="">Chọn nhóm…</option>'+groups.filter(g=>g.id!==group.id).map(g=>'<option value="'+esc(g.id)+'">'+esc(g.name)+'</option>').join('')+'</select></label>':'')+'</div>':'')+(data.errors[station]?'<p class="weather-error" role="status">'+esc(data.errors[station])+' Bản đã lưu được giữ lại.</p>':'')+product('metar')+product('taf')+'<div data-airport-review></div><div data-airport-notes></div></div></details>';
   };
   const groupSources=group=>{const links=new Map();for(const station of group.airports){const report=data.reports[station];for(const product of ['metar','taf']){const url=report?.[product]&&(report.sources?.[product]||report.source);if(!url)continue;if(!links.has(url))links.set(url,[]);links.get(url).push(station+' '+product.toUpperCase());}}return links.size?'<details class="weather-group-sources" data-weather-sources data-open-key="sources:'+esc(group.id)+'"><summary>Nguồn dữ liệu</summary><ul>'+[...links].map(([url,labels])=>'<li><a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(new URL(url).host+' · '+labels.join(' · '))+'</a></li>').join('')+'</ul></details>':'';};
   const productSwitch=group=>'<span class="weather-group-products" role="group" aria-label="Bản tin xem nhanh của '+esc(group.name)+'">'+['metar','taf'].map(product=>'<button type="button" data-weather-product="'+product+'" data-group-id="'+esc(group.id)+'" aria-pressed="'+(weatherGroupProduct(viewState,group.id)===product)+'">'+product.toUpperCase()+'</button>').join('')+'</span>';
@@ -117,6 +118,21 @@ export function mountWeatherWatch({element,watch,getGroups,onGroups,viewState={}
  const add=event=>{event.preventDefault();try{const groups=getGroups(),id=select.value;let group=groups.find(g=>g.id===id);if(!group){group={id:'legacy',name:'Danh sách hiện tại',airports:[]};groups.push(group);}group.airports=normalizeAirports([...group.airports,input.value]);viewState.open['group:'+group.id]=true;change(groups,{clearAirport:true});}catch(error){onError(error.message);}};
  const edit=()=>{viewState.editing=!viewState.editing;paint(watch.snapshot());};
  const click=event=>{
+  const noteButton=event.target.closest('[data-airport-note]');
+  if(noteButton){
+   if(disposed||!isCurrent()||!notesScope)return;
+   const station=noteButton.closest('[data-weather-station]')?.dataset.weatherStation,category=noteButton.dataset.airportNote,title=airportNoteCategories.find(([k])=>k===category)?.[1];
+   if(!station||!title)return;
+   try{
+    const notes=readAirportNotes(window.localStorage,notesScope,station);
+    const value=prompt(station+' · '+title+' (tối đa 4000 ký tự; để trống để xóa)',notes[category]||'');
+    if(value===null||!isCurrent())return;
+    if(value.length>4000)throw Error('Ghi chú tối đa 4000 ký tự.');
+    if(!value.trim()&&notes[category]&&!confirm('Xóa ghi chú '+title+' của '+station+'?'))return;
+    writeAirportNote(window.localStorage,notesScope,station,category,value);
+    renderAirportReviews();
+   }catch(err){onError(err.message||'Không lưu được ghi chú trên thiết bị.');}return;
+  }
   const productButton=event.target.closest('[data-weather-product]');
   if(productButton){
    event.preventDefault();event.stopPropagation();if(disposed||!isCurrent())return;

@@ -11,3 +11,23 @@ test('runway schematic shows designators, converted dimensions, and escaped labe
  const missing=runwayGraphic({leIdent:'',heIdent:'25',ends:'25',lengthFt:null,surface:'<script>'},escape);
  assert.match(missing,/>—<\/text>/);assert.match(missing,/>25<\/text>/);assert(!missing.includes('<script>'));
 });
+
+import {parseAirportWind,windComponents,airportWindContext,readAirportNotes,writeAirportNote,airportNotesHTML} from '../public/workspace/airport-review.js';
+test('METAR true wind, gust, reciprocal directions and variable wind',()=>{
+ const w=parseAirportWind('METAR VVTS 110500Z 22015G25KT 9999');
+ const c=windComponents(w,250),r=windComponents(w,70);
+ assert.equal(c.head.toFixed(1),'13.0');assert.equal(c.cross.toFixed(1),'-7.5');assert.equal(c.gust.cross.toFixed(1),'-12.5');
+ assert.equal(r.head.toFixed(1),'-13.0');assert.equal(r.cross.toFixed(1),'7.5');
+ assert.equal(windComponents(w,null),null);assert.equal(windComponents(parseAirportWind('VVTS 110500Z VRB05KT'),250),null);
+ assert.equal(parseAirportWind('VVTS 110500Z 22005MPS').speed.toFixed(1),'9.7');
+ assert.equal(parseAirportWind('VVTS 110500Z 22015KT 180V260').range,'180V260');
+ assert.equal(parseAirportWind('VVTS 110500Z 9999 RMK 22015KT'),null);
+});
+test('notes persist separately per station and account, with escaped display',()=>{
+ const m=new Map(),storage={getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};
+ writeAirportNote(storage,'uid:a','VVTS','arrival','<b>note</b>');
+ assert.equal(readAirportNotes(storage,'uid:a','VVTS').arrival,'<b>note</b>');
+ assert.deepEqual(readAirportNotes(storage,'uid:b','VVTS'),{});assert.deepEqual(readAirportNotes(storage,'uid:a','VVNB'),{});
+ assert(!airportNotesHTML(readAirportNotes(storage,'uid:a','VVTS'),escape).includes('<b>note</b>'));
+ writeAirportNote(storage,'uid:a','VVTS','arrival','');assert.deepEqual(readAirportNotes(storage,'uid:a','VVTS'),{});
+});

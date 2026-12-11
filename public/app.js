@@ -239,7 +239,7 @@ function render() {
   }
   if(tab==='weather'&&weatherWatch){
     const current=workspaceSession;weatherWatch.setAirports(state.settings.weatherAirports||[]);
-    weatherWatchUI=mountWeatherWatch({element:app.querySelector('[data-weather-watch]'),watch:weatherWatch,getGroups:()=>readWeatherGroups(current.view().settings),viewState:weatherViewState,isCurrent:()=>workspaceSession===current&&current.isCurrent(),onError:error,onGroups:async groups=>{
+    weatherWatchUI=mountWeatherWatch({element:app.querySelector('[data-weather-watch]'),watch:weatherWatch,getGroups:()=>readWeatherGroups(current.view().settings),viewState:weatherViewState,notesScope:current.uid?'uid:'+current.uid:'guest',isCurrent:()=>workspaceSession===current&&current.isCurrent(),onError:error,onGroups:async groups=>{
       const captured=current.captureForm(),next=current.view();next.settings=saveWeatherGroups(next.settings,groups);await current.saveView({...captured,next});if(workspaceSession!==current||!current.isCurrent())return;state=current.view();workspaceController?.schedule();render();
     }});
     const manage=app.querySelector('[data-weather-manage]');
