@@ -114,7 +114,7 @@ export function airportReviewHTML(station,state,esc,windContext){
  if(state.error)return wrap('<small>'+esc(state.error)+'</small>');
  const a=state.data,show=v=>v==null||v===''?'—':esc(v);
  const row=(k,v)=>'<div style="display:flex;justify-content:space-between;gap:12px;padding:3px 0;overflow-wrap:anywhere"><span>'+esc(k)+'</span><strong style="text-align:right">'+v+'</strong></div>';
- const runway=a.runways.map(r=>'<div style="margin:4px 0 10px">'+runwayWindGraphic(r,windContext,esc)+runwayGraphic(r,esc)+runwayWindHTML(r,windContext,esc)+'</div>').join('');
+ const runway=a.runways.map(r=>'<div class="airport-runway-row"><div class="airport-runway-diagram">'+runwayGraphic(r,esc)+'</div><div class="airport-runway-wind">'+runwayWindGraphic(r,windContext,esc)+runwayWindHTML(r,windContext,esc)+'</div></div>').join('');
  const freqs=a.frequencies.map(f=>row([f.type,f.description].filter(Boolean).join(' · '),show(f.mhz)+' MHz')).join('');
  return wrap('<strong>'+show(a.name)+'</strong><small style="display:block">'+esc(station)+(a.iata?' / '+esc(a.iata):'')+(a.country?' · '+esc(a.country):'')+'</small>'+row('Elevation',a.elevationFt==null?'—':show(a.elevationFt)+' ft')+'<h4 style="margin:10px 0 4px">Runways</h4>'+(runway?runway+'<small style="display:block;text-align:center">Illustrative · Not to scale</small>':'<small>Chưa có dữ liệu</small>')+'<h4 style="margin:10px 0 4px">Frequencies</h4>'+(freqs||'<small>Chưa có dữ liệu</small>')+'<small style="display:block;margin-top:8px"><a href="https://ourairports.com/data/" target="_blank" rel="noopener noreferrer">OurAirports</a> · Retrieved '+esc(a.fetchedAt.slice(0,16).replace('T',' '))+' UTC'+(a.stale?' · STALE SNAPSHOT':'')+'</small>');
 }

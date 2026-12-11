@@ -1101,3 +1101,22 @@ html[data-theme] #app [data-screen=weather] .weather-watch-status { margin:4px 0
  }
  html[data-theme] #app .w5-sidebar-add svg {width:22px;height:22px}
 }
+
+/* Airport Quick Review: runway left, wind right; stack automatically on narrow cards. */
+html[data-theme] #app .airport-runway-row {
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+ gap:4px 12px;margin:4px 0 10px;padding:4px 0;
+}
+html[data-theme] #app .airport-runway-diagram {
+ flex:1 1 280px;min-width:0;max-width:320px;
+}
+html[data-theme] #app .airport-runway-wind {
+ flex:1 1 240px;min-width:0;max-width:360px;overflow-wrap:anywhere;
+}
+html[data-theme] #app .airport-runway-row+.airport-runway-row {
+ border-top:1px solid var(--ui-line);padding-top:8px;
+}
+@media(max-width:720px) {
+ html[data-theme] #app .airport-runway-row {flex-direction:column;gap:4px}
+ html[data-theme] #app .airport-runway-row>div {flex:0 1 auto;width:100%}
+}

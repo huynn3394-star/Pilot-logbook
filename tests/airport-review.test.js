@@ -64,3 +64,15 @@ test('persistent static cache preserves source age and expires exactly after ten
  assert.equal(saveAirportReviewCache(storage,'TEST',{...data,stale:true},now),false);
  assert.equal(airportReviewCacheState(data,'TEST',now-1),null);
 });
+
+import {airportReviewHTML} from '../public/workspace/airport-review.js';
+test('runway diagram precedes wind graphic and details in separate responsive columns',()=>{
+ const r={leIdent:'07',heIdent:'25',leHeadingTrue:70,heHeadingTrue:250,lengthFt:10000,widthFt:148};
+ const data={station:'TEST',name:'Test',runways:[r],frequencies:[],fetchedAt:'2026-12-11T00:00:00Z'};
+ const html=airportReviewHTML('TEST',{data},escape,{wind:parseAirportWind('TEST 110500Z 22015KT')});
+ const left=html.indexOf('class="airport-runway-diagram"'),right=html.indexOf('class="airport-runway-wind"');
+ assert(left>=0&&right>left);
+ assert(html.slice(left,right).includes('viewBox="0 0 420 74"'));
+ assert(html.slice(right).includes('viewBox="0 0 200 88"'));
+ assert(html.slice(right).includes('Wind component'));
+});
