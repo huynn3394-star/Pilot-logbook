@@ -64,3 +64,8 @@ html[data-theme=dark] #app .weather-speci-badge { color:#fda4af; }
 
 /* Reserve two preview lines and let longer reports grow naturally. */
 #app .weather-row-brief { white-space:pre-wrap; min-block-size:3.3em; }
+
+/* Mist, drizzle and reported visibility below 1,000 m: yellow caution. */
+.weather-caution-word { color:#664500; background:#ffe082; font:inherit; font-weight:750; border-radius:3px; padding:0; white-space:inherit; }
+html[data-theme=dark] .weather-caution-word { color:#ffe082; background:#514014; }
+@media(forced-colors:active) { .weather-caution-word { color:LinkText; background:Canvas; text-decoration:underline; } }

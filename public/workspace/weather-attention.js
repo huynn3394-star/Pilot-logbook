@@ -12,18 +12,31 @@ export function formatTAFReport(value){
 }
 
 // Work on raw-text offsets, then escape every piece. Never regex-replace generated HTML.
+// Visibility groups are identified by their position, not by any four-digit
+// number in the bulletin (issue times, cloud heights, RVR and remarks differ).
+const windGroup=/^(?:\d{3}|VRB|\/{3})(?:\d{2,3}|\/{2})(?:G\d{2,3})?(?:KT|MPS|KMH)$/i;
+const visibilityGroup=/^\d{4}(?:NDV)?$/i;
+const visibilityContext=token=>windGroup.test(token)||/^\d{3}V\d{3}$/i.test(token)||/^(?:\d{4}\/\d{4}|FM\d{6}|BECMG|TEMPO|PROB30|PROB40)$/i.test(token);
+const drizzleGroup=token=>/^[+-]?(?:FZ|SH|TS)?(?:DZ|RA|SN|SG|IC|PL|GR|GS|UP){1,3}$/i.test(token)&&/DZ/i.test(token);
 export function highlightWeatherReport(value){
- const raw=String(value??'');let html='',cursor=0;
+ const raw=String(value??'');let html='',cursor=0,previous='',previousWasVisibility=false,remarks=false;
  for(const match of raw.matchAll(/[A-Z0-9+/_-]+/gi)){
-  const token=match[0];let start=-1,length=0;
+  const token=match[0],ranges=[];
+  if(/^RMK$/i.test(token))remarks=true;
+  const isVisibility=!remarks&&visibilityGroup.test(token)&&visibilityContext(previous);
+  const isDirectional=!remarks&&previousWasVisibility&&/^\d{4}(?:N|NE|E|SE|S|SW|W|NW)$/i.test(token);
   if(/^(?:RE|VC)?[+-]?TSRA(?:(?:DZ|SN|SG|IC|PL|GR|GS|UP)){0,3}$/i.test(token)){
-   const part=token.match(/[+-]?TSRA/i);start=part.index;length=part[0].length;
-  }else if(/^CB$/i.test(token)){start=0;length=2;}
-  else if(/^(?:FEW|SCT|BKN|OVC|VV|\/\/\/)(?:\d{3}|\/\/\/)CB$/i.test(token)){start=token.length-2;length=2;}
-  if(start<0)continue;
-  const from=match.index+start;
-  html+=escapeHTML(raw.slice(cursor,from))+'<mark class="weather-attention-word">'+escapeHTML(raw.slice(from,from+length))+'</mark>';
-  cursor=from+length;
+   const part=token.match(/[+-]?TSRA/i);ranges.push([part.index,part[0].length,'weather-attention-word']);
+   if(!remarks&&drizzleGroup(token)){const dz=token.match(/DZ/i);ranges.push([dz.index,dz[0].length,'weather-caution-word']);}
+  }else if(/^CB$/i.test(token)){ranges.push([0,2,'weather-attention-word']);}
+  else if(/^(?:FEW|SCT|BKN|OVC|VV|\/\/\/)(?:\d{3}|\/\/\/)CB$/i.test(token)){ranges.push([token.length-2,2,'weather-attention-word']);}
+  else if(!remarks&&(/^BR$/i.test(token)||drizzleGroup(token)||((isVisibility||isDirectional)&&Number(token.slice(0,4))<1000))){ranges.push([0,token.length,'weather-caution-word']);}
+  for(const [start,length,cls] of ranges){
+   const from=match.index+start;
+   html+=escapeHTML(raw.slice(cursor,from))+'<mark class="'+cls+'">'+escapeHTML(raw.slice(from,from+length))+'</mark>';
+   cursor=from+length;
+  }
+  previous=token;previousWasVisibility=isVisibility;
  }
  return html+escapeHTML(raw.slice(cursor));
 }
