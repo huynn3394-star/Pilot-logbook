@@ -369,3 +369,34 @@ body.quick-review-active .study-shell .app>.footer{display:none}
 }
 @media(max-width:350px){.quick-review-position{gap:3px}.quick-review-position input{width:48px}.quick-review-position form button{padding-inline:6px}.quick-review-filter-box>summary{font-size:11px;padding-inline:6px}}
 
+
+/* Match Weather header spacing without replacing study navigation or quiz actions. */
+html[data-theme] .study-shell .study-header {
+ min-height:var(--avilog-header-height);box-sizing:border-box;background:var(--ui-bg);
+}
+html[data-theme] .study-shell .atpl-header,
+html[data-theme] .study-shell .app>.topbar {
+ min-height:var(--avilog-header-height);padding:var(--avilog-header-padding);
+ gap:var(--avilog-header-gap);box-sizing:border-box;
+}
+html[data-theme] .study-shell .atpl-header .atpl-tag {font-size:var(--avilog-header-title);font-weight:550;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-theme] .study-shell .ui-header-actions,
+html[data-theme] .study-shell .app>.topbar .top-tools {gap:var(--avilog-header-tools-gap)}
+html[data-theme] .study-shell .study-header :is(.iconbtn,.study-theme,.library-account-menu>summary,.bank-management>summary) {
+ width:var(--avilog-header-control);height:var(--avilog-header-control);
+ min-width:var(--avilog-header-control);min-height:var(--avilog-header-control);
+}
+html[data-theme] .study-shell .study-header .library-management>summary,
+html[data-theme] .study-shell .app>.topbar #choose-subject {min-height:var(--avilog-header-control);padding-block:4px}
+html[data-theme] .study-shell .app>.topbar .brand small {font-size:var(--avilog-header-title);font-weight:550}
+@media(max-width:720px){
+ html[data-theme] .study-shell .app>.topbar .brand small {font-size:14px}
+ html[data-theme] .study-shell .app>.topbar .brand strong {font-size:9px}
+ html[data-theme] .study-shell .app>.topbar .top-tools {flex-shrink:0}
+ html[data-theme] .study-shell .atpl-header .ui-back {width:44px;height:44px;min-width:44px}
+ html[data-theme] .study-shell .atpl-header .atpl-tag {font-size:15px}
+}
+@media(max-width:359px){
+ html[data-theme] .study-shell .app>.topbar .brand small {font-size:12px}
+ html[data-theme] .study-shell .app>.topbar .top-tools {gap:4px}
+}

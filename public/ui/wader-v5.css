@@ -1046,9 +1046,9 @@ html[data-theme] #app [data-screen=weather] .weather-group-sources { padding:6px
 html[data-theme] #app [data-screen=weather] .weather-search-status { margin:0 0 5px; }
 html[data-theme] #app [data-screen=weather] .weather-watch-status { margin:4px 0 0; }
 @media(min-width:721px) {
- html[data-theme] #app [data-screen=weather] .topbar { min-height:54px; padding:3px 12px; }
+ html[data-theme] #app .topbar { min-height:var(--avilog-header-height); padding:var(--avilog-header-padding); }
  /* Breadcrumb already identifies this screen on tablet/desktop. */
- html[data-theme] #app [data-screen=weather] .weather-main>.page-heading {
+ html[data-theme] #app [data-screen] .main>.page-heading {
   position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;
  }
  html[data-theme] #app [data-screen=weather] .weather-station-row>summary {
@@ -1184,3 +1184,30 @@ html[data-theme] #app .crew-profile-meta{display:flex;align-items:center;flex-wr
 html[data-theme] #app .crew-code-label{font-size:12px;color:var(--ui-muted);overflow-wrap:anywhere}
 html[data-theme] #app .crew-code-label strong{color:var(--ui-ink);font-variant-numeric:tabular-nums}
 html[data-theme] #app .crew-code-label button{color:var(--ui-accent);border:0;background:none;min-height:44px;padding:0 4px;font-size:12px}
+
+/* Weather is the canonical header rhythm for every tab and the ATPL shell. */
+html[data-theme] {
+ --avilog-header-height:54px;
+ --avilog-header-padding:3px 12px;
+ --avilog-header-inner:48px;
+ --avilog-header-gap:12px;
+ --avilog-header-tools-gap:10px;
+ --avilog-header-control:42px;
+ --avilog-header-title:18px;
+}
+html[data-theme] #app .topbar-main {min-height:var(--avilog-header-inner);gap:var(--avilog-header-gap)}
+html[data-theme] #app .topbar .top-actions {gap:var(--avilog-header-tools-gap)}
+html[data-theme] #app .topbar .breadcrumbs {font-size:var(--avilog-header-title);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-theme] #app .main {padding-top:4px}
+html[data-theme] #app .main>.page-heading {margin:0 0 6px;min-height:0}
+html[data-theme] #app .main>.page-heading h1 {font-size:19px;line-height:1.25;margin:0}
+html[data-theme] #app .main>.page-heading p {display:none}
+@media(max-width:720px){
+ html[data-theme] {
+  --avilog-header-height:calc(61px + env(safe-area-inset-top,0px));
+  --avilog-header-padding:calc(8px + env(safe-area-inset-top,0px)) var(--mobile-gutter,16px) 8px;
+  --avilog-header-inner:44px;--avilog-header-gap:8px;--avilog-header-tools-gap:6px;
+  --avilog-header-control:44px;--avilog-header-title:16px;
+ }
+ html[data-theme] #app .topbar {min-height:var(--avilog-header-height);padding:var(--avilog-header-padding)}
+}
