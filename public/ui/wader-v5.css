@@ -1159,3 +1159,23 @@ html[data-theme] #app .airport-frequency-value {white-space:nowrap;flex:none;mar
  html[data-theme] #app .airport-frequency-grid {gap:3px 6px}
  html[data-theme] #app .airport-frequency-item {padding:3px 2px}
 }
+
+/* Crew Book — contact-first cards, separate phone and email surfaces. */
+html[data-theme] #app .crew-book-intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px 12px;margin-bottom:12px;font-size:14px;font-weight:600}
+html[data-theme] #app .crew-book-intro small{font-size:11px;font-weight:400;color:var(--ui-muted)}
+html[data-theme] #app .crew-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:12px}
+html[data-theme] #app .crew-profile-card{min-width:0;padding:16px;background:var(--ui-surface);border:1px solid var(--ui-line);border-radius:16px;box-shadow:none}
+html[data-theme] #app .crew-profile-head{display:flex;justify-content:space-between;align-items:center}
+html[data-theme] #app .crew-profile-card h3{margin:9px 0 4px;font-size:17px;overflow-wrap:anywhere}
+html[data-theme] #app .crew-contact-fields{display:grid;gap:8px;margin:12px 0}
+html[data-theme] #app .crew-contact-field{display:grid;gap:5px;padding:10px;border:1px solid var(--ui-line);border-radius:12px;background:var(--ui-soft);min-width:0}
+html[data-theme] #app .crew-contact-field small{font-size:11px;color:var(--ui-muted);font-weight:500}
+html[data-theme] #app .crew-contact-value{color:var(--ui-ink);font-size:14px;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+html[data-theme] #app .crew-contact-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
+html[data-theme] #app .crew-contact-action{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:5px 8px;flex:1 0 auto;border-radius:9px;background:var(--ui-surface);color:var(--ui-ink);text-decoration:none;border:1px solid var(--ui-line);font-size:11px}
+html[data-theme] #app .crew-contact-action span{font-size:14px;font-weight:700}
+html[data-theme] #app .crew-contact-action.call span{color:#16a34a}
+html[data-theme] #app .crew-contact-action.zalo span{color:#1684f8}
+html[data-theme] #app .crew-contact-action.viber span{color:#a78bfa}
+html[data-theme] #app .crew-contact-missing{min-height:44px;text-align:left;padding:0;background:none;border:0;color:var(--ui-accent);font-size:12px}
+html[data-theme] #app .crew-profile-card .crew-stats{margin:12px 0 6px}
