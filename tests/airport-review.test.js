@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {csvRows,buildAirportIndex,AirportReviewService} from '../lib/airport-review.js';
+test('CSV quotes, escaped quotes and CRLF',()=>assert.deepEqual(csvRows('id,name\r\n1,"A, ""B"""\r\n'),[{id:'1',name:'A, "B"'}]));
+test('airport matching, missing values and closed runways',()=>{const i=buildAirportIndex([{id:'1',icao_code:'TEST',name:'Example',elevation_ft:'0'}],[{airport_ref:'1',closed:'0',le_ident:'01',he_ident:'19',length_ft:'10000',width_ft:''},{airport_ref:'1',closed:'1'}],[{airport_ref:'1',type:'TWR',frequency_mhz:'118.1'}]);const a=i.get('TEST');assert.equal(a.elevationFt,0);assert.equal(a.runways.length,1);assert.equal(a.runways[0].widthFt,null);assert.equal(a.frequencies[0].mhz,118.1);});
+test('invalid station rejected before fetch',async()=>{const s=new AirportReviewService({fetchImpl:()=>{throw Error('unexpected fetch')}});await assert.rejects(s.get('X'),{status:400});});

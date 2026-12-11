@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { WeatherService } from "./lib/weather.js";
+import { AirportReviewService } from "./lib/airport-review.js";
 import {createFirebaseAuthHandler,readFirebaseConfig} from "./lib/firebase-auth.js";
 import { readATPLImage } from "./lib/atpl-media.js";
 import {createAdminService} from './lib/admin.js';
@@ -23,7 +24,7 @@ const types = {
   ".wasm": "application/wasm",
   ".gz": "application/gzip",
 };
-export function createServer({ weather = new WeatherService(), firebaseConfig=readFirebaseConfig(), firebaseFetch=fetch, adminService } = {}) {
+export function createServer({ weather = new WeatherService(), airportReview = new AirportReviewService(), firebaseConfig=readFirebaseConfig(), firebaseFetch=fetch, adminService } = {}) {
   assertV14Bundle(here,firebaseConfig);
   const authHandler=createFirebaseAuthHandler({config:firebaseConfig,fetchImpl:firebaseFetch});
   const admin=adminService||createAdminService({firebaseConfig});
@@ -62,6 +63,10 @@ export function createServer({ weather = new WeatherService(), firebaseConfig=re
           }),
           { "Content-Type": "application/json", "Cache-Control": "no-store" },
         );
+      if (url.pathname === "/api/airport-review") {
+        const data=await airportReview.get((url.searchParams.get("station")||"").toUpperCase());
+        return send(200,JSON.stringify(data),{"Content-Type":"application/json","Cache-Control":"no-store"});
+      }
       if (url.pathname === "/api/weather") {
         const data = await weather.get(
           (url.searchParams.get("station") || "").toUpperCase(),
