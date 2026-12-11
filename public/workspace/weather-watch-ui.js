@@ -106,7 +106,7 @@ export function mountWeatherWatch({element,watch,getGroups,onGroups,viewState={}
   speciHost.hidden=!speciAlerts.length;if(speciHost.innerHTML!==speciHTML)speciHost.innerHTML=speciHTML;
   if(!groups.some(g=>g.id===viewState.selectedGroup))viewState.selectedGroup=groups[0]?.id||'legacy';
   const options=groups.length?groups:[{id:'legacy',name:'Danh sách hiện tại'}],key=JSON.stringify(options.map(g=>[g.id,g.name]));if(key!==optionsKey){optionsKey=key;select.innerHTML=options.map(g=>'<option value="'+esc(g.id)+'"'+(g.id===viewState.selectedGroup?' selected':'')+'>'+esc(g.name)+'</option>').join('');}select.value=viewState.selectedGroup;
-  status.textContent=(offline?'Offline · xem bản tin trên máy. ':data.loading.length?'Đang cập nhật '+data.loading.length+' sân bay… ':'Tự kiểm tra khi đến kỳ bản tin mới. ')+(data.cacheError||'Current: chưa đến kỳ mới · Bản lưu: đang chờ bản mới.');refreshButton.disabled=offline||data.loading.length>0;editButton.setAttribute('aria-pressed',String(viewState.editing));editButton.textContent=viewState.editing?'Xong':'Sắp xếp';
+  status.textContent=(offline?'Offline · xem bản tin trên máy. ':data.loading.length?'Đang cập nhật '+data.loading.length+' sân bay… ':'Tự kiểm tra mỗi phút khi mở Weather. ')+(data.cacheError||'Current: chưa đến kỳ mới · Bản lưu: đang chờ bản mới.');refreshButton.disabled=offline||data.loading.length>0;editButton.setAttribute('aria-pressed',String(viewState.editing));editButton.textContent=viewState.editing?'Xong':'Sắp xếp';
   const stationRow=(group,station,index)=>{
    const r=data.reports[station],key=group.id+':'+station,preview=weatherGroupProduct(viewState,group.id),hasSpeci=speciStations.has(station);
    const {saved}=weatherProductState(r,preview,{offline,error:data.errors[station]});
@@ -174,10 +174,10 @@ export function mountWeatherWatch({element,watch,getGroups,onGroups,viewState={}
  const transfer=event=>{const select=event.target.closest('[data-weather-transfer]');if(!select?.value)return;const groups=getGroups(),source=groups.find(g=>g.id===select.dataset.groupId),target=groups.find(g=>g.id===select.value);if(!source||!target)return;source.airports=source.airports.filter(s=>s!==select.dataset.station);if(!target.airports.includes(select.dataset.station))target.airports.push(select.dataset.station);viewState.open['group:'+target.id]=true;viewState.open[target.id+':'+select.dataset.station]=true;change(groups);};
  const drafts=()=>{viewState.groupDraft=groupInput.value;viewState.airportDraft=input.value;};groupForm.addEventListener('input',drafts);airportForm.addEventListener('input',drafts);
  const schedule=()=>{
-  clearTimeout(timer);if(disposed||watch.snapshot().loading.length)return;
+  clearTimeout(timer);if(disposed||!isViewVisible()||watch.snapshot().loading.length)return;
   const at=watch.nextRefreshAt();if(!Number.isFinite(at))return;
   const remaining=at-Date.now();
-  const delay=!isViewVisible()?60000:navigator.onLine===false?Math.min(60000,remaining>0?remaining:60000):remaining;
+  const delay=navigator.onLine===false?60000:remaining;
   timer=setTimeout(autoRefresh,Math.max(100,Math.min(2147483647,delay)));
  };
  const autoRefresh=()=>{if(disposed||!isCurrent())return;if(!isViewVisible()){schedule();return;}paint(watch.snapshot());return watch.refresh().finally(schedule);};

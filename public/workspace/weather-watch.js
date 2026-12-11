@@ -1,6 +1,6 @@
 import {icaoFor} from '../lib/parsers.js';
 import {connect} from '../lib/storage.js';
-import {weatherSourceURL,mergeWeatherProducts,savedReportTiming,weatherRefreshAt} from './weather-report.js';
+import {weatherSourceURL,mergeWeatherProducts,savedReportTiming,weatherRefreshAt,WEATHER_RETRY_MS} from './weather-report.js';
 export function normalizeAirports(list){
  if(!Array.isArray(list))throw Error('Danh sách sân bay không hợp lệ.');
  if(list.some(value=>typeof value!=='string'))throw Error('Mã sân bay phải là chữ.');
@@ -40,8 +40,8 @@ function report(data,station){
  }
  if(!value.metar&&!value.taf)throw Error('Nguồn chưa có METAR/TAF hiện hành cho sân bay này.');if(data.stale)value.stale=true;return value;
 }
-export function createWeatherWatch({uid=null,airports=[],fetchImpl=fetch,now=()=>new Date(),isCurrent=()=>true,readCache:load=readCache,writeCache:save=writeCache}={}){
- let selected=normalizeAirports(airports),reports={},attempts={},errors={},cacheError=null,active=true,pending=null,loading=[];const listeners=new Set(),controllers=new Set(),scope=uid?'account:'+uid:'guest',key='weather-watch:v2:'+scope,legacyKey='weather-watch:v1:'+scope;
+export function createWeatherWatch({uid=null,airports=[],fetchImpl=fetch,now=()=>new Date(),isCurrent=()=>true,readCache:load=readCache,writeCache:save=writeCache,adaptive=false}={}){
+ let selected=normalizeAirports(airports),reports={},attempts={},errors={},cacheError=null,active=true,pending=null,loading=[];const versions=new Map(),pollAttempts=new Map(),listeners=new Set(),controllers=new Set(),scope=uid?'account:'+uid:'guest',key='weather-watch:v2:'+scope,legacyKey='weather-watch:v1:'+scope;
  const current=()=>active&&isCurrent(),snapshot=()=>({airports:[...selected],reports:structuredClone(Object.fromEntries(Object.entries(reports).filter(([s])=>selected.includes(s)))),errors:{...errors},loading:loading.filter(station=>selected.includes(station)),cacheError});
  const emit=()=>{if(current())for(const fn of listeners)fn(snapshot());};
  // v2 is isolated from pre-upgrade tabs that still overwrite the entire v1 key.
@@ -62,6 +62,7 @@ export function createWeatherWatch({uid=null,airports=[],fetchImpl=fetch,now=()=
   }catch{if(current())cacheError='Không lưu được bản tin offline. Kiểm tra dung lượng và thử cập nhật lại.';}
  }
  function stationRefreshAt(station){
+  if(adaptive)return pollAttempts.has(station)?pollAttempts.get(station)+WEATHER_RETRY_MS:now().getTime();
   return weatherRefreshAt(reports[station],attempts[station],now().getTime());
  }
  async function refresh({force=false}={}){
@@ -91,7 +92,28 @@ export function createWeatherWatch({uid=null,airports=[],fetchImpl=fetch,now=()=
     }
     finally{attempts[station]=now().toISOString();clearTimeout(timer);controllers.delete(controller);}
    }};
-   await Promise.all(Array.from({length:Math.min(4,work.length)},worker));
+   if(adaptive){
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),35000);controllers.add(controller);
+    try{
+     const params=new URLSearchParams({stations:work.join(',')});
+     if(force)params.set('refresh','1');
+     const known=work.filter(s=>reports[s]&&versions.has(s)).map(s=>s+':'+versions.get(s)).join(',');if(known)params.set('known',known);
+     const response=await fetchImpl('/api/weather?'+params,{signal:controller.signal,cache:'no-store'});
+     if(!response.ok)throw Error('Không kết nối được nguồn thời tiết.');
+     const raw=await response.json();
+     for(const station of work){
+      if(!current()||!selected.includes(station))continue;
+      try{
+       if(raw.reports?.[station]){
+        results.set(station,report(raw.reports[station],station));
+        if(/^[a-f0-9]{24}$/.test(raw.versions?.[station]||''))versions.set(station,raw.versions[station]);
+       }else if(raw.unchanged?.includes(station)&&reports[station]&&versions.has(station)){delete errors[station];}
+       else throw Error(raw.errors?.[station]||'Nguồn chưa có bản tin hiện hành.');
+      }catch(error){failures.set(station,error.message);versions.delete(station);}
+     }
+    }catch(error){for(const station of work)if(current()&&selected.includes(station))failures.set(station,error.message||'Không cập nhật được nguồn thời tiết.');}
+    finally{const time=now().getTime();for(const station of work){pollAttempts.set(station,time);attempts[station]=new Date(time).toISOString();}clearTimeout(timer);controllers.delete(controller);}
+   }else await Promise.all(Array.from({length:Math.min(4,work.length)},worker));
    if(!current())return;
    let updated=false;
    for(const [station,value]of results){
@@ -105,5 +127,5 @@ export function createWeatherWatch({uid=null,airports=[],fetchImpl=fetch,now=()=
   }).finally(()=>{loading=[];pending=null;emit();});
   await pending;return snapshot();
  }
- return{ready,snapshot,refresh,nextRefreshAt:()=>selected.length?Math.min(...selected.map(stationRefreshAt)):Infinity,setAirports(list){selected=normalizeAirports(list);for(const s of Object.keys(reports))if(!selected.includes(s))delete reports[s];for(const s of Object.keys(errors))if(!selected.includes(s))delete errors[s];emit();},subscribe(fn){listeners.add(fn);fn(snapshot());return()=>listeners.delete(fn);},dispose(){active=false;for(const c of controllers)c.abort();listeners.clear();}};
+ return{ready,snapshot,refresh,nextRefreshAt:()=>selected.length?Math.min(...selected.map(stationRefreshAt)):Infinity,setAirports(list){selected=normalizeAirports(list);for(const s of pollAttempts.keys())if(!selected.includes(s)){pollAttempts.delete(s);versions.delete(s);}for(const s of Object.keys(reports))if(!selected.includes(s))delete reports[s];for(const s of Object.keys(errors))if(!selected.includes(s))delete errors[s];emit();},subscribe(fn){listeners.add(fn);fn(snapshot());return()=>listeners.delete(fn);},dispose(){active=false;for(const c of controllers)c.abort();listeners.clear();}};
 }

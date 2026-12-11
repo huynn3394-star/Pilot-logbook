@@ -1,5 +1,6 @@
 import {assertV14Bundle} from './lib/v14-bundle.js';
 import http from "node:http";
+import {weatherBatchResponse} from "./lib/weather-batch.js";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -69,6 +70,10 @@ export function createServer({ weather = new WeatherService(), airportReview = n
         return send(200,JSON.stringify(data),{"Content-Type":"application/json","Cache-Control":"no-store"});
       }
       if (url.pathname === "/api/weather") {
+        if(url.searchParams.has("stations")){
+          const result=await weatherBatchResponse(weather,url.searchParams);
+          return send(200,JSON.stringify(result),{"Content-Type":"application/json","Cache-Control":"no-store"});
+        }
         const data = await weather.get(
           (url.searchParams.get("station") || "").toUpperCase(),
           {force:url.searchParams.get('refresh')==='1'},
