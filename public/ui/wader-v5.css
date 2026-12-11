@@ -1,33 +1,14 @@
+@import url("/ui/avilog-shell.css");
 /* Wader 5.0 reference implementation for AviLog's own working features.
    Reference: waderaviation.com, official 5.0 screenshots, 2026-11-06. */
 html[data-theme="dark"]{--navy-bg:#131a2a;--navy-secondary:#232c3d;--navy-card:#303849;--navy-raised:#394254;--border-primary:#414a5d;--text-primary:#e7e9ee;--text-secondary:#939bab;--accent-primary:#25b89f;--accent-muted:#1d4647;--ui-bg:#131a2a;--ui-surface:#303849;--ui-soft:#232c3d;--ui-line:#414a5d;--ui-ink:#e7e9ee;--ui-muted:#a1a9b9;--ui-accent:#25b89f;--ui-accent-soft:#1d4647;--ui-on-accent:#101f25;--ui-shadow:0 4px 18px #060b1218;--w5-glass:#303849da;--w5-gradient:linear-gradient(115deg,#3c4456,#293143);--w5-divider:#131a2a;--w5-map:#dbe5ec}
 html[data-theme="light"]{--ui-bg:#f1f3f6;--ui-surface:#fff;--ui-soft:#e8ecf1;--ui-ink:#273446;--ui-muted:#5d6879;--ui-line:#d7dde5;--ui-accent:#0f766e;--ui-accent-soft:#d9efea;--ui-on-accent:#fff;--w5-glass:#ffffffdc;--w5-gradient:linear-gradient(115deg,#fff,#f2f4f7);--w5-divider:#dbe1e8;--w5-map:#dbe5ec}
-html[data-theme]{--ui-radius-card:22px;--radius-card:22px;--ui-radius-control:12px;--ui-font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--ui-header-height:72px;--ui-body-size:14px}
+html[data-theme]{--ui-radius-card:22px;--radius-card:22px;--ui-radius-control:12px;--ui-font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--ui-header-height:var(--avilog-header-height);--ui-body-size:14px}
 html[data-theme] body{background:var(--ui-bg);color:var(--ui-ink)}
 html[data-theme] #app .w5-shell{background:var(--ui-bg);min-height:100dvh}
 html[data-theme] #app .workspace{min-width:0;background:var(--ui-bg)}
-html[data-theme] #app .topbar{background:var(--ui-bg);border:0;box-shadow:none;min-height:72px;padding:10px 22px;position:sticky;top:0;z-index:30}
-html[data-theme] #app .topbar-main{min-height:48px;padding:0;flex-wrap:nowrap;gap:12px}
-html[data-theme] #app .topbar .breadcrumbs{font-size:18px;color:var(--ui-ink);font-weight:550;margin-right:auto}
-html[data-theme] #app .topbar .breadcrumbs strong{color:var(--ui-ink)}
-html[data-theme] #app .topbar .breadcrumbs>span{color:var(--ui-muted)}
-html[data-theme] #app .topbar .top-actions{flex:1;gap:10px;flex-wrap:nowrap}
-html[data-theme] #app .topbar :where(.iconbtn,.workspace-account-menu>summary,.nv-top-management){display:grid;place-items:center;width:42px;height:42px;min-width:42px;min-height:42px;padding:0;border:1px solid var(--ui-line);border-radius:50%;background:var(--ui-soft);color:var(--ui-ink);box-shadow:inset 0 1px #ffffff08}
-html[data-theme] #app .topbar .nv-avatar{background:#688b44;color:white;border:2px solid var(--ui-accent);width:40px;height:40px;font-size:15px;font-weight:600}
-html[data-theme] #app .topbar :is(.mobile-brand,.utc-clock,.notification-btn){display:none}
-html[data-theme] #app .topbar .w5-refresh{font-size:25px;font-weight:300}
-html[data-theme] #app .topbar .workspace-account-menu>summary{font-size:20px}
-html[data-theme] #app .topbar .nv-top-management{font-size:0}
-html[data-theme] #app .topbar .nv-top-management svg{width:20px;height:20px}
-html[data-theme] #app .topbar .workspace-account{min-width:42px;gap:0}
-html[data-theme] #app .topbar .nv-sync-status{position:absolute;width:7px;height:7px;min-width:0;max-width:7px;padding:0;overflow:hidden;color:transparent;border-radius:50%;background:var(--ui-muted);right:1px;top:2px;pointer-events:none}
-html[data-theme] #app .topbar .nv-sync-status[data-kind=synced]{background:var(--ui-accent)}
-html[data-theme] #app .topbar .nv-sync-status:is([data-kind=error],[data-kind=conflict]){background:var(--ui-warning)}
-html[data-theme] #app .page-heading{margin:6px 0 22px}
-html[data-theme] #app .page-heading h1{font-size:28px;font-weight:600;letter-spacing:-.025em}
-html[data-theme] #app .page-heading p{color:var(--ui-muted);font-size:13px}
 html[data-theme] #app .badge-preview{display:none}
-html[data-theme] #app .main{max-width:1320px;padding:0 24px 36px;margin:auto}
+html[data-theme] #app .main{max-width:1320px;padding:4px 24px 36px;margin:auto}
 html[data-theme] #app .footer{color:var(--ui-muted);border:0;font-size:10px;opacity:.75;margin-top:28px}
 html[data-theme] #app .panel{border:1px solid var(--ui-line);background:var(--w5-gradient);border-radius:22px;box-shadow:none}
 html[data-theme] #app :is(.metric,.person-card,.settings-section,.weather-group){background:var(--w5-gradient);border:1px solid var(--ui-line);border-radius:22px;box-shadow:none}
@@ -241,37 +222,7 @@ html[data-theme] #modal .nv-filter-footer .primary{border-radius:999px}
  }
  html[data-theme] #app .sidebar{display:none}
  html[data-theme] #app .workspace{margin-left:0}
- html[data-theme] #app .topbar {
-  min-height:calc(61px + env(safe-area-inset-top,0px));
-  padding:calc(8px + env(safe-area-inset-top,0px)) var(--mobile-gutter) 8px;
-  border-bottom:1px solid var(--ui-line);
- }
- html[data-theme] #app .topbar-main{min-height:44px;gap:8px}
- html[data-theme] #app .topbar .top-actions{flex:0 1 auto;gap:6px;margin-left:auto}
- html[data-theme] #app .topbar :is(.breadcrumbs,.w5-theme-button,.nv-avatar){display:none}
- html[data-theme] #app .topbar .mobile-brand{display:flex;align-items:center;gap:6px;color:var(--ui-ink);font-size:16px;font-weight:650}
- html[data-theme] #app .topbar .mobile-brand .brandmark {
-  display:grid;place-items:center;width:28px;height:28px;margin:0;
-  border-radius:9px;background:var(--ui-accent-soft);color:var(--ui-accent);
- }
- html[data-theme] #app .topbar .mobile-brand svg{width:16px;height:16px}
- html[data-theme] #app .topbar :is(.iconbtn,.workspace-account-menu>summary) {
-  width:44px;height:44px;min-width:44px;min-height:44px;
- }
- html[data-theme] #app .topbar :is(.w5-refresh,.page-management>summary,[data-weather-manage]>summary) {
-  min-height:44px;background:var(--ui-soft);border:1px solid var(--ui-line);color:var(--ui-ink);
- }
- html[data-theme] #app .topbar :is(.page-management>summary,[data-weather-manage]>summary) {
-  display:flex;align-items:center;padding:0 9px;border-radius:12px;font-size:12px;
- }
- html[data-theme] #app [data-screen=weather] .topbar .w5-refresh{display:none}
- html[data-theme] #app .topbar .nv-top-management{display:grid}
- html[data-theme] #app .topbar .nv-top-management svg{display:none}
- html[data-theme] #app .topbar .nv-top-management::before{content:'···';font-size:24px;line-height:1}
- html[data-theme] #app .main{padding:12px var(--mobile-gutter) calc(var(--mobile-dock-height) + 20px)}
- html[data-theme] #app .page-heading{margin:0 0 14px}
- html[data-theme] #app .page-heading h1{font-size:26px}
- html[data-theme] #app .page-heading p{font-size:11px}
+ html[data-theme] #app .main{padding:4px var(--mobile-gutter) calc(var(--mobile-dock-height) + 20px)}
  html[data-theme] #app .nv-logbook-shell .page-heading{display:flex}
  html[data-theme] #app .w5-logbook-layout{display:block}
  html[data-theme] #app .w5-detail-pane{display:none}
@@ -279,26 +230,6 @@ html[data-theme] #modal .nv-filter-footer .primary{border-radius:999px}
  html[data-theme] #app .nv-wader-month-switch{margin-top:0}
  html[data-theme] #app .nv-collection-actions{display:none}
  html[data-theme] #app .nv-logbook-summary{margin-top:12px}
- html[data-theme] :is(#app,.study-shell) .bottom-nav[data-mobile-dock] {
-  position:fixed;inset:auto 0 0;z-index:40;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
-  align-items:center;gap:2px;width:auto;min-height:var(--mobile-dock-height);
-  padding:4px max(8px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));
-  border:0;border-top:1px solid var(--ui-line);background:var(--ui-surface);box-shadow:0 -6px 22px #00000012;
- }
- html[data-theme] :is(#app,.study-shell) .bottom-nav[data-mobile-dock] > :is(button,a) {
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  width:100%;min-width:0;min-height:56px;padding:2px;border:0;border-radius:12px;
-  background:none;color:var(--ui-muted);box-shadow:none;font:550 11px/1.2 var(--ui-font);
-  white-space:nowrap;text-decoration:none;
- }
- .mobile-dock-icon{display:grid;place-items:center;width:40px;height:28px;border-radius:12px}
- .mobile-dock-icon svg{width:21px;height:21px;stroke-width:1.7}
- html[data-theme] :is(#app,.study-shell) .bottom-nav[data-mobile-dock] > .active{color:var(--ui-accent);font-weight:700}
- .bottom-nav[data-mobile-dock] > .active .mobile-dock-icon{background:var(--ui-accent-soft)}
- .bottom-nav[data-mobile-dock] > .nv-floating-add .mobile-dock-icon {
-  width:38px;height:34px;border-radius:12px;background:var(--ui-accent);color:var(--ui-on-accent);
- }
- html[data-theme] body.study-question-active :is(#app,.study-shell) .bottom-nav[data-mobile-dock]{display:none}
  html[data-theme] #app .metrics{grid-template-columns:1fr 1fr;gap:10px}
  html[data-theme] #app .metric{padding:14px}.metric-value{font-size:29px}
  html[data-theme] #app .weather-group{padding:8px;border-radius:18px}
@@ -1000,13 +931,6 @@ html[data-theme] #modal.flight-editor-modal .fe-summary-grid > .fe-summary-pair 
 html[data-theme] #app [data-screen=weather] .weather-main {
  max-width:1320px; padding-inline:12px; padding-top:4px;
 }
-html[data-theme] #app [data-screen=weather] .weather-main>.page-heading {
- margin:0 0 6px; min-height:0;
-}
-html[data-theme] #app [data-screen=weather] .weather-main>.page-heading h1 {
- font-size:19px; line-height:1.25; margin:0;
-}
-html[data-theme] #app [data-screen=weather] .weather-main>.page-heading p { display:none; }
 html[data-theme] #app [data-screen=weather] .weather-watch-toolbar {
  margin:0 0 6px; gap:6px; align-items:center;
 }
@@ -1046,11 +970,6 @@ html[data-theme] #app [data-screen=weather] .weather-group-sources { padding:6px
 html[data-theme] #app [data-screen=weather] .weather-search-status { margin:0 0 5px; }
 html[data-theme] #app [data-screen=weather] .weather-watch-status { margin:4px 0 0; }
 @media(min-width:721px) {
- html[data-theme] #app .topbar { min-height:var(--avilog-header-height); padding:var(--avilog-header-padding); }
- /* Breadcrumb already identifies this screen on tablet/desktop. */
- html[data-theme] #app [data-screen] .main>.page-heading {
-  position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;
- }
  html[data-theme] #app [data-screen=weather] .weather-station-row>summary {
   grid-template-columns:65px minmax(0,1fr) 18px;
  }
@@ -1098,68 +1017,6 @@ html[data-theme] #app .airport-wind-end small {display:block;font-size:10px;over
  html[data-theme] #app .airport-wind-end {padding:5px}
  html[data-theme] #app .airport-wind-values {font-size:12px;gap:2px 6px}
 }
-/* ATPL rail is the single navigation design for all screens. */
-html[data-theme] {
- --avilog-rail-width:88px;--avilog-rail-left:14px;--avilog-rail-top:18px;
- --avilog-rail-offset:114px;--avilog-rail-bottom:94px;--avilog-rail-pad:14px 7px;
- --avilog-rail-radius:28px;--avilog-rail-item:58px;--avilog-rail-gap:4px;
- --avilog-rail-label:9px;--avilog-rail-logo:36px;--avilog-rail-brand-gap:5px;
- --avilog-rail-brand-margin:14px;--avilog-rail-add-height:64px;--avilog-rail-add-offset:-77px;
- --avilog-rail-add-radius:24px;--avilog-rail-add-icon:26px;
-}
-html[data-theme] :is(#app,.study-shell) .avilog-rail {
- display:flex;flex-direction:column;box-sizing:border-box;position:fixed;
- inset:var(--avilog-rail-top) max(var(--avilog-rail-left),env(safe-area-inset-right,0px)) var(--avilog-rail-bottom) auto;
- width:var(--avilog-rail-width);height:auto;padding:var(--avilog-rail-pad);
- background:var(--w5-glass);border:1px solid var(--ui-line);border-radius:var(--avilog-rail-radius);
- backdrop-filter:blur(22px);color:var(--ui-ink);z-index:35;overflow:visible;box-shadow:0 6px 20px #0000000d;
-}
-html[data-theme] :is(#app,.study-shell) .avilog-rail-brand {
- display:flex;flex-direction:column;align-items:center;justify-content:center;flex:0 0 auto;
- gap:var(--avilog-rail-brand-gap);margin:0 auto var(--avilog-rail-brand-margin);padding:0;
- background:none;border:0;min-height:44px;color:var(--ui-muted);text-decoration:none;
- font:400 var(--avilog-rail-label)/1.3 var(--ui-font);
-}
-html[data-theme] :is(#app,.study-shell) .avilog-rail-brand .brandmark {
- display:grid;place-items:center;width:var(--avilog-rail-logo);height:var(--avilog-rail-logo);
- margin:0;background:#688b44;color:#fff;border:2px solid var(--ui-accent);border-radius:50%;
-}
-html[data-theme] :is(#app,.study-shell) .avilog-rail-brand .brandmark svg {width:18px;height:18px}
-html[data-theme] :is(#app,.study-shell) .avilog-rail .nav {
- display:grid;gap:var(--avilog-rail-gap);overflow-y:auto;min-height:0;flex:0 1 auto;
-}
-html[data-theme] :is(#app,.study-shell) .avilog-rail .nav :is(a,button) {
- display:flex;box-sizing:border-box;flex-direction:column;align-items:center;justify-content:center;
- gap:var(--avilog-rail-gap);width:100%;min-height:var(--avilog-rail-item);padding:4px 1px;
- border:0;border-radius:12px;background:none;color:var(--ui-muted);
- font:450 var(--avilog-rail-label)/1.3 var(--ui-font);text-align:center;text-decoration:none;white-space:normal;
-}
-html[data-theme] :is(#app,.study-shell) .avilog-rail .nav :is(a,button)>svg {width:20px;height:20px;stroke-width:1.5;flex-shrink:0}
-html[data-theme] :is(#app,.study-shell) .avilog-rail .nav :is(a,button)>span {display:block;max-width:100%;overflow-wrap:anywhere}
-html[data-theme] :is(#app,.study-shell) .avilog-rail .nav :is(a,button).active {color:var(--ui-accent);background:var(--ui-accent-soft);box-shadow:none}
-html[data-theme] :is(#app,.study-shell) .avilog-rail-add {
- position:absolute;bottom:var(--avilog-rail-add-offset);left:-1px;display:grid;place-items:center;
- box-sizing:border-box;width:var(--avilog-rail-width);height:var(--avilog-rail-add-height);padding:0;
- background:var(--w5-glass);border:1px solid var(--ui-line);border-radius:var(--avilog-rail-add-radius);
- backdrop-filter:blur(22px);color:var(--ui-accent);text-decoration:none;
-}
-html[data-theme] :is(#app,.study-shell) .avilog-rail-add svg {width:var(--avilog-rail-add-icon);height:var(--avilog-rail-add-icon)}
-html[data-theme] #app .workspace {margin-left:0;margin-right:var(--avilog-rail-offset)}
-@media(min-width:721px) {
- html[data-theme] {
-  --avilog-rail-width:60px;--avilog-rail-left:8px;--avilog-rail-top:10px;
-  --avilog-rail-offset:76px;--avilog-rail-bottom:66px;--avilog-rail-pad:6px 3px;
-  --avilog-rail-radius:15px;--avilog-rail-item:44px;--avilog-rail-gap:2px;
-  --avilog-rail-label:8px;--avilog-rail-logo:30px;--avilog-rail-brand-gap:2px;
-  --avilog-rail-brand-margin:4px;--avilog-rail-add-height:44px;--avilog-rail-add-offset:-55px;
-  --avilog-rail-add-radius:13px;--avilog-rail-add-icon:22px;
- }
-}
-@media(max-width:720px) {
- html[data-theme] {--avilog-rail-offset:0px}
- html[data-theme] :is(#app,.study-shell) .avilog-rail {display:none}
-}
-
 /* Two independent frequency records per row, preserving their full labels. */
 html[data-theme] #app .airport-frequency-grid {
  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 12px;
@@ -1201,29 +1058,3 @@ html[data-theme] #app .crew-code-label{font-size:12px;color:var(--ui-muted);over
 html[data-theme] #app .crew-code-label strong{color:var(--ui-ink);font-variant-numeric:tabular-nums}
 html[data-theme] #app .crew-code-label button{color:var(--ui-accent);border:0;background:none;min-height:44px;padding:0 4px;font-size:12px}
 
-/* Weather is the canonical header rhythm for every tab and the ATPL shell. */
-html[data-theme] {
- --avilog-header-height:54px;
- --avilog-header-padding:3px 12px;
- --avilog-header-inner:48px;
- --avilog-header-gap:12px;
- --avilog-header-tools-gap:10px;
- --avilog-header-control:42px;
- --avilog-header-title:18px;
-}
-html[data-theme] #app .topbar-main {min-height:var(--avilog-header-inner);gap:var(--avilog-header-gap)}
-html[data-theme] #app .topbar .top-actions {gap:var(--avilog-header-tools-gap)}
-html[data-theme] #app .topbar .breadcrumbs {font-size:var(--avilog-header-title);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html[data-theme] #app .main {padding-top:4px}
-html[data-theme] #app .main>.page-heading {margin:0 0 6px;min-height:0}
-html[data-theme] #app .main>.page-heading h1 {font-size:19px;line-height:1.25;margin:0}
-html[data-theme] #app .main>.page-heading p {display:none}
-@media(max-width:720px){
- html[data-theme] {
-  --avilog-header-height:calc(61px + env(safe-area-inset-top,0px));
-  --avilog-header-padding:calc(8px + env(safe-area-inset-top,0px)) var(--mobile-gutter,16px) 8px;
-  --avilog-header-inner:44px;--avilog-header-gap:8px;--avilog-header-tools-gap:6px;
-  --avilog-header-control:44px;--avilog-header-title:16px;
- }
- html[data-theme] #app .topbar {min-height:var(--avilog-header-height);padding:var(--avilog-header-padding)}
-}

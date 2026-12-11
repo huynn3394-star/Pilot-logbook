@@ -15,7 +15,7 @@ const {chromium,webkit}=require('playwright');
     await root.waitForURL('**/atpl/');await root.locator('iframe[data-companion-frame]').waitFor({state:'attached'});p=await(await root.locator('iframe[data-companion-frame]').elementHandle()).contentFrame();await p.locator('.study-shell [data-bank=MB]').waitFor();
     assert.equal(await p.locator('html').getAttribute('data-theme'),'dark');
     const navigation=width<=720?'.bottom-nav':'.study-sidebar';
-    if(width>720){const rail=await p.locator('.study-sidebar').evaluate(n=>({width:n.getBoundingClientRect().width,radius:getComputedStyle(n).borderRadius}));assert.equal(rail.width,88);assert.equal(rail.radius,'28px');}
+    if(width>720){const rail=await p.locator('.study-sidebar').evaluate(n=>({width:n.getBoundingClientRect().width,radius:getComputedStyle(n).borderRadius}));assert.equal(rail.width,60);assert.equal(rail.radius,'15px');}
     assert.equal(await p.locator('.study-library-summary strong').first().innerText(),'13');assert(await p.locator(navigation).isVisible());
     if(width<=720){
      const nav=await p.locator(navigation).evaluate(node=>({position:getComputedStyle(node).position,bottom:innerHeight-node.getBoundingClientRect().bottom,width:node.getBoundingClientRect().width}));

@@ -3,8 +3,8 @@
 body.avilog-study-page{--study-rail:var(--avilog-rail-offset,114px);--study-control-height:64px;--study-control-bottom:18px;margin:0;background:var(--ui-bg);color:var(--ui-ink);font:400 14px/1.55 var(--ui-font)}
 body.avilog-study-page .study-shell{display:block;min-height:100dvh;background:var(--ui-bg)}
 body.avilog-study-page .study-workspace{min-width:0;margin-left:0;margin-right:var(--study-rail);background:var(--ui-bg)}
-.study-shell .study-header{position:sticky;top:0;z-index:30;background:var(--ui-bg);color:var(--ui-ink);border:0;box-shadow:none;min-height:72px}
-.study-shell .atpl-header{display:flex;align-items:center;flex-wrap:nowrap;gap:12px;min-height:72px;margin:0;padding:10px 24px;background:var(--ui-bg)}
+.study-shell .study-header{position:sticky;top:0;z-index:30;background:var(--ui-bg);color:var(--ui-ink);border:0;box-shadow:none}
+.study-shell .atpl-header{display:flex;align-items:center;flex-wrap:nowrap;gap:12px;margin:0;background:var(--ui-bg)}
 .study-shell .atpl-header .ui-back{display:grid;place-items:center;width:40px;height:40px;min-width:40px;padding:0;border:2px solid var(--ui-accent);border-radius:50%;background:#688b44;color:white;text-decoration:none;font-size:16px;font-weight:550}
 .study-shell .atpl-header .atpl-tag{margin-right:auto;font-size:16px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--ui-ink)}
 .study-shell .ui-header-actions{display:flex;align-items:center;flex-wrap:nowrap;gap:10px;margin-left:auto}
@@ -49,7 +49,7 @@ body.avilog-study-page .study-workspace{min-width:0;margin-left:0;margin-right:v
 .study-shell .atpl-footer{font-size:10px;color:var(--ui-muted);line-height:1.7;margin:26px 0 0}
 /* Same treatment for the immutable question banks, through external CSS only. */
 .study-shell .app{width:100%;max-width:1320px;margin:0 auto;padding:0 24px calc(110px + env(safe-area-inset-bottom))}
-.study-shell .app>.topbar{display:flex;align-items:center;flex-wrap:nowrap;gap:16px;min-height:72px;margin:0 -24px;padding:10px 24px;background:var(--ui-bg);border:0}
+.study-shell .app>.topbar{display:flex;align-items:center;flex-wrap:nowrap;margin:0 -24px;background:var(--ui-bg);border:0}
 .study-shell .app>.topbar .brand{flex:1;min-width:0;padding:0;background:none;color:var(--ui-ink)}
 .study-shell .app>.topbar .brand strong{display:block;font-size:10px;font-weight:450;letter-spacing:.04em;color:var(--ui-muted)}
 .study-shell .app>.topbar .brand small{display:block;margin-top:3px;font-size:17px;font-weight:500;line-height:1.4;color:var(--ui-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -158,15 +158,13 @@ body.avilog-study-page #image-dialog :is(.image-stage,.image-stage img){backgrou
 .study-more-sheet nav a.active{background:var(--ui-accent-soft);color:var(--ui-accent)}
 .study-more-sheet svg{width:21px;height:21px}
 body.avilog-study-page :is(button,a,summary):focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px}
-@media(min-width:721px) and (max-width:1060px){.study-shell .atpl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.study-shell .atpl-library{padding-inline:16px}.study-shell .app{padding-inline:16px}.study-shell .app>.topbar{padding-inline:16px;margin-inline:-16px}.study-shell .atpl-header{padding-inline:16px}}
+@media(min-width:721px) and (max-width:1060px){.study-shell .atpl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.study-shell .atpl-library{padding-inline:16px}.study-shell .app{padding-inline:16px}.study-shell .app>.topbar{padding-inline:16px;margin-inline:-16px}}
 @media(min-width:1180px){.study-shell .app .explanation-grid.both{grid-template-columns:1fr 1fr}}
 @media(max-width:720px){
  body.avilog-study-page{--study-rail:0px}
  body.avilog-study-page .study-sidebar{display:none}
  body.avilog-study-page .study-workspace{margin-left:0}
  .study-shell .atpl-header {
-  min-height:calc(61px + env(safe-area-inset-top,0px));gap:8px;
-  padding:calc(8px + env(safe-area-inset-top,0px)) var(--mobile-gutter) 8px;
   border-bottom:1px solid var(--ui-line);
  }
  .study-shell .atpl-header .atpl-tag{font-size:15px}
@@ -183,7 +181,7 @@ body.avilog-study-page :is(button,a,summary):focus-visible{outline:2px solid var
  .study-shell .atpl-actions{gap:10px}
  .study-shell .atpl-library .atpl-footer{font-size:9px;margin-top:22px}
  .study-shell .app{padding:0 var(--mobile-gutter) calc(var(--mobile-dock-height) + 20px)}
- .study-shell .app>.topbar{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;margin-inline:-16px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;min-height:72px}
+ .study-shell .app>.topbar{display:flex;align-items:center;flex-wrap:nowrap;margin-inline:-16px}
  .study-shell .app>.topbar .brand{min-width:0;flex:1}
  .study-shell .app>.topbar .brand strong{font-size:9px}
  .study-shell .app>.topbar .brand small{font-size:14px}
@@ -215,7 +213,7 @@ body.avilog-study-page :is(button,a,summary):focus-visible{outline:2px solid var
  .study-shell .app .qhead .pill{font-size:9px}
  .study-shell .app .footer{font-size:9px;padding-inline:0}
  .study-shell .library-account-menu [data-account-content],.study-shell .bank-management-content{position:fixed;top:76px;left:16px;right:16px;width:auto;max-width:none;z-index:55}
- .study-shell .study-header .library-management .atpl-help{left:16px;right:16px;top:72px;width:auto;max-width:none;z-index:55}
+ .study-shell .study-header .library-management .atpl-help{left:16px;right:16px;top:calc(var(--avilog-header-height) + 6px);width:auto;max-width:none;z-index:55}
  body.avilog-study-page .dock {
   position:fixed;inset:auto 0 0;z-index:40;min-height:var(--mobile-dock-height);
   padding:7px var(--mobile-gutter) calc(7px + env(safe-area-inset-bottom,0px));
@@ -357,8 +355,8 @@ html[data-theme] .study-shell .study-header .library-account-menu>summary{width:
 body.quick-review-active .study-shell .app>.footer{display:none}
 @media(max-width:720px){
  body.quick-review-active .study-shell .app{padding-inline:10px}
- body.quick-review-active .study-shell .app>.topbar{margin-inline:-10px;min-height:calc(52px + env(safe-area-inset-top,0px));padding:calc(4px + env(safe-area-inset-top,0px)) 10px 4px;gap:6px}
- body.quick-review-active .study-shell .app>.topbar .top-tools{gap:5px}
+ body.quick-review-active .study-shell .app>.topbar{margin-inline:-10px}
+ 
  .study-shell .app .quick-review-header h1{font-size:17px}
  .quick-review-question{padding:10px}
  .study-shell .app .quick-review-question h2{font-size:15px;line-height:1.45}
@@ -370,33 +368,3 @@ body.quick-review-active .study-shell .app>.footer{display:none}
 @media(max-width:350px){.quick-review-position{gap:3px}.quick-review-position input{width:48px}.quick-review-position form button{padding-inline:6px}.quick-review-filter-box>summary{font-size:11px;padding-inline:6px}}
 
 
-/* Match Weather header spacing without replacing study navigation or quiz actions. */
-html[data-theme] .study-shell .study-header {
- min-height:var(--avilog-header-height);box-sizing:border-box;background:var(--ui-bg);
-}
-html[data-theme] .study-shell .atpl-header,
-html[data-theme] .study-shell .app>.topbar {
- min-height:var(--avilog-header-height);padding:var(--avilog-header-padding);
- gap:var(--avilog-header-gap);box-sizing:border-box;
-}
-html[data-theme] .study-shell .atpl-header .atpl-tag {font-size:var(--avilog-header-title);font-weight:550;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html[data-theme] .study-shell .ui-header-actions,
-html[data-theme] .study-shell .app>.topbar .top-tools {gap:var(--avilog-header-tools-gap)}
-html[data-theme] .study-shell .study-header :is(.iconbtn,.study-theme,.library-account-menu>summary,.bank-management>summary) {
- width:var(--avilog-header-control);height:var(--avilog-header-control);
- min-width:var(--avilog-header-control);min-height:var(--avilog-header-control);
-}
-html[data-theme] .study-shell .study-header .library-management>summary,
-html[data-theme] .study-shell .app>.topbar #choose-subject {min-height:var(--avilog-header-control);padding-block:4px}
-html[data-theme] .study-shell .app>.topbar .brand small {font-size:var(--avilog-header-title);font-weight:550}
-@media(max-width:720px){
- html[data-theme] .study-shell .app>.topbar .brand small {font-size:14px}
- html[data-theme] .study-shell .app>.topbar .brand strong {font-size:9px}
- html[data-theme] .study-shell .app>.topbar .top-tools {flex-shrink:0}
- html[data-theme] .study-shell .atpl-header .ui-back {width:44px;height:44px;min-width:44px}
- html[data-theme] .study-shell .atpl-header .atpl-tag {font-size:15px}
-}
-@media(max-width:359px){
- html[data-theme] .study-shell .app>.topbar .brand small {font-size:12px}
- html[data-theme] .study-shell .app>.topbar .top-tools {gap:4px}
-}
