@@ -21,3 +21,5 @@ test('crew code preserves leading zeros and accepts alphanumeric codes independe
  assert.equal(readCrewContact(s,'uid:b','p1').crewCode,'');assert(crewCodeHTML({crewCode:'AB-123'},'p1').includes('AB-123'));
  assert.throws(()=>normalizeCrewContact({crewCode:'<script>'}));
 });
+
+test('international prefix 00 is not mistaken for Vietnamese local phone',()=>{const l=crewContactLinks({phone:'00 44 7700 900123'});assert.equal(l.tel,'tel:+447700900123');assert.equal(l.viber,'viber://chat?number=%2B447700900123');});

@@ -107,3 +107,5 @@ test('one METAR banner for multiple runways, no visible true heading jargon; rec
  const vrb=airportReviewHTML('TEST',{data},escape,{wind:parseAirportWind('TEST 110500Z VRB05KT')});
  assert(vrb.includes('VRB05KT'));assert(!vrb.includes('airport-wind-values'));
 });
+
+test('airport wind context excludes old or wrong-station observations',()=>{const now=Date.parse('2026-12-11T05:15:00Z'),report={station:'VVTS',fetchedAt:'2026-12-11T05:01:00Z',metar:'VVTS 110500Z 22015KT'};assert.equal(airportWindContext(report,{now})?.wind.speed,15);assert.equal(airportWindContext({...report,station:'VVNB'},{now}),null);assert.equal(airportWindContext(report,{now:now+3*3600000}),null);});

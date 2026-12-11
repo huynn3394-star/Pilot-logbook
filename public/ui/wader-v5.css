@@ -1055,7 +1055,8 @@ html[data-theme] #app [data-screen=weather] .weather-watch-status { margin:4px 0
   grid-template-columns:65px minmax(0,1fr) 18px;
  }
  html[data-theme] #app [data-screen=weather] .weather-row-brief { font-size:13px; }
- html[data-theme] #app [data-screen=weather] .weather-station-identity { align-self:center; }
+ html[data-theme] #app [data-screen=weather] .weather-station-row>summary {align-items:start;}
+ html[data-theme] #app [data-screen=weather] .weather-station-row>summary>.weather-station-identity {align-self:start;}
 }
 @media(max-width:720px) {
  html[data-theme] #app [data-screen=weather] .weather-main { padding-inline:8px; }

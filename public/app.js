@@ -1047,6 +1047,7 @@ function personEditor(id) {
       if (!data.name) throw Error("Nhập tên hoặc nickname");
       const nextContact=normalizeCrewContact({phone:fd.get("phone"),email:fd.get("email"),crewCode:fd.get("crewCode")});
       if(session!==workspaceSession||!session.isCurrent())throw Error("Tài khoản đã thay đổi.");
+      if(nextContact.phone||nextContact.email||nextContact.crewCode){try{const probe="avilog-contact-probe:"+p.id;window.localStorage.setItem(probe,"1");window.localStorage.removeItem(probe);}catch{throw Error("Thiết bị không cho lưu liên hệ. Chưa lưu hồ sơ.");}}
       if(nextContact.crewCode&&next.people.some(x=>x.id!==p.id&&getCrewContact(x.id).crewCode===nextContact.crewCode))throw Error("Crew Code này đã có trong Crew Book.");
       if (i < 0) next.people.push(data);
       else next.people[i] = data;

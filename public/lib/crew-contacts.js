@@ -15,9 +15,9 @@ export function readCrewContact(storage,scope,id){try{return normalizeCrewContac
 export function writeCrewContact(storage,scope,id,value){const contact=normalizeCrewContact(value),k=key(scope,id);if(contact.phone||contact.email||contact.crewCode)storage.setItem(k,JSON.stringify(contact));else storage.removeItem(k);return contact;}
 export function crewContactLinks(value){
  const {phone,email}=normalizeCrewContact(value),digits=phone.replace(/\D/g,'');
- const international=phone.startsWith('+')?'+'+digits:digits.startsWith('0')?'+84'+digits.slice(1):digits.startsWith('84')?'+'+digits:digits;
- const dial=phone.startsWith('+')?'+'+digits:digits;
- const zalo=international.startsWith('+84')?'0'+international.slice(3):digits;
+ const international=phone.startsWith('+')?'+'+digits:digits.startsWith('00')?'+'+digits.slice(2):digits.startsWith('0')?'+84'+digits.slice(1):digits.startsWith('84')?'+'+digits:digits;
+ const dial=phone.startsWith('+')?'+'+digits:digits.startsWith('00')?'+'+digits.slice(2):digits;
+ const zalo=international.startsWith('+84')?'0'+international.slice(3):international.replace(/^\+/,'');
  return {tel:phone?'tel:'+dial:'',sms:phone?'sms:'+dial:'',zalo:phone?'https://zalo.me/'+zalo:'',viber:phone?'viber://chat?number='+encodeURIComponent(international):'',email:email?'mailto:'+encodeURIComponent(email).replace('%40','@'):''};
 }
 export function crewContactHTML(value,id){
