@@ -23,14 +23,16 @@ export function highlightWeatherReport(value){
  for(const match of raw.matchAll(/[A-Z0-9+/_-]+/gi)){
   const token=match[0],ranges=[];
   if(/^RMK$/i.test(token))remarks=true;
+  const cloud=token.match(/^(?:SCT|BKN|OVC)(\d{3})(?:CB|TCU)?$/i);
+  const lowCloud=!remarks&&cloud&&Number(cloud[1])<6;
   const isVisibility=!remarks&&visibilityGroup.test(token)&&visibilityContext(previous);
   const isDirectional=!remarks&&previousWasVisibility&&/^\d{4}(?:N|NE|E|SE|S|SW|W|NW)$/i.test(token);
   if(/^(?:RE|VC)?[+-]?TSRA(?:(?:DZ|SN|SG|IC|PL|GR|GS|UP)){0,3}$/i.test(token)){
    const part=token.match(/[+-]?TSRA/i);ranges.push([part.index,part[0].length,'weather-attention-word']);
    if(!remarks&&drizzleGroup(token)){const dz=token.match(/DZ/i);ranges.push([dz.index,dz[0].length,'weather-caution-word']);}
   }else if(/^CB$/i.test(token)){ranges.push([0,2,'weather-attention-word']);}
-  else if(/^(?:FEW|SCT|BKN|OVC|VV|\/\/\/)(?:\d{3}|\/\/\/)CB$/i.test(token)){ranges.push([token.length-2,2,'weather-attention-word']);}
-  else if(!remarks&&(/^BR$/i.test(token)||drizzleGroup(token)||((isVisibility||isDirectional)&&Number(token.slice(0,4))<1000))){ranges.push([0,token.length,'weather-caution-word']);}
+  else if(/^(?:FEW|SCT|BKN|OVC|VV|\/\/\/)(?:\d{3}|\/\/\/)CB$/i.test(token)){if(lowCloud)ranges.push([0,token.length-2,'weather-caution-word']);ranges.push([token.length-2,2,'weather-attention-word']);}
+  else if(!remarks&&(/^BR$/i.test(token)||drizzleGroup(token)||lowCloud||((isVisibility||isDirectional)&&Number(token.slice(0,4))<=1000))){ranges.push([0,token.length,'weather-caution-word']);}
   for(const [start,length,cls] of ranges){
    const from=match.index+start;
    html+=escapeHTML(raw.slice(cursor,from))+'<mark class="'+cls+'">'+escapeHTML(raw.slice(from,from+length))+'</mark>';

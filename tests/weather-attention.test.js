@@ -21,19 +21,36 @@ test('observation time is anchored to its own fetch, not a newer TAF',async()=>{
 test('future or missing timestamps are never represented as freshly verified',async()=>{const{collectSpeciAlerts:c}=await load();let r=c(groups,{reports:{VVTS:record('VVTS','SPECI VVTS 250300Z TSRA=')}},{now:NOW})[0];assert(r.flags.some(x=>x.includes('GIỜ')));r=c(groups,{reports:{VVTS:{...record(),fetchedAt:null}}},{now:NOW})[0];assert(r.flags.some(x=>x.includes('GIỜ')));});
 
 const yellow=html=>[...html.matchAll(/<mark class="weather-caution-word">(.*?)<\/mark>/g)].map(m=>m[1]);
-test('yellow mist, drizzle and visibility strictly below 1000 metres',async()=>{
+test('yellow mist, drizzle and visibility at or below 1000 metres',async()=>{
  const{highlightWeatherReport:h}=await load();
  const raw='METAR VVNB 110500Z 04005KT 0800 -DZ BR BKN003 19/18 Q1015=';
- assert.deepEqual(yellow(h(raw)),['0800','-DZ','BR']);assert.equal(unmark(h(raw)),raw);
- assert.deepEqual(yellow(h('METAR VVNB 110500Z 04005KT 1000 FZDZ BR=')),['FZDZ','BR']);
+ assert.deepEqual(yellow(h(raw)),['0800','-DZ','BR','BKN003']);assert.equal(unmark(h(raw)),raw);
+ assert.deepEqual(yellow(h('METAR VVNB 110500Z 04005KT 1000 FZDZ BR=')),['1000','FZDZ','BR']);
  assert.deepEqual(yellow(h('TAF VVNB 110500Z 1106/1206 04005KT 9999 BECMG 1108/1110 0900 RADZ TEMPO 1110/1112 0000 BR=')),['0900','RADZ','0000','BR']);
  assert.deepEqual(yellow(h('METAR VVNB 110500Z 04005KT 030V090 0999 BR=')),['0999','BR']);
  assert.deepEqual(yellow(h('METAR VVNB 110500Z 04005KT 9999 0800NW BR=')),['0800NW','BR']);
 });
 test('yellow does not confuse RVR, cloud heights, pressure, station codes or remarks with prevailing visibility',async()=>{
  const{highlightWeatherReport:h}=await load();
- assert.deepEqual(yellow(h('METAR EBRD 110500Z 04005KT 1000 R11/0800 BKN008 Q0999 RMK 0800 BR DZ=')),[]);
- assert.deepEqual(yellow(h('METAR VVNB 110500Z 04005KT 1000 BRAVO ADZZ=')),[]);
+ assert.deepEqual(yellow(h('METAR EBRD 110500Z 04005KT 1000 R11/0800 BKN008 Q0999 RMK 0800 BR DZ=')),['1000']);
+ assert.deepEqual(yellow(h('METAR VVNB 110500Z 04005KT 1000 BRAVO ADZZ=')),['1000']);
  const raw='METAR VVNB 110500Z 04005KT 0500 +TSRADZ BKN020CB=';
  const html=h(raw);assert.deepEqual(yellow(html),['0500','DZ']);assert.deepEqual(marked(html),['0500','+TSRA','DZ','CB']);assert.equal(unmark(html),raw);
+});
+
+test('SCT BKN OVC below 600 ft highlighted, exact boundary and FEW excluded',async()=>{
+ const{highlightWeatherReport:h}=await load();
+ const raw='METAR VVNB 110500Z 04005KT 1000 FEW002 SCT005 BKN003 OVC000 SCT006 BKN006 OVC007 Q1010=';
+ assert.deepEqual(yellow(h(raw)),['1000','SCT005','BKN003','OVC000']);
+ assert.equal(unmark(h(raw)),raw);
+ assert.deepEqual(yellow(h('TAF VVNB 110500Z 1106/1206 04005KT 9999 SCT006 TEMPO 1108/1110 1000 OVC005=')),['1000','OVC005']);
+ assert.deepEqual(yellow(h('METAR VVNB 110500Z 04005KT 1100 FEW001 SCT/// BKN006 OVC006 VV002 RMK SCT001=')),[]);
+});
+test('low cloud and CB get independent colors without losing original report',async()=>{
+ const{highlightWeatherReport:h}=await load();
+ const raw='SPECI VVNB 110500Z 04005KT 1000 +TSRA BKN005CB SCT004TCU OVC006CB=';
+ const html=h(raw);
+ assert.deepEqual(yellow(html),['1000','BKN005','SCT004TCU']);
+ assert.deepEqual([...html.matchAll(/<mark class="weather-attention-word">(.*?)<\/mark>/g)].map(m=>m[1]),['+TSRA','CB','CB']);
+ assert.equal(unmark(html),raw);
 });
