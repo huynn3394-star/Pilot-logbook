@@ -65,7 +65,21 @@ html[data-theme=dark] #app .weather-speci-badge { color:#fda4af; }
 /* Reserve two preview lines and let longer reports grow naturally. */
 #app .weather-row-brief { white-space:pre-wrap; min-block-size:3.3em; }
 
-/* Mist, drizzle and reported visibility below 1,000 m: yellow caution. */
-.weather-caution-word { color:#171717; background:#ffeb00; font:inherit; font-weight:750; border-radius:3px; padding:0; white-space:inherit; }
-html[data-theme=dark] .weather-caution-word { color:#171717; background:#ffeb00; }
-@media(forced-colors:active) { .weather-caution-word { color:LinkText; background:Canvas; text-decoration:underline; } }
+/* High contrast amber caution, independent of theme and report foreground. */
+html[data-theme] :is(#app,#modal) mark.weather-caution-word,
+mark.weather-caution-word {
+ color:#171717 !important;
+ -webkit-text-fill-color:#171717 !important;
+ background:#ffc107 !important;
+ font-family:inherit; font-size:inherit; font-weight:800;
+ padding:0 2px; border-radius:3px;
+ box-shadow:0 0 0 1px #a65d00;
+ text-decoration:underline; text-decoration-color:#171717; text-underline-offset:2px;
+ opacity:1; white-space:inherit; -webkit-box-decoration-break:clone; box-decoration-break:clone;
+}
+@media(forced-colors:active) {
+ html[data-theme] :is(#app,#modal) mark.weather-caution-word,mark.weather-caution-word {
+ color:HighlightText !important; -webkit-text-fill-color:HighlightText !important;
+ background:Highlight !important; text-decoration-color:HighlightText;
+ }
+}
