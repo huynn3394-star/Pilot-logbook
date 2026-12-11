@@ -1,5 +1,5 @@
 import {navigationItems,renderSidebar,renderBottomNavigation} from './ui/navigation.js';
-import {normalizeCrewContact,readCrewContact,writeCrewContact,crewContactHTML} from './lib/crew-contacts.js';
+import {normalizeCrewContact,readCrewContact,writeCrewContact,crewContactHTML,crewCodeHTML} from './lib/crew-contacts.js';
 import {setupCompanionNavigation,companionReady} from './ui/companion-navigation.js';
 import {lookupFlights,normalizeFlightCode,prepareScanDraft,scanComparison} from './lib/flight-assist.js';
 import {mountFlightAssist} from './lib/flight-v14-ui.js';
@@ -415,7 +415,7 @@ function navyBackup(){
  target?.scrollIntoView({block:'center'});
 }
 function crewContactScope(){return workspaceSession?.uid?'uid:'+workspaceSession.uid:'guest';}
-function getCrewContact(id){try{return readCrewContact(window.localStorage,crewContactScope(),id);}catch{return {phone:'',email:''};}}
+function getCrewContact(id){try{return readCrewContact(window.localStorage,crewContactScope(),id);}catch{return {phone:'',email:'',crewCode:''};}}
 function crew() {
   return `<div class="crew-book-intro"><span>Danh bạ tổ bay · ${state.people.length} hồ sơ</span><small>Liên hệ lưu trên thiết bị này · giờ bay chỉ tính Actual xác nhận.</small></div><div class="crew-grid">${
     state.people
@@ -433,7 +433,7 @@ function crew() {
             .map((x) => x[0])
             .slice(0, 2)
             .join(""),
-        )}</div><button class="iconbtn" data-action="edit-person" data-id="${e(p.id)}" aria-label="Sửa ${e(p.name)}">${icon("edit")}</button></div><h3>${e(p.name)}</h3><span class="pill gray">${e(p.rank)}</span>${crewContactHTML(getCrewContact(p.id),p.id)}<div class="crew-stats"><span><b>${s.sectors}</b>sectors</span><span><b class="mono">${duration(s.block)}</b>block hrs</span></div><p>${last ? "Lần gần nhất: " + shortDate(last.date) + " · " + e(last.dep) + " → " + e(last.dest) : "Chưa có chuyến đã xác nhận cùng nhau."}<br>${e(p.note || "")}</p>${btn("crew-history", "Xem lịch sử ↗", null, "small ghost", `data-id="${e(p.id)}"`)}</article>`;
+        )}</div><button class="iconbtn" data-action="edit-person" data-id="${e(p.id)}" aria-label="Sửa ${e(p.name)}">${icon("edit")}</button></div><h3>${e(p.name)}</h3><div class="crew-profile-meta"><span class="pill gray">${e(p.rank)}</span>${crewCodeHTML(getCrewContact(p.id),p.id)}</div>${crewContactHTML(getCrewContact(p.id),p.id)}<div class="crew-stats"><span><b>${s.sectors}</b>sectors</span><span><b class="mono">${duration(s.block)}</b>block hrs</span></div><p>${last ? "Lần gần nhất: " + shortDate(last.date) + " · " + e(last.dep) + " → " + e(last.dest) : "Chưa có chuyến đã xác nhận cùng nhau."}<br>${e(p.note || "")}</p>${btn("crew-history", "Xem lịch sử ↗", null, "small ghost", `data-id="${e(p.id)}"`)}</article>`;
       })
       .join("") || '<div class="empty">Chưa có người trong Crew Book.</div>'
   }</div>`;
@@ -1020,7 +1020,7 @@ function personEditor(id) {
   const contact=getCrewContact(p.id),session=workspaceSession,scope=crewContactScope();
   openModal(
     "Crew profile",
-    `<form id="person-form"><div class="modal-body"><p>Chỉ lưu thông tin liên hệ được phép sử dụng. Phone và Email lưu riêng theo tài khoản trên thiết bị này; chưa đồng bộ cloud.</p><div class="form-grid">${input("name", "Tên / nickname", p.name, "text", 'required maxlength="80"')}${select(
+    `<form id="person-form"><div class="modal-body"><p>Chỉ lưu thông tin liên hệ được phép sử dụng. Crew Code, Phone và Email lưu riêng theo tài khoản trên thiết bị này; chưa đồng bộ cloud.</p><div class="form-grid">${input("name", "Tên / nickname", p.name, "text", 'required maxlength="80"')}${select(
       "rank",
       "Vai trò",
       p.rank,
@@ -1029,7 +1029,7 @@ function personEditor(id) {
         ["FO", "First Officer"],
         ["Crew", "Cabin / Other crew"],
       ],
-    )}${input("phone","Phone",contact.phone,"tel",'maxlength="40" autocomplete="tel" placeholder="+84…" ')}${input("email","Email",contact.email,"email",'maxlength="254" autocomplete="email"')}<label class="full">Ghi chú<textarea name="note" maxlength="1000">${e(p.note)}</textarea></label></div><div class="error" data-error hidden></div></div></form>`,
+    )}${input("crewCode","Crew Code",contact.crewCode,"text",'maxlength="32" autocapitalize="characters" autocomplete="off" placeholder="VD: AB0123"')}${input("phone","Phone",contact.phone,"tel",'maxlength="40" autocomplete="tel" placeholder="+84…" ')}${input("email","Email",contact.email,"email",'maxlength="254" autocomplete="email"')}<label class="full">Ghi chú<textarea name="note" maxlength="1000">${e(p.note)}</textarea></label></div><div class="error" data-error hidden></div></div></form>`,
     `${btn("close", "Hủy", null, "ghost")}<button class="btn primary" type="submit" form="person-form">Lưu profile</button>`,
   );
   modal.querySelector("form").onsubmit = async (ev) => {
@@ -1045,13 +1045,14 @@ function personEditor(id) {
           note: fd.get("note"),
         };
       if (!data.name) throw Error("Nhập tên hoặc nickname");
-      const nextContact=normalizeCrewContact({phone:fd.get("phone"),email:fd.get("email")});
+      const nextContact=normalizeCrewContact({phone:fd.get("phone"),email:fd.get("email"),crewCode:fd.get("crewCode")});
       if(session!==workspaceSession||!session.isCurrent())throw Error("Tài khoản đã thay đổi.");
+      if(nextContact.crewCode&&next.people.some(x=>x.id!==p.id&&getCrewContact(x.id).crewCode===nextContact.crewCode))throw Error("Crew Code này đã có trong Crew Book.");
       if (i < 0) next.people.push(data);
       else next.people[i] = data;
       await commit(next, "Đã lưu crew");
       if(session!==workspaceSession||!session.isCurrent())throw Error("Hồ sơ đã lưu; tài khoản đã đổi, chưa lưu liên hệ.");
-      try{writeCrewContact(window.localStorage,scope,p.id,nextContact);}catch{throw Error("Hồ sơ đã lưu, nhưng thiết bị không cho lưu Phone/Email. Thử lại.");}
+      try{writeCrewContact(window.localStorage,scope,p.id,nextContact);}catch{throw Error("Hồ sơ đã lưu, nhưng thiết bị không cho lưu Crew Code/Phone/Email. Thử lại.");}
       modal.close();
       render();
     } catch (err) {

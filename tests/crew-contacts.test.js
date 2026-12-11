@@ -12,3 +12,12 @@ test('device-local contacts remain scoped by account and crew ID',()=>{
  assert(crewContactHTML({},'x').includes('Thêm thông tin'));
  assert(crewContactHTML({phone:'0900000000',email:'pilot@example.test'},'x').includes('mailto:pilot@example.test'));
 });
+
+import {crewCodeHTML} from '../public/lib/crew-contacts.js';
+test('crew code preserves leading zeros and accepts alphanumeric codes independently of phone/email',()=>{
+ const m=new Map(),s={getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};
+ writeCrewContact(s,'uid:a','p1',{crewCode:' 00123 '});assert.equal(readCrewContact(s,'uid:a','p1').crewCode,'00123');
+ writeCrewContact(s,'uid:a','p1',{crewCode:'ab-123'});assert.equal(readCrewContact(s,'uid:a','p1').crewCode,'AB-123');
+ assert.equal(readCrewContact(s,'uid:b','p1').crewCode,'');assert(crewCodeHTML({crewCode:'AB-123'},'p1').includes('AB-123'));
+ assert.throws(()=>normalizeCrewContact({crewCode:'<script>'}));
+});
