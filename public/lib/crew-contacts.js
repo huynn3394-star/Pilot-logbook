@@ -103,3 +103,10 @@ export function crewMatchesSearch(person,contact,query){
  }
  return false;
 }
+
+export function crewQuickActionsHTML(value){
+ const links=crewContactLinks(value);
+ const icons={tel:'<path d="M7 3H4a1 1 0 0 0-1 1c0 9 8 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a14 14 0 0 1-7-7l2-2z"/>',email:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/>'};
+ const labels={tel:'Gọi điện',zalo:'Zalo',viber:'Viber',email:'Gửi email'};
+ return '<div class="crew-quick-actions">'+['tel','zalo','viber','email'].filter(k=>links[k]).map(k=>'<a class="crew-quick-action crew-quick-'+k+'" href="'+esc(links[k])+'" aria-label="'+labels[k]+'" title="'+labels[k]+'"'+(k==='zalo'?' target="_blank" rel="noopener noreferrer"':'')+'>'+(icons[k]?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">'+icons[k]+'</svg>':'<span aria-hidden="true">'+(k==='zalo'?'Z':'V')+'</span>')+'</a>').join('')+'</div>';
+}

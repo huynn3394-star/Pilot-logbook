@@ -1068,3 +1068,36 @@ html[data-theme] #app .crew-search-field button{flex:none;width:36px;min-height:
 html[data-theme] #app [data-crew-search-count]{font-size:12px;color:var(--ui-muted)}
 html[data-theme] #app :is([data-crew-person],[data-crew-search-clear],[data-crew-search-empty])[hidden]{display:none!important}
 @media(max-width:720px){html[data-theme] #app .crew-search-field{max-width:none;flex-basis:100%}}
+
+/* Compact directory: contact shortcuts outside the disclosure button. */
+html[data-theme] #app .crew-directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:5px 10px;align-items:start}
+html[data-theme] #app .crew-directory .crew-compact-card{padding:0;border-radius:10px;min-width:0;overflow:hidden}
+html[data-theme] #app .crew-compact-row{display:flex;align-items:center;gap:2px;padding:3px 6px;min-height:54px}
+html[data-theme] #app .crew-identity-button{display:flex;align-items:center;gap:7px;flex:1;min-width:0;text-align:left;border:0;background:transparent;color:var(--ui-ink);padding:3px 2px;min-height:48px}
+html[data-theme] #app .crew-identity-button .avatar{display:grid;place-items:center;width:32px;height:32px;min-width:32px;margin:0;border-radius:50%;font-size:11px;background:var(--ui-accent-soft);color:var(--ui-accent)}
+html[data-theme] #app .crew-identity{display:grid;gap:2px;flex:1;min-width:0}
+html[data-theme] #app .crew-identity strong{font-size:13px;line-height:1.25;font-weight:650;overflow-wrap:anywhere}
+html[data-theme] #app .crew-identity small{font-size:11px;line-height:1.2;color:var(--ui-muted);overflow-wrap:anywhere}
+html[data-theme] #app .crew-expand-chevron{width:13px;height:13px;flex:none;color:var(--ui-muted)}
+html[data-theme] #app .crew-identity-button[aria-expanded=true] .crew-expand-chevron{transform:rotate(90deg)}
+html[data-theme] #app .crew-quick-actions{display:flex;align-items:center;gap:1px;flex:none}
+html[data-theme] #app .crew-quick-action{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:9px;text-decoration:none;color:var(--ui-accent);font-size:14px;font-weight:700}
+html[data-theme] #app .crew-quick-action svg{width:19px;height:19px}
+html[data-theme] #app .crew-quick-zalo{color:#1684f8}
+html[data-theme] #app .crew-quick-viber{color:#9675d9}
+html[data-theme] #app .crew-compact-detail{border-top:1px solid var(--ui-line);padding:8px 10px 10px}
+html[data-theme] #app .crew-compact-detail[hidden]{display:none!important}
+html[data-theme] #app .crew-compact-detail .crew-profile-meta{justify-content:space-between;margin:0}
+html[data-theme] #app .crew-compact-detail .crew-contact-fields{margin:5px 0;gap:5px}
+html[data-theme] #app .crew-compact-detail .crew-contact-field{padding:7px}
+html[data-theme] #app .crew-compact-detail .crew-stats{margin:6px 0}
+html[data-theme] #app .crew-original-note{font-size:12px;color:var(--ui-muted);margin:5px 0}
+html[data-theme] #app .crew-original-note p{white-space:pre-wrap;overflow-wrap:anywhere}
+html[data-theme] #app .crew-search-toolbar{margin:0 0 6px}
+@media(max-width:720px){
+ html[data-theme] #app .crew-directory{grid-template-columns:1fr;gap:4px}
+ html[data-theme] #app .crew-quick-actions :is(.crew-quick-zalo,.crew-quick-viber){display:none}
+ html[data-theme] #app .crew-search-toolbar{flex-wrap:nowrap;gap:5px}
+ html[data-theme] #app .crew-search-field{flex:1 1 0;max-width:none}
+ html[data-theme] #app [data-crew-search-count]{white-space:nowrap;font-size:10px}
+}

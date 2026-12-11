@@ -49,3 +49,10 @@ test('crew search supports Vietnamese accents, word order, code, phone and email
  assert.equal(crewMatchesSearch(p,c,'tran van'),false);
  assert.equal(crewMatchesSearch(p,c,'9999'),false);
 });
+
+import {crewQuickActionsHTML} from '../public/lib/crew-contacts.js';
+test('compact directory keeps validated quick links and hides missing contact actions',()=>{
+ const html=crewQuickActionsHTML({phone:'0900000000',email:'pilot@example.test'});
+ for(const link of ['tel:0900000000','https://zalo.me/0900000000','viber://chat?number=%2B84900000000','mailto:pilot@example.test'])assert(html.includes(link));
+ assert(!crewQuickActionsHTML({}).includes('<a '));
+});

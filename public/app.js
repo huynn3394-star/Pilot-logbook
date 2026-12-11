@@ -1,5 +1,5 @@
 import {navigationItems,renderSidebar,renderBottomNavigation} from './ui/navigation.js';
-import {normalizeCrewContact,readCrewContact,writeCrewContact,crewContactHTML,crewCodeHTML,resolveCrewContact,hasCrewContactOverride,crewMatchesSearch} from './lib/crew-contacts.js';
+import {normalizeCrewContact,readCrewContact,writeCrewContact,crewContactHTML,crewCodeHTML,resolveCrewContact,hasCrewContactOverride,crewMatchesSearch,crewQuickActionsHTML} from './lib/crew-contacts.js';
 import {setupCompanionNavigation,companionReady} from './ui/companion-navigation.js';
 import {lookupFlights,normalizeFlightCode,prepareScanDraft,scanComparison} from './lib/flight-assist.js';
 import {mountFlightAssist} from './lib/flight-v14-ui.js';
@@ -419,7 +419,7 @@ function crewContactScope(){return workspaceSession?.uid?'uid:'+workspaceSession
 function getCrewContact(id){const note=state.people.find(p=>p.id===id)?.note||'';try{const storage=window.localStorage,scope=crewContactScope();return resolveCrewContact(readCrewContact(storage,scope,id),note,{hasStored:hasCrewContactOverride(storage,scope,id)});}catch{return resolveCrewContact({},note);}}
 function crew() {
   const search=pageViewState.crewSearch||"";
-  return `<div class="crew-book-intro"><span>Danh bạ tổ bay · ${state.people.length} hồ sơ</span><small>Liên hệ tự đọc từ Note · chỉnh sửa riêng trên thiết bị · Actual đã xác nhận.</small></div><div class="crew-search-toolbar"><div class="crew-search-field"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" data-crew-search value="${e(search)}" placeholder="Tìm tên, Crew Code, số điện thoại…" aria-label="Tìm kiếm Crew Book" autocomplete="off" maxlength="120"><button type="button" data-crew-search-clear aria-label="Xóa tìm kiếm" ${search?"":"hidden"}>×</button></div><small data-crew-search-count role="status" aria-live="polite"></small></div><div class="crew-grid">${
+  return `<div class="crew-search-toolbar"><div class="crew-search-field"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" data-crew-search value="${e(search)}" placeholder="Tìm tên, Crew Code, số điện thoại…" aria-label="Tìm kiếm Crew Book" autocomplete="off" maxlength="120"><button type="button" data-crew-search-clear aria-label="Xóa tìm kiếm" ${search?"":"hidden"}>×</button></div><small data-crew-search-count role="status" aria-live="polite">${state.people.length} hồ sơ</small></div><div class="crew-grid crew-directory">${
     state.people
       .map((p) => {
         const fs = state.flights.filter((f) =>
@@ -430,13 +430,8 @@ function crew() {
             .filter((f) => f.confirmed)
             .sort((a, b) => b.date.localeCompare(a.date))[0];
         const contact=getCrewContact(p.id);
-        return `<article class="crew-card crew-profile-card" data-crew-person="${e(p.id)}" ${crewMatchesSearch(p,contact,search)?"":"hidden"}><div class="crew-profile-head"><div class="avatar">${e(
-          p.name
-            .split(" ")
-            .map((x) => x[0])
-            .slice(0, 2)
-            .join(""),
-        )}</div><button class="iconbtn" data-action="edit-person" data-id="${e(p.id)}" aria-label="Sửa ${e(p.name)}">${icon("edit")}</button></div><h3>${e(p.name)}</h3><div class="crew-profile-meta"><span class="pill gray">${e(p.rank)}</span>${crewCodeHTML(contact,p.id)}</div>${crewContactHTML(contact,p.id)}<div class="crew-stats"><span><b>${s.sectors}</b>sectors</span><span><b class="mono">${duration(s.block)}</b>block hrs</span></div><p>${last ? "Lần gần nhất: " + shortDate(last.date) + " · " + e(last.dep) + " → " + e(last.dest) : "Chưa có chuyến đã xác nhận cùng nhau."}<br>${e(p.note || "")}</p>${btn("crew-history", "Xem lịch sử ↗", null, "small ghost", `data-id="${e(p.id)}"`)}</article>`;
+        const expanded=Boolean(pageViewState['crew-detail:'+p.id]);
+        return `<article class="crew-card crew-profile-card crew-compact-card" data-crew-person="${e(p.id)}" ${crewMatchesSearch(p,contact,search)?"":"hidden"}><div class="crew-compact-row"><button type="button" class="crew-identity-button" data-crew-expand="${e(p.id)}" aria-expanded="${expanded}" aria-label="Chi tiết ${e(p.name)}"><span class="avatar">${e(p.name.split(" ").map(x=>x[0]).slice(0,2).join(""))}</span><span class="crew-identity"><strong>${e(p.name)}</strong><small>${e(p.rank)}${contact.crewCode?' · '+e(contact.crewCode):''}</small></span><svg class="crew-expand-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>${crewQuickActionsHTML(contact)}</div><div class="crew-compact-detail" data-crew-detail ${expanded?'':'hidden'}><div class="crew-profile-meta">${crewCodeHTML(contact,p.id)}<button class="iconbtn" data-action="edit-person" data-id="${e(p.id)}" aria-label="Sửa ${e(p.name)}">${icon("edit")}</button></div>${crewContactHTML(contact,p.id)}<div class="crew-stats"><span><b>${s.sectors}</b>sectors</span><span><b class="mono">${duration(s.block)}</b>block hrs</span></div><p>${last?"Lần gần nhất: "+shortDate(last.date)+" · "+e(last.dep)+" → "+e(last.dest):"Chưa có chuyến đã xác nhận cùng nhau."}</p>${p.note?'<details class="crew-original-note"><summary>Note gốc</summary><p>'+e(p.note)+'</p></details>':''}${btn("crew-history","Xem lịch sử ↗",null,"small ghost",`data-id="${e(p.id)}"`)}</div></article>`;
       })
       .join("") || '<div class="empty">Chưa có người trong Crew Book.</div>'
   }</div><div class="empty crew-search-empty" data-crew-search-empty hidden>Không tìm thấy hồ sơ phù hợp.</div>`;
@@ -449,10 +444,15 @@ function applyCrewSearch(){
   const p=people.get(card.dataset.crewPerson);
   const matches=Boolean(p&&crewMatchesSearch(p,getCrewContact(p.id),search));card.hidden=!matches;if(matches)visible++;
  }
- const count=app.querySelector('[data-crew-search-count]');if(count)count.textContent=search.trim()?visible+' / '+state.people.length+' hồ sơ':'';
+ const count=app.querySelector('[data-crew-search-count]');if(count)count.textContent=search.trim()?visible+' / '+state.people.length+' hồ sơ':state.people.length+' hồ sơ';
  const clear=app.querySelector('[data-crew-search-clear]');if(clear)clear.hidden=!search;
  const empty=app.querySelector('[data-crew-search-empty]');if(empty)empty.hidden=!(search.trim()&&state.people.length&&!visible);
 }
+app.addEventListener('click',event=>{
+ const button=event.target.closest('[data-crew-expand]');if(!button)return;
+ const detail=button.closest('[data-crew-person]')?.querySelector('[data-crew-detail]');if(!detail)return;
+ const expanded=detail.hidden;detail.hidden=!expanded;button.setAttribute('aria-expanded',String(expanded));pageViewState['crew-detail:'+button.dataset.crewExpand]=expanded;
+});
 app.addEventListener('input',event=>{if(event.target.matches('[data-crew-search]'))applyCrewSearch();});
 app.addEventListener('search',event=>{if(event.target.matches('[data-crew-search]'))applyCrewSearch();},true);
 app.addEventListener('click',event=>{if(!event.target.closest('[data-crew-search-clear]'))return;const field=app.querySelector('[data-crew-search]');if(field){field.value='';applyCrewSearch();field.focus();}});
