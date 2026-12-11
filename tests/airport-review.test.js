@@ -76,3 +76,14 @@ test('runway diagram precedes wind graphic and details in separate responsive co
  assert(html.slice(right).includes('viewBox="0 0 200 88"'));
  assert(html.slice(right).includes('Wind component'));
 });
+
+test('airport batch shares snapshot, returns each available airport and isolates missing ones',async()=>{
+ let calls=0;
+ const csv=['id,icao_code,name\n1,TEST,Test\n2,ABCD,Other\n','airport_ref,closed,le_ident,he_ident\n1,0,01,19\n','airport_ref,type,frequency_mhz\n2,TWR,118.1\n'];
+ const service=new AirportReviewService({fetchImpl:async url=>{calls++;return {ok:true,text:async()=>csv[url.endsWith('/airports.csv')?0:url.endsWith('/runways.csv')?1:2]};}});
+ const data=await service.getMany(['TEST','ABCD','NONE','TEST']);
+ assert.deepEqual(Object.keys(data.reports),['TEST','ABCD']);assert.deepEqual(data.missing,['NONE']);assert.equal(calls,3);
+ assert.equal(data.reports.TEST.runways.length,1);assert.equal(data.reports.ABCD.frequencies.length,1);
+ await service.getMany(['ABCD']);assert.equal(calls,3);
+ await assert.rejects(service.getMany(['X']),{status:400});await assert.rejects(service.getMany(Array(41).fill('TEST')),{status:400});
+});

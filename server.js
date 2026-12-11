@@ -64,6 +64,7 @@ export function createServer({ weather = new WeatherService(), airportReview = n
           { "Content-Type": "application/json", "Cache-Control": "no-store" },
         );
       if (url.pathname === "/api/airport-review") {
+        if(url.searchParams.has("stations")){const data=await airportReview.getMany((url.searchParams.get("stations")||"").toUpperCase().split(","));return send(200,JSON.stringify(data),{"Content-Type":"application/json","Cache-Control":"no-store"});}
         const data=await airportReview.get((url.searchParams.get("station")||"").toUpperCase());
         return send(200,JSON.stringify(data),{"Content-Type":"application/json","Cache-Control":"no-store"});
       }
