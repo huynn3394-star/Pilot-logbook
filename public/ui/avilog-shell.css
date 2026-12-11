@@ -107,6 +107,7 @@ html[data-theme] {
   border-radius:9px;background:var(--ui-accent-soft);color:var(--ui-accent);
  }
  html[data-theme] #app .topbar .mobile-brand svg{width:16px;height:16px}
+ html[data-theme] #app .topbar :is(.iconbtn,.workspace-account-menu>summary) {width:var(--avilog-header-control);height:var(--avilog-header-control);min-width:var(--avilog-header-control);min-height:var(--avilog-header-control)}
  html[data-theme] #app .topbar :is(.w5-refresh,.page-management>summary,[data-weather-manage]>summary) {
   min-height:44px;background:var(--ui-soft);border:1px solid var(--ui-line);color:var(--ui-ink);
  }

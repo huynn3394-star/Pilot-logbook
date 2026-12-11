@@ -20,8 +20,6 @@ html[data-theme] #app .bottom-nav{display:none}
 /* Compact logbook, matching the reference card hierarchy. */
 html[data-theme] #app .nv-logbook{max-width:none;margin:0}
 html[data-theme] #app .nv-logbook-shell .page-heading{display:none}
-html[data-theme] #app .nv-logbook-shell .breadcrumbs{font-size:0}
-html[data-theme] #app .nv-logbook-shell .breadcrumbs strong{font-size:17px}
 html[data-theme] #app .nv-logbook-shell .page-management{display:none}
 html[data-theme] #app .nv-demo-note{font-size:10px;line-height:1.4;margin:0 0 2px;color:var(--ui-muted)}
 html[data-theme] #app .nv-demo-note .text-button{min-height:26px;font-size:10px}

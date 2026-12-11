@@ -37,7 +37,7 @@ function contrast(a,b){const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.m
   assert(values.card,label+' representative surface exists');
   assert.equal(values.token,'22px',label+' shared Wader card token');
   const cssColor=await p.evaluate(v=>{const n=document.createElement('span');document.body.append(n);const out={};for(const[k,c]of Object.entries(v)){n.style.color=c;out[k]=getComputedStyle(n).color}n.remove();return out},{text:values.text,paper:values.paper,muted:values.muted,accent:values.accent});
-  assert(values.header.height>=(width>720?54:61),label+' toolbar height');
+  assert(values.header.height>=((await p.evaluate(()=>innerWidth))>720?54:61),label+' toolbar height');
   assert(contrast(cssColor.text,cssColor.paper)>=4.5,label+' text contrast');
   assert(contrast(cssColor.muted,cssColor.paper)>=4.5,label+' secondary contrast');
   assert(contrast(cssColor.accent,cssColor.paper)>=4.5,label+' accent contrast');
