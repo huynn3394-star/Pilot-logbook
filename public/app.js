@@ -1,5 +1,5 @@
 import {navigationItems,renderSidebar,renderBottomNavigation} from './ui/navigation.js';
-import {normalizeCrewContact,readCrewContact,writeCrewContact,crewContactHTML,crewCodeHTML} from './lib/crew-contacts.js';
+import {normalizeCrewContact,readCrewContact,writeCrewContact,crewContactHTML,crewCodeHTML,resolveCrewContact,hasCrewContactOverride} from './lib/crew-contacts.js';
 import {setupCompanionNavigation,companionReady} from './ui/companion-navigation.js';
 import {lookupFlights,normalizeFlightCode,prepareScanDraft,scanComparison} from './lib/flight-assist.js';
 import {mountFlightAssist} from './lib/flight-v14-ui.js';
@@ -415,9 +415,9 @@ function navyBackup(){
  target?.scrollIntoView({block:'center'});
 }
 function crewContactScope(){return workspaceSession?.uid?'uid:'+workspaceSession.uid:'guest';}
-function getCrewContact(id){try{return readCrewContact(window.localStorage,crewContactScope(),id);}catch{return {phone:'',email:'',crewCode:''};}}
+function getCrewContact(id){const note=state.people.find(p=>p.id===id)?.note||'';try{const storage=window.localStorage,scope=crewContactScope();return resolveCrewContact(readCrewContact(storage,scope,id),note,{hasStored:hasCrewContactOverride(storage,scope,id)});}catch{return resolveCrewContact({},note);}}
 function crew() {
-  return `<div class="crew-book-intro"><span>Danh bạ tổ bay · ${state.people.length} hồ sơ</span><small>Liên hệ lưu trên thiết bị này · giờ bay chỉ tính Actual xác nhận.</small></div><div class="crew-grid">${
+  return `<div class="crew-book-intro"><span>Danh bạ tổ bay · ${state.people.length} hồ sơ</span><small>Liên hệ tự đọc từ Note · chỉnh sửa riêng trên thiết bị · Actual đã xác nhận.</small></div><div class="crew-grid">${
     state.people
       .map((p) => {
         const fs = state.flights.filter((f) =>
@@ -427,13 +427,14 @@ function crew() {
           last = fs
             .filter((f) => f.confirmed)
             .sort((a, b) => b.date.localeCompare(a.date))[0];
+        const contact=getCrewContact(p.id);
         return `<article class="crew-card crew-profile-card"><div class="crew-profile-head"><div class="avatar">${e(
           p.name
             .split(" ")
             .map((x) => x[0])
             .slice(0, 2)
             .join(""),
-        )}</div><button class="iconbtn" data-action="edit-person" data-id="${e(p.id)}" aria-label="Sửa ${e(p.name)}">${icon("edit")}</button></div><h3>${e(p.name)}</h3><div class="crew-profile-meta"><span class="pill gray">${e(p.rank)}</span>${crewCodeHTML(getCrewContact(p.id),p.id)}</div>${crewContactHTML(getCrewContact(p.id),p.id)}<div class="crew-stats"><span><b>${s.sectors}</b>sectors</span><span><b class="mono">${duration(s.block)}</b>block hrs</span></div><p>${last ? "Lần gần nhất: " + shortDate(last.date) + " · " + e(last.dep) + " → " + e(last.dest) : "Chưa có chuyến đã xác nhận cùng nhau."}<br>${e(p.note || "")}</p>${btn("crew-history", "Xem lịch sử ↗", null, "small ghost", `data-id="${e(p.id)}"`)}</article>`;
+        )}</div><button class="iconbtn" data-action="edit-person" data-id="${e(p.id)}" aria-label="Sửa ${e(p.name)}">${icon("edit")}</button></div><h3>${e(p.name)}</h3><div class="crew-profile-meta"><span class="pill gray">${e(p.rank)}</span>${crewCodeHTML(contact,p.id)}</div>${crewContactHTML(contact,p.id)}<div class="crew-stats"><span><b>${s.sectors}</b>sectors</span><span><b class="mono">${duration(s.block)}</b>block hrs</span></div><p>${last ? "Lần gần nhất: " + shortDate(last.date) + " · " + e(last.dep) + " → " + e(last.dest) : "Chưa có chuyến đã xác nhận cùng nhau."}<br>${e(p.note || "")}</p>${btn("crew-history", "Xem lịch sử ↗", null, "small ghost", `data-id="${e(p.id)}"`)}</article>`;
       })
       .join("") || '<div class="empty">Chưa có người trong Crew Book.</div>'
   }</div>`;
@@ -1020,7 +1021,7 @@ function personEditor(id) {
   const contact=getCrewContact(p.id),session=workspaceSession,scope=crewContactScope();
   openModal(
     "Crew profile",
-    `<form id="person-form"><div class="modal-body"><p>Chỉ lưu thông tin liên hệ được phép sử dụng. Crew Code, Phone và Email lưu riêng theo tài khoản trên thiết bị này; chưa đồng bộ cloud.</p><div class="form-grid">${input("name", "Tên / nickname", p.name, "text", 'required maxlength="80"')}${select(
+    `<form id="person-form"><div class="modal-body"><p>Chỉ lưu thông tin liên hệ được phép sử dụng. Crew Code, Phone và Email được tự điền từ Note nếu chưa có thông tin riêng. Note gốc vẫn đồng bộ như trước; chỉnh sửa các ô liên hệ lưu riêng trên thiết bị này.</p><div class="form-grid">${input("name", "Tên / nickname", p.name, "text", 'required maxlength="80"')}${select(
       "rank",
       "Vai trò",
       p.rank,
@@ -1053,7 +1054,7 @@ function personEditor(id) {
       else next.people[i] = data;
       await commit(next, "Đã lưu crew");
       if(session!==workspaceSession||!session.isCurrent())throw Error("Hồ sơ đã lưu; tài khoản đã đổi, chưa lưu liên hệ.");
-      try{writeCrewContact(window.localStorage,scope,p.id,nextContact);}catch{throw Error("Hồ sơ đã lưu, nhưng thiết bị không cho lưu Crew Code/Phone/Email. Thử lại.");}
+      try{writeCrewContact(window.localStorage,scope,p.id,nextContact,{noteOverride:true});}catch{throw Error("Hồ sơ đã lưu, nhưng thiết bị không cho lưu Crew Code/Phone/Email. Thử lại.");}
       modal.close();
       render();
     } catch (err) {

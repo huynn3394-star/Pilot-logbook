@@ -23,3 +23,21 @@ test('crew code preserves leading zeros and accepts alphanumeric codes independe
 });
 
 test('international prefix 00 is not mistaken for Vietnamese local phone',()=>{const l=crewContactLinks({phone:'00 44 7700 900123'});assert.equal(l.tel,'tel:+447700900123');assert.equal(l.viber,'viber://chat?number=%2B447700900123');});
+
+import {extractCrewContact,resolveCrewContact,hasCrewContactOverride} from '../public/lib/crew-contacts.js';
+test('legacy notes populate separate contact fields, preserving leading zeros and labelled codes',()=>{
+ assert.deepEqual(extractCrewContact('Crew Code: 00123 | SĐT: 090 000 0000 | Email: pilot@example.test\nTraining note'),{crewCode:'00123',phone:'090 000 0000',email:'pilot@example.test'});
+ assert.deepEqual(extractCrewContact('Phone: +84 900 000 000 Email: pilot@example.test CrewCode: AB-123'),{crewCode:'AB-123',phone:'+84 900 000 000',email:'pilot@example.test'});
+ assert.equal(extractCrewContact('0900000000\npilot@example.test').phone,'0900000000');
+ assert.equal(extractCrewContact('IDNumber: 123456789\n2026-12-11\n00123').crewCode,'');
+});
+test('ambiguous note values are not guessed, and saved contact fields have priority',()=>{
+ assert.equal(extractCrewContact('Phone: 0900000000\nPhone: 0910000000').phone,'');
+ assert.equal(extractCrewContact('Email: a@example.test\nEmail: b@example.test').email,'');
+ assert.equal(extractCrewContact('Crew Code: 00123\nCrew Code: 00456').crewCode,'');
+ const note='Phone: 0900000000\nCrew Code: 00123\nEmail: a@example.test';
+ assert.deepEqual(resolveCrewContact({phone:'0910000000'},note),{phone:'0910000000',email:'a@example.test',crewCode:'00123'});
+ assert.deepEqual(resolveCrewContact({},note,{hasStored:true}),{phone:'',email:'',crewCode:''});
+ const m=new Map(),s={getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};
+ writeCrewContact(s,'uid:a','p1',{}, {noteOverride:true});assert.equal(hasCrewContactOverride(s,'uid:a','p1'),true);assert.equal(hasCrewContactOverride(s,'uid:b','p1'),false);
+});

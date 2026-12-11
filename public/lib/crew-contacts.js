@@ -12,7 +12,7 @@ export function normalizeCrewContact(value={}){
 }
 function key(scope,id){if(!scope||typeof id!=='string'||!id||id.length>100)throw Error('Crew contact không hợp lệ.');return 'avilog-crew-contact-v1:'+encodeURIComponent(scope)+':'+encodeURIComponent(id);}
 export function readCrewContact(storage,scope,id){try{return normalizeCrewContact(JSON.parse(storage.getItem(key(scope,id))||'{}'));}catch{return {phone:'',email:'',crewCode:''};}}
-export function writeCrewContact(storage,scope,id,value){const contact=normalizeCrewContact(value),k=key(scope,id);if(contact.phone||contact.email||contact.crewCode)storage.setItem(k,JSON.stringify(contact));else storage.removeItem(k);return contact;}
+export function writeCrewContact(storage,scope,id,value,{noteOverride=false}={}){const contact=normalizeCrewContact(value),k=key(scope,id);if(noteOverride||contact.phone||contact.email||contact.crewCode)storage.setItem(k,JSON.stringify({...contact,...(noteOverride?{noteOverride:true}:{})}));else storage.removeItem(k);return contact;}
 export function crewContactLinks(value){
  const {phone,email}=normalizeCrewContact(value),digits=phone.replace(/\D/g,'');
  const international=phone.startsWith('+')?'+'+digits:digits.startsWith('00')?'+'+digits.slice(2):digits.startsWith('0')?'+84'+digits.slice(1):digits.startsWith('84')?'+'+digits:digits;
@@ -30,4 +30,60 @@ export function crewContactHTML(value,id){
 export function crewCodeHTML(value,id){
  const {crewCode}=normalizeCrewContact(value);
  return '<span class="crew-code-label">Crew Code: '+(crewCode?'<strong>'+esc(crewCode)+'</strong>':'<button type="button" data-action="edit-person" data-id="'+esc(id)+'">＋ Thêm</button>')+'</span>';
+}
+
+// Derive contact fields from legacy Notes on the current device only.
+// Do not mutate the synced Note, guess numeric crew IDs or overwrite saved fields.
+const noteContactLabel=/(?:crew[\s_-]*code|mã[\s_-]*crew|mã[\s_-]*tổ[\s_-]*bay|(?:số\s*)?điện\s*thoại|sđt|sdt|phone(?:\s*number)?|mobile|tel(?:ephone)?|e[\s-]*mail)\s*[:：=\-]\s*/giu;
+export function extractCrewContact(note){
+ const text=String(note??'').slice(0,16000),candidates={phone:new Map(),email:new Map(),crewCode:new Map()};
+ const add=(field,value)=>{
+  const cleaned=String(value??'').trim();
+  if(!cleaned)return;
+  try{
+   const v=normalizeCrewContact({[field]:cleaned})[field];
+   if(!v)return;
+   const key=field==='phone'?v.replace(/\D/g,'').replace(/^0084/,'0').replace(/^84(?=\d{9}$)/,'0'):field==='email'?v.toLowerCase():v;
+   candidates[field].set(key,v);
+  }catch{}
+ };
+ const matches=[...text.matchAll(noteContactLabel)];
+ for(let i=0;i<matches.length;i++){
+  const m=matches[i],start=m.index+m[0].length,end=matches[i+1]?.index??text.length;
+  const label=m[0].toLowerCase(),part=text.slice(start,end).split(/[\r\n;|,]/)[0].trim();
+  if(/crew|tổ[\s_-]*bay/u.test(label)){
+   const code=part.match(/^([a-z0-9][a-z0-9-]{0,31})(?=\s|$)/i);
+   // A following word is ambiguous unless it is another explicitly labelled field.
+   if(code&&part===code[1])add('crewCode',code[1]);
+  }else if(/mail/u.test(label)){
+   const email=part.match(/^[A-Za-z0-9.!#$%&'*+\/=?^_~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/);
+   if(email)add('email',email[0]);
+  }else{
+   const phone=part.match(/^\+?[\d ().-]+/);
+   if(phone)add('phone',phone[0].trim().replace(/[.-]+$/,''));
+  }
+ }
+ // A unique standalone email is safe to derive even without an Email label.
+ // Unlabelled telephone numbers must be on their own line and look like a
+ // Vietnamese mobile or explicitly international phone, not a crew/staff ID.
+ for(const line of text.split(/[\r\n;|]+/)){
+  const value=line.trim();
+  if(/^(?:\+84|0084|0[35789])[\d ().-]+$/.test(value)){
+   const digits=value.replace(/\D/g,'');
+   if(/^(?:0[35789]\d{8}|84[35789]\d{8}|0084[35789]\d{8})$/.test(digits))add('phone',value);
+  }else if(/^\+[1-9][\d ().-]+$/.test(value))add('phone',value);
+ }
+ for(const m of text.matchAll(/[A-Za-z0-9.!#$%&'*+\/=?^_~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g))add('email',m[0]);
+ return Object.fromEntries(Object.entries(candidates).map(([field,values])=>[field,values.size===1?[...values.values()][0]:'']));
+}
+export function resolveCrewContact(saved,note,{hasStored=false}={}){
+ // Explicitly saved values (including a deliberately cleared field) win.
+ // Old partial records still receive derived values until the user saves
+ // an explicit override marker. The original Note remains unchanged.
+ const derived=extractCrewContact(note),stored=normalizeCrewContact(saved);
+ if(hasStored)return stored;
+ return Object.fromEntries(Object.keys(derived).map(field=>[field,stored[field]||derived[field]]));
+}
+export function hasCrewContactOverride(storage,scope,id){
+ try{return JSON.parse(storage.getItem(key(scope,id))||'{}').noteOverride===true;}catch{return false;}
 }
