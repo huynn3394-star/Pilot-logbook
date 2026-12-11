@@ -37,7 +37,7 @@ export function runwayWindGraphic(r,context,esc){
  const sx=Math.sign(x),sy=Math.sign(y),dx=32*sx,dy=24*sy;
  const horizontal=present(x)?line(dx,0)+tip(ox+dx,oy,sx,0)+label(ox+dx+15*sx,oy+4,fmt(x)):'';
  const vertical=present(y)?line(0,dy)+tip(ox,oy+dy,0,sy)+label(ox,oy+dy+(sy<0?-6:13),fmt(y)):'';
- const sock=w.speed>0?'<g transform="translate(29 44) rotate('+angle+')"><path d="M0 -10 L48 -4 L48 4 L0 10 Z" fill="#f97316" stroke="#78350f" stroke-width=".6"/><path d="M10 -8.75 L20 -7.5 L20 7.5 L10 8.75 Z M30 -6.25 L40 -5 L40 5 L30 6.25 Z" fill="#fff"/></g><circle cx="29" cy="44" r="3" fill="#64748b"/>':'<circle cx="29" cy="44" r="3" fill="#64748b"/>';
+ const sock=w.speed>0?'<g transform="translate(46 44) rotate('+angle+') scale(.75)"><path d="M0 -10 L48 -4 L48 4 L0 10 Z" fill="#f97316" stroke="#78350f" stroke-width=".6"/><path d="M10 -8.75 L20 -7.5 L20 7.5 L10 8.75 Z M30 -6.25 L40 -5 L40 5 L30 6.25 Z" fill="#fff"/></g><circle cx="46" cy="44" r="3" fill="#64748b"/>':'<circle cx="46" cy="44" r="3" fill="#64748b"/>';
  const title='Wind flow relative to runway '+reference+': '+(c.head<0?'tailwind ':'headwind ')+fmt(c.head)+' kt, crosswind '+fmt(c.cross)+' kt'+(present(c.cross)?(c.cross>0?' from right':' from left'):'');
  return '<div style="text-align:center;margin:0 auto 2px"><svg role="img" aria-label="'+esc(title)+'" viewBox="0 0 200 88" style="display:block;width:100%;max-width:200px;height:auto;margin:auto" xmlns="http://www.w3.org/2000/svg">'+sock+horizontal+vertical+'<circle cx="'+ox+'" cy="'+oy+'" r="3" fill="#16a34a"/>'+(!present(x)&&!present(y)?label(158,48,'0.0'):'')+'</svg><small>Wind flow · kt · nominal</small></div>';
 }
