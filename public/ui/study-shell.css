@@ -380,3 +380,23 @@ body.quick-review-active .study-shell .app>.footer{display:none}
  .quick-review-filter-box>summary{padding-inline:8px}
 }
 @media(max-width:350px){.quick-review-position{gap:3px}.quick-review-position input{width:48px}.quick-review-position form button{padding-inline:6px}.quick-review-filter-box>summary{font-size:11px;padding-inline:6px}}
+
+/* Match the workspace compact rail in ATPL on tablet; keep quiz controls unchanged. */
+@media (min-width:721px) and (max-width:1366px) {
+ body.avilog-study-page {--study-rail:76px}
+ body.avilog-study-page .study-sidebar {
+  box-sizing:border-box;width:60px;left:8px;top:10px;bottom:66px;
+  padding:6px 3px;border-radius:15px;
+ }
+ .study-sidebar .brand {margin:0 auto 4px;gap:2px;min-height:44px;font-size:8px}
+ .study-sidebar .brandmark {width:30px;height:30px}
+ .study-sidebar .nav {gap:2px;max-height:calc(100dvh - 136px);min-height:0}
+ .study-sidebar .nav a {
+  box-sizing:border-box;min-height:44px;padding:4px 1px;gap:2px;
+  border-radius:9px;font-size:8px;line-height:1.15;white-space:normal;
+ }
+ .study-sidebar .nav a>svg {width:20px;height:20px;flex-shrink:0}
+ .study-sidebar .nav a>span {max-width:100%;overflow-wrap:anywhere}
+ .study-sidebar .study-sidebar-add {width:60px;height:44px;bottom:-55px;left:-1px;border-radius:13px}
+ .study-sidebar-add svg {width:22px;height:22px}
+}
