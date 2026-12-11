@@ -31,3 +31,16 @@ test('notes persist separately per station and account, with escaped display',()
  assert(!airportNotesHTML(readAirportNotes(storage,'uid:a','VVTS'),escape).includes('<b>note</b>'));
  writeAirportNote(storage,'uid:a','VVTS','arrival','');assert.deepEqual(readAirportNotes(storage,'uid:a','VVTS'),{});
 });
+
+import {runwayWindGraphic} from '../public/workspace/airport-review.js';
+test('wind flow arrows point downwind on horizontal runway; no fabricated variable/missing heading',()=>{
+ const r={leIdent:'07',heIdent:'25',leHeadingTrue:70,heHeadingTrue:250};
+ const ctx={wind:parseAirportWind('VVTS 110500Z 22015KT')};
+ const html=runwayWindGraphic(r,ctx,escape);
+ assert.match(html,/l32 0/);assert.match(html,/l0 -24/);assert.match(html,/>13\.0<\/text>/);assert.match(html,/>7\.5<\/text>/);
+ assert.match(html,/tailwind 13\.0 kt, crosswind 7\.5 kt from right/);
+ const fallback=runwayWindGraphic({...r,leHeadingTrue:null},ctx,escape);
+ assert.match(fallback,/l32 0/);assert.match(fallback,/l0 -24/);
+ assert.equal(runwayWindGraphic(r,{wind:parseAirportWind('VVTS 110500Z VRB05KT')},escape),'');
+ assert.equal(runwayWindGraphic({...r,leHeadingTrue:null,heHeadingTrue:null},ctx,escape),'');
+});

@@ -19,6 +19,28 @@ export function windComponents(wind,heading){
  const parts=s=>({head:clean(s*Math.cos(rad)),cross:clean(s*Math.sin(rad))});
  return {...parts(wind.speed),gust:wind.gust===null?null:parts(wind.gust)};
 }
+// One physical wind-flow diagram per horizontal runway. The left threshold
+// faces screen-right; the right threshold faces screen-left. Arrows point TO,
+// whereas the METAR wind direction is FROM. Numbers are nominal, not limits.
+export function runwayWindGraphic(r,context,esc){
+ const w=context?.wind;if(!w||w.dir===null)return '';
+ const left=r.leIdent??String(r.ends||'').split('/')[0],right=r.heIdent??String(r.ends||'').split('/')[1];
+ let c=left?windComponents(w,r.leHeadingTrue):null,reference=left,sign=-1;
+ if(!c&&right){c=windComponents(w,r.heHeadingTrue);reference=right;sign=1;}
+ if(!c)return '';
+ const x=sign*c.head,y=sign*c.cross,ox=124,oy=44;
+ const fmt=v=>Math.abs(v).toFixed(1),present=v=>Math.abs(v)>=0.05;
+ const angle=Math.atan2(y,x)*180/Math.PI;
+ const line=(dx,dy)=>'<path d="M'+ox+' '+oy+' l'+dx+' '+dy+'" stroke="#16a34a" stroke-width="3" fill="none" stroke-linecap="round"/>';
+ const tip=(ex,ey,dx,dy)=>'<path d="M'+(ex-dx*7-dy*4)+' '+(ey-dy*7+dx*4)+' L'+ex+' '+ey+' L'+(ex-dx*7+dy*4)+' '+(ey-dy*7-dx*4)+'" stroke="#16a34a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+ const label=(lx,ly,v)=>'<text x="'+lx+'" y="'+ly+'" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#16a34a" stroke="var(--ui-bg,#fff)" stroke-width="2" paint-order="stroke">'+esc(v)+'</text>';
+ const sx=Math.sign(x),sy=Math.sign(y),dx=32*sx,dy=24*sy;
+ const horizontal=present(x)?line(dx,0)+tip(ox+dx,oy,sx,0)+label(ox+dx+15*sx,oy+4,fmt(x)):'';
+ const vertical=present(y)?line(0,dy)+tip(ox,oy+dy,0,sy)+label(ox,oy+dy+(sy<0?-6:13),fmt(y)):'';
+ const sock=w.speed>0?'<g transform="translate(29 44) rotate('+angle+')"><path d="M0 -10 L48 -4 L48 4 L0 10 Z" fill="#f97316" stroke="#78350f" stroke-width=".6"/><path d="M10 -8.75 L20 -7.5 L20 7.5 L10 8.75 Z M30 -6.25 L40 -5 L40 5 L30 6.25 Z" fill="#fff"/></g><circle cx="29" cy="44" r="3" fill="#64748b"/>':'<circle cx="29" cy="44" r="3" fill="#64748b"/>';
+ const title='Wind flow relative to runway '+reference+': '+(c.head<0?'tailwind ':'headwind ')+fmt(c.head)+' kt, crosswind '+fmt(c.cross)+' kt'+(present(c.cross)?(c.cross>0?' from right':' from left'):'');
+ return '<div style="text-align:center;margin:0 auto 2px"><svg role="img" aria-label="'+esc(title)+'" viewBox="0 0 200 88" style="display:block;width:100%;max-width:200px;height:auto;margin:auto" xmlns="http://www.w3.org/2000/svg">'+sock+horizontal+vertical+'<circle cx="'+ox+'" cy="'+oy+'" r="3" fill="#16a34a"/>'+(!present(x)&&!present(y)?label(158,48,'0.0'):'')+'</svg><small>Wind flow · kt · nominal</small></div>';
+}
 export function runwayWindHTML(r,context,esc){
  const w=context?.wind;
  if(!w)return '<small style="display:block;text-align:center">Wind component: chưa có METAR/SPECI hợp lệ.</small>';
@@ -74,7 +96,7 @@ export function airportReviewHTML(station,state,esc,windContext){
  if(state.error)return wrap('<small>'+esc(state.error)+'</small>');
  const a=state.data,show=v=>v==null||v===''?'—':esc(v);
  const row=(k,v)=>'<div style="display:flex;justify-content:space-between;gap:12px;padding:3px 0;overflow-wrap:anywhere"><span>'+esc(k)+'</span><strong style="text-align:right">'+v+'</strong></div>';
- const runway=a.runways.map(r=>runwayGraphic(r,esc)+runwayWindHTML(r,windContext,esc)).join('');
+ const runway=a.runways.map(r=>'<div style="margin:4px 0 10px">'+runwayWindGraphic(r,windContext,esc)+runwayGraphic(r,esc)+runwayWindHTML(r,windContext,esc)+'</div>').join('');
  const freqs=a.frequencies.map(f=>row([f.type,f.description].filter(Boolean).join(' · '),show(f.mhz)+' MHz')).join('');
  return wrap('<strong>'+show(a.name)+'</strong><small style="display:block">'+esc(station)+(a.iata?' / '+esc(a.iata):'')+(a.country?' · '+esc(a.country):'')+'</small>'+row('Elevation',a.elevationFt==null?'—':show(a.elevationFt)+' ft')+'<h4 style="margin:10px 0 4px">Runways</h4>'+(runway?runway+'<small style="display:block;text-align:center">Illustrative · Not to scale</small>':'<small>Chưa có dữ liệu</small>')+'<h4 style="margin:10px 0 4px">Frequencies</h4>'+(freqs||'<small>Chưa có dữ liệu</small>')+'<small style="display:block;margin-top:8px"><a href="https://ourairports.com/data/" target="_blank" rel="noopener noreferrer">OurAirports</a> · Retrieved '+esc(a.fetchedAt.slice(0,16).replace('T',' '))+' UTC'+(a.stale?' · STALE SNAPSHOT':'')+'</small>');
 }
