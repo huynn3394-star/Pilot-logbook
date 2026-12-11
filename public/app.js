@@ -1644,7 +1644,7 @@ try {await bootWorkspace();if(new URLSearchParams(location.search).get("compose"
 getAccountClient().then(client=>{account=client;client.subscribe(()=>{if(workspaceSession&&!workspaceSession.isCurrent())transitionAccount();else accountUI?.render();});connectWorkspaceServices();}).catch(err=>toast('Đăng nhập chưa sẵn sàng: '+err.message));
 if ("serviceWorker" in navigator)
   navigator.serviceWorker
-    .register("/sw.js")
+    .register("/sw.js",{updateViaCache:"none"})
     .catch(() =>
       toast("Chưa bật được offline cache. Dữ liệu vẫn lưu trên thiết bị."),
     );

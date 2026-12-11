@@ -1093,7 +1093,7 @@ html[data-theme] {
 }
 html[data-theme] :is(#app,.study-shell) .avilog-rail {
  display:flex;flex-direction:column;box-sizing:border-box;position:fixed;
- top:var(--avilog-rail-top);left:auto;right:max(var(--avilog-rail-left),env(safe-area-inset-right,0px));bottom:var(--avilog-rail-bottom);
+ inset:var(--avilog-rail-top) max(var(--avilog-rail-left),env(safe-area-inset-right,0px)) var(--avilog-rail-bottom) auto;
  width:var(--avilog-rail-width);height:auto;padding:var(--avilog-rail-pad);
  background:var(--w5-glass);border:1px solid var(--ui-line);border-radius:var(--avilog-rail-radius);
  backdrop-filter:blur(22px);color:var(--ui-ink);z-index:35;overflow:visible;box-shadow:0 6px 20px #0000000d;
@@ -1129,7 +1129,7 @@ html[data-theme] :is(#app,.study-shell) .avilog-rail-add {
 }
 html[data-theme] :is(#app,.study-shell) .avilog-rail-add svg {width:var(--avilog-rail-add-icon);height:var(--avilog-rail-add-icon)}
 html[data-theme] #app .workspace {margin-left:0;margin-right:var(--avilog-rail-offset)}
-@media(min-width:721px) and (max-width:1366px) {
+@media(min-width:721px) {
  html[data-theme] {
   --avilog-rail-width:60px;--avilog-rail-left:8px;--avilog-rail-top:10px;
   --avilog-rail-offset:76px;--avilog-rail-bottom:66px;--avilog-rail-pad:6px 3px;
