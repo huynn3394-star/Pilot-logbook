@@ -87,3 +87,12 @@ test('airport batch shares snapshot, returns each available airport and isolates
  await service.getMany(['ABCD']);assert.equal(calls,3);
  await assert.rejects(service.getMany(['X']),{status:400});await assert.rejects(service.getMany(Array(41).fill('TEST')),{status:400});
 });
+
+test('frequencies render in a shared grid with complete escaped labels and values',()=>{
+ const data={station:'TEST',name:'Test',runways:[],frequencies:[{type:'TWR',description:'Tower',mhz:118.1},{type:'APP',description:'Approach <test>',mhz:120.3},{type:'GND',description:'Ground',mhz:121.9}],fetchedAt:'2026-12-11T00:00:00Z'};
+ const html=airportReviewHTML('TEST',{data},escape,null);
+ assert.equal((html.match(/class="airport-frequency-grid"/g)||[]).length,1);
+ assert.equal((html.match(/class="airport-frequency-item"/g)||[]).length,3);
+ assert(html.includes('APP · Approach &lt;test&gt;'));
+ for(const value of [118.1,120.3,121.9])assert(html.includes(value+' MHz'));
+});

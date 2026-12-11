@@ -1093,7 +1093,7 @@ html[data-theme] {
 }
 html[data-theme] :is(#app,.study-shell) .avilog-rail {
  display:flex;flex-direction:column;box-sizing:border-box;position:fixed;
- top:var(--avilog-rail-top);left:var(--avilog-rail-left);bottom:var(--avilog-rail-bottom);
+ top:var(--avilog-rail-top);left:auto;right:max(var(--avilog-rail-left),env(safe-area-inset-right,0px));bottom:var(--avilog-rail-bottom);
  width:var(--avilog-rail-width);height:auto;padding:var(--avilog-rail-pad);
  background:var(--w5-glass);border:1px solid var(--ui-line);border-radius:var(--avilog-rail-radius);
  backdrop-filter:blur(22px);color:var(--ui-ink);z-index:35;overflow:visible;box-shadow:0 6px 20px #0000000d;
@@ -1128,7 +1128,7 @@ html[data-theme] :is(#app,.study-shell) .avilog-rail-add {
  backdrop-filter:blur(22px);color:var(--ui-accent);text-decoration:none;
 }
 html[data-theme] :is(#app,.study-shell) .avilog-rail-add svg {width:var(--avilog-rail-add-icon);height:var(--avilog-rail-add-icon)}
-html[data-theme] #app .workspace {margin-left:var(--avilog-rail-offset)}
+html[data-theme] #app .workspace {margin-left:0;margin-right:var(--avilog-rail-offset)}
 @media(min-width:721px) and (max-width:1366px) {
  html[data-theme] {
   --avilog-rail-width:60px;--avilog-rail-left:8px;--avilog-rail-top:10px;
@@ -1142,4 +1142,20 @@ html[data-theme] #app .workspace {margin-left:var(--avilog-rail-offset)}
 @media(max-width:720px) {
  html[data-theme] {--avilog-rail-offset:0px}
  html[data-theme] :is(#app,.study-shell) .avilog-rail {display:none}
+}
+
+/* Two independent frequency records per row, preserving their full labels. */
+html[data-theme] #app .airport-frequency-grid {
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 12px;
+}
+html[data-theme] #app .airport-frequency-item {
+ min-width:0;display:flex;align-items:baseline;justify-content:space-between;
+ flex-wrap:wrap;gap:2px 6px;padding:4px 6px;border-bottom:1px solid var(--ui-line);
+ font-size:12px;line-height:1.4;
+}
+html[data-theme] #app .airport-frequency-label {flex:1 1 72px;min-width:0;overflow-wrap:anywhere}
+html[data-theme] #app .airport-frequency-value {white-space:nowrap;flex:none;margin-left:auto;font-variant-numeric:tabular-nums}
+@media(max-width:720px){
+ html[data-theme] #app .airport-frequency-grid {gap:3px 6px}
+ html[data-theme] #app .airport-frequency-item {padding:3px 2px}
 }
