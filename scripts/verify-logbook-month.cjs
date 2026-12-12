@@ -21,7 +21,7 @@ async function expectMonth(page, month) {
   assert.equal(await page.locator('[data-navy-month]').inputValue(), month);
 }
 
-const navigate = (page, tab) => page.locator('.sidebar [data-tab="' + tab + '"]').click();
+const navigate = (page, tab) => page.locator('.sidebar .nav [data-tab="' + tab + '"]').click();
 const monthButton = (page, action) => page.locator('[data-navy-logbook] [data-action="' + action + '"]');
 
 async function checkManualSelection(page, origin) {
