@@ -1,0 +1,38 @@
+name: Resolve npm security lockfile
+on:
+  push:
+    branches:
+      - maintenance/npm-security-dec12
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Resolve pinned security updates
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Audit resolved lock
+        run: npm audit --audit-level=moderate
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Test and build
+        run: |
+          npm test
+          npm run build:atpl-account
+      - name: Export verified package metadata
+        run: |
+          node --input-type=module -e 'import {readFileSync} from "node:fs"; for(const path of ["package.json","package-lock.json"]){const data=readFileSync(path).toString("base64"); for(let i=0;i<data.length;i+=1000) console.log("SECURITY_LOCK:"+path+":"+data.slice(i,i+1000));}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: security-lockfiles
+          path: |
+            package.json
+            package-lock.json
+          retention-days: 3
