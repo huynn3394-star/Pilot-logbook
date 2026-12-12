@@ -224,6 +224,7 @@ const timeInput = (name, label, t) =>
   input(name, label, t?.slice(0, 16) || "", "datetime-local");
 function render() {
   if(!workspaceSession||!state)return;
+  crewDirectoryObserver?.disconnect();crewDirectoryObserver=null;
   if(tab!=='crew'){crewDirectoryIndex.clear();crewFlightIndex.clear();}
   if(app.dataset.layoutUid===(workspaceSession.uid||'guest'))for(const node of app.querySelectorAll('[data-layout-key]'))pageViewState[node.dataset.layoutKey]=node.open;
   accountUI?.dispose();backupUI?.dispose();weatherWatchUI?.dispose();renderCapture=workspaceSession.captureForm();
@@ -261,7 +262,7 @@ function mountPageLayout(){
  }
  if(tab==='settings')app.querySelectorAll('.settings-card').forEach((card,index)=>{const section=document.createElement('details');section.className=card.className+' settings-section';section.setAttribute('style',card.getAttribute('style')||'');section.dataset.settingsSection='';section.dataset.layoutKey='settings:'+index;const summary=document.createElement('summary');summary.textContent=['Hồ sơ và nhắc lịch','Dữ liệu, backup và offline','Duty / Rest & FTL','Thông tin ứng dụng'][index];const body=document.createElement('div');body.className='settings-section-content';body.append(...card.childNodes);section.append(summary,body);card.replaceWith(section);});
  for(const node of app.querySelectorAll('[data-layout-key]'))node.open=Boolean(pageViewState[node.dataset.layoutKey]);
- if(tab==='crew')applyCrewSearch();
+ if(tab==='crew')mountCrewDirectory();
 }
 
 function metrics(s) {
@@ -421,7 +422,7 @@ function navyBackup(){
 }
 function crewContactScope(){return workspaceSession?.uid?'uid:'+workspaceSession.uid:'guest';}
 function getCrewContact(id,person){const note=(person||state.people.find(p=>p.id===id))?.note||'';try{const storage=window.localStorage,scope=crewContactScope();return resolveCrewContact(readCrewContact(storage,scope,id),note,{hasStored:hasCrewContactOverride(storage,scope,id)});}catch{return resolveCrewContact({},note);}}
-let crewDirectoryIndex=new Map(),crewFlightIndex=new Map();
+let crewDirectoryIndex=new Map(),crewFlightIndex=new Map(),crewDirectoryObserver=null;
 function crew() {
   const search=pageViewState.crewSearch||"";
   crewFlightIndex=indexCrewFlights(state.flights);
@@ -441,6 +442,31 @@ function renderCrewDetail(entry){
  let last=null;for(const flight of fs)if(flight.confirmed&&(!last||flight.date>last.date))last=flight;
  return `<div class="crew-profile-meta">${crewCodeHTML(contact,p.id)}<button class="iconbtn" data-action="edit-person" data-id="${e(p.id)}" aria-label="Sửa ${e(p.name)}">${icon("edit")}</button></div>${crewContactHTML(contact,p.id)}<div class="crew-stats"><span><b>${s.sectors}</b>sectors</span><span><b class="mono">${duration(s.block)}</b>block hrs</span></div><p>${last?"Lần gần nhất: "+shortDate(last.date)+" · "+e(last.dep)+" → "+e(last.dest):"Chưa có chuyến đã xác nhận cùng nhau."}</p>${p.note?'<details class="crew-original-note"><summary>Note gốc</summary><p>'+e(p.note)+'</p></details>':''}${btn("crew-history","Xem lịch sử ↗",null,"small ghost",`data-id="${e(p.id)}"`)}`;
 }
+// Independent columns: expansion never changes the vertical positions of
+// cards in another column. Redistribute only on search/width changes.
+function mountCrewDirectory(){
+ const directory=app.querySelector('.crew-directory');if(!directory)return;
+ const cards=new Map([...directory.querySelectorAll('[data-crew-person]')].map(card=>[card.dataset.crewPerson,card]));
+ const ordered=[...crewDirectoryIndex.keys()].map(id=>cards.get(id)).filter(Boolean);
+ let signature='';
+ const layout=()=>{
+  if(!directory.isConnected||tab!=='crew')return;
+  const visible=ordered.filter(card=>!card.hidden);
+  const count=Math.max(1,Math.min(visible.length||1,matchMedia('(max-width:720px)').matches?1:Math.floor((directory.clientWidth+10)/400)));
+  const next=count+':'+visible.map(card=>card.dataset.crewPerson).join('|');
+  if(next===signature)return;signature=next;
+  if(!ordered.length)return;
+  const columns=Array.from({length:count},()=>{const col=document.createElement('div');col.className='crew-directory-column';return col;});
+  const hidden=document.createElement('div');hidden.hidden=true;hidden.className='crew-directory-filtered';
+  visible.forEach((card,i)=>columns[i%count].append(card));
+  ordered.filter(card=>card.hidden).forEach(card=>hidden.append(card));
+  directory.replaceChildren(...columns,hidden);
+ };
+ directory._layoutCrew=layout;
+ applyCrewSearch();
+ if(typeof ResizeObserver==='function'){crewDirectoryObserver=new ResizeObserver(layout);crewDirectoryObserver.observe(directory);}
+}
+window.addEventListener('resize',()=>{if(tab==='crew')app.querySelector('.crew-directory')?._layoutCrew?.();});
 function applyCrewSearch(){
  const field=app.querySelector('[data-crew-search]');if(!field)return;
  const search=field.value;pageViewState.crewSearch=search;
@@ -452,6 +478,7 @@ function applyCrewSearch(){
  const count=app.querySelector('[data-crew-search-count]');if(count)count.textContent=search.trim()?visible+' / '+state.people.length+' hồ sơ':state.people.length+' hồ sơ';
  const clear=app.querySelector('[data-crew-search-clear]');if(clear)clear.hidden=!search;
  const empty=app.querySelector('[data-crew-search-empty]');if(empty)empty.hidden=!(search.trim()&&state.people.length&&!visible);
+ app.querySelector('.crew-directory')?._layoutCrew?.();
 }
 app.addEventListener('click',event=>{
  const button=event.target.closest('[data-crew-expand]');if(!button)return;
