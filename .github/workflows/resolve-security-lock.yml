@@ -13,11 +13,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
       - name: Resolve pinned security updates
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+        run: |
+          cp package-lock.json /tmp/avilog-original-lock.json
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
       - name: Audit resolved lock
         run: npm audit --audit-level=moderate
       - name: Install locked dependencies
@@ -28,7 +31,9 @@ jobs:
           npm run build:atpl-account
       - name: Export verified package metadata
         run: |
-          node --input-type=module -e 'import {readFileSync} from "node:fs"; for(const path of ["package.json","package-lock.json"]){const data=readFileSync(path).toString("base64"); for(let i=0;i<data.length;i+=1000) console.log("SECURITY_LOCK:"+path+":"+data.slice(i,i+1000));}'
+          node --input-type=module -e 'import {readFileSync} from "node:fs"; const old=JSON.parse(readFileSync("/tmp/avilog-original-lock.json")), next=JSON.parse(readFileSync("package-lock.json")); const changed=Object.fromEntries(Object.entries(next.packages).filter(([k,v])=>JSON.stringify(old.packages[k])!==JSON.stringify(v))); const removed=Object.keys(old.packages).filter(k=>!Object.hasOwn(next.packages,k)); const metadata={...next}; delete metadata.packages; const patch={metadata,keys:Object.keys(next.packages),changed,removed}; const data=Buffer.from(JSON.stringify(patch)).toString("base64"); for(let i=0;i<data.length;i+=1000) console.log("SECURITY_PATCH:"+data.slice(i,i+1000));'
+          git hash-object package-lock.json
+          git hash-object package.json
       - uses: actions/upload-artifact@v4
         with:
           name: security-lockfiles
