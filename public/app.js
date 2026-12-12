@@ -1,5 +1,5 @@
 import {navigationItems,renderSidebar,renderBottomNavigation} from './ui/navigation.js';
-import {normalizeCrewContact,readCrewContact,writeCrewContact,crewContactHTML,crewCodeHTML,resolveCrewContact,hasCrewContactOverride,crewMatchesSearch,crewQuickActionsHTML,indexCrewFlights,makeCrewSearchIndex,matchesCrewSearchIndex} from './lib/crew-contacts.js';
+import {normalizeCrewContact,readCrewContact,writeCrewContact,crewContactHTML,crewCodeHTML,resolveCrewContact,hasCrewContactOverride,crewMatchesSearch,crewQuickActionsHTML,indexCrewFlights,makeCrewSearchIndex,matchesCrewSearchIndex,exportCrewDirectory,parseCrewDirectory,previewCrewDirectory} from './lib/crew-contacts.js';
 import {setupCompanionNavigation,companionReady} from './ui/companion-navigation.js';
 import {lookupFlights,normalizeFlightCode,prepareScanDraft,scanComparison} from './lib/flight-assist.js';
 import {mountFlightAssist} from './lib/flight-v14-ui.js';
@@ -231,7 +231,7 @@ function render() {
   applyAppearance();
   const fs = ['schedule','statistics'].includes(tab)?getFlights():[],
     s = ['schedule','statistics'].includes(tab)?statistics(fs):null;
-  app.innerHTML = `<div data-screen="${tab}" class="app-shell w5-shell${tab==='logbook'?' nv-logbook-shell':''}">${renderSidebar({active:tab})}<section class="workspace"><header class="topbar"><div class="topbar-main"><button type="button" class="iconbtn nv-avatar" data-action="navy-account" aria-label="Mở tài khoản và đồng bộ">${e((state.settings.name||"P").slice(0,2).toUpperCase())}</button><div class="breadcrumbs">Workspace <span>/</span> <strong>${titles[tab]}</strong></div><div class="mobile-brand"><span class="brandmark">${icon("plane")}</span>AviLog.</div><div class="top-actions"><button type="button" class="iconbtn w5-theme-button" data-action="appearance-theme" aria-label="Chuyển sang ban đêm">☾</button><button type="button" class="iconbtn w5-refresh" data-action="w5-refresh" aria-label="Cập nhật dữ liệu">↻</button><span class="utc-clock mono" id="utc-clock">${new Date().toISOString().slice(11, 16)} <b>UTC</b></span><button class="iconbtn notification-btn" data-action="reminders" aria-label="Thông báo">${icon("bell")}</button><div data-page-tools></div><section class="workspace-account" data-workspace-account aria-label="Tài khoản AviLog"></section></div></div></header><main class="main${tab === "weather" ? " weather-main" : ""}"><div class="page-heading"><div><div style="display:flex;gap:10px;align-items:center"><h1>${titles[tab]}</h1><span class="badge-preview">PREVIEW</span></div><p>${{ schedule: "Mỗi hành trình, một câu chuyện. Sẵn sàng cho chuyến bay tiếp theo.", logbook: "Ghi lại hành trình. Giữ trọn từng phút bay.", crew: "Những người đồng hành trên mỗi chuyến bay.", statistics: "Một góc nhìn rõ hơn về hành trình của bạn.", weather: "Theo dõi METAR / SPECI và TAF nguyên văn của các sân bay bạn chọn.", settings: "Thiết lập không gian bay của riêng bạn." }[tab]}</p></div><div class="actions">${["schedule", "logbook"].includes(tab) ? `${btn("import", "Import roster", "upload")}${btn("add", "Thêm chuyến bay", "plus", "primary")}` : tab === "crew" ? btn("add-person", "Thêm người", "plus", "primary") : tab === "statistics" ? btn("csv", "Xuất CSV", "download") : ""}</div></div>${tab === "schedule" ? schedule(fs, s) : tab === "logbook" ? logbook() : tab === "crew" ? crew() : tab === "statistics" ? statsPage(fs, s) : tab === "weather" ? '<div data-weather-watch></div>' : settingsPage()}<footer class="footer"><span>${icon("shield")} Lưu offline theo không gian đang chọn · All times in UTC · AviLog</span><span>Made for the journey, logged for you.</span></footer></main></section>${renderBottomNavigation({active:tab,icon})}</div>`;
+  app.innerHTML = `<div data-screen="${tab}" class="app-shell w5-shell${tab==='logbook'?' nv-logbook-shell':''}">${renderSidebar({active:tab})}<section class="workspace"><header class="topbar"><div class="topbar-main"><button type="button" class="iconbtn nv-avatar" data-action="navy-account" aria-label="Mở tài khoản và đồng bộ">${e((state.settings.name||"P").slice(0,2).toUpperCase())}</button><div class="breadcrumbs">Workspace <span>/</span> <strong>${titles[tab]}</strong></div><div class="mobile-brand"><span class="brandmark">${icon("plane")}</span>AviLog.</div><div class="top-actions"><button type="button" class="iconbtn w5-theme-button" data-action="appearance-theme" aria-label="Chuyển sang ban đêm">☾</button><button type="button" class="iconbtn w5-refresh" data-action="w5-refresh" aria-label="Cập nhật dữ liệu">↻</button><span class="utc-clock mono" id="utc-clock">${new Date().toISOString().slice(11, 16)} <b>UTC</b></span><button class="iconbtn notification-btn" data-action="reminders" aria-label="Thông báo">${icon("bell")}</button><div data-page-tools></div><section class="workspace-account" data-workspace-account aria-label="Tài khoản AviLog"></section></div></div></header><main class="main${tab === "weather" ? " weather-main" : ""}"><div class="page-heading"><div><div style="display:flex;gap:10px;align-items:center"><h1>${titles[tab]}</h1><span class="badge-preview">PREVIEW</span></div><p>${{ schedule: "Mỗi hành trình, một câu chuyện. Sẵn sàng cho chuyến bay tiếp theo.", logbook: "Ghi lại hành trình. Giữ trọn từng phút bay.", crew: "Những người đồng hành trên mỗi chuyến bay.", statistics: "Một góc nhìn rõ hơn về hành trình của bạn.", weather: "Theo dõi METAR / SPECI và TAF nguyên văn của các sân bay bạn chọn.", settings: "Thiết lập không gian bay của riêng bạn." }[tab]}</p></div><div class="actions">${["schedule", "logbook"].includes(tab) ? `${btn("import", "Import roster", "upload")}${btn("add", "Thêm chuyến bay", "plus", "primary")}` : tab === "crew" ? `${btn("add-person", "Thêm người", "plus", "primary")}${btn("crew-export", "Xuất danh bạ Crew", "download")}${btn("crew-import", "Nhập danh bạ Crew", "upload")}` : tab === "statistics" ? btn("csv", "Xuất CSV", "download") : ""}</div></div>${tab === "schedule" ? schedule(fs, s) : tab === "logbook" ? logbook() : tab === "crew" ? crew() : tab === "statistics" ? statsPage(fs, s) : tab === "weather" ? '<div data-weather-watch></div>' : settingsPage()}<footer class="footer"><span>${icon("shield")} Lưu offline theo không gian đang chọn · All times in UTC · AviLog</span><span>Made for the journey, logged for you.</span></footer></main></section>${renderBottomNavigation({active:tab,icon})}</div>`;
   mountPageLayout();applyAppearance();mountWorkspaceControls();
   // Navy V2.1.5 mobile header: reuse existing management action and real account controls.
   if(tab==='logbook'){
@@ -1062,6 +1062,26 @@ function previewImage(targetId) {
     error(err.message);
   }
 }
+function crewExportDialog(){
+ const current=workspaceSession;
+ openModal("Xuất danh bạ Crew",'<div class="modal-body"><p>Chỉ xuất tên, Rank và Crew Code. Không gồm Logbook, lịch bay, ATPL hay Note gốc.</p><label class="check"><input type="checkbox" data-crew-share-contacts> Kèm số điện thoại và email (chỉ khi được phép chia sẻ)</label><p>File JSON chứa thông tin riêng tư. Chỉ gửi cho người được phép nhận.</p><button class="btn primary" type="button" data-crew-export-confirm>Xuất file Crew Book</button></div>');
+ modal.querySelector('[data-crew-export-confirm]').onclick=()=>{
+  if(current!==workspaceSession||!current.isCurrent())return error('Tài khoản đã thay đổi.');
+  const data=exportCrewDirectory(state.people,p=>getCrewContact(p.id,p),{includeContacts:modal.querySelector('[data-crew-share-contacts]').checked});
+  download('avilog-crew-directory.json',JSON.stringify(data,null,2),'application/json');modal.close();
+ };
+}
+function crewImportDialog(){
+ const current=workspaceSession;
+ openModal("Nhập danh bạ Crew",'<div class="modal-body"><p>Đích: '+e(current.displayIdentity())+'. Chỉ bổ sung hồ sơ Crew, không ghi đè thông tin đã có. Hồ sơ trùng hoặc mâu thuẫn được bỏ qua.</p><input type="file" accept=".json,application/json" data-crew-import-file><p data-crew-import-status role="status"></p><button type="button" class="btn primary" data-crew-import-confirm disabled>Nhập danh bạ</button></div>');
+ const capture=modal.dataset.context,field=modal.querySelector('[data-crew-import-file]'),status=modal.querySelector('[data-crew-import-status]'),save=modal.querySelector('[data-crew-import-confirm]');
+ let rows=null;
+ const guard=()=>current===workspaceSession&&current.isCurrent()&&modal.open&&modal.dataset.context===capture;
+ const preview=()=>previewCrewDirectory(state.people,rows,p=>getCrewContact(p.id,p),uid);
+ const summary=p=>p.added+' hồ sơ mới · '+p.updated+' bổ sung · '+p.skipped+' đã có · '+p.conflicts+' mâu thuẫn (bỏ qua)';
+ field.onchange=async()=>{rows=null;save.disabled=true;try{const file=field.files[0];if(!file||file.size>5*1024*1024)throw Error('Chọn file JSON tối đa 5 MB.');const data=parseCrewDirectory(JSON.parse(await file.text()));if(!guard())return;rows=data;const p=preview();status.textContent=summary(p);save.disabled=!(p.added||p.updated);}catch(err){if(guard())status.textContent=err.message;}};
+ save.onclick=async()=>{if(!guard()||!rows)return;save.disabled=true;try{const p=preview();if(!p.added&&!p.updated){status.textContent=summary(p);return;}const next=structuredClone(state);next.people=p.people;await commit(next,'Đã nhập danh bạ Crew');if(!guard())return;modal.close();render();}catch(err){if(guard()){status.textContent=err.message;save.disabled=false;}}};
+}
 function personEditor(id) {
   const p = state.people.find((x) => x.id === id) || {
     id: uid(),
@@ -1563,6 +1583,12 @@ document.addEventListener("click", async (ev) => {
         break;
       case "image-ocr-full":
         await rescanSelectedImage('full');
+        break;
+      case "crew-export":
+        crewExportDialog();
+        break;
+      case "crew-import":
+        crewImportDialog();
         break;
       case "add-person":
         personEditor();

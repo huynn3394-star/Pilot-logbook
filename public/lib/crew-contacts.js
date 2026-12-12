@@ -118,3 +118,53 @@ export function crewQuickActionsHTML(value){
  const labels={tel:'Gọi điện',zalo:'Zalo',viber:'Viber',email:'Gửi email'};
  return '<div class="crew-quick-actions">'+['tel','zalo','viber','email'].filter(k=>links[k]).map(k=>'<a class="crew-quick-action crew-quick-'+k+'" href="'+esc(links[k])+'" aria-label="'+labels[k]+'" title="'+labels[k]+'"'+(k==='zalo'?' target="_blank" rel="noopener noreferrer"':'')+'>'+(icons[k]?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">'+icons[k]+'</svg>':'<span aria-hidden="true">'+(k==='zalo'?'Z':'V')+'</span>')+'</a>').join('')+'</div>';
 }
+
+// Portable directory only: never include logbook, account IDs, original notes,
+// or user session data. Optional contact fields require explicit export consent.
+export function exportCrewDirectory(people,contactFor,{includeContacts=false}={}){
+ return {format:'avilog-crew-directory',version:1,people:people.map(p=>{
+  const c=normalizeCrewContact(contactFor(p));
+  return {name:p.name,rank:p.rank,crewCode:c.crewCode,...(includeContacts?{phone:c.phone,email:c.email}:{})};
+ })};
+}
+export function parseCrewDirectory(value){
+ if(value?.format!=='avilog-crew-directory'||value.version!==1||!Array.isArray(value.people)||value.people.length>10000)throw Error('File danh bạ Crew không hợp lệ.');
+ return value.people.map(p=>{
+  if(!p||typeof p.name!=='string'||!p.name.trim()||p.name.length>80||typeof p.rank!=='string'||!p.rank.trim()||p.rank.length>80)throw Error('Tên hoặc Rank không hợp lệ.');
+  const c=normalizeCrewContact(p);
+  return {name:p.name.trim(),rank:p.rank.trim(),...c};
+ });
+}
+export function previewCrewDirectory(people,rows,contactFor,newId){
+ const result=people.map(p=>({...p})),byCode=new Map(),byName=new Map();
+ const key=p=>normalizeCrewSearch(p.name);
+ const add=(m,k,i)=>{if(!k)return;if(!m.has(k))m.set(k,[]);m.get(k).push(i);};
+ const contacts=result.map(p=>normalizeCrewContact(contactFor(p)));
+ result.forEach((p,i)=>{add(byName,key(p),i);add(byCode,contacts[i].crewCode,i);});
+ let added=0,updated=0,skipped=0,conflicts=0;
+ for(const row of rows){
+  const nameMatches=byName.get(key(row))||[],codeMatches=byCode.get(row.crewCode)||[];
+  if(codeMatches.length>1||nameMatches.length>1||codeMatches.length===1&&(key(result[codeMatches[0]])!==key(row)||nameMatches.length===1&&nameMatches[0]!==codeMatches[0])){conflicts++;continue;}
+  const i=codeMatches[0]??nameMatches[0];
+  if(i!==undefined){
+   const c=contacts[i],p=result[i];
+   if(c.crewCode&&row.crewCode&&c.crewCode!==row.crewCode){conflicts++;continue;}
+   // Existing values win. Append only missing fields; never erase the Note.
+   const lines=[];
+   for(const [field,label] of [['crewCode','Crew Code'],['phone','Phone'],['email','Email']]){
+    if(!c[field]&&row[field])lines.push(label+': '+row[field]);
+   }
+   if(!lines.length){skipped++;continue;}
+   const note=[p.note||'',...lines].filter(Boolean).join('\n');
+   if(note.length>1000){conflicts++;continue;}
+   const derived=extractCrewContact(note);
+   if(lines.some(line=>{const field=line.startsWith('Crew Code:')?'crewCode':line.startsWith('Phone:')?'phone':'email';return !derived[field];})){conflicts++;continue;}
+   result[i]={...p,note};contacts[i]={...c,crewCode:c.crewCode||row.crewCode,phone:c.phone||row.phone,email:c.email||row.email};
+   if(!c.crewCode)add(byCode,contacts[i].crewCode,i);updated++;
+  }else{
+   const note=[row.crewCode&&'Crew Code: '+row.crewCode,row.phone&&'Phone: '+row.phone,row.email&&'Email: '+row.email].filter(Boolean).join('\n');
+   const index=result.length;result.push({id:newId(),name:row.name,rank:row.rank,note});contacts.push(normalizeCrewContact(row));add(byName,key(row),index);add(byCode,row.crewCode,index);added++;
+  }
+ }
+ return {people:result,added,updated,skipped,conflicts};
+}

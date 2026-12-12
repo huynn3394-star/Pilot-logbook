@@ -66,3 +66,19 @@ test('precomputed search retains accent-insensitive matching and phone lookup',(
  const entry=makeCrewSearchIndex({name:'Nguyễn Văn Đức'},{phone:'+84 900 000 000',crewCode:'00123'});
  assert(matchesCrewSearchIndex(entry,'duc nguyen'));assert(matchesCrewSearchIndex(entry,'0900000000'));assert(matchesCrewSearchIndex(entry,'00123'));assert(!matchesCrewSearchIndex(entry,'not found'));
 });
+
+import {exportCrewDirectory,parseCrewDirectory,previewCrewDirectory} from '../public/lib/crew-contacts.js';
+test('crew directory transfer excludes notes and private contact fields by default',()=>{
+ const p={id:'private-id',name:'Pilot Example',rank:'FO',note:'private note'};
+ const c=()=>({crewCode:'00123',phone:'0900000000',email:'pilot@example.test'});
+ const data=exportCrewDirectory([p],c);
+ assert.deepEqual(data.people,[{name:'Pilot Example',rank:'FO',crewCode:'00123'}]);
+ assert(!JSON.stringify(data).includes('private'));
+ const rows=parseCrewDirectory(data),r=previewCrewDirectory([],rows,()=>({}),()=> 'new-id');
+ assert.equal(r.added,1);assert.equal(extractCrewContact(r.people[0].note).crewCode,'00123');
+ const existing={...p,note:'Keep this'};
+ const merged=previewCrewDirectory([existing],rows,()=>({}),()=> 'unused');
+ assert.equal(merged.updated,1);assert.equal(merged.people[0].id,p.id);assert.match(merged.people[0].note,/Keep this/);
+ const conflict=previewCrewDirectory([existing],rows,()=>({crewCode:'00999'}),()=> 'unused');
+ assert.equal(conflict.conflicts,1);assert.deepEqual(conflict.people,[existing]);
+});
