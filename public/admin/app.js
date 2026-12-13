@@ -2,9 +2,9 @@ import {getAccountClient} from '../account/client.js';
 const $=id=>document.getElementById(id),number=n=>Number(n||0).toLocaleString('vi-VN'),escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const names={weather:'Thời tiết',schedule:'Lịch bay',logbook:'Logbook',atpl:'Ôn thi ATPL',crew:'Crew Book',statistics:'Statistics',settings:'Cài đặt',desktop:'Máy tính',tablet:'Máy tính bảng',mobile:'Điện thoại'};
 const date=value=>new Date(value).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});
-let client,data=null,generation=0,busy=false,request,crewConfirmation=null,crewBusy=false;
+let client,data=null,generation=0,busy=false,request,crewConfirmation=null,crewBusy=false,accountDirectory=null,accountsBusy=false;
 function status(message,error=false){$('status').textContent=message;$('status').classList.toggle('error',error);}
-function clear(){crewConfirmation=null;$('crew-apply').disabled=true;$('crew-targets').value='';$('crew-result').textContent='';$('crew-admin-form').hidden=true;data=null;$('dashboard').hidden=true;$('gate').hidden=false;$('account-name').textContent='';for(const id of ['cards','chart','daily','features','system','devices'])$(id).replaceChildren();}
+function clear(){accountDirectory=null;$('accounts-list').replaceChildren();$('shared-grants').replaceChildren();$('accounts-status').textContent='';$('shared-info').textContent='';crewConfirmation=null;$('crew-apply').disabled=true;$('crew-targets').value='';$('crew-result').textContent='';$('crew-admin-form').hidden=true;data=null;$('dashboard').hidden=true;$('gate').hidden=false;$('account-name').textContent='';for(const id of ['cards','chart','daily','features','system','devices'])$(id).replaceChildren();}
 const row=(label,value)=>'<div class="stat-row"><span>'+escape(label)+'</span><strong>'+escape(value)+'</strong></div>';
 function render(value){
  data=value;$('crew-admin-form').hidden=!value.crewTransferEnabled;$('crew-admin-config').textContent=value.crewTransferEnabled?'Đã bật quyền chuyển riêng Crew Code.':'Chưa bật quyền chuyển: cần tài khoản dịch vụ Firebase riêng và kho audit bền vững.';$('storage-note').hidden=value.system.persistent;$('storage-note').textContent='Thống kê tạm thời từ '+date(value.startedAt)+'. Dữ liệu sẽ mất khi máy chủ khởi động lại hoặc website được triển khai lại. Các khoảng 7/30/90 ngày chỉ gồm phần đã ghi nhận; nên xuất CSV nếu muốn giữ số liệu.';$('gate').hidden=true;$('dashboard').hidden=false;$('account-name').textContent=value.account.name;$('updated').textContent='Cập nhật '+date(value.generatedAt)+' · Tự làm mới mỗi 30 giây';$('started').textContent=date(value.startedAt);
@@ -18,12 +18,12 @@ function render(value){
 }
 async function refresh(){
  if(busy||!client?.currentUser())return;busy=true;const current=client.currentUser(),epoch=generation;request=new AbortController();$('refresh').disabled=true;
- try{const token=await current.getIdToken();const response=await fetch('/api/admin/overview?days='+$('days').value,{headers:{Authorization:'Bearer '+token},cache:'no-store',signal:AbortSignal.any([request.signal,AbortSignal.timeout(15000)])});const value=await response.json();if(epoch!==generation||client.currentUser()?.uid!==current.uid)return;if(!response.ok){clear();throw Error(value.error||'Chưa đọc được thống kê.');}render(value);status('');}
+ try{const token=await current.getIdToken();const response=await fetch('/api/admin/overview?days='+$('days').value,{headers:{Authorization:'Bearer '+token},cache:'no-store',signal:AbortSignal.any([request.signal,AbortSignal.timeout(15000)])});const value=await response.json();if(epoch!==generation||client.currentUser()?.uid!==current.uid)return;if(!response.ok){clear();throw Error(value.error||'Chưa đọc được thống kê.');}render(value);status('');if(!accountDirectory)loadAccounts();}
  catch(error){if(epoch===generation&&error.name!=='AbortError')status(error.message||'Chưa đọc được thống kê.',true);}finally{busy=false;$('refresh').disabled=false;if(epoch!==generation&&client.currentUser())queueMicrotask(refresh);}
 }
 $('login').addEventListener('click',async()=>{try{$('login').disabled=true;status('Đang mở đăng nhập Google…');await client.login();}catch(error){status(error.message,true);}finally{$('login').disabled=false;}});
 $('logout').addEventListener('click',async()=>{generation++;request?.abort();clear();try{await client.logout();}catch(error){status(error.message,true);}});
-$('refresh').addEventListener('click',refresh);$('days').addEventListener('change',refresh);
+$('refresh').addEventListener('click',refresh);$('days').addEventListener('change',()=>{refresh();loadAccounts();});
 $('export').addEventListener('click',()=>{if(!data)return;const csv='\uFEFFNgày,Người dùng,Lượt xem\r\n'+data.daily.map(d=>[d.day,d.available?d.visitors:'',d.available?d.views:''].join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='avilog-thong-ke-'+data.daily.at(-1).day+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 async function crewRequest(path,body){
  const user=client?.currentUser(),epoch=generation;if(!user)throw Error('Cần đăng nhập.');
@@ -47,6 +47,18 @@ async function runCrewTransfer(apply){
 $('crew-admin-form').addEventListener('submit',e=>{e.preventDefault();runCrewTransfer(false);});
 $('crew-apply').addEventListener('click',()=>{if(crewConfirmation&&confirm('Xác nhận chỉ chia sẻ Crew Code cho các tài khoản đã xem trước và bạn được phép chia sẻ?'))runCrewTransfer(true);});
 $('crew-audit').addEventListener('click',async()=>{if(crewBusy)return;try{const value=await crewRequest('/api/admin/crew-transfer/audit');$('crew-result').textContent=value.entries.map(x=>date(x.at)+' · '+x.target+' · '+x.planned+' hồ sơ · '+x.status).join('\n')||'Chưa có lịch sử chuyển.';}catch(error){$('crew-result').textContent=error.message;}});
+function drawAccounts(){
+ if(!accountDirectory)return;const {accounts,directory}=accountDirectory,q=$('accounts-search').value.trim().toLowerCase(),grants=new Map(directory.grants.map(g=>[g.email,g]));
+ $('accounts-list').innerHTML=accounts.map((a,i)=>({a,i})).filter(({a})=>(a.email+' '+a.name).toLowerCase().includes(q)).map(({a,i})=>'<tr><td>'+(i+1)+'</td><td><strong>'+escape(a.name)+'</strong><div class="muted">'+escape(a.email)+'</div></td><td>'+number(a.interactions)+'</td><td>'+escape(date(a.last_seen))+'</td><td>'+(directory.owner===a.uid?'Nguồn':grants.has(a.email)?'Đã cấp':'Chưa cấp')+'</td></tr>').join('');
+ $('shared-info').textContent=directory.persistent?number(directory.count)+' Crew Code'+(directory.updated?' · Cập nhật '+date(directory.updated):' · Chưa xuất bản'):'Chưa kích hoạt: cần kho Railway bền vững.';
+ $('shared-grant-form').hidden=!directory.persistent;
+ $('shared-grants').innerHTML=directory.grants.map(g=>'<div class="stat-row"><span>'+escape(g.email)+(g.uid?'':' · Chờ xác thực')+'</span><button type="button" data-revoke-email="'+escape(g.email)+'">Thu hồi</button></div>').join('');
+}
+async function loadAccounts(){if(accountsBusy||!client?.currentUser())return;accountsBusy=true;const epoch=generation;try{const value=await crewRequest('/api/admin/accounts?days='+$('days').value);if(epoch!==generation)return;accountDirectory=value;drawAccounts();$('accounts-status').textContent=number(value.accounts.length)+' tài khoản đã ghi nhận';}catch(e){if(epoch===generation)$('accounts-status').textContent=e.message;}finally{accountsBusy=false;}}
+async function changeGrant(email,allow){const epoch=generation;try{await crewRequest('/api/admin/shared-crew',{action:'grant',email,allow});if(epoch!==generation)return;await loadAccounts();}catch(e){if(epoch===generation)$('shared-info').textContent=e.message;}}
+$('accounts-refresh').onclick=loadAccounts;$('accounts-search').oninput=drawAccounts;
+$('shared-grant-form').onsubmit=async e=>{e.preventDefault();const email=$('shared-email').value.trim();if(confirm('Cấp quyền đọc thư viện Crew Code cho '+email+'?'))await changeGrant(email,true);};
+$('shared-grants').onclick=e=>{const b=e.target.closest('[data-revoke-email]');if(b&&confirm('Thu hồi quyền của '+b.dataset.revokeEmail+'?'))changeGrant(b.dataset.revokeEmail,false);};
 try{
  client=await getAccountClient();await client.ready;$('login').textContent='Đăng nhập bằng Google';$('login').disabled=!client.config.enabled;
  client.subscribe(({user,status:state})=>{generation++;request?.abort();clear();$('logout').hidden=!user;if(user){status('Đang xác minh quyền quản trị…');refresh();}else status(state==='disabled'?'Đăng nhập Google chưa được bật trên ứng dụng.':'Chỉ tài khoản Google đã được chủ ứng dụng cấp quyền mới xem được thống kê.');});

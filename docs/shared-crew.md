@@ -1,0 +1,5 @@
+# Shared Crew Code and account ranking
+
+Admin can publish from their own Crew Book (including device-local overrides), only name, rank, unique code. No contacts/notes/logs. The first publishing admin UID owns the library; other admins cannot replace the source. Grant/revoke email (bind to verified Google UID when known or on first access). Read only server-paged search; no persistent client cache. Revocation blocks future requests; already viewed or manually copied data cannot be recalled. Client rechecks every minute while dialog open. No Firebase client rules changed, no service account needed for observed accounts or this library. Persistent SQLite volume required; fail closed otherwise.
+
+Rank is count of authenticated feature opens, not minutes or individual clicks; first signed-in page counts once. Do Not Track respected; accounts not observed since feature release may be absent; no retrospective conversion of anonymous telemetry. Full Firebase Authentication listing requires separate authorized read-only credentials. Existing anonymous aggregate telemetry stays separate. Limit account data to admin; 90-day interaction history.

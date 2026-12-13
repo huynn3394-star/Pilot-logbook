@@ -231,7 +231,7 @@ function render() {
   applyAppearance();
   const fs = ['schedule','statistics'].includes(tab)?getFlights():[],
     s = ['schedule','statistics'].includes(tab)?statistics(fs):null;
-  app.innerHTML = `<div data-screen="${tab}" class="app-shell w5-shell${tab==='logbook'?' nv-logbook-shell':''}">${renderSidebar({active:tab})}<section class="workspace"><header class="topbar"><div class="topbar-main"><button type="button" class="iconbtn nv-avatar" data-action="navy-account" aria-label="Mở tài khoản và đồng bộ">${e((state.settings.name||"P").slice(0,2).toUpperCase())}</button><div class="breadcrumbs">Workspace <span>/</span> <strong>${titles[tab]}</strong></div><div class="mobile-brand"><span class="brandmark">${icon("plane")}</span>AviLog.</div><div class="top-actions"><button type="button" class="iconbtn w5-theme-button" data-action="appearance-theme" aria-label="Chuyển sang ban đêm">☾</button><button type="button" class="iconbtn w5-refresh" data-action="w5-refresh" aria-label="Cập nhật dữ liệu">↻</button><span class="utc-clock mono" id="utc-clock">${new Date().toISOString().slice(11, 16)} <b>UTC</b></span><button class="iconbtn notification-btn" data-action="reminders" aria-label="Thông báo">${icon("bell")}</button><div data-page-tools></div><section class="workspace-account" data-workspace-account aria-label="Tài khoản AviLog"></section></div></div></header><main class="main${tab === "weather" ? " weather-main" : ""}"><div class="page-heading"><div><div style="display:flex;gap:10px;align-items:center"><h1>${titles[tab]}</h1><span class="badge-preview">PREVIEW</span></div><p>${{ schedule: "Mỗi hành trình, một câu chuyện. Sẵn sàng cho chuyến bay tiếp theo.", logbook: "Ghi lại hành trình. Giữ trọn từng phút bay.", crew: "Những người đồng hành trên mỗi chuyến bay.", statistics: "Một góc nhìn rõ hơn về hành trình của bạn.", weather: "Theo dõi METAR / SPECI và TAF nguyên văn của các sân bay bạn chọn.", settings: "Thiết lập không gian bay của riêng bạn." }[tab]}</p></div><div class="actions">${["schedule", "logbook"].includes(tab) ? `${btn("import", "Import roster", "upload")}${btn("add", "Thêm chuyến bay", "plus", "primary")}` : tab === "crew" ? `${btn("add-person", "Thêm người", "plus", "primary")}${btn("crew-export", "Xuất danh bạ Crew", "download")}${btn("crew-import", "Nhập danh bạ Crew", "upload")}` : tab === "statistics" ? btn("csv", "Xuất CSV", "download") : ""}</div></div>${tab === "schedule" ? schedule(fs, s) : tab === "logbook" ? logbook() : tab === "crew" ? crew() : tab === "statistics" ? statsPage(fs, s) : tab === "weather" ? '<div data-weather-watch></div>' : settingsPage()}<footer class="footer"><span>${icon("shield")} Lưu offline theo không gian đang chọn · All times in UTC · AviLog</span><span>Made for the journey, logged for you.</span></footer></main></section>${renderBottomNavigation({active:tab,icon})}</div>`;
+  app.innerHTML = `<div data-screen="${tab}" class="app-shell w5-shell${tab==='logbook'?' nv-logbook-shell':''}">${renderSidebar({active:tab})}<section class="workspace"><header class="topbar"><div class="topbar-main"><button type="button" class="iconbtn nv-avatar" data-action="navy-account" aria-label="Mở tài khoản và đồng bộ">${e((state.settings.name||"P").slice(0,2).toUpperCase())}</button><div class="breadcrumbs">Workspace <span>/</span> <strong>${titles[tab]}</strong></div><div class="mobile-brand"><span class="brandmark">${icon("plane")}</span>AviLog.</div><div class="top-actions"><button type="button" class="iconbtn w5-theme-button" data-action="appearance-theme" aria-label="Chuyển sang ban đêm">☾</button><button type="button" class="iconbtn w5-refresh" data-action="w5-refresh" aria-label="Cập nhật dữ liệu">↻</button><span class="utc-clock mono" id="utc-clock">${new Date().toISOString().slice(11, 16)} <b>UTC</b></span><button class="iconbtn notification-btn" data-action="reminders" aria-label="Thông báo">${icon("bell")}</button><div data-page-tools></div><section class="workspace-account" data-workspace-account aria-label="Tài khoản AviLog"></section></div></div></header><main class="main${tab === "weather" ? " weather-main" : ""}"><div class="page-heading"><div><div style="display:flex;gap:10px;align-items:center"><h1>${titles[tab]}</h1><span class="badge-preview">PREVIEW</span></div><p>${{ schedule: "Mỗi hành trình, một câu chuyện. Sẵn sàng cho chuyến bay tiếp theo.", logbook: "Ghi lại hành trình. Giữ trọn từng phút bay.", crew: "Những người đồng hành trên mỗi chuyến bay.", statistics: "Một góc nhìn rõ hơn về hành trình của bạn.", weather: "Theo dõi METAR / SPECI và TAF nguyên văn của các sân bay bạn chọn.", settings: "Thiết lập không gian bay của riêng bạn." }[tab]}</p></div><div class="actions">${["schedule", "logbook"].includes(tab) ? `${btn("import", "Import roster", "upload")}${btn("add", "Thêm chuyến bay", "plus", "primary")}` : tab === "crew" ? `${btn("add-person", "Thêm người", "plus", "primary")}${btn("shared-crew", "Danh bạ dùng chung", "people")}${btn("publish-shared-crew", "Xuất bản Crew Code (Admin)", "upload")}${btn("crew-export", "Xuất danh bạ Crew", "download")}${btn("crew-import", "Nhập danh bạ Crew", "upload")}` : tab === "statistics" ? btn("csv", "Xuất CSV", "download") : ""}</div></div>${tab === "schedule" ? schedule(fs, s) : tab === "logbook" ? logbook() : tab === "crew" ? crew() : tab === "statistics" ? statsPage(fs, s) : tab === "weather" ? '<div data-weather-watch></div>' : settingsPage()}<footer class="footer"><span>${icon("shield")} Lưu offline theo không gian đang chọn · All times in UTC · AviLog</span><span>Made for the journey, logged for you.</span></footer></main></section>${renderBottomNavigation({active:tab,icon})}</div>`;
   mountPageLayout();applyAppearance();mountWorkspaceControls();
   // Navy V2.1.5 mobile header: reuse existing management action and real account controls.
   if(tab==='logbook'){
@@ -1062,6 +1062,34 @@ function previewImage(targetId) {
     error(err.message);
   }
 }
+async function sharedCrewRequest(path,body){
+ const current=workspaceSession,user=account?.currentUser();if(!current?.uid||user?.uid!==current.uid)throw Error('Cần đăng nhập Google.');
+ const token=await user.getIdToken();if(current!==workspaceSession||!current.isCurrent())throw Error('Tài khoản đã đổi.');
+ const r=await fetch(path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{}),cache:'no-store',signal:AbortSignal.timeout(15000)});
+ const value=await r.json();if(current!==workspaceSession||!current.isCurrent())throw Error('Tài khoản đã đổi.');if(!r.ok)throw Error(value.error||'Không truy cập được danh bạ.');return value;
+}
+async function publishSharedCrew(){
+ await sharedCrewRequest('/api/admin/shared-crew');
+ const current=workspaceSession,rows=exportCrewDirectory(state.people,p=>getCrewContact(p.id,p)).people.filter(p=>p.crewCode);
+ if(!rows.length)throw Error('Không có Crew Code hợp lệ.');
+ if(!confirm('Xuất bản '+rows.length+' tên, rank và Crew Code từ tài khoản này vào thư viện dùng chung? Chỉ thực hiện khi được phép chia sẻ. Thư viện cũ sẽ được thay thế.'))return;
+ if(current!==workspaceSession||!current.isCurrent())return;
+ const result=await sharedCrewRequest('/api/admin/shared-crew',{action:'publish',rows});toast('Đã xuất bản '+result.count+' Crew Code.');
+}
+function sharedCrewDialog(){
+ const current=workspaceSession;
+ openModal('Danh bạ Crew dùng chung','<div class="modal-body"><p>Danh bạ chỉ đọc · cần quyền Admin và kết nối mạng.</p><input type="search" data-shared-query placeholder="Tìm tên hoặc Crew Code" maxlength="120" aria-label="Tìm danh bạ dùng chung"><p data-shared-status role="status"></p><div data-shared-rows></div><div class="actions"><button type="button" data-shared-prev>Trước</button><button type="button" data-shared-next>Tiếp</button></div></div>');
+ const context=modal.dataset.context,field=modal.querySelector('[data-shared-query]'),status=modal.querySelector('[data-shared-status]'),rows=modal.querySelector('[data-shared-rows]'),prev=modal.querySelector('[data-shared-prev]'),next=modal.querySelector('[data-shared-next]');
+ let offset=0,sequence=0,timer,poll;
+ const guard=()=>modal.open&&modal.dataset.context===context&&current===workspaceSession&&current.isCurrent();
+ async function load(){const n=++sequence;try{const data=await sharedCrewRequest('/api/shared-crew/search?'+new URLSearchParams({q:field.value,offset:String(offset)}));if(!guard()||n!==sequence)return;
+  rows.innerHTML=data.rows.map(p=>'<div class="stat-row" style="padding:8px 0;border-bottom:1px solid var(--ui-line)"><strong>'+e(p.name)+'</strong><small> · '+e(p.rank)+' · '+e(p.crewCode)+'</small></div>').join('');
+  status.textContent=data.total+' hồ sơ · '+(data.total?offset+1:0)+'–'+Math.min(data.total,offset+data.rows.length);prev.disabled=offset===0;next.disabled=offset+100>=data.total;
+ }catch(err){if(guard()&&n===sequence){rows.replaceChildren();status.textContent=err.message;prev.disabled=next.disabled=true;}}}
+ field.oninput=()=>{offset=0;clearTimeout(timer);timer=setTimeout(load,250);};prev.onclick=()=>{offset=Math.max(0,offset-100);load();};next.onclick=()=>{offset+=100;load();};
+ load();poll=setInterval(()=>{if(!guard()){clearInterval(poll);clearTimeout(timer);}else if(document.visibilityState==='visible')load();},60000);
+ modal.addEventListener('close',()=>{clearInterval(poll);clearTimeout(timer);rows.replaceChildren();},{once:true});
+}
 function crewExportDialog(){
  const current=workspaceSession;
  openModal("Xuất danh bạ Crew",'<div class="modal-body"><p>Chỉ xuất tên, Rank và Crew Code. Không gồm Logbook, lịch bay, ATPL hay Note gốc.</p><label class="check"><input type="checkbox" data-crew-share-contacts> Kèm số điện thoại và email (chỉ khi được phép chia sẻ)</label><p>File JSON chứa thông tin riêng tư. Chỉ gửi cho người được phép nhận.</p><button class="btn primary" type="button" data-crew-export-confirm>Xuất file Crew Book</button></div>');
@@ -1583,6 +1611,12 @@ document.addEventListener("click", async (ev) => {
         break;
       case "image-ocr-full":
         await rescanSelectedImage('full');
+        break;
+      case "shared-crew":
+        sharedCrewDialog();
+        break;
+      case "publish-shared-crew":
+        await publishSharedCrew();
         break;
       case "crew-export":
         crewExportDialog();
