@@ -91,20 +91,37 @@ export function hasCrewContactOverride(storage,scope,id){
 export function normalizeCrewSearch(value){
  return String(value??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/đ/g,'d').trim().replace(/\s+/g,' ');
 }
+const compactCode=v=>normalizeCrewSearch(v).replace(/[^a-z0-9]/g,'');
+const codeNumber=v=>/^\d+$/.test(v)?v.replace(/^0+(?=\d)/,''):null;
 export function makeCrewSearchIndex(person,contact){
- const phone=String(contact?.phone??'').replace(/\D/g,'');
- return {text:[person?.name,contact?.crewCode,contact?.email,contact?.phone].map(normalizeCrewSearch).join(' '),phone,local:phone.replace(/^0084/,'0').replace(/^84(?=\d{9}$)/,'0')};
+ const phone=String(contact?.phone??'').replace(/\D/g,''),name=normalizeCrewSearch(person?.name),code=compactCode(contact?.crewCode),rank=normalizeCrewSearch(person?.rank);
+ return {name,code,rank,text:[name,rank,contact?.crewCode,contact?.email,contact?.phone].map(normalizeCrewSearch).join(' '),phone,local:phone.replace(/^0084/,'0').replace(/^84(?=\d{9}$)/,'0')};
 }
-export function matchesCrewSearchIndex(index,query){
- const q=normalizeCrewSearch(query);if(!q)return true;
- if(q.split(' ').every(term=>index.text.includes(term)))return true;
- if(/^\+?[\d ().-]+$/.test(q)){
-  const digits=q.replace(/\D/g,'');if(!digits)return false;
-  return index.phone.includes(digits)||index.local.includes(digits)||index.local.includes(digits.replace(/^0084/,'0').replace(/^84(?=\d{9}$)/,'0'));
+export function compileCrewQuery(query){
+ const text=normalizeCrewSearch(String(query??'').slice(0,120)),compact=compactCode(text),codeLike=/^[a-z0-9\s-]+$/.test(text)&&/\d/.test(text),phoneLike=/^\+?[\d ().-]+$/.test(text);
+ return {text,terms:text.split(' ').filter(Boolean),compact,codeLike,phoneLike,digits:phoneLike?text.replace(/\D/g,''):''};
+}
+export function crewSearchScore(index,query){
+ const q=typeof query==='string'?compileCrewQuery(query):query;if(!q.text)return 0;
+ const code=index.code||'',name=index.name||'';
+ if(q.codeLike&&code){
+  if(code===q.compact)return 1000;
+  if(codeNumber(code)!==null&&codeNumber(code)===codeNumber(q.compact))return 980;
+  if(code.startsWith(q.compact))return 850;
+  if(code.includes(q.compact))return 750;
  }
- return false;
+ if(name===q.text)return 700;
+ if(name.startsWith(q.text))return 650;
+ if(q.phoneLike&&q.digits){const local=q.digits.replace(/^0084/,'0').replace(/^84(?=\d{9}$)/,'0');if(index.phone===q.digits||index.local===local)return 900;if(index.phone.includes(q.digits)||index.local.includes(q.digits)||index.local.includes(local))return 500;}
+ if(q.terms.every(term=>index.text.includes(term))){return q.terms.every(term=>name.split(' ').some(w=>w.startsWith(term)))?600:300;}
+ return -1;
 }
+export function matchesCrewSearchIndex(index,query){return crewSearchScore(index,query)>=0;}
 export function crewMatchesSearch(person,contact,query){return matchesCrewSearchIndex(makeCrewSearchIndex(person,contact),query);}
+export function searchSharedCrewRows(rows,query){
+ const q=compileCrewQuery(query);
+ return rows.map(p=>({p,score:crewSearchScore(makeCrewSearchIndex(p,p),q)})).filter(x=>x.score>=0).sort((a,b)=>b.score-a.score||a.p.name.localeCompare(b.p.name,'vi')||a.p.crewCode.localeCompare(b.p.crewCode)).map(x=>x.p);
+}
 export function indexCrewFlights(flights){
  const result=new Map();
  for(const f of flights)for(const id of new Set([f.captainId,f.foId,...(f.crewIds||[])].filter(Boolean))){

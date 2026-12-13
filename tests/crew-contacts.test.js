@@ -82,3 +82,6 @@ test('crew directory transfer excludes notes and private contact fields by defau
  const conflict=previewCrewDirectory([existing],rows,()=>({crewCode:'00999'}),()=> 'unused');
  assert.equal(conflict.conflicts,1);assert.deepEqual(conflict.people,[existing]);
 });
+
+import {crewSearchScore,searchSharedCrewRows} from '../public/lib/crew-contacts.js';
+test('exact crew code first, leading zeros and separators supported, shared search matches token order',()=>{const rows=[{name:'Trần Văn An',rank:'FO',crewCode:'12001'},{name:'Nguyễn Văn Đức',rank:'Captain',crewCode:'00123'},{name:'Lê Minh An',rank:'FO',crewCode:'AB-123'}];assert.equal(searchSharedCrewRows(rows,'123')[0].crewCode,'00123');assert.equal(searchSharedCrewRows(rows,'ab 123')[0].crewCode,'AB-123');assert.equal(searchSharedCrewRows(rows,'duc nguyen captain')[0].crewCode,'00123');assert.equal(searchSharedCrewRows(rows,'fo an').length,2);assert.equal(crewSearchScore(makeCrewSearchIndex(rows[1],rows[1]),'00123'),1000);});
