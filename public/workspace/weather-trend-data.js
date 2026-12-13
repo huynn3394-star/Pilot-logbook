@@ -36,7 +36,26 @@ export function trendHourBuckets(rows,key,now=Date.now(),timeZone='UTC'){
  const days=Array.from({length:TREND_DAYS},(_,d)=>({day:new Date(start+d*86400000).toISOString().slice(0,10),cells:Array.from({length:24},()=>[])})),byDay=new Map(days.map(d=>[d.day,d.cells]));
  for(const row of rows){if(!Number.isFinite(row.time)||row.time>now||row.time<now-TREND_WINDOW)continue;const p=trendLocalParts(row.time,timeZone);byDay.get(p.day)?.[p.hour].push(row);}
  // Repeated local hours during DST fall-back are combined; skipped hours stay empty.
- return days.map(d=>({day:d.day,cells:d.cells.map(cell=>trendStats(cell,key))}));
+ return days.map(d=>({day:d.day,cells:d.cells.map(cell=>{const stats=trendStats(cell,key);return stats&&key==='wind'?{...stats,direction:trendWindDirection(cell)}:stats;})}));
 }
 
 export function normalizeTrendMetrics(values){const selected=new Set(Array.isArray(values)?values:[]);const valid=Object.keys(TREND_METRICS).filter(k=>selected.has(k));return valid.length?valid:['visibility'];}
+
+// Mean of unit direction vectors (not arithmetic degrees or speed-weighted wind).
+// METAR direction is TRUE and denotes the origin of the wind.
+export function trendWindDirection(rows){
+ const observed=rows.filter(r=>Number.isFinite(r.wind)&&r.wind>=0);
+ if(!observed.length)return {kind:'missing',dir:null};
+ const moving=observed.filter(r=>r.wind>0);
+ if(!moving.length)return {kind:'calm',dir:null};
+ if(moving.some(r=>/\bVRB\d{2,3}(?:G\d{2,3})?(?:KT|MPS|KMH)\b/.test(String(r.raw??'').split(/\s+RMK\b/)[0])))return {kind:'variable',dir:null};
+ if(moving.some(r=>!Number.isFinite(r.dir)||r.dir<0||r.dir>360))return {kind:'missing',dir:null};
+ const x=moving.reduce((s,r)=>s+Math.sin(r.dir*Math.PI/180),0),y=moving.reduce((s,r)=>s+Math.cos(r.dir*Math.PI/180),0);
+ if(Math.hypot(x,y)/moving.length<0.5)return {kind:'mixed',dir:null};
+ const angle=(Math.round(Math.atan2(x,y)*180/Math.PI)+360)%360;
+ return {kind:'direction',dir:angle||360};
+}
+export function trendWindIntervals(rows,now=Date.now()){
+ const size=12*3600000,start=now-TREND_WINDOW;
+ return Array.from({length:TREND_DAYS*2},(_,i)=>{const from=start+i*size,to=from+size;return {from,to,...trendWindDirection(rows.filter(r=>r.time>=from&&(i===TREND_DAYS*2-1?r.time<=to:r.time<to)))};});
+}
