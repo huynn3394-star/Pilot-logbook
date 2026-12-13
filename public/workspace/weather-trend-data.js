@@ -59,3 +59,41 @@ export function trendWindIntervals(rows,now=Date.now()){
  const size=12*3600000,start=now-TREND_WINDOW;
  return Array.from({length:TREND_DAYS*2},(_,i)=>{const from=start+i*size,to=from+size;return {from,to,...trendWindDirection(rows.filter(r=>r.time>=from&&(i===TREND_DAYS*2-1?r.time<=to:r.time<to)))};});
 }
+
+// Count distinct local dates and date/hour pairs, not number of reports:
+// frequent SPECI observations must not inflate the apparent daily frequency.
+const observedBody=raw=>String(raw??'').toUpperCase().split(/\s+(?:RMK|NOSIG|BECMG|TEMPO|PROB30|PROB40|FM\d{4,6})(?=\s|=|$)/)[0];
+const sigDefinitions=[
+ ['tsra','TSRA','Thunderstorm with rain'],
+ ['cb','CB','Cumulonimbus'],
+ ['br','BR','Mist'],
+ ['fg','FG','Fog (including FZFG, MIFG, BCFG, PRFG)'],
+ ['lowvis','Visibility < 1,000 m','Reported prevailing visibility'],
+ ['lowceil','Ceiling < 500 ft','Reported BKN / OVC / VV']
+];
+function significantFlags(row){
+ const body=observedBody(row.raw),tokens=body.replace(/=$/,'').split(/\s+/),weather=tokens.filter(t=>/^[+-]?(?:(?:MI|PR|BC|DR|BL|SH|TS|FZ))?(?:(?:DZ|RA|SN|SG|IC|PL|GR|GS|UP|BR|FG|FU|VA|DU|SA|HZ|PY|PO|SQ|FC|SS|DS)){1,3}$/.test(t));
+ // Keep vicinity, recent weather, remarks and trend forecasts out of current-event counts.
+ // Use strictly recognized weather codes, not substring matches on station names.
+ const hasFog=weather.some(t=>/^(?:MI|PR|BC|FZ)?FG$/.test(t));
+ const tsra=weather.some(t=>/^[+-]?TS(?:DZ|RA|SN|SG|IC|PL|GR|GS|UP){1,3}$/.test(t)&&t.includes('RA'));
+ const cb=tokens.some(t=>/^(?:FEW|SCT|BKN|OVC)(?:\d{3}|\/{3})CB$/.test(t));
+ // Decoded visibility is a lower bound for CAVOK/9999/plus values; don't call it low.
+ return {tsra,cb,br:weather.includes('BR'),fg:hasFog,lowvis:Number.isFinite(row.visibility)&&row.visibility>=0&&!row.visibilityBound&&row.visibility<1000,lowceil:Number.isFinite(row.ceiling)&&row.ceiling>=0&&row.ceiling<500};
+}
+export function trendSignificantWeather(rows,now=Date.now(),timeZone='UTC'){
+ const today=trendLocalParts(now,timeZone).day,start=Date.parse(today+'T00:00:00Z')-(TREND_DAYS-1)*86400000;
+ const days=Array.from({length:TREND_DAYS},(_,i)=>new Date(start+i*86400000).toISOString().slice(0,10)),allowed=new Set(days),coverage=new Set(),hours=Array.from({length:24},()=>new Set());
+ const items=sigDefinitions.map(([key,label,description])=>({key,label,description,dates:new Set(),hourDates:Array.from({length:24},()=>new Set()),reports:0}));
+ for(const r of mergeTrendObservations([],rows,now)){
+  if(r.time>now||/\b(?:NIL|CNL)\b/.test(observedBody(r.raw)))continue;
+  const p=trendLocalParts(r.time,timeZone);if(!allowed.has(p.day))continue;
+  coverage.add(p.day);hours[p.hour].add(p.day);
+  const flags=significantFlags(r);
+  for(const item of items)if(flags[item.key]){item.dates.add(p.day);item.hourDates[p.hour].add(p.day);item.reports++;}
+ }
+ return {days:days.length,observedDays:coverage.size,items:items.map(({key,label,description,dates,hourDates,reports})=>{
+  const counts=hourDates.map((d,h)=>({hour:h,days:d.size,observed:hours[h].size})),max=Math.max(...counts.map(h=>h.days));
+  return {key,label,description,days:dates.size,reports,hours:counts,peakHours:max?counts.filter(h=>h.days===max):[]};
+ })};
+}
