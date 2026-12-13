@@ -22,7 +22,8 @@ export function weatherProductState(report,product,{now=Date.now(),offline=false
 }
 export function mountWeatherWatch({element,watch,getGroups,onGroups,viewState={},notesScope=null,isCurrent=()=>true,onError=()=>{}}){
  let disposed=false,optionsKey='',managerKey='',cardsHTML='',searchActive=false,timer;
- const airportReviews=new Map(),airportPending=new Set();
+ const airportReviews=new Map(),airportPending=new Set(),tropopauseCache=new Map(),tropopausePending=new Set();
+ function requestTropopause(station){if(disposed||!isCurrent()||navigator.onLine===false||!isViewVisible()||tropopausePending.has(station))return;const old=tropopauseCache.get(station);if(old&&Date.now()<old.retryAt)return;tropopausePending.add(station);fetch('/api/tropopause?station='+station,{signal:AbortSignal.timeout(16000),cache:'no-store'}).then(async r=>{if(!r.ok)throw Error('unavailable');const data=await r.json();if(data.station!==station||!Number.isFinite(data.heightGpm)||data.heightGpm<4000||data.heightGpm>24000||!Number.isFinite(Date.parse(data.validAt))||Math.abs(Date.parse(data.validAt)-Date.now())>3*3600000)throw Error('invalid');tropopauseCache.set(station,{data,retryAt:Date.now()+30*60000});}).catch(()=>tropopauseCache.set(station,{error:true,retryAt:Date.now()+5*60000})).finally(()=>{tropopausePending.delete(station);if(!disposed&&isCurrent())renderAirportReviews();});}
  function preloadAirportReviews(){
   if(disposed||!isCurrent())return;
   const stations=[...new Set(getGroups().flatMap(g=>g.airports||[]))].filter(s=>/^[A-Z]{4}$/.test(s)),now=Date.now();
@@ -51,13 +52,13 @@ export function mountWeatherWatch({element,watch,getGroups,onGroups,viewState={}
   }
  }
  function renderAirportReviews(){
-  if(disposed||!isCurrent())return;
+  if(disposed||!isCurrent()||element.querySelector('[data-wx-view=watchlist]')?.hidden)return;
   preloadAirportReviews();
   const snapshot=watch.snapshot(),now=Date.now();
   for(const node of cards.querySelectorAll('[data-airport-review]')){
    const row=node.closest('[data-weather-station]'),station=row?.dataset.weatherStation;
    if(!station||!row.open||row.hidden||row.closest('[data-weather-group]')?.hidden||!row.closest('[data-weather-group]')?.querySelector(':scope>details')?.open)continue;
-   const state=airportReviews.get(station),context=airportWindContext(snapshot.reports[station],{offline:navigator.onLine===false,error:snapshot.errors[station]}),display=state?.data?{...state,data:{...state.data,stale:state.data.stale||now-Date.parse(state.data.fetchedAt)>=AIRPORT_REVIEW_TTL_MS}}:state,html=airportReviewHTML(station,display||(navigator.onLine===false?{error:'Chưa có dữ liệu sân bay lưu trên thiết bị. Xem mLido/AIP.'}:null),esc,context);
+   requestTropopause(station);const trop=tropopauseCache.get(station);const state=airportReviews.get(station),context=airportWindContext(snapshot.reports[station],{offline:navigator.onLine===false,error:snapshot.errors[station]}),display=state?.data?{...state,data:{...state.data,stale:state.data.stale||now-Date.parse(state.data.fetchedAt)>=AIRPORT_REVIEW_TTL_MS}}:state,html=airportReviewHTML(station,display||(navigator.onLine===false?{error:'Chưa có dữ liệu sân bay lưu trên thiết bị. Xem mLido/AIP.'}:null),esc,context,trop?.data&&Math.abs(Date.parse(trop.data.validAt)-now)<=3*3600000?{data:trop.data}:trop?.error||navigator.onLine===false?{error:true}:null);
    const noteHost=row.querySelector('[data-airport-notes]');if(noteHost&&notesScope){let notes={};try{notes=readAirportNotes(window.localStorage,notesScope,station);}catch{}const noteHTML=airportNotesHTML(notes,esc);if(noteHost.innerHTML!==noteHTML)noteHost.innerHTML=noteHTML;}
    if(node.innerHTML!==html)node.innerHTML=html;
   }
@@ -75,7 +76,7 @@ export function mountWeatherWatch({element,watch,getGroups,onGroups,viewState={}
   watchSection.hidden=showTrend;trendSection.hidden=!showTrend;
   for(const b of nav.querySelectorAll('[data-wx-tab]'))b.setAttribute('aria-pressed',String(b.dataset.wxTab===viewState.wxView));
   if(showTrend){const manager=element.querySelector('[data-weather-manage]')||document.querySelector('[data-weather-manage]');if(manager)manager.open=false;if(!trendUI)trendUI=mountWeatherTrend({element:trendSection.querySelector('[data-trend-root]'),scope:notesScope||'guest',isCurrent,viewState});}
-  else if(trendUI){trendUI.dispose();trendUI=null;}
+  else {if(trendUI){trendUI.dispose();trendUI=null;}renderAirportReviews();}
  };
  const selectWXView=event=>{const button=event.target.closest('[data-wx-tab]');if(button)chooseWXView(button.dataset.wxTab);};
  nav.addEventListener('click',selectWXView);
