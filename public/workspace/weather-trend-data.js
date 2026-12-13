@@ -1,5 +1,6 @@
 // Observation history, not forecasts. Stored timestamps are UTC; grouping may use airport local time.
-export const TREND_WINDOW=7*86400000;
+export const TREND_DAYS=10;
+export const TREND_WINDOW=TREND_DAYS*86400000;
 export function trendStations(values){if(!Array.isArray(values))throw Error('Danh sách không hợp lệ.');const stations=[...new Set(values.map(v=>String(v).trim().toUpperCase()))];if(stations.length>3||stations.some(s=>!/^[A-Z]{4}$/.test(s)))throw Error('Tối đa 3 mã ICAO (4 chữ cái).');return stations;}
 const num=x=>typeof x==='number'&&Number.isFinite(x)?x:null;
 export function normalizeTrendObservation(r,station,now=Date.now()){
@@ -31,8 +32,8 @@ export function trendLocalParts(time,timeZone='UTC'){
  return {day:p.year+'-'+p.month+'-'+p.day,hour:Number(p.hour),minute:p.minute,clock:p.hour+':'+p.minute};
 }
 export function trendHourBuckets(rows,key,now=Date.now(),timeZone='UTC'){
- const today=trendLocalParts(now,timeZone).day,start=Date.parse(today+'T00:00:00Z')-6*86400000;
- const days=Array.from({length:7},(_,d)=>({day:new Date(start+d*86400000).toISOString().slice(0,10),cells:Array.from({length:24},()=>[])})),byDay=new Map(days.map(d=>[d.day,d.cells]));
+ const today=trendLocalParts(now,timeZone).day,start=Date.parse(today+'T00:00:00Z')-(TREND_DAYS-1)*86400000;
+ const days=Array.from({length:TREND_DAYS},(_,d)=>({day:new Date(start+d*86400000).toISOString().slice(0,10),cells:Array.from({length:24},()=>[])})),byDay=new Map(days.map(d=>[d.day,d.cells]));
  for(const row of rows){if(!Number.isFinite(row.time)||row.time>now||row.time<now-TREND_WINDOW)continue;const p=trendLocalParts(row.time,timeZone);byDay.get(p.day)?.[p.hour].push(row);}
  // Repeated local hours during DST fall-back are combined; skipped hours stay empty.
  return days.map(d=>({day:d.day,cells:d.cells.map(cell=>trendStats(cell,key))}));
