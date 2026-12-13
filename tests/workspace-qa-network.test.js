@@ -25,6 +25,30 @@ test('WebKit cancelled Firestore channel diagnostics require the same session, d
  assert.equal(knownProviderCancellation(event,[]),false);
 });
 
+test('WebKit Firestore handshake diagnostics require a nearby cancellation of the same handshake', () => {
+ const {knownProviderCancellation} = require('../scripts/qa-network.cjs');
+ const channel = 'http://127.0.0.1:8080/google.firestore.v1.Firestore/Listen/channel';
+ const handshake = 'VER=8&database=projects%2Fdemo-atpl-sync%2Fdatabases%2F(default)&CVER=22&X-HTTP-Session-Id=gsessionid';
+ const reportedUrl = `${channel}?${handshake}&RID=14879&zx=diagnostic&t=1`;
+ const cancelledUrl = `${channel}?RID=97941&${handshake}&zx=cancelled&t=1`;
+ const event = {id: 'a', at: 10000, message: `${reportedUrl.slice('http:/'.length)} due to access control checks.`};
+ const proof = {id: 'a', at: 9992, url: cancelledUrl, error: 'cancelled'};
+ assert.equal(knownProviderCancellation(event, [proof]), true);
+ assert.equal(knownProviderCancellation(event, []), false);
+ for (const change of [
+  {id: 'b'},
+  {at: 9700},
+  {error: 'CORS denied'},
+  {url: cancelledUrl.replace('demo-atpl-sync', 'other-project')},
+  {url: cancelledUrl.replace('/Listen/', '/Write/')},
+  {url: cancelledUrl.replace('CVER=22', 'CVER=21')},
+  {url: cancelledUrl.replace('RID=97941', 'RID=rpc')},
+  {url: `${cancelledUrl}&SID=another-session`},
+ ]) assert.equal(knownProviderCancellation(event, [{...proof, ...change}]), false);
+ const reportedFailure = {id: 'a', at: 10000, url: reportedUrl, error: 'CORS denied'};
+ assert.equal(knownProviderCancellation(event, [proof, reportedFailure]), false);
+});
+
 test('worker offline diagnostic needs exact localhost request, device and recent refusal proof',()=>{
  const {knownWorkerRefusal}=require('../scripts/qa-network.cjs'),origin='http://127.0.0.1:1234',event={id:'a',at:10000,message:'/127.0.0.1:1234/sw.js due to access control checks.'},proof=new Map([['a:/sw.js',[9900]]]);
  assert.equal(knownWorkerRefusal(event,origin,proof),true);

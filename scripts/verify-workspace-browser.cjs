@@ -33,6 +33,10 @@ async function workspace(page,origin){
 }
 async function sync(page){return page.evaluate(async()=>{await Q.controller.syncNow();await Q.session.refresh();return Q.controller.status();});}
 const snapshot=page=>page.evaluate(()=>Q.session.repository.read());
+async function readGuestSnapshot() {
+ const {readState} = await import('/lib/storage.js');
+ return JSON.stringify(await readState());
+}
 async function edit(page,field,value){await page.evaluate(async({field,value})=>{const form=Q.session.captureForm(),next=Q.session.view();next.flights[0][field]=value;await Q.session.saveView({...form,next,confirmActualReplacement:true});},{field,value});}
 (async()=>{
  const {createServer}=await import(pathToFileURL(path.join(root,'server.js'))),{readFirebaseConfig}=await import(pathToFileURL(path.join(root,'lib/firebase-auth.js'))),fixture=await import(pathToFileURL(path.join(root,'tests/fixtures/workspace.js')));
@@ -48,7 +52,11 @@ async function edit(page,field,value){await page.evaluate(async({field,value})=>
   for(const[id,context]of[['a',a],['a2',a2],['b',b],['guest',guest]]){await context.addCookies([{name:'qa-device',value:id,url:origin}]);for(const port of[9099,8080,9199])await context.route('http://127.0.0.1:'+port+'/**',route=>{if(providerOffline.has(id)){providerAborts.push({id,at:Date.now(),url:route.request().url()});return route.abort();}return route.continue();});}
   try{
    const uiRaces=await require('./workspace-ui-races.cjs')({browser,origin,name,login});if(process.env.WORKSPACE_QA_UI_RACES_ONLY==='1'){report.browsers[name]={phase:'ui-races-only',uiRaces};continue;}
-   const uid=await login(pa,origin,name+'-workspace-alice@example.test');assert.equal(await login(p2,origin,name+'-workspace-alice@example.test'),uid);const bob=await login(pb,origin,name+'-workspace-bob@example.test');assert.notEqual(bob,uid);await pg.goto(origin);const guestBefore=await pg.evaluate(async()=>JSON.stringify(await(await import('/lib/storage.js')).readState()));
+   const uid=await login(pa,origin,name+'-workspace-alice@example.test');assert.equal(await login(p2,origin,name+'-workspace-alice@example.test'),uid);const bob=await login(pb,origin,name+'-workspace-bob@example.test');assert.notEqual(bob,uid);
+   await pg.goto(origin);
+   const guestBaseline = await pg.waitForFunction(readGuestSnapshot);
+   const guestBefore = await guestBaseline.jsonValue();
+   await guestBaseline.dispose();
    await workspace(pa,origin);await workspace(p2,origin);await workspace(pb,origin);assert.equal((await snapshot(pb)).records.length,0);assert.equal((await sync(pa)).kind,'synced');
    await offline(a,pa,true,'a',name);
    const image=await pa.evaluate(async seed=>{
@@ -85,7 +93,7 @@ async function edit(page,field,value){await page.evaluate(async({field,value})=>
    const scale=await require('./workspace-scale.cjs')(uid),pullStarted=Date.now();assert.equal((await sync(pa)).kind,'synced');scale.browserPullAndIDBMilliseconds=Date.now()-pullStarted;assert.equal((await snapshot(pa)).records.filter(r=>r.kind==='flight').length,10000);
    await pa.evaluate(async()=>{await Q.session.archive('duty','scale-duty-a');const form=Q.session.captureForm(),next=Q.session.view();next.flights.find(f=>f.id==='scale-0').dutyId='scale-duty-b';await Q.session.saveView({...form,next});const id=Q.session.view().trash.find(t=>t.kind==='duty').id;await Q.session.restore(id);});
    const backlinks=await pa.evaluate(()=>{const view=Q.session.view();return{reassigned:view.flights.find(f=>f.id==='scale-0').dutyId,original:view.flights.filter(f=>f.dutyId==='scale-duty-a').length};});assert.equal(backlinks.reassigned,'scale-duty-b');assert.equal(backlinks.original,9999);assert.equal((await sync(pa)).kind,'synced');
-   assert.equal(await pg.evaluate(async()=>JSON.stringify(await(await import('/lib/storage.js')).readState())),guestBefore);const diagnostics=errors.filter(e=>(knownProviderAbort(e,providerAborts)||knownProviderCancellation(e,networkFailures))),unexpected=errors.filter(e=>!(knownProviderAbort(e,providerAborts)||knownProviderCancellation(e,networkFailures)));assert.deepEqual(unexpected,[]);
+   assert.equal(await pg.evaluate(readGuestSnapshot),guestBefore);const diagnostics=errors.filter(e=>(knownProviderAbort(e,providerAborts)||knownProviderCancellation(e,networkFailures))),unexpected=errors.filter(e=>!(knownProviderAbort(e,providerAborts)||knownProviderCancellation(e,networkFailures)));assert.deepEqual(unexpected,[]);
    await pa.screenshot({path:path.join(out,name+'-session.png')});report.browsers[name]={version:browser.version(),sameUID:true,differentUID:true,serviceWorkerMode:'disabled for controlled provider cuts; native cold-start verified separately',offlineMode:name==='chromium'?'context offline':'origin refusal plus preinstalled Auth/Firestore/Storage cuts, each probed',originalImageHash:image.sha256,independentFields:true,actualConflict:true,lostReplyAndIDBAbort:true,backupIntegrity:true,guestPreserved:true,uiRaces,asyncRaces,scale,verifiedProviderAbortDiagnostics:diagnostics.length,errors:unexpected};console.log(name+': offline reopen, field merge/conflict, lost receipt + native ack abort, backup integrity and 10,000-flight archive/reassign passed',JSON.stringify(scale));
   }catch(error){await pa.screenshot({path:path.join(out,name+'-failure.png')}).catch(()=>{});report.failures.push({browser:name,error:error.message,errors});throw error;}
   finally{unavailable.clear();await Promise.all([a.close(),a2.close(),b.close(),guest.close()]);await browser.close();}
