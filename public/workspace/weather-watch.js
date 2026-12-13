@@ -1,10 +1,10 @@
-import {icaoFor} from '../lib/parsers.js';
+import {weatherICAO} from './weather-airport-codes.js';
 import {connect} from '../lib/storage.js';
 import {weatherSourceURL,mergeWeatherProducts,savedReportTiming,weatherRefreshAt,WEATHER_RETRY_MS} from './weather-report.js';
 export function normalizeAirports(list){
  if(!Array.isArray(list))throw Error('Danh sách sân bay không hợp lệ.');
  if(list.some(value=>typeof value!=='string'))throw Error('Mã sân bay phải là chữ.');
- const values=[...new Set(list.map(value=>icaoFor(value.trim().toUpperCase())))];
+ const values=[...new Set(list.map(value=>weatherICAO(value)))];
  if(values.length>40||values.some(v=>!/^[A-Z]{4}$/.test(v)))throw Error('Nhập ICAO 4 chữ cái hoặc IATA có hỗ trợ; tối đa 40 sân bay.');return values;
 }
 async function readCache(key){const db=await connect();return new Promise((resolve,reject)=>{const r=db.transaction('workspace').objectStore('workspace').get(key);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}

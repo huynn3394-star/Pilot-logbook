@@ -21,3 +21,5 @@ test('folder product defaults to METAR and changes independently without mutatin
  assert.equal(JSON.stringify(view),before);
  assert.equal(ui.weatherGroupProduct({},'dom'),'metar');
 });
+
+test('IATA search supports the existing airport catalog',()=>{assert.equal(ui.matchesWeatherStation('VVDN','DAD'),true);assert.equal(ui.matchesWeatherStation('RJTT','HND'),true);assert.equal(ui.matchesWeatherStation('VVTS','DAD'),false);});

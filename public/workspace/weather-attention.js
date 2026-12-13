@@ -74,12 +74,12 @@ export function collectSpeciAlerts(groups,snapshot,{now=Date.now(),offline=false
  return alerts.sort((a,b)=>(Date.parse(b.issuedAt)||0)-(Date.parse(a.issuedAt)||0)||a.station.localeCompare(b.station));
 }
 const utc=value=>{const time=Date.parse(value);return Number.isFinite(time)?new Date(time).toISOString().slice(0,16).replace('T',' ')+' UTC':'chưa xác định';};
-export function renderSpeciAlerts(alerts){
+export function renderSpeciAlerts(alerts,{label=station=>station}={}){
  if(!alerts.length)return '';
- return '<h2>SPECI · '+alerts.length+' sân bay</h2><p class="weather-speci-hint">Bản tin đặc biệt trong danh sách đã lưu · kiểm tra giờ và nguồn.</p>'+alerts.map(a=>'<article class="weather-speci-item"><div class="weather-speci-head"><strong>'+escapeHTML(a.station)+' · SPECI</strong><button type="button" class="btn small" data-speci-open="'+escapeHTML(a.station)+'">Xem bản tin</button></div><p>Phát hành: '+escapeHTML(a.issuedAt?utc(a.issuedAt):a.issueCode+' · chưa xác định ngày đầy đủ')+'<br>Lấy dữ liệu: '+escapeHTML(utc(a.fetchedAt))+'</p><p class="weather-speci-groups">'+escapeHTML(a.groups.join(' · '))+'</p>'+(a.flags.length?'<p class="weather-speci-flags">'+escapeHTML(a.flags.join(' · '))+'</p>':'')+'</article>').join('');
+ return '<h2>SPECI · '+alerts.length+' sân bay</h2><p class="weather-speci-hint">Bản tin đặc biệt trong danh sách đã lưu · kiểm tra giờ và nguồn.</p>'+alerts.map(a=>'<article class="weather-speci-item"><div class="weather-speci-head"><strong>'+escapeHTML(label(a.station))+(label(a.station)!==a.station?' / '+escapeHTML(a.station):'')+' · SPECI</strong><button type="button" class="btn small" data-speci-open="'+escapeHTML(a.station)+'">Xem bản tin</button></div><p>Phát hành: '+escapeHTML(a.issuedAt?utc(a.issuedAt):a.issueCode+' · chưa xác định ngày đầy đủ')+'<br>Lấy dữ liệu: '+escapeHTML(utc(a.fetchedAt))+'</p><p class="weather-speci-groups">'+escapeHTML(a.groups.join(' · '))+'</p>'+(a.flags.length?'<p class="weather-speci-flags">'+escapeHTML(a.flags.join(' · '))+'</p>':'')+'</article>').join('');
 }
 
 // Keep status labels with the airport, not on an extra row below the report.
-export function renderWeatherStationIdentity(station,{saved=false,hasSpeci=false,current=false}={}){
- return '<span class="weather-station-identity"><strong>'+escapeHTML(station)+'</strong>'+(hasSpeci?'<span class="weather-speci-badge">SPECI</span>':'')+(saved?'<span class="weather-row-saved">Bản lưu</span>':current?'<span class="weather-row-current">Current</span>':'')+'</span>';
+export function renderWeatherStationIdentity(station,{saved=false,hasSpeci=false,current=false,label=station}={}){
+ return '<span class="weather-station-identity"><strong>'+escapeHTML(label)+'</strong>'+(label!==station?'<small class="weather-code-secondary">'+escapeHTML(station)+'</small>':'')+(hasSpeci?'<span class="weather-speci-badge">SPECI</span>':'')+(saved?'<span class="weather-row-saved">Bản lưu</span>':current?'<span class="weather-row-current">Current</span>':'')+'</span>';
 }

@@ -1,5 +1,5 @@
 import {TREND_METRICS,trendStations,mergeTrendObservations,trendStats,trendHourBuckets,TREND_WINDOW} from './weather-trend-data.js';
-import {icaoFor} from '../lib/parsers.js';
+import {weatherICAO,weatherAirportLabel} from './weather-airport-codes.js';
 import {isViewVisible} from '../ui/companion-navigation.js';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=v=>Number(v).toLocaleString('en-US',{maximumFractionDigits:1});
@@ -12,7 +12,7 @@ export function mountWeatherTrend({element,scope,isCurrent=()=>true,viewState={}
  const form=element.querySelector('[data-trend-add]'),select=element.querySelector('[data-trend-metric]'),status=element.querySelector('[data-trend-status]'),plot=element.querySelector('[data-trend-plot]'),refresh=element.querySelector('[data-trend-refresh]'),remove=element.querySelector('[data-trend-remove]');select.value=metric;
  function draw(){
   if(!valid())return;const now=Date.now();element.querySelector('[data-trend-count]').textContent=saved.stations.length+'/3';
-  element.querySelector('[data-trend-stations]').innerHTML=saved.stations.map(s=>'<button type="button" class="btn small" data-trend-station="'+s+'" aria-pressed="'+(s===active)+'">'+s+'</button>').join('');
+  element.querySelector('[data-trend-stations]').innerHTML=saved.stations.map(s=>'<button type="button" class="btn small" data-trend-station="'+s+'" aria-pressed="'+(s===active)+'">'+esc(weatherAirportLabel(s,viewState.codeMode))+'</button>').join('');
   form.elements.station.disabled=saved.stations.length>=3;form.querySelector('button').disabled=saved.stations.length>=3;
   refresh.disabled=!active||!!controller;remove.disabled=!active;
   if(!active){status.textContent='Chọn tối đa 3 sân bay để theo dõi.';plot.replaceChildren();return;}
@@ -27,10 +27,10 @@ export function mountWeatherTrend({element,scope,isCurrent=()=>true,viewState={}
  function schedule(){clearTimeout(timer);if(valid()&&isViewVisible()&&saved.stations.length)timer=setTimeout(load,300000);}
  async function load(){if(!valid()||!isViewVisible()||!saved.stations.length||controller||navigator.onLine===false){schedule();draw();return;}const captured=[...saved.stations],c=new AbortController();controller=c;draw();try{const params=new URLSearchParams({stations:captured.join(',')});for(const station of captured){const v=saved.reports[station]?.version;if(v)params.set('v_'+station,v);}const r=await fetch('/api/weather-trend?'+params,{cache:'no-store',signal:AbortSignal.any([c.signal,AbortSignal.timeout(35000)])});if(!r.ok)throw Error('Không tải được lịch sử.');const v=await r.json();if(!valid()||c.signal.aborted)return;errors=v.errors||{};let changed=false;for(const s of captured){const same=v.unchanged?.[s];if(saved.reports[s]&&same){saved.reports[s].checkedAt=same.checkedAt;saved.reports[s].partial=same.partial;}}for(const s of captured)if(saved.stations.includes(s)&&v.reports?.[s]?.station===s){const next=v.reports[s];changed=true;saved.reports[s]={...next,rows:mergeTrendObservations(saved.reports[s]?.rows||[],next.rows||[])};}if(changed&&!persist())errors[active]='Không lưu được lịch sử trên thiết bị';}catch(e){if(!c.signal.aborted)for(const s of captured)errors[s]=e.message;}finally{if(controller===c)controller=null;if(valid()){draw();schedule();}}}
  function changed(){controller?.abort();controller=null;persist();draw();load();}
- form.onsubmit=e=>{e.preventDefault();try{const station=icaoFor(form.elements.station.value.trim().toUpperCase());saved.stations=trendStations([...saved.stations,station]);active=station;viewState.trendStation=active;form.reset();changed();}catch(e){status.textContent=e.message;}};
+ form.onsubmit=e=>{e.preventDefault();try{const station=weatherICAO(form.elements.station.value);saved.stations=trendStations([...saved.stations,station]);active=station;viewState.trendStation=active;form.reset();changed();}catch(e){status.textContent=e.message;}};
  element.querySelector('[data-trend-stations]').onclick=e=>{const b=e.target.closest('[data-trend-station]');if(b){active=b.dataset.trendStation;viewState.trendStation=active;draw();}};
  remove.onclick=()=>{if(!active)return;saved.stations=saved.stations.filter(s=>s!==active);delete saved.reports[active];active=saved.stations[0];viewState.trendStation=active;changed();};
  select.onchange=()=>{metric=select.value;viewState.trendMetric=metric;draw();};refresh.onclick=load;
  const visibility=()=>{if(isViewVisible())load();else{clearTimeout(timer);controller?.abort();controller=null;}};document.addEventListener('visibilitychange',visibility);window.addEventListener('avilog-view-visibility',visibility);window.addEventListener('online',visibility);
- draw();load();return {dispose(){disposed=true;clearTimeout(timer);controller?.abort();document.removeEventListener('visibilitychange',visibility);window.removeEventListener('avilog-view-visibility',visibility);window.removeEventListener('online',visibility);}};
+ draw();load();return {redraw:draw,dispose(){disposed=true;clearTimeout(timer);controller?.abort();document.removeEventListener('visibilitychange',visibility);window.removeEventListener('avilog-view-visibility',visibility);window.removeEventListener('online',visibility);}};
 }
