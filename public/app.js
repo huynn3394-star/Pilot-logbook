@@ -245,7 +245,6 @@ function render() {
       const captured=current.captureForm(),next=current.view();next.settings=saveWeatherGroups(next.settings,groups);await current.saveView({...captured,next});if(workspaceSession!==current||!current.isCurrent())return;state=current.view();workspaceController?.schedule();render();
     }});
     const manage=app.querySelector('[data-weather-manage]');
-    manage.querySelector('[data-watch-edit]').addEventListener('click',()=>{manage.open=false;});
     app.querySelector('[data-page-tools]').append(manage);
   }
 }
