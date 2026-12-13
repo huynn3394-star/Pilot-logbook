@@ -1,4 +1,4 @@
-// Observation history, not forecasts. All times UTC.
+// Observation history, not forecasts. Stored timestamps are UTC; grouping may use airport local time.
 export const TREND_WINDOW=7*86400000;
 export function trendStations(values){if(!Array.isArray(values))throw Error('Danh sách không hợp lệ.');const stations=[...new Set(values.map(v=>String(v).trim().toUpperCase()))];if(stations.length>3||stations.some(s=>!/^[A-Z]{4}$/.test(s)))throw Error('Tối đa 3 mã ICAO (4 chữ cái).');return stations;}
 const num=x=>typeof x==='number'&&Number.isFinite(x)?x:null;
@@ -24,4 +24,16 @@ export function normalizeTrendObservation(r,station,now=Date.now()){
 export function mergeTrendObservations(old,added,now=Date.now()){const map=new Map();for(const r of [...old,...added])if(r&&Number.isFinite(r.time)&&r.time>=now-TREND_WINDOW&&r.time<=now+300000&&typeof r.raw==='string'){const key=r.time;const previous=map.get(key),corrected=/\bCOR\b/.test(r.raw);if(!previous||corrected||!(/\bCOR\b/.test(previous.raw)))map.set(key,r);}return [...map.values()].sort((a,b)=>a.time-b.time).slice(-1500);}
 export const TREND_METRICS={visibility:['Visibility','m'],ceiling:['Ceiling','ft'],wind:['Wind speed','kt'],gust:['Gust','kt'],qnh:['QNH','hPa'],temp:['Temperature','°C'],dew:['Dew point','°C'],spread:['T – Td','°C']};
 export function trendStats(rows,key){const values=rows.map(r=>r[key]).filter(v=>typeof v==='number'&&Number.isFinite(v));return values.length?{count:values.length,min:Math.min(...values),max:Math.max(...values),avg:values.reduce((a,b)=>a+b,0)/values.length}:null;}
-export function trendHourBuckets(rows,key,now=Date.now()){const start=new Date(now-6*86400000);start.setUTCHours(0,0,0,0);return Array.from({length:7},(_,d)=>({day:new Date(start.getTime()+d*86400000).toISOString().slice(0,10),cells:Array.from({length:24},(_,h)=>{const a=start.getTime()+d*86400000+h*3600000,subset=rows.filter(r=>r.time>=a&&r.time<a+3600000);return trendStats(subset,key);})}));}
+const localClocks=new Map();
+export function trendLocalParts(time,timeZone='UTC'){
+ if(!localClocks.has(timeZone))localClocks.set(timeZone,new Intl.DateTimeFormat('en-GB',{timeZone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}));
+ const p=Object.fromEntries(localClocks.get(timeZone).formatToParts(new Date(time)).map(({type,value})=>[type,value]));
+ return {day:p.year+'-'+p.month+'-'+p.day,hour:Number(p.hour),minute:p.minute,clock:p.hour+':'+p.minute};
+}
+export function trendHourBuckets(rows,key,now=Date.now(),timeZone='UTC'){
+ const today=trendLocalParts(now,timeZone).day,start=Date.parse(today+'T00:00:00Z')-6*86400000;
+ const days=Array.from({length:7},(_,d)=>({day:new Date(start+d*86400000).toISOString().slice(0,10),cells:Array.from({length:24},()=>[])})),byDay=new Map(days.map(d=>[d.day,d.cells]));
+ for(const row of rows){if(!Number.isFinite(row.time)||row.time>now||row.time<now-TREND_WINDOW)continue;const p=trendLocalParts(row.time,timeZone);byDay.get(p.day)?.[p.hour].push(row);}
+ // Repeated local hours during DST fall-back are combined; skipped hours stay empty.
+ return days.map(d=>({day:d.day,cells:d.cells.map(cell=>trendStats(cell,key))}));
+}
