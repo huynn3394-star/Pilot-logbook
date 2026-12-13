@@ -37,3 +37,5 @@ export function trendHourBuckets(rows,key,now=Date.now(),timeZone='UTC'){
  // Repeated local hours during DST fall-back are combined; skipped hours stay empty.
  return days.map(d=>({day:d.day,cells:d.cells.map(cell=>trendStats(cell,key))}));
 }
+
+export function normalizeTrendMetrics(values){const selected=new Set(Array.isArray(values)?values:[]);const valid=Object.keys(TREND_METRICS).filter(k=>selected.has(k));return valid.length?valid:['visibility'];}
