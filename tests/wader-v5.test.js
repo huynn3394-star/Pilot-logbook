@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {routeMapModel,renderRouteMap,renderDashboardOverview} from '../public/ui/wader-v5.js';
+import {routeMapModel,renderRouteMap,renderDashboardOverview,renderBriefingOverview} from '../public/ui/wader-v5.js';
 const flight={id:'w5',date:'2026-11-06',dep:'SGN',dest:'BKK',aircraft:'A321',confirmed:true,role:'PF',picMinutes:0,nightMinutes:0,actual:{out:'2026-11-06T04:29:15.123Z',off:'2026-11-06T04:39:15.123Z',on:'2026-11-06T05:50:15.123Z',in:'2026-11-06T06:00:15.123Z'}};
 test('route map deduplicates reciprocal routes, resolves supported aliases, and omits unknown coordinates',()=>{
  const source=[flight,{...flight,dep:'VVTS',dest:'VTBS'},{...flight,dep:'BKK',dest:'SGN'},{...flight,dep:'ZZZZ'}],before=structuredClone(source),r=routeMapModel(source);
@@ -16,3 +16,5 @@ test('empty and dateline route views remain valid without manufacturing a flight
  const html=renderRouteMap([{...flight,dep:'RJTT',dest:'KSFO'}]);assert.doesNotMatch(html,/NaN|Infinity|undefined/);assert.match(html,/transform="translate/);
  assert.match(renderRouteMap([{...flight,dep:'ZZZZ'}]),/1 chuyến chưa có tọa độ/);
 });
+
+test('briefing shows all sectors in scheduled order, correct totals and next-day time, without mutating records',()=>{const a={...flight,id:'first',flightNo:'VN1',scheduled:{out:'2026-11-06T04:00:00Z',in:'2026-11-06T06:00:00Z'}},b={...flight,id:'second',flightNo:'VN2',confirmed:false,scheduled:{out:'2026-11-06T23:00:00Z',in:'2026-11-07T01:00:00Z'}},rows=[b,a],before=structuredClone(rows),html=renderBriefingOverview(rows,{day:flight.date});assert(html.indexOf('data-briefing-flight="first"')<html.indexOf('data-briefing-flight="second"'));assert.match(html,/04:00/);assert.match(html,/01:00 <small>11-07/);assert.equal((html.match(/data-action="weather"/g)||[]).length,2);assert.match(html,/1\/2/);assert.deepEqual(rows,before);assert.match(renderBriefingOverview([],{day:flight.date}),/Chưa có chuyến bay/);});
