@@ -1,6 +1,7 @@
 import {assertV14Bundle} from './lib/v14-bundle.js';
 import http from "node:http";
 import {weatherBatchResponse} from "./lib/weather-batch.js";
+import {WeatherTrendService} from "./lib/weather-trend.js";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -25,7 +26,7 @@ const types = {
   ".wasm": "application/wasm",
   ".gz": "application/gzip",
 };
-export function createServer({ weather = new WeatherService(), airportReview = new AirportReviewService(), firebaseConfig=readFirebaseConfig(), firebaseFetch=fetch, adminService } = {}) {
+export function createServer({ weather = new WeatherService(), weatherTrend = new WeatherTrendService(), airportReview = new AirportReviewService(), firebaseConfig=readFirebaseConfig(), firebaseFetch=fetch, adminService } = {}) {
   assertV14Bundle(here,firebaseConfig);
   const authHandler=createFirebaseAuthHandler({config:firebaseConfig,fetchImpl:firebaseFetch});
   const admin=adminService||createAdminService({firebaseConfig});
@@ -68,6 +69,10 @@ export function createServer({ weather = new WeatherService(), airportReview = n
         if(url.searchParams.has("stations")){const data=await airportReview.getMany((url.searchParams.get("stations")||"").toUpperCase().split(","));return send(200,JSON.stringify(data),{"Content-Type":"application/json","Cache-Control":"no-store"});}
         const data=await airportReview.get((url.searchParams.get("station")||"").toUpperCase());
         return send(200,JSON.stringify(data),{"Content-Type":"application/json","Cache-Control":"no-store"});
+      }
+      if (url.pathname === "/api/weather-trend") {
+        if(req.method!=="GET")return send(405,JSON.stringify({error:"Method not allowed"}),{"Content-Type":"application/json","Cache-Control":"no-store"});
+        return send(200,JSON.stringify(await weatherTrend.response(url.searchParams)),{"Content-Type":"application/json","Cache-Control":"no-store"});
       }
       if (url.pathname === "/api/weather") {
         if(url.searchParams.has("stations")){
