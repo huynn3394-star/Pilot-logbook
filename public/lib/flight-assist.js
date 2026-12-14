@@ -44,3 +44,27 @@ export function prepareScanDraft(previous,scan){
  draft.note=previous?.note||scan.note||'';
  return draft;
 }
+
+
+// Optional entry defaults. Local to the current account and browser, never modify saved flights.
+export function normalizeEntryPrefixes(value={}){
+ const flight=String(value.flight??'').trim().toUpperCase();
+ const registration=String(value.registration??'').trim().toUpperCase();
+ if(flight&&!/^[A-Z]{2,3}$/.test(flight))throw Error('Flight number prefix: nhập 2–3 chữ cái, ví dụ HVN.');
+ if(registration&&!/^[A-Z0-9]{1,3}-[A-Z0-9]{0,3}$/.test(registration))throw Error('Registration prefix: ví dụ VN-A hoặc VN-.');
+ return {flight,registration};
+}
+const entryPrefixKey=scope=>'avilog_entry_prefixes_v1:'+scope;
+export function readEntryPrefixes(storage,scope){
+ try{return normalizeEntryPrefixes(JSON.parse(storage.getItem(entryPrefixKey(scope))||'{}'));}catch{return {flight:'',registration:''};}
+}
+export function writeEntryPrefixes(storage,scope,value){
+ const normalized=normalizeEntryPrefixes(value);
+ storage.setItem(entryPrefixKey(scope),JSON.stringify(normalized));return normalized;
+}
+export function completeEntryIdentifier(value,prefix,{optional=false}={}){
+ const raw=String(value??'').toUpperCase().replace(/\s/g,'');
+ if(!raw)return '';
+ if(prefix&&raw===prefix)return optional?'':raw;
+ return prefix&&/^\d+[A-Z]?$/.test(raw)?prefix+raw:raw;
+}
