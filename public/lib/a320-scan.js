@@ -100,7 +100,7 @@ function readEvents(text, warnings, statusPage=false) {
   // Accept a common negative sign from OCR before a valid time, not arbitrary integers.
   const clock = '([0-9OQD@IL|]{2}[.:]?[0-9OQD@IL|]{2})';
   for (const key of [...expectedEvents,'flight','block']) {
-    const pattern = new RegExp('\\b'+key+'\\b[ \\t:=\\-]*'+clock+'(?:Z)?(?![A-Z0-9])', 'gi');
+    const pattern = new RegExp('\\b'+key+'\\b[ \\t:=\\-]*'+clock+'(?:Z|2)?(?![A-Z0-9])', 'gi');
     const matches = [...text.matchAll(pattern)];
     for (const match of matches) {
       const result = parseClock(match[1]);
@@ -128,7 +128,7 @@ export function readA320Scan(raw) {
     .replace(/\r/g, '\n').replace(/[‐‑‒–—−]/g, '-').replace(/\\/g,'/')
     .replace(/\b0UT\b/g,'OUT').replace(/\b0FF\b/g,'OFF')
     .replace(/\b0N\b/g,'ON');
-  const statusPage=/\bAOC\s+[O0]{3}[I1L]\s+STATUS\b/.test(text);
+  const statusPage=/\bA[O0Q]C\s+[O0Q]{3}[I1L!]?\s+STATUS\b/.test(text);
   const screenDate=statusPage?readStatusDate(text):null;
   if(statusPage&&!screenDate)warnings.push('Ngày trên AOC OOOI chưa đọc rõ; đối chiếu ngày UTC.');
   const flight=readFlight(text,warnings);
