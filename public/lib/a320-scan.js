@@ -186,7 +186,15 @@ export function readA320Scan(raw) {
   const labels=/^(OUT OFF|IN ON|BLOCK FLIGHT)$/.exec(header);
   if(labels){
    const match=pair.exec(lines[i+1]);
-   if(match){const keys=labels[1].toLowerCase().split(' '); rows.push([keys[0],match[1]],[keys[1],match[2]]);}
+   const keys=labels[1].toLowerCase().split(' ');
+   if(match)rows.push([keys[0],match[1]],[keys[1],match[2]]);
+   else {
+    // If both columns have exactly one token, keep a readable side without guessing the unreadable side.
+    const cells=lines[i+1].split(/\s+/);
+    if(cells.length===2&&cells.every(v=>/^[0-9OQD@IL|.:Z]{4,7}$/.test(v))){
+     for(let j=0;j<2;j++){const value=single.exec(cells[j]);if(value)rows.push([keys[j],value[1]]);}
+    }
+   }
    continue;
   }
   const lone=/^(OUT|OFF|ON|IN|BLOCK|FLIGHT)$/.exec(header);
