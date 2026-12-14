@@ -999,7 +999,7 @@ function imageImport(targetId) {
       "Aircraft family",
       family,
       Object.entries(families).map(([k, v]) => [k, v.label]),
-    )}${input("image-date", "Ngày OUT · UTC", target ? target.date : todayInputDate(), "date", 'id="image-date" required')}</div><div class="file-zone">${icon("camera")}<strong>Chụp hoặc chọn MCDU / AOC / ACARS OOOI</strong><input type="file" id="image-file" accept="image/jpeg,image/png,image/webp" capture="environment"><span class="tiny muted">JPG / PNG / WebP · tối đa 6 MB</span></div><details class="source-card"><summary>Ảnh mẫu E190 · ACARS OOOI</summary><img class="image-preview" src="/examples/e190-oooi.png" alt="Mẫu màn hình E190: OUT/OFF và IN/ON theo hai cột"><p>Chọn E190 khi đọc mẫu này. Kiểm tra riêng số chuyến, sân bay, ngày OUT và bốn mốc giờ; thông tin chưa rõ có thể sửa tay.</p></details><div id="image-evidence"></div><details id="image-crop-tools" class="source-card" hidden><summary>Smart Scan V3 · khoanh vùng màn hình / đọc lại</summary><p>Khung viền là vùng AviLog tự tìm. Nếu thiếu chữ hoặc giờ, kéo trực tiếp lên ảnh từ góc trái trên đến góc phải dưới để chọn lại toàn bộ màn hình AOC (gồm FLT ID, DEP/DEST và các giờ).</p><canvas id="image-crop-canvas" class="image-crop-canvas" aria-label="Chạm kéo để chọn vùng AOC trên ảnh"></canvas><p id="image-crop-hint" class="tiny muted">Chạm kéo trên ảnh để chọn vùng muốn đọc lại.</p><div class="actions">${btn("image-ocr-crop", "Đọc lại vùng chọn", "camera", "small")}${btn("image-ocr-full", "Đọc lại toàn ảnh", "camera", "small ghost")}</div></details><div class="progress" id="import-progress"></div><div class="form-section"><span>Văn bản OCR · sửa khi cần</span>${btn("image-sample", "Dùng dữ liệu mẫu", null, "small ghost")}</div><textarea id="image-text" rows="8" placeholder="VN0506/-- VVNB/ZGGG&#10;OUT 06:00&#10;OFF 06:13&#10;ON 07:35&#10;IN 07:58"></textarea><div id="image-ocr-feedback" class="source-card" aria-live="polite" hidden></div><div class="error" data-error hidden></div></div>`,
+    )}${input("image-date", "Ngày OUT · UTC", target ? target.date : todayInputDate(), "date", 'id="image-date" required')}</div><div class="file-zone flight-scan-sources"><strong>Scan Flight Log · MCDU / AOC / ACARS</strong><div class="flight-scan-pickers"><label class="btn primary flight-scan-picker">${icon("camera")}<span>Chụp ảnh mới</span><input type="file" id="image-file" aria-label="Chụp ảnh mới" accept="image/jpeg,image/png,image/webp" capture="environment"></label><label class="btn flight-scan-picker">${icon("image")}<span>Chọn ảnh đã chụp</span><input type="file" id="image-gallery" aria-label="Chọn ảnh đã chụp từ thư viện" accept="image/jpeg,image/png,image/webp"></label></div><span class="tiny muted">JPG / PNG / WebP · tối đa 6 MB</span></div><details class="source-card"><summary>Ảnh mẫu E190 · ACARS OOOI</summary><img class="image-preview" src="/examples/e190-oooi.png" alt="Mẫu màn hình E190: OUT/OFF và IN/ON theo hai cột"><p>Chọn E190 khi đọc mẫu này. Kiểm tra riêng số chuyến, sân bay, ngày OUT và bốn mốc giờ; thông tin chưa rõ có thể sửa tay.</p></details><div id="image-evidence"></div><details id="image-crop-tools" class="source-card" hidden><summary>Smart Scan V3 · khoanh vùng màn hình / đọc lại</summary><p>Khung viền là vùng AviLog tự tìm. Nếu thiếu chữ hoặc giờ, kéo trực tiếp lên ảnh từ góc trái trên đến góc phải dưới để chọn lại toàn bộ màn hình AOC (gồm FLT ID, DEP/DEST và các giờ).</p><canvas id="image-crop-canvas" class="image-crop-canvas" aria-label="Chạm kéo để chọn vùng AOC trên ảnh"></canvas><p id="image-crop-hint" class="tiny muted">Chạm kéo trên ảnh để chọn vùng muốn đọc lại.</p><div class="actions">${btn("image-ocr-crop", "Đọc lại vùng chọn", "camera", "small")}${btn("image-ocr-full", "Đọc lại toàn ảnh", "camera", "small ghost")}</div></details><div class="progress" id="import-progress"></div><div class="form-section"><span>Văn bản OCR · sửa khi cần</span>${btn("image-sample", "Dùng dữ liệu mẫu", null, "small ghost")}</div><textarea id="image-text" rows="8" placeholder="VN0506/-- VVNB/ZGGG&#10;OUT 06:00&#10;OFF 06:13&#10;ON 07:35&#10;IN 07:58"></textarea><div id="image-ocr-feedback" class="source-card" aria-live="polite" hidden></div><div class="error" data-error hidden></div></div>`,
     `${btn(target ? "image-cancel" : "close", target ? "Quay lại chuyến bay" : "Hủy", null, "ghost")}${btn("image-parse", "Xem trước Actual", "arrow", "primary", targetId ? `data-id="${e(targetId)}"` : "")}`,
   );
   if(target){
@@ -1007,9 +1007,15 @@ function imageImport(targetId) {
     modal._formCapture=targetCapture;
     modal.querySelector('.modal-head [data-action="close"]').dataset.action='image-cancel';
   }
-  modal.querySelector("#image-file").onchange = async (ev) => {
+  const scanChosenPhoto = async (ev) => {
     const file = ev.target.files[0];
     if (!file) return;
+    ev.target.value='';
+    imageAttachment=null;
+    modal.querySelector('#image-text').value='';
+    modal.querySelector('#image-evidence').replaceChildren();
+    modal.querySelector('#image-crop-tools').hidden=true;
+    scanFeedback('');
     imageIsSample = false;imageFile=file;imageCropRect=null;const capture=asyncCapture(),generation=++imageScanGeneration;formDirty=true;
     setImportBusy(true);
     try {
@@ -1041,6 +1047,7 @@ function imageImport(targetId) {
       if(asyncCurrent(capture)&&generation===imageScanGeneration)setImportBusy(false);
     }
   };
+  for(const picker of modal.querySelectorAll('#image-file,#image-gallery'))picker.addEventListener('change',scanChosenPhoto);
   modal.querySelector('#image-text').addEventListener('input',ev=>scanFeedback(ev.target.value));
   modal.querySelector('[name="family"]').addEventListener('change',()=>scanFeedback(modal.querySelector('#image-text').value));
 }
