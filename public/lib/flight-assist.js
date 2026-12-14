@@ -72,3 +72,15 @@ export function completeEntryIdentifier(value,prefix,{optional=false}={}){
  if(prefix&&raw===prefix)return optional?'':raw;
  return prefix&&/^\d+[A-Z]?$/.test(raw)?prefix+raw:raw;
 }
+
+// Identity checks precede any user-confirmed fallback; a known conflict cannot be overwritten.
+export function scanTargetConflict(target,scan){
+ if(!target)return '';
+ if(scan.date&&target.date!==scan.date)return 'Ngày OUT UTC khác chuyến đang mở.';
+ const code=normalizeFlightCode(scan.flightNo),targetCode=normalizeFlightCode(target.flightNo);
+ if(code&&targetCode&&code!==targetCode)return 'Số hiệu trên ảnh khác chuyến đang mở.';
+ for(const key of ['dep','dest']){
+  if(scan[key]&&target[key]&&airport(scan[key])!==airport(target[key]))return 'Hành trình trên ảnh khác chuyến đang mở.';
+ }
+ return '';
+}
