@@ -18,3 +18,10 @@ test('empty and dateline route views remain valid without manufacturing a flight
 });
 
 test('briefing shows all sectors in scheduled order, correct totals and next-day time, without mutating records',()=>{const a={...flight,id:'first',flightNo:'VN1',scheduled:{out:'2026-11-06T04:00:00Z',in:'2026-11-06T06:00:00Z'}},b={...flight,id:'second',flightNo:'VN2',confirmed:false,scheduled:{out:'2026-11-06T23:00:00Z',in:'2026-11-07T01:00:00Z'}},rows=[b,a],before=structuredClone(rows),html=renderBriefingOverview(rows,{day:flight.date});assert(html.indexOf('data-briefing-flight="first"')<html.indexOf('data-briefing-flight="second"'));assert.match(html,/04:00/);assert.match(html,/01:00 <small>11-07/);assert.equal((html.match(/data-action="weather"/g)||[]).length,2);assert.match(html,/1\/2/);assert.deepEqual(rows,before);assert.match(renderBriefingOverview([],{day:flight.date}),/Chưa có chuyến bay/);});
+
+test('briefing sector links to its own scan and labels saved unconfirmed actual as draft',()=>{
+ const html=renderBriefingOverview([{...flight,flightNo:'HVN112',confirmed:false}],{day:flight.date});
+ assert.match(html,/data-action="image" data-id="w5">Scan ảnh/);
+ assert.match(html,/Actual \(nháp\)/);
+ assert.match(html,/OFF 04:39/);
+});
