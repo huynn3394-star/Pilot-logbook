@@ -2,6 +2,7 @@ import {assertV14Bundle} from './lib/v14-bundle.js';
 import http from "node:http";
 import {weatherBatchResponse} from "./lib/weather-batch.js";
 import {WeatherTrendService} from "./lib/weather-trend.js";
+import {createFlightTracking} from "./lib/flight-tracking.js";
 import {TropopauseService} from "./lib/tropopause.js";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -27,7 +28,7 @@ const types = {
   ".wasm": "application/wasm",
   ".gz": "application/gzip",
 };
-export function createServer({ weather = new WeatherService(), weatherTrend = new WeatherTrendService(), tropopause = new TropopauseService(), airportReview = new AirportReviewService(), firebaseConfig=readFirebaseConfig(), firebaseFetch=fetch, adminService } = {}) {
+export function createServer({ weather = new WeatherService(), weatherTrend = new WeatherTrendService(), tropopause = new TropopauseService(), airportReview = new AirportReviewService(), firebaseConfig=readFirebaseConfig(), firebaseFetch=fetch, adminService, flightTracking=createFlightTracking() } = {}) {
   assertV14Bundle(here,firebaseConfig);
   const authHandler=createFirebaseAuthHandler({config:firebaseConfig,fetchImpl:firebaseFetch});
   const admin=adminService||createAdminService({firebaseConfig});
@@ -66,6 +67,11 @@ export function createServer({ weather = new WeatherService(), weatherTrend = ne
           }),
           { "Content-Type": "application/json", "Cache-Control": "no-store" },
         );
+      if (url.pathname === "/api/flight-tracking") {
+        if(req.method!=="GET")return send(405,JSON.stringify({error:"Method not allowed"}),{"Content-Type":"application/json","Cache-Control":"no-store"});
+        const data=await flightTracking.get(url.searchParams.get("flight"));
+        return send(200,JSON.stringify(data),{"Content-Type":"application/json","Cache-Control":"no-store"});
+      }
       if (url.pathname === "/api/tropopause") {
         const data=await tropopause.get((url.searchParams.get("station")||"").toUpperCase());return send(200,JSON.stringify(data),{"Content-Type":"application/json","Cache-Control":"no-store"});
       }
