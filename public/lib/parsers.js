@@ -6,6 +6,7 @@ export const airportAliases = {
   VVNB: "HAN",
   ZGGG: "CAN",
   VVDL: "DLI",
+  VVDN: "DAD",
   VVCI: "HPH",
   RJGG: "NGO",
 };
@@ -43,6 +44,7 @@ export function parseAircraft(text, family, date) {
     throw Error("Không nhận ra OUT/OFF/ON/IN. Sửa văn bản OCR hoặc nhập tay.");
   const hasUnknownAirport = [scan.dep,scan.dest].some(code => code && !(code in airportAliases));
   const warnings = [...scan.warnings];
+  if(scan.screenDate&&scan.screenDate!==date)warnings.push('Ngày UTC trên màn hình '+scan.screenDate+' khác ngày OUT đã chọn '+date+'; kiểm tra chuyến qua nửa đêm.');
   if(hasUnknownAirport)warnings.push('Mã ICAO chưa có trong danh sách chuyển đổi IATA; hãy xác nhận từ ảnh gốc.');
   return {
     id: uid(),
