@@ -67,7 +67,7 @@ export function createWeatherWatch({uid=null,airports=[],fetchImpl=fetch,now=()=
  }
  async function refresh({force=false}={}){
   await ready;if(!current())return snapshot();
-  if(pending){await pending;if(current()&&selected.some(s=>!reports[s]&&!errors[s]))return refresh();return snapshot();}
+  if(pending){await pending;if(current()&&force)return refresh({force:true});if(current()&&selected.some(s=>!reports[s]&&!errors[s]))return refresh();return snapshot();}
   if(globalThis.navigator?.onLine===false){emit();return snapshot();}
   const work=selected.filter(s=>force||stationRefreshAt(s)<=now().getTime());let index=0;
   if(!work.length)return snapshot();
@@ -77,8 +77,8 @@ export function createWeatherWatch({uid=null,airports=[],fetchImpl=fetch,now=()=
    const results=new Map(),failures=new Map();
    loading=work;
    emit();
-   const worker=async()=>{while(current()&&index<work.length){
-    const station=work[index++];
+   const worker=async(queue=work)=>{while(current()&&index<queue.length){
+    const station=queue[index++];
     if(!selected.includes(station))continue;
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),35000);
     controllers.add(controller);
@@ -86,7 +86,7 @@ export function createWeatherWatch({uid=null,airports=[],fetchImpl=fetch,now=()=
      const response=await fetchImpl('/api/weather?station='+station+(force?'&refresh=1':''),{signal:controller.signal,cache:'no-store'});
      if(!response.ok)throw Error('Không kết nối được nguồn thời tiết.');
      const raw=await response.json();
-     if(current()&&selected.includes(station))results.set(station,report(raw,station));
+     if(current()&&selected.includes(station)){results.set(station,report(raw,station));failures.delete(station);versions.delete(station);}
     }catch(error){
      if(current()&&selected.includes(station))failures.set(station,error.name==='AbortError'?'Nguồn phản hồi chậm; bấm cập nhật để thử lại.':error.message);
     }
@@ -113,7 +113,13 @@ export function createWeatherWatch({uid=null,airports=[],fetchImpl=fetch,now=()=
      }
     }catch(error){for(const station of work)if(current()&&selected.includes(station))failures.set(station,error.message||'Không cập nhật được nguồn thời tiết.');}
     finally{const time=now().getTime();for(const station of work){pollAttempts.set(station,time);attempts[station]=new Date(time).toISOString();}clearTimeout(timer);controllers.delete(controller);}
-   }else await Promise.all(Array.from({length:Math.min(4,work.length)},worker));
+    // If the batch route fails or omits a station, try the existing single-station
+    // route on an explicit refresh. Limit fallback to four airports per tap.
+    if(force&&current()&&globalThis.navigator?.onLine!==false&&failures.size){
+      const retry=[...failures.keys()].slice(0,4);index=0;
+      await Promise.all(Array.from({length:Math.min(2,retry.length)},()=>worker(retry)));
+    }
+   }else await Promise.all(Array.from({length:Math.min(4,work.length)},()=>worker()));
    if(!current())return;
    let updated=false;
    for(const [station,value]of results){
