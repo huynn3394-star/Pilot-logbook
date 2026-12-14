@@ -133,6 +133,14 @@ function connectWorkspaceServices(){if(!workspaceSession?.isCurrent())return;wor
 function mountWorkspaceControls(){accountUI?.dispose();backupUI?.dispose();if(!workspaceSession||!state)return;const host=document.querySelector('[data-workspace-account]');if(host)accountUI=mountWorkspaceUI({element:host,viewState:accountViewState,session:workspaceSession,account,coordinator,controller:workspaceController,transfers:evidenceTransfers,beforeSwitch:beforeAccountSwitch,openDialog:(title,body)=>{openModal(title,body);return modal;},onError:error,onChanged:()=>{},onBackup:navyBackup,onLegacyImport:()=>{tab="settings";render();document.querySelector('[data-workspace-backup="import"]')?.click();}});const backups=document.querySelector('[data-workspace-backups]');if(backups)backupUI=mountBackupUI({element:backups,session:workspaceSession,v14Enabled:()=>account?.config?.logbookV14Enabled===true,transfers:evidenceTransfers,openDialog:(title,body)=>{openModal(title,body);return modal;},onChanged:()=>{workspaceController?.schedule();evidenceTransfers?.pump();}});}
 // Auth can advance again while a new session opens; discard that stale opening and use the latest generation.
 async function bootWorkspace(){const previousUID=workspaceSession?.uid,version=++bootVersion;workspaceController?.stop();evidenceTransfers?.stop();workspaceSession?.release();weatherCollector?.clear();weatherWatchUI?.dispose();weatherWatch?.dispose();let candidate;const openingToken=coordinator.capture();try{candidate=await openWorkspaceSession({coordinator,v14Enabled:()=>account?.config?.logbookV14Enabled===true,onLocalChange:()=>{if(workspaceSession===candidate&&candidate.isCurrent()){workspaceController?.schedule();evidenceTransfers?.pump();}},onView:next=>{if(workspaceSession!==candidate)return;if(busyForm()){pendingRemote=true;accountUI?.render();}else{state=next;render();}},onTransition:()=>{transitionAccount();}});}catch(err){if(version===bootVersion&&!coordinator.isCurrent(openingToken))return bootWorkspace();throw err;}if(version!==bootVersion){candidate.release();return;}workspaceSession=candidate;state=candidate.view();if(previousUID!==candidate.uid){weatherViewState={};accountViewState={};pageViewState={};navyFilters=defaultFilters();navyLimit=80;query='';logFilter='all';}weatherWatch=createWeatherWatch({adaptive:true,uid:candidate.uid,airports:state.settings.weatherAirports||[],isCurrent:()=>workspaceSession===candidate&&candidate.isCurrent()});formDirty=false;pendingRemote=false;render();connectWorkspaceServices();weatherCollector=createWeatherCollector({isCurrent:token=>candidate.isCurrent()&&coordinator.isCurrent(token)});collectTodayWeather().catch(()=>{});}
+let foregroundWeatherPending=false,lastForegroundWeather=0;
+async function refreshBriefingWeather(force=false){
+ if(tab!=='schedule'||busyForm()||saving||document.hidden||!navigator.onLine||foregroundWeatherPending)return;
+ if(!force&&Date.now()-lastForegroundWeather<60000)return;
+ foregroundWeatherPending=true;lastForegroundWeather=Date.now();
+ try{await collectTodayWeather({refresh:force});}catch(err){if(force)toast('Chưa cập nhật được thời tiết: '+err.message);}
+ finally{foregroundWeatherPending=false;}
+}
 async function collectTodayWeather({id,refresh=false}={}){const current=workspaceSession,outcomes=[];if(!current?.writable||!weatherCollector||!navigator.onLine)return outcomes;for(const flight of current.view().flights.filter(f=>f.date===new Date().toISOString().slice(0,10)&&(!id||f.id===id))){const token=current.token,result=await weatherCollector.collect(flight,{token,refresh});outcomes.push(result);if(current!==workspaceSession||!current.isCurrent())return outcomes;if(result.weather&&JSON.stringify(result.weather)!==JSON.stringify(flight.weather)){const form=current.captureForm(),next=current.view(),latest=next.flights.find(f=>f.id===flight.id);if(!latest||latest.date!==flight.date||latest.dep!==flight.dep||latest.dest!==flight.dest)continue;latest.weather=result.weather;await current.saveView({...form,next});}}return outcomes;}
 window.addEventListener('offline',()=>{workspaceController?.syncNow();accountUI?.render();});
 window.addEventListener('online',()=>{workspaceController?.schedule();evidenceTransfers?.pump();collectTodayWeather().catch(()=>{});});window.addEventListener('focus',()=>workspaceController?.schedule());
@@ -380,6 +388,8 @@ function refreshLogbookMonth() {
   if (displayedMonth && displayedMonth !== getLogbookMonth()) refreshLogbook();
 }
 window.addEventListener("focus", refreshLogbookMonth);
+window.addEventListener("focus",()=>refreshBriefingWeather());
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshBriefingWeather();});
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) refreshLogbookMonth();
 });
@@ -1602,7 +1612,7 @@ document.addEventListener("click", async (ev) => {
         break;
       case "navy-account": { const menu=app.querySelector("[data-account-menu]");if(menu){menu.open=!menu.open;menu.querySelector("summary").focus();}break;}
       case "w5-map": openModal("Route map",renderRouteMap(tab==="statistics"?getFlights().filter(f=>f.confirmed):state.flights.filter(f=>f.date===day),{full:true}));break;
-      case "w5-refresh": if(tab==="weather")await weatherWatch?.refresh({force:true});else {await workspaceController?.syncNow();await workspaceSession?.refresh();}break;
+      case "w5-refresh": if(tab==="weather")await weatherWatch?.refresh({force:true});else {await workspaceController?.syncNow();await workspaceSession?.refresh();if(tab==="schedule")await refreshBriefingWeather(true);}break;
       case "navy-more": navySheet("more");break;
       case "navy-management": navySheet("management");break;
       case "wader-csv": importWaderCsv();break;
@@ -1848,6 +1858,7 @@ if ("serviceWorker" in navigator){
 }
 setInterval(() => {
   refreshLogbookMonth();
+  refreshBriefingWeather();
   const c = document.querySelector("#utc-clock");
   if (c) c.innerHTML = new Date().toISOString().slice(11, 16) + " <b>UTC</b>";
   notify().catch(() => {});
