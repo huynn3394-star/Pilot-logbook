@@ -1,7 +1,7 @@
 import {navigationItems,renderSidebar,renderBottomNavigation} from './ui/navigation.js';
 import {normalizeCrewContact,readCrewContact,writeCrewContact,crewContactHTML,crewCodeHTML,resolveCrewContact,hasCrewContactOverride,crewMatchesSearch,crewQuickActionsHTML,indexCrewFlights,makeCrewSearchIndex,matchesCrewSearchIndex,compileCrewQuery,crewSearchScore,exportCrewDirectory,parseCrewDirectory,previewCrewDirectory} from './lib/crew-contacts.js';
 import {setupCompanionNavigation,companionReady} from './ui/companion-navigation.js';
-import {lookupFlights,normalizeFlightCode,prepareScanDraft,scanComparison} from './lib/flight-assist.js';
+import {lookupFlights,normalizeFlightCode,prepareScanDraft,scanComparison,normalizeEntryPrefixes,readEntryPrefixes,writeEntryPrefixes,completeEntryIdentifier} from './lib/flight-assist.js';
 import {mountFlightAssist} from './lib/flight-v14-ui.js';
 import {readLogbookFields,timeTotals} from './lib/flight-times.js';
 import {requiresFinalPermission,recordFlightRevision,evidenceFingerprint} from './lib/flight-audit.js';
@@ -504,9 +504,10 @@ function statsPage(fs, s) {
     String,
   )}</section><section class="panel"><div class="panel-head"><h3>Airports · số lượt</h3>${icon("pin")}</div>${bars(Object.entries(s.airports), String)}</section><section class="panel"><div class="panel-head"><h3>Crew · block time</h3>${icon("people")}</div>${bars(state.people.map((p) => [p.name, statistics(fs.filter((f) => [f.captainId, f.foId, ...(f.crewIds || [])].includes(p.id))).block]))}</section></div><div class="wide-note" style="margin-top:20px">PIC ${duration(s.pic)} · SIC ${duration(s.sic)} · Night ${duration(s.night)}. SIC chưa ghi: ${s.unknownSIC} chuyến; SIC theo cách tính cũ: ${s.legacySIC} chuyến, cần kiểm tra. PICUS ${duration(s.picus)} · IFR ${duration(s.ifr)} · Instrument ${duration(s.instrument)} · Cross-country ${duration(s.crossCountry)}. Các nhóm không cộng chung; simulator/training không cộng vào line flying.</div></details>`;
 }
+function entryPrefixes(){try{return readEntryPrefixes(window.localStorage,crewContactScope());}catch{return {flight:'',registration:''};}}
 function settingsPage() {
-  const s = state.settings;
-  return `<div class="settings-grid"><section class="panel settings-card"><h3>Personal workspace</h3><p class="muted">${workspaceSession?.uid?"Hồ sơ, lịch bay, logbook, crew và cài đặt được tách theo tài khoản Google. Lưu trên máy để dùng offline; khi có mạng, xem trạng thái gửi dữ liệu ở thanh tài khoản.":"Bạn đang dùng không gian khách trên thiết bị. Đăng nhập Google, rồi xem trước dữ liệu khách để chọn nội dung cần đồng bộ."}</p><form id="settings-form">${account?.currentUser()?.displayName?`<p class="muted">Gợi ý từ Google: ${e(account.currentUser().displayName)}. Bạn có thể dùng tên / nickname riêng bên dưới.</p>`:""}<div class="form-grid">${input("name", "Tên hiển thị", s.name, "text", 'maxlength="60" required')}${input("base", "Home base (IATA)", s.base, "text", 'maxlength="4"')}<label>Múi giờ dữ liệu<input value="UTC · không đổi" disabled></label><label>Gói sử dụng<input value="Free Preview" disabled></label></div><hr class="divider"><h3>Nhắc lịch</h3>${[
+  const s = state.settings, prefixes=entryPrefixes();
+  return `<div class="settings-grid"><section class="panel settings-card"><h3>Personal workspace</h3><p class="muted">${workspaceSession?.uid?"Hồ sơ, lịch bay, logbook, crew và cài đặt được tách theo tài khoản Google. Lưu trên máy để dùng offline; khi có mạng, xem trạng thái gửi dữ liệu ở thanh tài khoản.":"Bạn đang dùng không gian khách trên thiết bị. Đăng nhập Google, rồi xem trước dữ liệu khách để chọn nội dung cần đồng bộ."}</p><form id="settings-form">${account?.currentUser()?.displayName?`<p class="muted">Gợi ý từ Google: ${e(account.currentUser().displayName)}. Bạn có thể dùng tên / nickname riêng bên dưới.</p>`:""}<div class="form-grid">${input("name", "Tên hiển thị", s.name, "text", 'maxlength="60" required')}${input("base", "Home base (IATA)", s.base, "text", 'maxlength="4"')}${input("flightPrefix","Flight Number Prefix",prefixes.flight,"text",'maxlength="3" placeholder="HVN" autocomplete="off" autocapitalize="characters" spellcheck="false"')}${input("registrationPrefix","Aircraft Registration Prefix",prefixes.registration,"text",'maxlength="7" placeholder="VN-A" autocomplete="off" autocapitalize="characters" spellcheck="false"')}<p class="muted">Tự điền đầu mã khi thêm chuyến mới. Để trống nếu không dùng. Cài đặt riêng tài khoản trên thiết bị này.</p><label>Múi giờ dữ liệu<input value="UTC · không đổi" disabled></label><label>Gói sử dụng<input value="Free Preview" disabled></label></div><hr class="divider"><h3>Nhắc lịch</h3>${[
     [
       "tomorrow",
       "Lịch ngày mai",
@@ -533,12 +534,14 @@ function settingsPage() {
 }
 function editFlight(original, imported, ocrWarning, scanReading=null, continuation={}) {
   if(modal.open&&modal.querySelector('#flight-form')&&formDirty&&!canLeaveDraft())return;
+  const prefixes=!original&&!imported?entryPrefixes():{flight:'',registration:''};
   const f = structuredClone(
       imported ||
         original || {
           id: uid(),
           date: todayInputDate(),
-          flightNo: "",
+          flightNo: prefixes.flight,
+          reg: prefixes.registration,
           dep: state.settings.base || "SGN",
           dest: "",
           aircraft: "A321",
@@ -564,6 +567,14 @@ function editFlight(original, imported, ocrWarning, scanReading=null, continuati
   modal._flightEditor=mountFlightEditor(modal,{title,icon,lastAircraft,lastCrew});
   const form = modal.querySelector("form");
   form._timeValues=f;
+  form._entryPrefixes=prefixes;
+  // Normalize number-only edits before the history/same-day lookup runs.
+  form.addEventListener('focusout',event=>{
+    const key=event.target.name;
+    if(key!=='flightNo'&&key!=='reg')return;
+    const prefix=key==='flightNo'?prefixes.flight:prefixes.registration;
+    if(prefix&&event.target.value!==prefix)event.target.value=completeEntryIdentifier(event.target.value,prefix);
+  });
   bindUTCInputs(form);
   form._crewEntry=mountCrewEntry(form,state.people,f);
   form._original = old;
@@ -608,11 +619,11 @@ async function saveFlight(ev) {
       ...(old || {}),
       id: form.dataset.id,
       date: fd.get("date"),
-      flightNo: fd.get("flightNo").toUpperCase().replace(/\s/g, ""),
+      flightNo: form._entryPrefixes?.flight?completeEntryIdentifier(fd.get("flightNo"),form._entryPrefixes.flight):fd.get("flightNo").toUpperCase().replace(/\s/g, ""),
       dep: fd.get("dep").toUpperCase(),
       dest: fd.get("dest").toUpperCase(),
       aircraft: fd.get("aircraft"),
-      reg: fd.get("reg"),
+      reg: form._entryPrefixes?.registration?completeEntryIdentifier(fd.get("reg"),form._entryPrefixes.registration,{optional:true}):fd.get("reg"),
       scheduled: {
         ...(old?.scheduled || {}),
         dep: fd.get("s_dep").toUpperCase(),
@@ -1509,6 +1520,7 @@ document.addEventListener("submit", async (ev) => {
   try {
     const fd = new FormData(ev.target),
       next = structuredClone(state);
+    const prefixes=normalizeEntryPrefixes({flight:fd.get("flightPrefix"),registration:fd.get("registrationPrefix")}),scope=crewContactScope();
     next.settings = {
       ...next.settings,
       name: fd.get("name").trim(),
@@ -1519,7 +1531,10 @@ document.addEventListener("submit", async (ev) => {
       leadMinutes: Number(fd.get("leadMinutes")),
       eveningHour: Number(fd.get("eveningHour")),
     };
-    await commit(next, "Đã lưu cài đặt");
+    await commit(next, null);
+    if(scope!==crewContactScope())throw Error("Tài khoản đã đổi; chưa lưu đầu mã trên thiết bị.");
+    try{writeEntryPrefixes(window.localStorage,scope,prefixes);}catch{render();throw Error("Đã lưu hồ sơ, nhưng thiết bị không cho lưu đầu mã.");}
+    toast("Đã lưu cài đặt");
     render();
   } catch (err) {
     error(err.message);
