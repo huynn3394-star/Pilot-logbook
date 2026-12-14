@@ -28,6 +28,7 @@ import {
   csvCell,
   reminders,
   validDate,
+  normalizeEvents,
   isWaderCsvFlight,
 } from "./lib/domain.js";
 import { WADER_CSV_MAX_BYTES, newWaderCsvRecords, parseWaderCsv } from "./lib/wader-csv.js";
@@ -1077,12 +1078,13 @@ function previewImage(targetId) {
         f.flightNo=target.record.flightNo;f.dep=target.record.dep;f.dest=target.record.dest;
         f.note=[f.note,'Đã đối chiếu nhận dạng chuyến bằng bản ghi được người dùng xác nhận. Kiểm tra từng giờ với ảnh gốc.'].filter(Boolean).join(' ');
         if(modal.querySelector('[name="family"]').value==='A320'){
-          const scan=readA320Scan(modal.querySelector('#image-text').value);
+          const scan=readA320Scan(modal.querySelector('#image-text').value),clocks={...scan.clocks};
           // A failed duration check never silently turns an uncertain pair into verified Actual.
           for(const [durationKey,keys] of [['block',['out','in']],['flight',['off','on']]]){
             const report=scan.reported[durationKey],computed=scan.computed[durationKey];
-            if(report&&computed!==null){const [h,m]=report.split(':').map(Number);if(h*60+m!==computed)for(const key of keys)delete f.actual[key];}
+            if(report&&computed!==null){const [h,m]=report.split(':').map(Number);if(h*60+m!==computed)for(const key of keys)delete clocks[key];}
           }
+          f.actual=normalizeEvents(f.date,clocks);
         }
       }
       show(target.record,target.capture);return;
