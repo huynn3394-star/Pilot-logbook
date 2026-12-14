@@ -58,7 +58,8 @@ export async function extractImage(file, onProgress = () => {}, {family, crop, o
   });
   try {
     if (family === 'A320') {
-      const screen = mode==='full' ? null : await a320Screen(file, {crop,manual:mode==='manual',onRegion});
+      let detectedCrop=null;
+      const screen = mode==='full' ? null : await a320Screen(file, {crop,manual:mode==='manual',onRegion:r=>{detectedCrop=r;onRegion?.(r);}});
       if(screen){
         onProgress(mode==='manual'?'OCR vùng do bạn chọn…':'Đã nhận diện màn hình AOC · đang đọc…');
         await w.setParameters({tessedit_pageseg_mode:'6'});
@@ -66,7 +67,19 @@ export async function extractImage(file, onProgress = () => {}, {family, crop, o
         const scan=readA320Scan(first);
         // Only spend a second OCR pass if the cropped reading lacks key data.
         const complete = !!scan.flightNo && !!scan.dep && !!scan.dest && Object.keys(scan.clocks).length===4 && scan.mismatch===0;
-        if(complete || mode==='manual')return first;
+        if(complete && (!scan.statusPage || scan.verified===2))return first;
+        if(scan.statusPage && validScanCrop(detectedCrop)){
+          onProgress('AOC OOOI hai cột · tăng tương phản, giảm lóa…');
+          const alternate=await a320Screen(file,{crop:detectedCrop,manual:true,glareReduced:true});
+          if(alternate){
+            const second=(await w.recognize(alternate)).data.text;
+            const other=readA320Scan(second);
+            const score=s=>(s.flightNo?15:0)+(s.dep&&s.dest?25:0)+Object.keys(s.clocks).length*10+s.verified*15-s.mismatch*25+(s.screenDate?8:0);
+            // Keep a single OCR reading; never combine uncertain times across passes.
+            return other.statusPage&&score(other)>score(scan)?second:first;
+          }
+        }
+        if(mode==='manual')return first;
         onProgress('Một số trường chưa rõ; thử đọc thêm toàn ảnh…');
         await w.setParameters({tessedit_pageseg_mode:'11'});
         const fallback=(await w.recognize(file)).data.text;
@@ -88,7 +101,7 @@ export async function extractImage(file, onProgress = () => {}, {family, crop, o
 }
 
 // Work on the original pixels, never modify the attached evidence photo.
-async function a320Screen(file,{crop,manual,onRegion}={}){
+async function a320Screen(file,{crop,manual,onRegion,glareReduced=false}={}){
   const image=await createImageBitmap(file);
   try {
     let rectangle=crop;
@@ -114,7 +127,9 @@ async function a320Screen(file,{crop,manual,onRegion}={}){
     c.drawImage(image,sx,sy,sw,sh,0,0,result.width,result.height);
     const data=c.getImageData(0,0,result.width,result.height);
     for(let p=0;p<data.data.length;p+=4){
-      const light=Math.max(data.data[p],data.data[p+1],data.data[p+2]);
+      const r=data.data[p],g=data.data[p+1],b=data.data[p+2];
+      // Green display characters and pale labels survive; blue specular reflections are attenuated.
+      const light=glareReduced?Math.max(0,g-1.8*Math.max(0,b-g)-.5*Math.max(0,r-g)):Math.max(r,g,b);
       const pixel=255-Math.max(0,Math.min(255,(light-45)*255/160));
       data.data[p]=data.data[p+1]=data.data[p+2]=pixel;
     }
