@@ -242,10 +242,6 @@ export function mountFlightEditor(modal,{title='Chi tiết chuyến bay',icon=()
     headActions.append(scan,save);
    }
   }
-  for(const input of form.querySelectorAll('[data-utc-clock]')){
-   input.dataset.defaultPlaceholder ||= input.placeholder;
-   input.placeholder=mobile.matches||(isNew&&wide.matches)?'HH:MM':input.dataset.defaultPlaceholder;
-  }
  }
  syncLayout();
  if(isNew)wide.addEventListener('change',syncLayout);
