@@ -15,7 +15,7 @@ const field=(name,label,value='',type='text',attrs='')=>`<label class="fe-field"
 const choice=(name,label,value,options)=>`<label class="fe-field"><span>${esc(label)}</span><select name="${name}" aria-label="${esc(label)}">${options.map(([key,text])=>`<option value="${esc(key)}"${key===value?' selected':''}>${esc(text)}</option>`).join('')}</select></label>`;
 const performerOptions=[['','Chưa ghi'],['self','Tôi'],['captain','Captain'],['fo','First Officer'],['other','Crew khác']];
 const safePhoto=value=>/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(value||'')?value:'';
-const movementIcon=(landing=false)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h20"/><path d="M3 13l4 2 11-6a3 3 0 0 1 4 1l-12 8H6l-4-4 1-1ZM10 13 5 9l2-1 7 3"${landing?' transform="translate(0 21) scale(1 -1)"':''}/></svg>`;
+const movementIcon=(landing=false)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h20"/><path d="M3 13l4 2 11-6a3 3 0 0 1 4 1l-12 8H6l-4-4 1-1ZM10 13 5 9l2-1 7 3"${landing?' transform="rotate(55 12 11)"':''}/></svg>`;
 const flightDateLabel=new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'});
 const crewInitials=name=>name.trim().split(/\s+/).slice(0,2).map(word=>Array.from(word)[0]).join('').toUpperCase();
 
