@@ -39,6 +39,10 @@ export function prepareScanDraft(previous,scan){
  draft.dep=scan.dep||previous?.dep||'';draft.dest=scan.dest||previous?.dest||'';
  draft.actual={...previous?.actual};for(const k of ['out','off','on','in'])if(scan.actual?.[k])draft.actual[k]=scan.actual[k];
  draft.scheduled=structuredClone(previous?.scheduled||{});
+ // If a scan shows a different actual route, retain the original planned airports.
+ if(previous)for(const key of ['dep','dest']){
+  if(!draft.scheduled[key]&&previous[key]&&icaoFor(previous[key])!==icaoFor(draft[key]))draft.scheduled[key]=previous[key];
+ }
  for(const k of ['role','captainId','foId','crewIds','picMinutes','nightMinutes','logbook','auditTrail'])if(previous?.[k]!==undefined)draft[k]=structuredClone(previous[k]);
  draft.aircraft=previous?.aircraft||scan.aircraft||'';draft.reg=previous?.reg||scan.reg||'';
  draft.note=previous?.note||scan.note||'';
