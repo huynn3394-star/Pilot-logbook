@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>AviLog · Cập nhật ứng dụng</title>
+<style>body{font:16px/1.55 system-ui,sans-serif;background:#131a2a;color:#e3e8f2;margin:0;padding:24px;max-width:600px;margin-inline:auto}h1{font-size:24px}p{color:#b7c1d2}button,a{box-sizing:border-box;display:block;width:100%;min-height:48px;margin:12px 0;padding:12px 16px;border:0;border-radius:10px;font:inherit;font-weight:600;text-align:center;background:#27b6a4;color:#102523;text-decoration:none}button:disabled{opacity:.5}a[hidden]{display:none}#status{padding:12px;border:1px solid #495365;border-radius:10px;overflow-wrap:anywhere}</style>
+<h1>Cập nhật AviLog</h1><p>Trước khi cập nhật, hãy lưu các biểu mẫu đang nhập ở cửa sổ AviLog khác. Trang này không xóa dữ liệu, tài khoản, ảnh hoặc Logbook.</p>
+<button id="update">Kiểm tra và cập nhật</button><div id="status" role="status" aria-live="polite">Bấm nút để kiểm tra phiên bản.</div><a id="open" href="/?tab=logbook" hidden>Mở AviLog</a>
+<p>Nếu mở AviLog từ biểu tượng ngoài màn hình chính iPhone, hãy kiểm tra lại trong chính ứng dụng đó sau khi cập nhật; Safari và ứng dụng màn hình chính có thể lưu phiên riêng.</p>
+<script>
+const btn=document.querySelector('#update'),status=document.querySelector('#status'),open=document.querySelector('#open');
+const marker='scan-identity-v31';
+function version(worker){return new Promise(resolve=>{if(!worker)return resolve('');const channel=new MessageChannel();let timeout=setTimeout(()=>{channel.port1.close();resolve('')},1200);channel.port1.onmessage=e=>{clearTimeout(timeout);channel.port1.close();resolve(String(e.data?.version||''))};worker.postMessage({type:'avilog-shell-version'},[channel.port2]);});}
+btn.onclick=async()=>{btn.disabled=true;open.hidden=true;status.textContent='Đang kiểm tra bộ nhớ ứng dụng…';try{
+if(!navigator.serviceWorker)throw Error('Trình duyệt chưa hỗ trợ cập nhật offline. Hãy mở bằng Safari.');
+const reg=await navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'});await reg.update();
+const until=Date.now()+45000;
+while(Date.now()<until){
+ const active=await version(reg.active),controller=await version(navigator.serviceWorker.controller);
+ if(active.includes(marker)&&controller.includes(marker)){status.textContent='Đã xác nhận bộ nhớ mới: Smart Scan V3.1 hoặc mới hơn. Bạn có thể mở lại AviLog.';open.hidden=false;return;}
+ if(active.includes(marker)&&!navigator.serviceWorker.controller){status.textContent='Đã cài bộ nhớ mới. Mở lại AviLog để dùng bản mới.';open.hidden=false;return;}
+ await new Promise(r=>setTimeout(r,700));
+}
+throw Error('Chưa xác nhận được bộ nhớ mới. Giữ nguyên dữ liệu; kiểm tra kết nối rồi thử lại.');
+}catch(e){status.textContent=e.message||'Chưa cập nhật được.';}finally{btn.disabled=false;}};
+</script></html>
