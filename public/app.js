@@ -569,6 +569,17 @@ function editFlight(original, imported, ocrWarning, scanReading=null, continuati
   const form = modal.querySelector("form");
   form._timeValues=f;
   form._entryPrefixes=prefixes;
+  // New manual entry: link the route until Scheduled is deliberately edited.
+  if(!old&&!imported){
+    const independent=new Set();
+    form.addEventListener('input',event=>{
+      const key=event.target.name;
+      if(key==='s_dep'||key==='s_dest'){independent.add(key);return;}
+      if(key!=='dep'&&key!=='dest')return;
+      const planned=form.elements.namedItem('s_'+key);
+      if(planned&&!independent.has(planned.name))planned.value=event.target.value.toUpperCase();
+    });
+  }
   // Normalize number-only edits before the history/same-day lookup runs.
   form.addEventListener('focusout',event=>{
     const key=event.target.name;
@@ -923,7 +934,7 @@ function scanFeedback(text) {
   const scan=readA320Scan(text);
   const eventKeys=['out','off','on','in'];
   target.hidden=false;
-  target.innerHTML=`<strong>Smart Scan V3 · đọc thử (chưa lưu)</strong><p>Flight: <b>${e(scan.flightNo||'Chưa nhận')}</b> · DEP: <b>${e(scan.dep||'—')}</b> · DEST: <b>${e(scan.dest||'—')}</b></p><p>UTC: ${eventKeys.map(k=>`<b>${k.toUpperCase()}</b> ${e(scan.clocks[k]||'—')}`).join(' · ')}</p><p>Kiểm tra thời gian: FLIGHT ${e(scan.reported.flight||'—')} · BLOCK ${e(scan.reported.block||'—')} · <b>${scan.verified}/2 khớp</b></p>${scan.statusPage?`<p>Ngày hiển thị trên MCDU: <b>${e(scan.screenDate||'Chưa đọc rõ')}</b> · không nhất thiết là ngày OUT.</p>`:''}${scan.warnings.length?`<p class="ocr-warnings">Cần đối chiếu: ${scan.warnings.map(e).join(' ')}</p>`:'<p>Đã nhận dạng đủ bốn mốc và hành trình. Vẫn phải kiểm tra ngày UTC với ảnh gốc.</p>'}<p class="tiny muted">Điểm nhận dạng tham khảo: ${scan.confidence}/100 · không phải chứng nhận độ chính xác.</p>`;
+  target.innerHTML=`<strong>Smart Scan V3 · đọc thử (chưa lưu)</strong><p>Flight: <b>${e(scan.flightNo||'Chưa nhận')}</b> · DEP: <b>${e(scan.dep||'—')}</b> · DEST: <b>${e(scan.dest||'—')}</b></p><p>UTC: ${eventKeys.map(k=>`<b>${k.toUpperCase()}</b> ${e(scan.clocks[k]||'—')}`).join(' · ')}</p><p>Kiểm tra thời gian: FLIGHT ${e(scan.reported.flight||'—')} · BLOCK ${e(scan.reported.block||'—')} · <b>${scan.verified}/2 khớp</b></p>${scan.statusPage?`<p>Ngày hiển thị trên MCDU: <b>${e(scan.screenDate||'Chưa đọc rõ')}</b> · không nhất thiết là ngày OUT.</p>${scan.screenDate&&!modal._imageTarget?`<button class="btn small ghost" type="button" data-scan-use-date="${e(scan.screenDate)}">Dùng ngày trên ảnh</button>`:''}`:''}${scan.warnings.length?`<p class="ocr-warnings">Cần đối chiếu: ${scan.warnings.map(e).join(' ')}</p>`:'<p>Đã nhận dạng đủ bốn mốc và hành trình. Vẫn phải kiểm tra ngày UTC với ảnh gốc.</p>'}<p class="tiny muted">Điểm nhận dạng tham khảo: ${scan.confidence}/100 · không phải chứng nhận độ chính xác.</p>`;
 }
 function setupImageCrop(dataURL) {
   const details=modal.querySelector('#image-crop-tools'),canvas=modal.querySelector('#image-crop-canvas');
@@ -1048,6 +1059,12 @@ function imageImport(targetId) {
     }
   };
   for(const picker of modal.querySelectorAll('#image-file,#image-gallery'))picker.addEventListener('change',scanChosenPhoto);
+  modal.querySelector('#image-ocr-feedback').addEventListener('click',event=>{
+    const button=event.target.closest('[data-scan-use-date]');
+    if(!button||modal._imageTarget)return;
+    modal.querySelector('#image-date').value=button.dataset.scanUseDate;
+    scanFeedback(modal.querySelector('#image-text').value);
+  });
   modal.querySelector('#image-text').addEventListener('input',ev=>scanFeedback(ev.target.value));
   modal.querySelector('[name="family"]').addEventListener('change',()=>scanFeedback(modal.querySelector('#image-text').value));
 }
