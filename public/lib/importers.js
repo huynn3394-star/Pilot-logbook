@@ -60,32 +60,48 @@ export async function extractImage(file, onProgress = () => {}, {family, crop, o
     if (family === 'A320') {
       let detectedCrop=null;
       const screen = mode==='full' ? null : await a320Screen(file, {crop,manual:mode==='manual',onRegion:r=>{detectedCrop=r;onRegion?.(r);}});
+      const score=s=>(s.flightNo?15:0)+(s.dep&&s.dest?25:0)+Object.keys(s.clocks).length*10+s.verified*25-s.mismatch*30+(s.screenDate?8:0)-(s.warnings.length*2);
+      const complete=s=>!!s.flightNo&&!!s.dep&&!!s.dest&&Object.keys(s.clocks).length===4&&s.mismatch===0&&(!s.statusPage||s.verified===2);
       if(screen){
-        onProgress(mode==='manual'?'OCR vùng do bạn chọn…':'Đã nhận diện màn hình AOC · đang đọc…');
         await w.setParameters({tessedit_pageseg_mode:'6'});
         const first=(await w.recognize(screen)).data.text;
-        const scan=readA320Scan(first);
-        // Only spend a second OCR pass if the cropped reading lacks key data.
-        const complete = !!scan.flightNo && !!scan.dep && !!scan.dest && Object.keys(scan.clocks).length===4 && scan.mismatch===0;
-        if(complete && (!scan.statusPage || scan.verified===2))return first;
-        if(scan.statusPage && validScanCrop(detectedCrop)){
-          onProgress('AOC OOOI hai cột · tăng tương phản, giảm lóa…');
-          const alternate=await a320Screen(file,{crop:detectedCrop,manual:true,glareReduced:true});
+        let best=first,bestScan=readA320Scan(first);
+        const consider=text=>{const scan=readA320Scan(text);if(score(scan)>score(bestScan)){best=text;bestScan=scan;}return scan;};
+        if(complete(bestScan))return best;
+        if(validScanCrop(detectedCrop)){
+          onProgress('Đọc lại màn hình với tương phản cao…');
+          const alternate=await a320Screen(file,{crop:detectedCrop,manual:true,refine:false,glareReduced:true});
+          let alternativeScan=null,second='';
           if(alternate){
-            const second=(await w.recognize(alternate)).data.text;
-            const other=readA320Scan(second);
-            const score=s=>(s.flightNo?15:0)+(s.dep&&s.dest?25:0)+Object.keys(s.clocks).length*10+s.verified*15-s.mismatch*25+(s.screenDate?8:0);
-            // Keep a single OCR reading; never combine uncertain times across passes.
-            return other.statusPage&&score(other)>score(scan)?second:first;
+            await w.setParameters({tessedit_pageseg_mode:'6',tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 /:-<>*'});
+            second=(await w.recognize(alternate)).data.text;alternativeScan=consider(second);
+            await w.setParameters({tessedit_char_whitelist:''});
+          }
+          if(complete(bestScan))return best;
+          // Only use fixed row positions on a recognized AOC OOOI STATUS page.
+          const statusText=[first,second].filter(t=>readA320Scan(t).statusPage).sort((a,b)=>score(readA320Scan(b))-score(readA320Scan(a)))[0];
+          if(statusText){
+            onProgress('AOC OOOI · đọc riêng 6 vùng giờ màu xanh…');
+            const cells=await a320StatusCells(file,detectedCrop);
+            if(cells){
+              await w.setParameters({tessedit_pageseg_mode:'6',tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 '});
+              const rawCells=(await w.recognize(cells)).data.text;
+              await w.setParameters({tessedit_char_whitelist:''});
+              // Keep just the metadata prefix from the screen, not its competing clock values.
+              const lines=statusText.split('\n'),cut=lines.findIndex(l=>/^\s*(?:[O0]UT|[O0]FF|IN|[O0]N|BLOCK|FLIGHT(?!\s+ID))\b/i.test(l));
+              const metadata=lines.slice(0,cut>=0?cut:Math.min(7,lines.length)).join('\n');
+              const candidate=metadata+'\n'+rawCells;
+              const cellScan=readA320Scan(candidate);
+              // Never accept a weaker reading simply because it contains more plausible-looking digits.
+              if(cellScan.verified>0)consider(candidate);
+            }
           }
         }
-        if(mode==='manual')return first;
-        onProgress('Một số trường chưa rõ; thử đọc thêm toàn ảnh…');
-        await w.setParameters({tessedit_pageseg_mode:'11'});
-        const fallback=(await w.recognize(file)).data.text;
-        const other=readA320Scan(fallback);
-        const score=s=>(s.flightNo?15:0)+(s.dep&&s.dest?25:0)+Object.keys(s.clocks).length*10+s.verified*12-s.mismatch*20;
-        return score(other)>score(scan)?fallback:first;
+        if(complete(bestScan)||mode==='manual')return best;
+        onProgress('Kiểm tra thêm ảnh gốc…');
+        await w.setParameters({tessedit_pageseg_mode:'11',tessedit_char_whitelist:''});
+        consider((await w.recognize(file)).data.text);
+        return best;
       }
       if(mode==='manual')throw Error('Không tạo được vùng ảnh để OCR. Khoanh lại rồi thử.');
       onProgress('Không xác định chắc chắn khung màn hình; đọc toàn ảnh để bạn kiểm tra.');
@@ -101,18 +117,22 @@ export async function extractImage(file, onProgress = () => {}, {family, crop, o
 }
 
 // Work on the original pixels, never modify the attached evidence photo.
-async function a320Screen(file,{crop,manual,onRegion,glareReduced=false}={}){
+async function a320Screen(file,{crop,manual,onRegion,glareReduced=false,refine=true}={}){
   const image=await createImageBitmap(file);
   try {
     let rectangle=crop;
-    if(!manual){
-      const scale=Math.min(1,900/Math.max(image.width,image.height));
-      const width=Math.max(1,Math.round(image.width*scale)),height=Math.max(1,Math.round(image.height*scale));
+    if(!manual||refine){
+      const region=manual&&validScanCrop(crop)?crop:{x:0,y:0,width:1,height:1};
+      const rw=image.width*region.width,rh=image.height*region.height;
+      const scale=Math.min(1,900/Math.max(rw,rh));
+      const width=Math.max(1,Math.round(rw*scale)),height=Math.max(1,Math.round(rh*scale));
       const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
       const ctx=canvas.getContext('2d',{willReadFrequently:true});
       if(!ctx)return null;
-      ctx.drawImage(image,0,0,width,height);
-      rectangle=findMCDUScreen(ctx.getImageData(0,0,width,height).data,width,height);
+      ctx.drawImage(image,region.x*image.width,region.y*image.height,rw,rh,0,0,width,height);
+      const inner=findMCDUScreen(ctx.getImageData(0,0,width,height).data,width,height);
+      if(inner)rectangle={x:region.x+inner.x*region.width,y:region.y+inner.y*region.height,width:inner.width*region.width,height:inner.height*region.height};
+      else if(!manual)rectangle=null;
     }
     onRegion?.(rectangle||null);
     if(!validScanCrop(rectangle))return null;
@@ -120,7 +140,7 @@ async function a320Screen(file,{crop,manual,onRegion,glareReduced=false}={}){
       sw=Math.min(image.width-sx,Math.round(rectangle.width*image.width)),
       sh=Math.min(image.height-sy,Math.round(rectangle.height*image.height));
     if(sw<50||sh<50)return null;
-    const factor=Math.min(2,1700/Math.max(sw,sh));
+    const factor=Math.min(4,1600/Math.max(sw,sh));
     const result=document.createElement('canvas');result.width=Math.round(sw*factor);result.height=Math.round(sh*factor);
     const c=result.getContext('2d',{willReadFrequently:true});
     if(!c)return null;
@@ -129,8 +149,8 @@ async function a320Screen(file,{crop,manual,onRegion,glareReduced=false}={}){
     for(let p=0;p<data.data.length;p+=4){
       const r=data.data[p],g=data.data[p+1],b=data.data[p+2];
       // Green display characters and pale labels survive; blue specular reflections are attenuated.
-      const light=glareReduced?Math.max(0,g-1.8*Math.max(0,b-g)-.5*Math.max(0,r-g)):Math.max(r,g,b);
-      const pixel=255-Math.max(0,Math.min(255,(light-45)*255/160));
+      const light=glareReduced?Math.max(0,g-2.5*Math.max(0,b-g)):Math.max(r,g,b);
+      const pixel=255-Math.max(0,Math.min(255,(light-(glareReduced?125:65))*255/(glareReduced?100:130)));
       data.data[p]=data.data[p+1]=data.data[p+2]=pixel;
     }
     c.putImageData(data,0,0);
@@ -138,6 +158,37 @@ async function a320Screen(file,{crop,manual,onRegion,glareReduced=false}={}){
   } finally {
     image.close();
   }
+}
+// Map only the time rows on a recognized AOC OOOI STATUS page.
+// Synthetic row headings label cropped pixels; the clock digits are always OCR of the original photo.
+async function a320StatusCells(file,crop){
+ if(!validScanCrop(crop))return null;
+ const image=await createImageBitmap(file);
+ try{
+  const w=image.width*crop.width,h=image.height*crop.height;
+  if(w<160||h<150||w/h<.75||w/h>1.6)return null;
+  const result=document.createElement('canvas');result.width=850;result.height=870;
+  const ctx=result.getContext('2d',{willReadFrequently:true});if(!ctx)return null;
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,850,870);
+  const cells=[['OUT',.035,.30,.43,.505],['OFF',.70,.995,.43,.505],['IN',.035,.30,.55,.635],['ON',.70,.995,.55,.635],['BLOCK',.035,.30,.685,.765],['FLIGHT',.70,.995,.685,.765]];
+  for(let i=0;i<cells.length;i++){
+   const [label,x0,x1,y0,y1]=cells[i],cw=(x1-x0)*w,ch=(y1-y0)*h;
+   const factor=Math.min(480/cw,132/ch);
+   const cell=document.createElement('canvas');cell.width=Math.max(1,Math.round(cw*factor));cell.height=Math.max(1,Math.round(ch*factor));
+   const cc=cell.getContext('2d',{willReadFrequently:true});if(!cc)return null;
+   cc.drawImage(image,crop.x*image.width+x0*w,crop.y*image.height+y0*h,cw,ch,0,0,cell.width,cell.height);
+   const data=cc.getImageData(0,0,cell.width,cell.height);
+   for(let j=0;j<data.data.length;j+=4){
+    const r=data.data[j],g=data.data[j+1],b=data.data[j+2],light=g-r>28&&g-b>18?g:0;
+    const v=255-Math.max(0,Math.min(255,(light-145)*255/90));
+    data.data[j]=data.data[j+1]=data.data[j+2]=v;
+   }
+   cc.putImageData(data,0,0);
+   ctx.fillStyle='#000';ctx.font='55px monospace';ctx.textBaseline='middle';ctx.fillText(label,15,i*145+72);
+   ctx.drawImage(cell,330,i*145+(145-cell.height)/2);
+  }
+  return result;
+ }finally{image.close();}
 }
 export function asDataURL(file) {
   return new Promise((resolve, reject) => {
