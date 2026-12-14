@@ -23,7 +23,7 @@ export function findMCDUScreen(imageData,width,height){
    const activeRows=rowCounts.filter(n=>n>=Math.max(2,w*.012)).length;
    if(activeRows<h*.06)continue;
    // Rank by green glyph density rather than the area of the black hardware.
-   const score=green*Math.sqrt(density)*(0.7+Math.min(.3,activeRows/h));
+   const score=green*Math.pow(density,.25)*(0.9+Math.min(.1,activeRows/h));
    if(!best||score>best.score)best={score,minX,maxX,minY,maxY};
   }
  }
