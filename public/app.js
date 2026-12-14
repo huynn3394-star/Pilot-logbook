@@ -911,7 +911,7 @@ function scanFeedback(text) {
   const scan=readA320Scan(text);
   const eventKeys=['out','off','on','in'];
   target.hidden=false;
-  target.innerHTML=`<strong>Smart Scan V2 · đọc thử (chưa lưu)</strong><p>Flight: <b>${e(scan.flightNo||'Chưa nhận')}</b> · DEP: <b>${e(scan.dep||'—')}</b> · DEST: <b>${e(scan.dest||'—')}</b></p><p>UTC: ${eventKeys.map(k=>`<b>${k.toUpperCase()}</b> ${e(scan.clocks[k]||'—')}`).join(' · ')}</p><p>Kiểm tra thời gian: FLIGHT ${e(scan.reported.flight||'—')} · BLOCK ${e(scan.reported.block||'—')} · <b>${scan.verified}/2 khớp</b></p>${scan.warnings.length?`<p class="ocr-warnings">Cần đối chiếu: ${scan.warnings.map(e).join(' ')}</p>`:'<p>Đã nhận dạng đủ bốn mốc và hành trình. Vẫn phải kiểm tra ngày UTC với ảnh gốc.</p>'}<p class="tiny muted">Điểm nhận dạng tham khảo: ${scan.confidence}/100 · không phải chứng nhận độ chính xác.</p>`;
+  target.innerHTML=`<strong>Smart Scan V2 · đọc thử (chưa lưu)</strong><p>Flight: <b>${e(scan.flightNo||'Chưa nhận')}</b> · DEP: <b>${e(scan.dep||'—')}</b> · DEST: <b>${e(scan.dest||'—')}</b></p><p>UTC: ${eventKeys.map(k=>`<b>${k.toUpperCase()}</b> ${e(scan.clocks[k]||'—')}`).join(' · ')}</p><p>Kiểm tra thời gian: FLIGHT ${e(scan.reported.flight||'—')} · BLOCK ${e(scan.reported.block||'—')} · <b>${scan.verified}/2 khớp</b></p>${scan.statusPage?`<p>Ngày hiển thị trên MCDU: <b>${e(scan.screenDate||'Chưa đọc rõ')}</b> · không nhất thiết là ngày OUT.</p>`:''}${scan.warnings.length?`<p class="ocr-warnings">Cần đối chiếu: ${scan.warnings.map(e).join(' ')}</p>`:'<p>Đã nhận dạng đủ bốn mốc và hành trình. Vẫn phải kiểm tra ngày UTC với ảnh gốc.</p>'}<p class="tiny muted">Điểm nhận dạng tham khảo: ${scan.confidence}/100 · không phải chứng nhận độ chính xác.</p>`;
 }
 function setupImageCrop(dataURL) {
   const details=modal.querySelector('#image-crop-tools'),canvas=modal.querySelector('#image-crop-canvas');
@@ -1010,6 +1010,18 @@ function imageImport(targetId) {
       setupImageCrop(imageAttachment);
       const text=await extractImage(file,text=>{if(asyncCurrent(capture)&&generation===imageScanGeneration)importProgress(text);},{family:modal.querySelector('[name="family"]').value,onRegion:r=>{if(asyncCurrent(capture)&&generation===imageScanGeneration&&r){imageCropRect=r;redrawImageCrop();modal.querySelector('#image-crop-hint').textContent='Đã tìm vùng màn hình tự động. Kéo để chỉnh nếu cần.';}}});
       assertAsync(capture);if(generation!==imageScanGeneration)return;modal.querySelector("#image-text").value=text;scanFeedback(text);
+      // Only open the prefilled draft automatically when this AOC layout is fully cross-checked.
+      if(modal.querySelector('[name="family"]').value==='A320'){
+        const scan=readA320Scan(text),selectedDate=modal.querySelector('#image-date').value;
+        const clocks=['out','off','on','in'].map(k=>scan.clocks[k]);
+        const found=lookupFlights(state.flights,{flightNo:scan.flightNo,date:selectedDate});
+        const match=target|| (found.kind==='same-day'?found.matches[0]:null);
+        const routeMatches=!match||(normalizeFlightCode(match.flightNo)===normalizeFlightCode(scan.flightNo)&&match.date===selectedDate&&icaoFor(match.dep)===scan.dep&&icaoFor(match.dest)===scan.dest);
+        if(scan.statusPage&&scan.screenDate===selectedDate&&scan.flightNo&&scan.dep&&scan.dest&&clocks.every(Boolean)&&clocks.every((value,i)=>i===0||value>=clocks[i-1])&&scan.verified===2&&scan.mismatch===0&&!scan.warnings.length&&found.kind!=='ambiguous'&&routeMatches){
+          setImportBusy(false);
+          previewImage(targetId);return;
+        }
+      }
       importProgress("OCR xong. Kiểm tra văn bản và bấm Xem trước.");
     } catch (err) {
       if(asyncCurrent(capture)&&generation===imageScanGeneration)error(err.message);
