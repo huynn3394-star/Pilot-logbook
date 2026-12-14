@@ -59,7 +59,13 @@ function readRoute(text, flightPosition, warnings) {
 function readFlight(text, warnings) {
   // Limited to Vietnam Airlines flight numbers for this specific AOC page.
   const found = [...text.matchAll(/\bVN[ \t]*([0-9OQD@IL]{1,5})(?=[\s/.,;:\-]|$)/g)];
-  if (!found.length) {warnings.push('Không đọc rõ Flight ID, cần kiểm tra số chuyến.');return {flightNo:'',position:-1,repaired:false};}
+  if (!found.length) {
+    // On this page a slashed zero may look like B. Only suggest this repair beside a route;
+    // never silently treat ambiguous 8 or 9 as zero in clocks.
+    const maybe=[...text.matchAll(/\bVN(B\d{2,4})[ \t]+[A-Z]{4}\s*\/\s*[A-Z]{4}\b/g)];
+    if(maybe.length===1){warnings.push('Flight ID có thể nhầm B với số 0; kiểm tra ảnh gốc.');return {flightNo:'VN0'+maybe[0][1].slice(1),position:maybe[0].index,repaired:true};}
+    warnings.push('Không đọc rõ Flight ID, cần kiểm tra số chuyến.');return {flightNo:'',position:-1,repaired:false};
+  }
   const candidate = found[0], raw = candidate[1];
   const corrected = raw.replace(/[OQD@]/g, '0').replace(/[IL]/g, '1');
   if (raw!==corrected) warnings.push(`Flight ID có ký tự OCR dễ nhầm (${raw}); đối chiếu số chuyến với ảnh gốc.`);
@@ -73,7 +79,7 @@ function readStatusRows(text){
  const token='[0-9OQD@IL|]{2}[.:]?[0-9OQD@IL|]{2}';
  const single=new RegExp('^('+token+')(?:Z|2)?$');
  for(let i=0;i<lines.length-1;i++){
-  const header=lines[i].replace(/[<←→>]/g,' ').replace(/\s+/g,' ').trim();
+  const header=lines[i].replace(/[<←→>€,\s]+/g,' ').trim();
   const labels=/^(OUT OFF|IN ON|BLOCK FLIGHT)$/.exec(header);
   if(labels){
    const keys=labels[1].toLowerCase().split(' '),cells=lines[i+1].split(/\s+/);
