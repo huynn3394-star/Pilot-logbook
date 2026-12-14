@@ -1,7 +1,7 @@
 import {navigationItems,renderSidebar,renderBottomNavigation} from './ui/navigation.js';
 import {normalizeCrewContact,readCrewContact,writeCrewContact,crewContactHTML,crewCodeHTML,resolveCrewContact,hasCrewContactOverride,crewMatchesSearch,crewQuickActionsHTML,indexCrewFlights,makeCrewSearchIndex,matchesCrewSearchIndex,compileCrewQuery,crewSearchScore,exportCrewDirectory,parseCrewDirectory,previewCrewDirectory} from './lib/crew-contacts.js';
 import {setupCompanionNavigation,companionReady} from './ui/companion-navigation.js';
-import {lookupFlights,normalizeFlightCode,prepareScanDraft,scanComparison,normalizeEntryPrefixes,readEntryPrefixes,writeEntryPrefixes,completeEntryIdentifier} from './lib/flight-assist.js';
+import {lookupFlights,normalizeFlightCode,prepareScanDraft,scanComparison,normalizeEntryPrefixes,readEntryPrefixes,writeEntryPrefixes,completeEntryIdentifier,scanTargetConflict} from './lib/flight-assist.js';
 import {mountFlightAssist} from './lib/flight-v14-ui.js';
 import {readLogbookFields,timeTotals} from './lib/flight-times.js';
 import {requiresFinalPermission,recordFlightRevision,evidenceFingerprint} from './lib/flight-audit.js';
@@ -933,8 +933,9 @@ function scanFeedback(text) {
   if(modal.querySelector('[name="family"]')?.value!=='A320'||!text.trim()){target.hidden=true;return;}
   const scan=readA320Scan(text);
   const eventKeys=['out','off','on','in'];
+  const conflict=scanTargetConflict(modal._imageTarget?.record,{flightNo:scan.flightNo,dep:scan.dep,dest:scan.dest,date:modal.querySelector('#image-date')?.value});
   target.hidden=false;
-  target.innerHTML=`<strong>Smart Scan V3 · đọc thử (chưa lưu)</strong><p>Flight: <b>${e(scan.flightNo||'Chưa nhận')}</b> · DEP: <b>${e(scan.dep||'—')}</b> · DEST: <b>${e(scan.dest||'—')}</b></p><p>UTC: ${eventKeys.map(k=>`<b>${k.toUpperCase()}</b> ${e(scan.clocks[k]||'—')}`).join(' · ')}</p><p>Kiểm tra thời gian: FLIGHT ${e(scan.reported.flight||'—')} · BLOCK ${e(scan.reported.block||'—')} · <b>${scan.verified}/2 khớp</b></p>${scan.statusPage?`<p>Ngày hiển thị trên MCDU: <b>${e(scan.screenDate||'Chưa đọc rõ')}</b> · không nhất thiết là ngày OUT.</p>${scan.screenDate&&!modal._imageTarget?`<button class="btn small ghost" type="button" data-scan-use-date="${e(scan.screenDate)}">Dùng ngày trên ảnh</button>`:''}`:''}${scan.warnings.length?`<p class="ocr-warnings">Cần đối chiếu: ${scan.warnings.map(e).join(' ')}</p>`:'<p>Đã nhận dạng đủ bốn mốc và hành trình. Vẫn phải kiểm tra ngày UTC với ảnh gốc.</p>'}<p class="tiny muted">Điểm nhận dạng tham khảo: ${scan.confidence}/100 · không phải chứng nhận độ chính xác.</p>`;
+  target.innerHTML=`<strong>Smart Scan V3.1 · đọc thử (chưa lưu)</strong>${conflict?`<p class="ocr-warnings" role="alert"><b>Không khớp chuyến:</b> ${e(conflict)} Kiểm tra ảnh trước khi xem trước Actual.</p>`:""}<p>Flight: <b>${e(scan.flightNo||'Chưa nhận')}</b> · DEP: <b>${e(scan.dep||'—')}</b> · DEST: <b>${e(scan.dest||'—')}</b></p><p>UTC: ${eventKeys.map(k=>`<b>${k.toUpperCase()}</b> ${e(scan.clocks[k]||'—')}`).join(' · ')}</p><p>Kiểm tra thời gian: FLIGHT ${e(scan.reported.flight||'—')} · BLOCK ${e(scan.reported.block||'—')} · <b>${scan.verified}/2 khớp</b></p>${scan.statusPage?`<p>Ngày hiển thị trên MCDU: <b>${e(scan.screenDate||'Chưa đọc rõ')}</b> · không nhất thiết là ngày OUT.</p>${scan.screenDate&&!modal._imageTarget?`<button class="btn small ghost" type="button" data-scan-use-date="${e(scan.screenDate)}">Dùng ngày trên ảnh</button>`:''}`:''}${scan.warnings.length?`<p class="ocr-warnings">Cần đối chiếu: ${scan.warnings.map(e).join(' ')}</p>`:'<p>Đã nhận dạng đủ bốn mốc và hành trình. Vẫn phải kiểm tra ngày UTC với ảnh gốc.</p>'}<p class="tiny muted">Điểm nhận dạng tham khảo: ${scan.confidence}/100 · không phải chứng nhận độ chính xác.</p>`;
 }
 function setupImageCrop(dataURL) {
   const details=modal.querySelector('#image-crop-tools'),canvas=modal.querySelector('#image-crop-canvas');
@@ -1010,7 +1011,7 @@ function imageImport(targetId) {
       "Aircraft family",
       family,
       Object.entries(families).map(([k, v]) => [k, v.label]),
-    )}${input("image-date", "Ngày OUT · UTC", target ? target.date : todayInputDate(), "date", 'id="image-date" required')}</div><div class="file-zone flight-scan-sources"><strong>Scan Flight Log · MCDU / AOC / ACARS</strong><div class="flight-scan-pickers"><label class="btn primary flight-scan-picker">${icon("camera")}<span>Chụp ảnh mới</span><input type="file" id="image-file" aria-label="Chụp ảnh mới" accept="image/jpeg,image/png,image/webp" capture="environment"></label><label class="btn flight-scan-picker">${icon("image")}<span>Chọn ảnh đã chụp</span><input type="file" id="image-gallery" aria-label="Chọn ảnh đã chụp từ thư viện" accept="image/jpeg,image/png,image/webp"></label></div><span class="tiny muted">JPG / PNG / WebP · tối đa 6 MB</span></div><details class="source-card"><summary>Ảnh mẫu E190 · ACARS OOOI</summary><img class="image-preview" src="/examples/e190-oooi.png" alt="Mẫu màn hình E190: OUT/OFF và IN/ON theo hai cột"><p>Chọn E190 khi đọc mẫu này. Kiểm tra riêng số chuyến, sân bay, ngày OUT và bốn mốc giờ; thông tin chưa rõ có thể sửa tay.</p></details><div id="image-evidence"></div><details id="image-crop-tools" class="source-card" hidden><summary>Smart Scan V3 · khoanh vùng màn hình / đọc lại</summary><p>Khung viền là vùng AviLog tự tìm. Nếu thiếu chữ hoặc giờ, kéo trực tiếp lên ảnh từ góc trái trên đến góc phải dưới để chọn lại toàn bộ màn hình AOC (gồm FLT ID, DEP/DEST và các giờ).</p><canvas id="image-crop-canvas" class="image-crop-canvas" aria-label="Chạm kéo để chọn vùng AOC trên ảnh"></canvas><p id="image-crop-hint" class="tiny muted">Chạm kéo trên ảnh để chọn vùng muốn đọc lại.</p><div class="actions">${btn("image-ocr-crop", "Đọc lại vùng chọn", "camera", "small")}${btn("image-ocr-full", "Đọc lại toàn ảnh", "camera", "small ghost")}</div></details><div class="progress" id="import-progress"></div><div class="form-section"><span>Văn bản OCR · sửa khi cần</span>${btn("image-sample", "Dùng dữ liệu mẫu", null, "small ghost")}</div><textarea id="image-text" rows="8" placeholder="VN0506/-- VVNB/ZGGG&#10;OUT 06:00&#10;OFF 06:13&#10;ON 07:35&#10;IN 07:58"></textarea><div id="image-ocr-feedback" class="source-card" aria-live="polite" hidden></div><div class="error" data-error hidden></div></div>`,
+    )}${input("image-date", "Ngày OUT · UTC", target ? target.date : todayInputDate(), "date", 'id="image-date" required')}</div><div class="file-zone flight-scan-sources"><strong>Scan Flight Log · MCDU / AOC / ACARS</strong><div class="flight-scan-pickers"><label class="btn primary flight-scan-picker">${icon("camera")}<span>Chụp ảnh mới</span><input type="file" id="image-file" aria-label="Chụp ảnh mới" accept="image/jpeg,image/png,image/webp" capture="environment"></label><label class="btn flight-scan-picker">${icon("image")}<span>Chọn ảnh đã chụp</span><input type="file" id="image-gallery" aria-label="Chọn ảnh đã chụp từ thư viện" accept="image/jpeg,image/png,image/webp"></label></div><span class="tiny muted">JPG / PNG / WebP · tối đa 6 MB</span></div><details class="source-card"><summary>Ảnh mẫu E190 · ACARS OOOI</summary><img class="image-preview" src="/examples/e190-oooi.png" alt="Mẫu màn hình E190: OUT/OFF và IN/ON theo hai cột"><p>Chọn E190 khi đọc mẫu này. Kiểm tra riêng số chuyến, sân bay, ngày OUT và bốn mốc giờ; thông tin chưa rõ có thể sửa tay.</p></details><div id="image-evidence"></div><details id="image-crop-tools" class="source-card" hidden><summary>Smart Scan V3.1 · khoanh vùng màn hình / đọc lại</summary><p>Khung viền là vùng AviLog tự tìm. Nếu thiếu chữ hoặc giờ, kéo trực tiếp lên ảnh từ góc trái trên đến góc phải dưới để chọn lại toàn bộ màn hình AOC (gồm FLT ID, DEP/DEST và các giờ).</p><canvas id="image-crop-canvas" class="image-crop-canvas" aria-label="Chạm kéo để chọn vùng AOC trên ảnh"></canvas><p id="image-crop-hint" class="tiny muted">Chạm kéo trên ảnh để chọn vùng muốn đọc lại.</p><div class="actions">${btn("image-ocr-crop", "Đọc lại vùng chọn", "camera", "small")}${btn("image-ocr-full", "Đọc lại toàn ảnh", "camera", "small ghost")}</div></details><div class="progress" id="import-progress"></div><div class="form-section"><span>Văn bản OCR · sửa khi cần</span>${btn("image-sample", "Dùng dữ liệu mẫu", null, "small ghost")}</div><textarea id="image-text" rows="8" placeholder="VN0506/-- VVNB/ZGGG&#10;OUT 06:00&#10;OFF 06:13&#10;ON 07:35&#10;IN 07:58"></textarea><div id="image-ocr-feedback" class="source-card" aria-live="polite" hidden></div><div class="error" data-error hidden></div></div>`,
     `${btn(target ? "image-cancel" : "close", target ? "Quay lại chuyến bay" : "Hủy", null, "ghost")}${btn("image-parse", "Xem trước Actual", "arrow", "primary", targetId ? `data-id="${e(targetId)}"` : "")}`,
   );
   if(target){
@@ -1097,6 +1098,15 @@ function previewImage(targetId) {
       const target=modal._imageTarget;
       if(!target||target.id!==targetId||!coordinator.isCurrent(target.capture.token))throw Error('Phiên nhập ảnh đã thay đổi; mở lại đúng chuyến bay.');
       if(!workspaceSession.view().flights.some(record=>record.id===targetId))throw Error('Chuyến bay không còn trong dữ liệu. Không tạo chuyến mới từ cửa sổ này.');
+      const conflict=scanTargetConflict(target.record,f);
+      if(conflict){
+        const candidate=found.kind==='same-day'?find(found.matches[0].id):null;
+        if(candidate&&candidate.id!==targetId&&!scanTargetConflict(candidate,f)){
+          if(!confirm(conflict+'\nẢnh có thể thuộc '+candidate.flightNo+' · '+candidate.dep+' → '+candidate.dest+'. Mở bản nháp của chuyến này để đối chiếu?'))return;
+          show(candidate);return;
+        }
+        throw Error(conflict+' Không cập nhật chuyến này. Kiểm tra số hiệu, ngày, hành trình hoặc mở đúng chuyến bay trước khi scan.');
+      }
       if(modal.querySelector('#image-confirm-target')?.checked){
         if(f.date!==target.record.date)throw Error('Ngày OUT UTC khác chuyến đã chọn. Kiểm tra ngày trước khi tiếp tục.');
         f.flightNo=target.record.flightNo;f.dep=target.record.dep;f.dest=target.record.dest;
@@ -1820,12 +1830,22 @@ document.addEventListener("click", async (ev) => {
 });
 try {await bootWorkspace();if(new URLSearchParams(location.search).get("compose")==="flight"){tab="logbook";history.replaceState(null,"","/?tab=logbook");render();editFlight();}companionReady();} catch(err){app.innerHTML=`<div class="loading"><h2>Không mở được bộ nhớ logbook</h2><p>${e(err.message)}</p><p>Cho phép lưu dữ liệu website rồi tải lại.</p></div>`;}
 getAccountClient().then(client=>{account=client;client.subscribe(()=>{if(workspaceSession&&!workspaceSession.isCurrent())transitionAccount();else accountUI?.render();});connectWorkspaceServices();}).catch(err=>toast('Đăng nhập chưa sẵn sàng: '+err.message));
-if ("serviceWorker" in navigator)
-  navigator.serviceWorker
-    .register("/sw.js",{updateViaCache:"none"})
-    .catch(() =>
-      toast("Chưa bật được offline cache. Dữ liệu vẫn lưu trên thiết bị."),
-    );
+if ("serviceWorker" in navigator){
+  const sw=navigator.serviceWorker;
+  let hadController=!!sw.controller,lastCheck=0,reloading=false;
+  sw.addEventListener('controllerchange',()=>{
+    if(!hadController){hadController=true;return;}
+    if(!busyForm()&&!saving&&!reloading){reloading=true;location.reload();return;}
+    toast('Có phiên bản AviLog mới. Lưu bản nháp rồi đóng/mở lại app để cập nhật.');
+  });
+  sw.register('/sw.js',{updateViaCache:'none'}).then(reg=>{
+    const check=()=>{if(!navigator.onLine||document.hidden||Date.now()-lastCheck<60000)return;lastCheck=Date.now();reg.update().catch(()=>{});};
+    document.addEventListener('visibilitychange',check);
+    window.addEventListener('focus',check);
+    window.addEventListener('online',check);
+    check();
+  }).catch(()=>toast('Chưa bật được offline cache. Dữ liệu vẫn lưu trên thiết bị.'));
+}
 setInterval(() => {
   refreshLogbookMonth();
   const c = document.querySelector("#utc-clock");
