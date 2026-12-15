@@ -61,7 +61,7 @@ export async function extractImage(file, onProgress = () => {}, {family, crop, o
       let detectedCrop=null;
       const screen = mode==='full' ? null : await a320Screen(file, {crop,manual:mode==='manual',onRegion:r=>{detectedCrop=r;onRegion?.(r);}});
       const score=s=>(s.flightNo?15:0)+(s.dep&&s.dest?25:0)+Object.keys(s.clocks).length*10+s.verified*25-s.mismatch*30+(s.screenDate?8:0)-(s.warnings.length*2);
-      const complete=s=>!!s.flightNo&&!!s.dep&&!!s.dest&&Object.keys(s.clocks).length===4&&s.mismatch===0&&(!s.statusPage||s.verified===2);
+      const complete=s=>!!s.flightNo&&!!s.dep&&!!s.dest&&Object.keys(s.clocks).length===4&&s.mismatch===0&&(!(s.statusPage||s.fltLogPage)||s.verified===2)&&(!s.fltLogPage||!!s.screenDay);
       if(screen){
         await w.setParameters({tessedit_pageseg_mode:'6'});
         const first=(await w.recognize(screen)).data.text;
