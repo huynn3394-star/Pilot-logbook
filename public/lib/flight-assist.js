@@ -10,6 +10,22 @@ export function normalizeFlightCode(value){
 }
 function validDay(value){return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value+'T00:00:00Z'))&&new Date(value+'T00:00:00Z').toISOString().slice(0,10)===value;}
 const airport=value=>icaoFor(String(value||'').trim().toUpperCase());
+// Historical schedule is a reference only. Rebase UTC clock and relative day,
+ // including an overnight arrival, to the selected new flight date.
+export function referenceSchedule(flight,date){
+ const result={};
+ if(!validDay(flight?.date)||!validDay(date))return result;
+ const oldDay=Date.parse(flight.date+'T00:00:00Z'),newDay=Date.parse(date+'T00:00:00Z');
+ for(const key of ['out','in']){
+  const value=flight.scheduled?.[key];
+  if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?Z$/.test(value)||!validDay(value.slice(0,10)))continue;
+  const t=Date.parse(value),offset=(Date.parse(value.slice(0,10)+'T00:00:00Z')-oldDay)/86400000;
+  if(!Number.isFinite(t)||Math.abs(offset)>1)continue;
+  result[key]=new Date(newDay+offset*86400000).toISOString().slice(0,10)+'T'+value.slice(11,16)+':00.000Z';
+ }
+ if(result.out&&result.in&&(Date.parse(result.in)<Date.parse(result.out)||Date.parse(result.in)-Date.parse(result.out)>24*3600000))return {};
+ return result;
+}
 export function lookupFlights(flights,{flightNo,date,excludeId}={}){
  const code=normalizeFlightCode(flightNo);
  if(!code||!validDay(date))return {kind:'none',matches:[],routes:[]};
@@ -19,7 +35,7 @@ export function lookupFlights(flights,{flightNo,date,excludeId}={}){
  const routes=[],seen=new Set();
  for(const f of candidates.filter(f=>f.confirmed&&validDay(f.date)&&f.date<date&&/^[A-Z]{3,4}$/.test(f.dep)&&/^[A-Z]{3,4}$/.test(f.dest)).sort((a,b)=>b.date.localeCompare(a.date))){
   const key=airport(f.dep)+'>'+airport(f.dest);if(seen.has(key))continue;seen.add(key);
-  routes.push({dep:f.dep,dest:f.dest,date:f.date});if(routes.length===12)break;
+  routes.push({dep:f.dep,dest:f.dest,date:f.date,scheduled:referenceSchedule(f,date)});if(routes.length===12)break;
  }
  return {kind:routes.length?'history':'none',matches:[],routes};
 }
