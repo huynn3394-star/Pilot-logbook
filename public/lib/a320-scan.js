@@ -101,13 +101,15 @@ function readStatusDate(text){
  const stamp=Date.parse(date+'T00:00:00Z');
  return Number.isFinite(stamp)&&new Date(stamp).toISOString().slice(0,10)===date?date:null;
 }
-function readEvents(text, warnings, statusPage=false) {
+function readEvents(text, warnings, statusPage=false, fltLogPage=false) {
   const clocks = {}, repaired = new Set(), duplicates = new Set();
   // Accept a common negative sign from OCR before a valid time, not arbitrary integers.
   const clock = '([0-9OQD@IL|]{2}[.:]?[0-9OQD@IL|]{2})';
   for (const key of [...expectedEvents,'flight','block']) {
     const pattern = new RegExp('\\b'+key+'\\b[ \\t:=\\-]*'+clock+'(?:Z|2)?(?![A-Z0-9])', 'gi');
-    const matches = [...text.matchAll(pattern)];
+    // FLT LOG has an adjacent FOB column: read only the TIME token after its label.
+    const rowPattern=new RegExp('^[ \\t]*'+key+'[ \\t:=\\-]+([0-9OQD@IL|]{2}[:.][0-9OQD@IL|]{2}|[0-9OQD@IL|]{4})(?=[ \\tZ]|$)', 'gim');
+    const matches = [...text.matchAll(fltLogPage?rowPattern:pattern)];
     for (const match of matches) {
       const result = parseClock(match[1]);
       if (!result) {warnings.push(`${key.toUpperCase()}: giờ đọc được không hợp lệ (${match[1]}), cần sửa OCR.`);continue;}
@@ -122,7 +124,7 @@ function readEvents(text, warnings, statusPage=false) {
    else if(!clocks[key])clocks[key]=parsed.value;
    if(parsed.repaired)repaired.add(key.toUpperCase());
   }
-  if(statusPage)for(const key of duplicates)delete clocks[key.toLowerCase()];
+  if(statusPage||fltLogPage)for(const key of duplicates)delete clocks[key.toLowerCase()];
   if (duplicates.size) warnings.push(`Giờ xuất hiện mâu thuẫn: ${[...duplicates].join(', ')}; cần kiểm tra thủ công.`);
   if (repaired.size) warnings.push(`OCR đã sửa ký tự dễ nhầm trong giờ ${[...repaired].join(', ')}; hãy đối chiếu ảnh.`);
   for(const key of expectedEvents) if(!clocks[key]) warnings.push(`Chưa có giờ ${key.toUpperCase()} hợp lệ.`);
@@ -135,11 +137,17 @@ export function readA320Scan(raw) {
     .replace(/\b0UT\b/g,'OUT').replace(/\b0FF\b/g,'OFF')
     .replace(/\b0N\b/g,'ON');
   const statusPage=/\bA[O0Q]C\s+[O0Q]{3}[I1L!]?\s+STATUS\b/.test(text);
+  const fltLogPage=/\bA[O0Q]C\s+FLT\s+L[O0Q]G\b/.test(text)&&!statusPage;
   const screenDate=statusPage?readStatusDate(text):null;
+  // FLT ID/DATE only supplies a day of month, not a complete calendar date.
+  const dayMatches=fltLogPage?[...text.matchAll(/\bVN[ \t]*[0-9OQD@IL]{1,5}[ \t]*\/[ \t]*(\d{1,2})(?=\s|$)/g)]:[];
+  const days=[...new Set(dayMatches.map(m=>Number(m[1])).filter(n=>n>=1&&n<=31))];
+  const screenDay=days.length===1?days[0]:null;
+  if(fltLogPage&&!screenDay)warnings.push('Chưa đọc rõ ngày trong FLT ID/DATE; kiểm tra ảnh gốc.');
   if(statusPage&&!screenDate)warnings.push('Ngày trên AOC OOOI chưa đọc rõ; đối chiếu ngày UTC.');
   const flight=readFlight(text,warnings);
   const route=readRoute(text,flight.position,warnings);
-  const times=readEvents(text,warnings,statusPage);
+  const times=readEvents(text,warnings,statusPage,fltLogPage);
   const reported={flight:times.clocks.flight||null,block:times.clocks.block||null};
   const clocks=Object.fromEntries(expectedEvents.filter(key=>times.clocks[key]).map(key=>[key,times.clocks[key]]));
   const computed={flight:elapsed(clocks.off,clocks.on),block:elapsed(clocks.out,clocks.in)};
@@ -157,5 +165,5 @@ export function readA320Scan(raw) {
   confidence -= (flight.repaired?10:0)+times.repaired*8+times.conflicts*20+mismatch*25;
   if(warnings.some(x=>x.includes('nhiều hành trình')))confidence-=20;
   confidence=Math.min(100,Math.max(0,Math.round(confidence)));
-  return {flightNo:flight.flightNo,...route,clocks,reported,computed,verified,mismatch,warnings,confidence,statusPage,screenDate};
+  return {flightNo:flight.flightNo,...route,clocks,reported,computed,verified,mismatch,warnings,confidence,statusPage,screenDate,fltLogPage,screenDay};
 }
