@@ -17,7 +17,7 @@ export function renderRouteMap(flights,{full=false,world=false}={}){
  const paths=routes.map(({a,b})=>{let end=b.x;if(Math.abs(end-a.x)>500)end+=end<a.x?1000:-1000;const d=`M${a.x},${a.y}Q${(a.x+end)/2},${(a.y+b.y)/2-Math.min(70,Math.abs(end-a.x)*.12)} ${end},${b.y}`;return `<path d="${d}"/>`+(end!==b.x?`<path transform="translate(${end<0?1000:-1000} 0)" d="${d}"/>`:'');}).join('');
  return `<section class="w5-route-map${full?' is-full':''}" aria-label="Sơ đồ tuyến bay đã ghi"><svg viewBox="${box.join(' ')}" role="img" aria-label="${routes.length} tuyến giữa ${stations.length} sân bay"><image href="/ui/world-land.svg" width="1000" height="500"/><g fill="none" stroke="#20b5a0" stroke-width="${stroke}" stroke-opacity=".8">${paths}</g><g>${stations.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="${radius*1.7}" fill="#20b5a033"/><circle cx="${p.x}" cy="${p.y}" r="${radius}" fill="#20b5a0" stroke="#125b59" stroke-width="${stroke/2}"/><text x="${p.x+radius*2}" y="${p.y-radius*2}" font-size="${font}" font-family="system-ui,sans-serif" fill="#274655" paint-order="stroke" stroke="#edf1f4" stroke-width="${font/6}">${e(p.code)}</text>`).join('')}</g></svg><span class="w5-map-label">${routes.length} tuyến · ${stations.length} sân bay${omitted?' · '+omitted+' chuyến chưa có tọa độ':''}</span>${!full?'<button type="button" class="w5-map-expand" data-action="w5-map" aria-label="Mở rộng sơ đồ tuyến bay">⤢</button>':''}<small class="w5-map-source">Sơ đồ tuyến · Natural Earth / OurAirports</small>${!stations.length?'<div class="w5-map-empty">Chưa có tuyến bay đủ tọa độ để hiển thị.</div>':''}</section>`;
 }
-export function renderBriefingOverview(flights,{day=flights[0]?.date||new Date().toISOString().slice(0,10),duties=[]}={}){
+export function renderBriefingOverview(flights,{day=flights[0]?.date||new Date().toISOString().slice(0,10),duties=[],facilityScope='guest'}={}){
  const time=v=>typeof v==='string'&&Number.isFinite(Date.parse(v))?Date.parse(v):null;
  const ordered=[...flights].sort((a,b)=>(time(a.scheduled?.out)??time(a.actual?.out)??Infinity)-(time(b.scheduled?.out)??time(b.actual?.out)??Infinity)||String(a.flightNo||'').localeCompare(String(b.flightNo||'')));
  const adjacent=offset=>new Date(Date.parse(day+'T12:00:00Z')+offset*86400000).toISOString().slice(0,10);
@@ -27,7 +27,7 @@ export function renderBriefingOverview(flights,{day=flights[0]?.date||new Date()
  const confirmed=ordered.filter(f=>f.confirmed).length;
  const dateControls='<div class="briefing-date-bar"><button type="button" class="btn ghost" data-action="day" data-day="'+adjacent(-1)+'" aria-label="Ngày trước">‹</button><div><strong>'+e(day.slice(8,10)+'/'+day.slice(5,7)+'/'+day.slice(0,4))+'</strong><small>Ngày lịch bay · UTC</small></div><button type="button" class="btn ghost" data-action="day" data-day="'+adjacent(1)+'" aria-label="Ngày sau">›</button><button type="button" class="btn ghost" data-action="today">Hôm nay</button></div>';
  const dutyRows=duties.map(d=>'<div class="briefing-duty-row"><strong>'+e(d.type||'Duty')+'</strong><span>Report '+stamp(d.report,day)+' · Release '+stamp(d.release,day)+'</span><button type="button" class="btn small ghost" data-action="duty" data-id="'+e(d.id||'')+'">Sửa</button></div>').join('');
- const sectors=ordered.map((f,i)=>'<article class="briefing-sector" data-briefing-flight="'+e(f.id)+'"><div class="briefing-sector-head"><span class="briefing-sector-number">'+String(i+1).padStart(2,'0')+'</span><strong>'+e(f.flightNo||'—')+'</strong><span class="briefing-sector-status'+(f.confirmed?' is-confirmed':'')+'">'+(f.confirmed?'Log đã xác nhận':'Chưa xác nhận log')+'</span></div><div class="briefing-sector-main"><div class="briefing-airport"><small>DEP</small><strong>'+e(f.dep||'—')+'</strong><span>'+stamp(f.scheduled?.out,f.date)+'</span></div><div class="briefing-sector-middle"><small>Scheduled · UTC</small><span class="briefing-route-line" aria-hidden="true">────────→</span><strong>'+ (planned[i]===null?'—':duration(planned[i]))+'</strong></div><div class="briefing-airport briefing-dest"><small>DEST</small><strong>'+e(f.dest||'—')+'</strong><span>'+stamp(f.scheduled?.in,f.date)+'</span></div></div><div class="briefing-sector-meta"><span>'+e(f.aircraft||'Aircraft —')+' · '+e(f.reg||'Reg —')+'</span>'+(f.actual?.out||f.actual?.off||f.actual?.on||f.actual?.in?'<span>Actual '+(f.confirmed?'':'(nháp) · ')+'OUT '+stamp(f.actual?.out,f.date)+' · OFF '+stamp(f.actual?.off,f.date)+' · ON '+stamp(f.actual?.on,f.date)+' · IN '+stamp(f.actual?.in,f.date)+'</span>':'')+'</div><div class="briefing-sector-actions"><button class="btn" type="button" data-action="weather" data-id="'+e(f.id)+'">METAR / TAF</button><button class="btn primary" type="button" data-action="edit" data-id="'+e(f.id)+'">'+(f.confirmed?'Flight log':'Ghi Actual')+'</button><button class="btn briefing-scan" type="button" data-action="image" data-id="'+e(f.id)+'">Scan ảnh</button></div>'+renderFlightTracking(f)+'</article>').join('');
+ const sectors=ordered.map((f,i)=>'<article class="briefing-sector" data-briefing-flight="'+e(f.id)+'"><div class="briefing-sector-head"><span class="briefing-sector-number">'+String(i+1).padStart(2,'0')+'</span><strong>'+e(f.flightNo||'—')+'</strong><span class="briefing-sector-status'+(f.confirmed?' is-confirmed':'')+'">'+(f.confirmed?'Log đã xác nhận':'Chưa xác nhận log')+'</span></div><div class="briefing-sector-main"><div class="briefing-airport"><small>DEP</small><strong>'+e(f.dep||'—')+'</strong><span>'+stamp(f.scheduled?.out,f.date)+'</span></div><div class="briefing-sector-middle"><small>Scheduled · UTC</small><span class="briefing-route-line" aria-hidden="true">────────→</span><strong>'+ (planned[i]===null?'—':duration(planned[i]))+'</strong></div><div class="briefing-airport briefing-dest"><small>DEST</small><strong>'+e(f.dest||'—')+'</strong><span>'+stamp(f.scheduled?.in,f.date)+'</span></div></div><div class="briefing-sector-meta"><span>'+e(f.aircraft||'Aircraft —')+' · '+e(f.reg||'Reg —')+'</span>'+(f.actual?.out||f.actual?.off||f.actual?.on||f.actual?.in?'<span>Actual '+(f.confirmed?'':'(nháp) · ')+'OUT '+stamp(f.actual?.out,f.date)+' · OFF '+stamp(f.actual?.off,f.date)+' · ON '+stamp(f.actual?.on,f.date)+' · IN '+stamp(f.actual?.in,f.date)+'</span>':'')+'</div>'+renderFlightFacilities(f,facilityScope)+'<div class="briefing-sector-actions"><button class="btn" type="button" data-action="weather" data-id="'+e(f.id)+'">METAR / TAF</button><button class="btn primary" type="button" data-action="edit" data-id="'+e(f.id)+'">'+(f.confirmed?'Flight log':'Ghi Actual')+'</button><button class="btn briefing-scan" type="button" data-action="image" data-id="'+e(f.id)+'">Scan ảnh</button></div>'+renderFlightTracking(f)+'</article>').join('');
  return '<section class="w5-briefing">'+dateControls+'<div class="briefing-day-summary"><div><small>SECTORS</small><strong>'+ordered.length+'</strong></div><div><small>SCHEDULED BLOCK</small><strong>'+total+'</strong></div><div><small>LOG ĐÃ XÁC NHẬN</small><strong>'+confirmed+'/'+ordered.length+'</strong></div></div>'+(dutyRows?'<section class="briefing-duty">'+dutyRows+'</section>':'')+'<div class="briefing-section-heading"><h2>Chuyến bay trong ngày</h2><button class="btn small ghost" type="button" data-action="add">＋ Thêm</button></div>'+(sectors?'<div class="briefing-sectors">'+sectors+'</div>':'<div class="w5-briefing-empty">Chưa có chuyến bay trong ngày đang chọn.</div>')+(ordered.length?'<div class="briefing-map-link"><button type="button" class="btn ghost" data-action="w5-map">Xem sơ đồ tuyến bay ↗</button><small>Minh họa tuyến, không dùng để dẫn đường</small></div>':'')+'<p class="briefing-reference">Quick briefing · Xác nhận giờ, bản tin và tài liệu khai thác chính thức trước chuyến bay.</p></section>';
 }
 export function renderDashboardOverview(flights,settings,allFlights=flights,now=new Date()){
@@ -41,6 +41,64 @@ const flightBoards={
  VVNB:{label:'HAN',url:'https://noibaiairport.vn/en/flights/information'},
  VVDN:{label:'DAD',url:'https://danangairport.vn/en/'}
 };
+
+export function renderFlightFacilities(f,scope='guest'){
+ const flight=String(f.flightNo||'').toUpperCase().replace(/\s/g,'');
+ if(!/^(VN|HVN)\d{1,5}$/.test(flight))return '';
+ const side=(label,prefix)=>'<div class="facility-side"><small>'+label+'</small>'+['gate','stand','terminal'].map(k=>'<div class="facility-line"><span>'+k[0].toUpperCase()+k.slice(1)+'</span><strong data-facility="'+prefix+'-'+k+'">—</strong></div>').join('')+'</div>';
+ const inputs=['departure','arrival'].map((side,i)=>'<fieldset><legend>'+(i?'Arrival':'Departure')+'</legend>'+['gate','stand','terminal'].map(k=>'<label>'+k[0].toUpperCase()+k.slice(1)+'<input name="'+side+'-'+k+'" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="—"></label>').join('')+'</fieldset>').join('');
+ const boards=[...new Set([icaoFor(f.dep),icaoFor(f.dest)])].map(a=>flightBoards[a]).filter(Boolean);
+ return '<avilog-flight-facilities class="briefing-facilities" data-id="'+e(f.id)+'" data-scope="'+e(scope)+'" data-code="'+e(flight)+'" data-dep="'+e(icaoFor(f.dep))+'" data-dest="'+e(icaoFor(f.dest))+'" data-out="'+e(f.scheduled?.out||'')+'" data-in="'+e(f.scheduled?.in||'')+'"><div class="facility-head"><strong>Gate / Stand</strong><button type="button" class="btn small ghost facility-fetch">↻ Tra cứu</button></div><div class="facility-grid">'+side('Departure','departure')+side('Arrival','arrival')+'</div><small class="facility-status" role="status">Stand: nhập từ OCC/FIDS · chỉ tham khảo</small><details class="facility-edit"><summary>Nhập / sửa thủ công</summary><div class="facility-inputs">'+inputs+'</div><button class="btn small facility-save" type="button">Lưu thông tin</button><small>Ghi chú riêng trên thiết bị, không thay đổi Logbook.</small></details><div class="facility-links">'+boards.map(b=>'<a href="'+b.url+'" target="_blank" rel="noopener noreferrer">'+b.label+' FIDS ↗</a>').join('')+'</div></avilog-flight-facilities>';
+}
+const facilityLive=new Map();
+if(globalThis.customElements&&!customElements.get('avilog-flight-facilities')){
+ customElements.define('avilog-flight-facilities',class extends HTMLElement{
+  connectedCallback(){
+   const button=this.querySelector('.facility-fetch'),status=this.querySelector('.facility-status'),save=this.querySelector('.facility-save');
+   if(!button||button.dataset.bound)return;button.dataset.bound='1';
+   const key='avilog-facilities-v1:'+JSON.stringify([this.dataset.scope,this.dataset.id,this.dataset.code,this.dataset.dep,this.dataset.dest,this.dataset.out,this.dataset.in]);
+   const clean=v=>typeof v==='string'&&/^[A-Z0-9][A-Z0-9 .-]{0,11}$/i.test(v.trim())?v.trim().toUpperCase():'';
+   const inputs=[...this.querySelectorAll('.facility-inputs input')];let manual={};
+   try{manual=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch{}
+   for(const input of inputs)input.value=clean(manual[input.name]);
+   const paint=()=>{
+    const live=facilityLive.get(key),fresh=live?.status==='matched'&&Date.now()-Date.parse(live.checkedAt)<30*60000;
+    for(const side of ['departure','arrival'])for(const field of ['gate','stand','terminal']){
+     const k=side+'-'+field,node=this.querySelector('[data-facility="'+k+'"]'),m=clean(manual[k]),auto=fresh&&field!=='stand'?clean(live[side]?.[field]):'';
+     node.textContent=m||auto||'—';node.title=m?'Nhập thủ công; cần đối chiếu':auto?'Aviationstack; cần đối chiếu':'Chưa có dữ liệu';
+     node.dataset.origin=m?'manual':auto?'auto':'none';
+    }
+    status.textContent=(fresh?'Aviationstack · '+live.checkedAt.slice(11,16)+' UTC · ':'')+(inputs.some(i=>clean(manual[i.name]))?'Có dữ liệu nhập tay (*) · ':'')+'Stand: nhập từ OCC/FIDS · chỉ tham khảo';
+   };
+   paint();
+   save.addEventListener('click',()=>{
+    const next={};
+    for(const input of inputs){if(input.value.trim()&&!clean(input.value)){status.textContent='Chỉ nhập mã chữ/số, tối đa 12 ký tự.';return;}if(clean(input.value))next[input.name]=clean(input.value);}
+    try{if(Object.keys(next).length)localStorage.setItem(key,JSON.stringify(next));else localStorage.removeItem(key);}catch{status.textContent='Không lưu được trên thiết bị.';return;}
+    manual=next;this.querySelector('.facility-edit').open=false;paint();
+   });
+   button.addEventListener('click',async()=>{
+    button.disabled=true;status.textContent='Đang tra cứu Gate / Terminal…';
+    try{
+     const {getAccountClient}=await import('../account/client.js'),account=await getAccountClient(),user=account.currentUser();
+     if(!user||this.dataset.scope!=='uid:'+user.uid)throw Error('Đăng nhập tài khoản được cấp quyền để tra cứu.');
+     const token=await user.getIdToken();
+     if(!this.isConnected)return;
+     const response=await fetch('/api/admin/flight-facilities',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({flight:this.dataset.code,dep:this.dataset.dep,dest:this.dataset.dest,out:this.dataset.out,in:this.dataset.in}),cache:'no-store',signal:AbortSignal.timeout(20000)});
+     const data=await response.json();if(!this.isConnected)return;
+     if(!response.ok)throw Error(data.error||'Không tra cứu được.');
+     if(facilityLive.size>=100)facilityLive.delete(facilityLive.keys().next().value);
+     facilityLive.set(key,data);paint();
+     const messages={not_configured:'Chưa có API key Aviationstack. Mở FIDS hoặc nhập tay.',outside_window:'Tra cứu từ 8 giờ trước đến 4 giờ sau chuyến.',invalid:'Cần đủ sân bay và giờ Scheduled OUT/IN.',not_found:'Nguồn chưa có chuyến khớp lịch.',ambiguous:'Nhiều bản ghi, không tự chọn.',limit:'Đã đạt giới hạn truy vấn miễn phí.',unavailable:'Nguồn chưa phản hồi.'};
+     if(data.status!=='matched')status.textContent=messages[data.status]||'Chưa có dữ liệu.';
+     else if(!['departure','arrival'].some(k=>data[k]?.gate||data[k]?.terminal))status.textContent='Đã khớp chuyến nhưng nguồn chưa công bố Gate / Terminal.';
+    }catch(err){if(this.isConnected)status.textContent=err.message||'Không kết nối được.';}
+    finally{button.disabled=false;}
+   });
+  }
+ });
+}
+
 export function renderFlightTracking(f){
  const code=String(f.flightNo||'').toUpperCase().replace(/\s/g,'');
  if(!/^(VN|HVN)\d{1,5}$/.test(code))return '';
