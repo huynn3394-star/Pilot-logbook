@@ -35,7 +35,7 @@ export function mountFlightAssist(form,{flights,onOpen}){
   const message=document.createElement('p');message.textContent=result.kind==='history'?'Hành trình từ lịch sử — chỉ là gợi ý, cần kiểm tra chuyến hôm nay.':'Có chuyến cùng ngày. Mở bản ghi để ghi Actual, không tạo trùng.';host.append(message);
   (result.kind==='history'?result.routes:result.matches).forEach((candidate,index)=>{
    const button=document.createElement('button');button.type='button';button.className='btn small';button.dataset.assistIndex=String(index);
-   button.textContent=result.kind==='history'?`${candidate.dep} → ${candidate.dest} · ${candidate.date}`:`Mở ${candidate.flightNo} · ${candidate.dep} → ${candidate.dest}${candidate.reg?' · '+candidate.reg:''}`;host.append(button);
+   button.textContent=result.kind==='history'?`${candidate.dep} → ${candidate.dest} · ${candidate.date}${candidate.scheduled?.out||candidate.scheduled?.in?' · ETD '+(candidate.scheduled?.out?.slice(11,16)||'—')+' / ETA '+(candidate.scheduled?.in?.slice(11,16)||'—')+' UTC':''}`:`Mở ${candidate.flightNo} · ${candidate.dep} → ${candidate.dest}${candidate.reg?' · '+candidate.reg:''}`;host.append(button);
   });
  };
  const changed=event=>{if(['flightNo','date'].includes(event.target.name))query();};
@@ -43,7 +43,15 @@ export function mountFlightAssist(form,{flights,onOpen}){
   if(result.kind==='history'){
    const candidate=result.routes[index];if(!candidate)return;
    for(const k of ['dep','dest']){const current=form.elements.namedItem(k),scheduled=form.elements.namedItem('s_'+k),old=current.value;current.value=candidate[k];if(scheduled&&(!scheduled.value||scheduled.value===old))scheduled.value=candidate[k];current.dispatchEvent(new Event('input',{bubbles:true}));}
-   host.textContent=`Đã dùng gợi ý ${candidate.dep} → ${candidate.dest} từ ${candidate.date}. Không lấy registration/Actual của chuyến cũ.`;
+   // Fill only empty schedule inputs; preserve today's already entered/imported values.
+   let filled=0;
+   for(const k of ['out','in']){
+    const value=candidate.scheduled?.[k],clock=form.elements.namedItem('s_'+k),day=form.elements.namedItem('s_'+k+'_date');
+    if(!value||!clock||!day||clock.value.trim())continue;
+    clock.value=value.slice(11,16);day.value=value.slice(0,10);day.dataset.explicitDate='';
+    clock.dispatchEvent(new Event('input',{bubbles:true}));filled++;
+   }
+   host.textContent=`Đã dùng gợi ý ${candidate.dep} → ${candidate.dest} từ ${candidate.date}.${filled?' Đã điền '+filled+'/2 giờ ETD/ETA tham khảo; kiểm tra lịch bay hôm nay.':''} Không lấy registration/Actual của chuyến cũ.`;
   }else if(result.matches[index]){
    // Opening another record discards this unsaved form only with an explicit click.
    if(otherDirty&&!confirm('Mở chuyến đã có sẽ bỏ nội dung chưa lưu của biểu mẫu này. Tiếp tục?'))return;
