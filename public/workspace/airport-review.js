@@ -61,17 +61,16 @@ export function runwayWindGraphic(r,context,esc){
 }
 export function runwayWindHTML(r,context,esc){
  const w=context?.wind;
- if(!w||w.dir===null)return '';
  const fmt=v=>Math.abs(v).toFixed(1)+' kt';
  const signed=(value,kind)=>kind==='head'?(value<0?'TW ':'HW ')+fmt(value):'XW '+fmt(value)+(Math.abs(value)<0.05?'':value>0?' R':' L');
  const end=(ident,heading)=>{if(!ident)return '';const c=windComponents(w,heading);
- return '<div class="airport-wind-end"><strong>RWY '+esc(ident)+'</strong>'+(c?'<div class="airport-wind-values"><span class="'+(c.head<0?'airport-wind-tail':'airport-wind-head')+'">'+esc(signed(c.head,'head'))+'</span><span>'+esc(signed(c.cross,'cross'))+'</span></div>'+(c.gust?'<small>Gust: '+esc(signed(c.gust.head,'head')+' · '+signed(c.gust.cross,'cross'))+'</small>':''):'<small>Không đủ dữ liệu hướng runway</small>')+'</div>';};
+ return '<div class="airport-wind-end"><strong>RWY '+esc(ident)+'</strong>'+(c?'<div class="airport-wind-values"><span class="'+(c.head<0?'airport-wind-tail':'airport-wind-head')+'">'+esc(signed(c.head,'head'))+'</span><span>'+esc(signed(c.cross,'cross'))+'</span></div>'+(c.gust?'<small>Gust: '+esc(signed(c.gust.head,'head')+' · '+signed(c.gust.cross,'cross'))+'</small>':''):'<div class="airport-wind-unavailable"><span>HW/TW —</span><span>XW —</span></div><small>'+esc(!w?'METAR chưa hợp lệ hoặc quá hạn':w.dir===null?'VRB · Không xác định hướng':'Thiếu hướng runway thực')+'</small>')+'</div>';};
  const left=end(r.leIdent??String(r.ends||'').split('/')[0],r.leHeadingTrue),right=end(r.heIdent??String(r.ends||'').split('/')[1],r.heHeadingTrue);
- return '<div class="airport-wind-ends" aria-label="Wind component">'+left+right+'</div>';
+ return '<div class="airport-wind-ends" aria-label="Wind component"><small class="airport-wind-heading">Wind Component · kt</small>'+left+right+'</div>';
 }
 export function airportWindBanner(context,esc){
  const w=context?.wind;
- if(!w)return '<div class="airport-wind-banner"><small>Chưa có METAR/SPECI hợp lệ để tính gió.</small></div>';
+ if(!w)return '<div class="airport-wind-banner"><small>Chưa có METAR/SPECI hợp lệ trong 2 giờ gần nhất. Cập nhật thời tiết để tính gió.</small></div>';
  return '<div class="airport-wind-banner"><span>METAR / SPECI</span><strong>'+esc(w.code)+'</strong><small>'+esc(context.issue||'')+(context.saved?' · BẢN LƯU / CŨ':'')+'</small>'+(w.dir===null?'<small>VRB · Không xác định thành phần theo hướng</small>':w.range?'<small>'+esc(w.range)+' · Chỉ tính hướng trung bình, không phải trường hợp xấu nhất</small>':'')+'</div>';
 }
 export function airportWindContext(report,{now=Date.now(),offline=false,error=false}={}){
