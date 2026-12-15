@@ -106,6 +106,7 @@ let state,
   importPreview = null,
   imageAttachment = null,
   imageIsSample = false,
+  imageReadByAI = false,
   imageFile = null,
   imageCropRect = null,
   imageScanGeneration = 0,
@@ -883,7 +884,7 @@ function importProgress(text) {
   if (el) el.textContent = text;
 }
 function setImportBusy(busy) {
-  for (const b of modal.querySelectorAll('button[data-action$="parse"],button[data-action="image-ocr-crop"],button[data-action="image-ocr-full"]'))
+  for (const b of modal.querySelectorAll('button[data-action$="parse"],button[data-action="image-ocr-crop"],button[data-action="image-ocr-full"],button[data-action="image-ai-read"]'))
     b.disabled = busy;
 }
 function previewRoster() {
@@ -945,7 +946,7 @@ function scanFeedback(text) {
   const eventKeys=['out','off','on','in'];
   const conflict=scanTargetConflict(modal._imageTarget?.record,{flightNo:scan.flightNo,dep:scan.dep,dest:scan.dest,date:modal.querySelector('#image-date')?.value});
   target.hidden=false;
-  target.innerHTML=`<strong>Smart Scan V3.2 · đọc thử (chưa lưu)</strong>${conflict?`<p class="ocr-warnings" role="alert"><b>Không khớp chuyến:</b> ${e(conflict)} Kiểm tra ảnh trước khi xem trước Actual.</p>`:""}<p>Flight: <b>${e(scan.flightNo||'Chưa nhận')}</b> · DEP: <b>${e(scan.dep||'—')}</b> · DEST: <b>${e(scan.dest||'—')}</b></p><p>UTC: ${eventKeys.map(k=>`<b>${k.toUpperCase()}</b> ${e(scan.clocks[k]||'—')}`).join(' · ')}</p><p>Kiểm tra thời gian: FLIGHT ${e(scan.reported.flight||'—')} · BLOCK ${e(scan.reported.block||'—')} · <b>${scan.verified}/2 khớp</b></p>${scan.fltLogPage?`<p>Mẫu: AOC FLT LOG · ngày trên ảnh: <b>${e(scan.screenDay||"—")}</b> (chọn tháng/năm theo lịch bay).</p>`:""}${scan.statusPage?`<p>Ngày hiển thị trên MCDU: <b>${e(scan.screenDate||'Chưa đọc rõ')}</b> · không nhất thiết là ngày OUT.</p>${scan.screenDate&&!modal._imageTarget?`<button class="btn small ghost" type="button" data-scan-use-date="${e(scan.screenDate)}">Dùng ngày trên ảnh</button>`:''}`:''}${scan.warnings.length?`<p class="ocr-warnings">Cần đối chiếu: ${scan.warnings.map(e).join(' ')}</p>`:'<p>Đã nhận dạng đủ bốn mốc và hành trình. Vẫn phải kiểm tra ngày UTC với ảnh gốc.</p>'}<p class="tiny muted">Điểm nhận dạng tham khảo: ${scan.confidence}/100 · không phải chứng nhận độ chính xác.</p>`;
+  target.innerHTML=`<strong>Smart Scan V4 · đọc thử (chưa lưu)</strong>${conflict?`<p class="ocr-warnings" role="alert"><b>Không khớp chuyến:</b> ${e(conflict)} Kiểm tra ảnh trước khi xem trước Actual.</p>`:""}<p>Flight: <b>${e(scan.flightNo||'Chưa nhận')}</b> · DEP: <b>${e(scan.dep||'—')}</b> · DEST: <b>${e(scan.dest||'—')}</b></p><p>UTC: ${eventKeys.map(k=>`<b>${k.toUpperCase()}</b> ${e(scan.clocks[k]||'—')}`).join(' · ')}</p><p>Kiểm tra thời gian: FLIGHT ${e(scan.reported.flight||'—')} · BLOCK ${e(scan.reported.block||'—')} · <b>${scan.verified}/2 khớp</b></p>${scan.fltLogPage?`<p>Mẫu: AOC FLT LOG · ngày trên ảnh: <b>${e(scan.screenDay||"—")}</b> (chọn tháng/năm theo lịch bay).</p>`:""}${scan.statusPage?`<p>Ngày hiển thị trên MCDU: <b>${e(scan.screenDate||'Chưa đọc rõ')}</b> · không nhất thiết là ngày OUT.</p>${scan.screenDate&&!modal._imageTarget?`<button class="btn small ghost" type="button" data-scan-use-date="${e(scan.screenDate)}">Dùng ngày trên ảnh</button>`:''}`:''}${scan.warnings.length?`<p class="ocr-warnings">Cần đối chiếu: ${scan.warnings.map(e).join(' ')}</p>`:'<p>Đã nhận dạng đủ bốn mốc và hành trình. Vẫn phải kiểm tra ngày UTC với ảnh gốc.</p>'}<p class="tiny muted">Điểm nhận dạng tham khảo: ${scan.confidence}/100 · không phải chứng nhận độ chính xác.</p>`;
 }
 function setupImageCrop(dataURL) {
   const details=modal.querySelector('#image-crop-tools'),canvas=modal.querySelector('#image-crop-canvas');
@@ -983,6 +984,40 @@ function setupImageCrop(dataURL) {
   });
   canvas.addEventListener('pointercancel',()=>{origin=null;});
 }
+async function readFlightVision(file,capture){
+ const user=account?.currentUser();
+ if(!user||user.uid!==workspaceSession?.uid)throw Error('Đăng nhập Google để sử dụng Smart Scan AI.');
+ const token=await user.getIdToken();assertAsync(capture);
+ const image=await createImageBitmap(file);
+ let jpeg;
+ try{
+  const factor=Math.min(1,1600/Math.max(image.width,image.height));
+  const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(image.width*factor));canvas.height=Math.max(1,Math.round(image.height*factor));
+  const ctx=canvas.getContext('2d');if(!ctx)throw Error('Không xử lý được ảnh.');
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(image,0,0,canvas.width,canvas.height);
+  jpeg=canvas.toDataURL('image/jpeg',.86);
+ }finally{image.close();}
+ assertAsync(capture);
+ const response=await fetch('/api/admin/flight-vision',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({image:jpeg}),cache:'no-store',signal:AbortSignal.timeout(45000)});
+ const data=await response.json();assertAsync(capture);
+ if(!response.ok||typeof data.text!=='string')throw Error(data.error||'Không đọc được ảnh bằng AI.');
+ return data.text;
+}
+async function rescanVision(){
+ if(!imageFile||!imageAttachment)throw Error('Chọn ảnh trước.');
+ if(modal.querySelector('[name="family"]').value!=='A320')throw Error('AI hiện hỗ trợ hai mẫu A320/A321.');
+ if(!confirm('Gửi ảnh MCDU đến Groq để đọc? Chỉ tiếp tục nếu hãng cho phép.'))return;
+ const capture=asyncCapture(),generation=++imageScanGeneration;
+ setImportBusy(true);formDirty=true;
+ try{
+  importProgress('Groq AI · đang đọc ảnh…');
+  const result=await readFlightVision(imageFile,capture);
+  if(!asyncCurrent(capture)||generation!==imageScanGeneration)return;
+  imageReadByAI=true;modal.querySelector('#image-text').value=result;scanFeedback(result);
+  importProgress('AI đã đọc. Đối chiếu ảnh, số chuyến và giờ rồi bấm Xem trước Actual.');
+ }catch(err){if(asyncCurrent(capture)&&generation===imageScanGeneration)error(err.message);}
+ finally{if(asyncCurrent(capture)&&generation===imageScanGeneration)setImportBusy(false);}
+}
 async function rescanSelectedImage(mode) {
   if(!imageFile) {error('Chọn ảnh FLT LOG trước khi đọc lại.');return;}
   if(mode==='manual' && (!imageCropRect||imageCropRect.width<.08||imageCropRect.height<.08)){error('Chạm kéo trên ảnh để chọn vùng màn hình trước.');modal.querySelector('#image-crop-tools').open=true;return;}
@@ -991,7 +1026,7 @@ async function rescanSelectedImage(mode) {
     const result=await extractImage(imageFile,text=>{if(asyncCurrent(capture)&&generation===imageScanGeneration)importProgress(text);},{family:modal.querySelector('[name="family"]').value,mode,crop:imageCropRect});
     assertAsync(capture);
     if(generation!==imageScanGeneration)return;
-    modal.querySelector('#image-text').value=result;
+    imageReadByAI=false;modal.querySelector('#image-text').value=result;
     scanFeedback(result);
     importProgress('Đã đọc lại. Đối chiếu các trường trước khi lưu.');
   }catch(err){if(asyncCurrent(capture)&&generation===imageScanGeneration)error(err.message);}
@@ -1010,18 +1045,19 @@ function imageImport(targetId) {
   const family=target?.aircraft==='A321'?'A320':families[target?.aircraft]?target.aircraft:'A320';
   imageAttachment = null;
   imageIsSample = false;
+  imageReadByAI = false;
   imageFile = null;
   imageCropRect = null;
   imageScanGeneration++;
   redrawImageCrop = () => {};
   openModal(
     target ? "Nhập ảnh Flight Log · " + e(target.flightNo) : "Nhập từ ảnh FLT LOG",
-    `<div class="modal-body">${target?`<div class="source-card" data-image-flight-target><strong>${e(target.flightNo)} · ${e(target.dep)} → ${e(target.dest)}</strong><p>${e(target.date)} · UTC · ${e(target.aircraft||'Chưa ghi loại tàu bay')}</p><p>Ảnh chỉ cập nhật chuyến này sau khi bạn kiểm tra và bấm Lưu.</p><label class="check"><input type="checkbox" id="image-confirm-target"> Tôi xác nhận ảnh đúng chuyến này; dùng số hiệu/hành trình đã lưu nếu OCR không đọc đúng.</label></div>`:''}<div class="steps"><b>01 · Chọn ảnh</b><span>→</span><b>02 · OCR</b><span>→</span><span>03 · Xác nhận</span></div><p>Ảnh được đọc cục bộ. OCR có thể đọc sai chữ/số; không có dữ liệu nào tự lưu. Lần dùng đầu cần mạng để tải mô hình nhận dạng tiếng Anh.</p><div class="form-grid">${select(
+    `<div class="modal-body">${target?`<div class="source-card" data-image-flight-target><strong>${e(target.flightNo)} · ${e(target.dep)} → ${e(target.dest)}</strong><p>${e(target.date)} · UTC · ${e(target.aircraft||'Chưa ghi loại tàu bay')}</p><p>Ảnh chỉ cập nhật chuyến này sau khi bạn kiểm tra và bấm Lưu.</p><label class="check"><input type="checkbox" id="image-confirm-target"> Tôi xác nhận ảnh đúng chuyến này; dùng số hiệu/hành trình đã lưu nếu OCR không đọc đúng.</label></div>`:''}<div class="steps"><b>01 · Chọn ảnh</b><span>→</span><b>02 · OCR</b><span>→</span><span>03 · Xác nhận</span></div><p>Chọn OCR offline hoặc AI Vision. AI gửi ảnh tới Groq chỉ khi bạn xác nhận. Không tự lưu.</p><label>Phương thức đọc<select id="image-read-method"><option value="ocr">OCR offline</option><option value="ai">Groq AI Vision · A320/A321</option></select></label><div class="form-grid">${select(
       "family",
       "Aircraft family",
       family,
       Object.entries(families).map(([k, v]) => [k, v.label]),
-    )}${input("image-date", "Ngày OUT · UTC", target ? target.date : todayInputDate(), "date", 'id="image-date" required')}</div><div class="file-zone flight-scan-sources"><strong>Scan Flight Log · MCDU / AOC / ACARS</strong><div class="flight-scan-pickers"><label class="btn primary flight-scan-picker">${icon("camera")}<span>Chụp ảnh mới</span><input type="file" id="image-file" aria-label="Chụp ảnh mới" accept="image/jpeg,image/png,image/webp" capture="environment"></label><label class="btn flight-scan-picker">${icon("image")}<span>Chọn ảnh đã chụp</span><input type="file" id="image-gallery" aria-label="Chọn ảnh đã chụp từ thư viện" accept="image/jpeg,image/png,image/webp"></label></div><span class="tiny muted">JPG / PNG / WebP · tối đa 6 MB</span></div><details class="source-card"><summary>Ảnh mẫu E190 · ACARS OOOI</summary><img class="image-preview" src="/examples/e190-oooi.png" alt="Mẫu màn hình E190: OUT/OFF và IN/ON theo hai cột"><p>Chọn E190 khi đọc mẫu này. Kiểm tra riêng số chuyến, sân bay, ngày OUT và bốn mốc giờ; thông tin chưa rõ có thể sửa tay.</p></details><div id="image-evidence"></div><details id="image-crop-tools" class="source-card" hidden><summary>Smart Scan V3.2 · khoanh vùng màn hình / đọc lại</summary><p>Khung viền là vùng AviLog tự tìm. Nếu thiếu chữ hoặc giờ, kéo trực tiếp lên ảnh từ góc trái trên đến góc phải dưới để chọn lại toàn bộ màn hình AOC (gồm FLT ID, DEP/DEST và các giờ).</p><canvas id="image-crop-canvas" class="image-crop-canvas" aria-label="Chạm kéo để chọn vùng AOC trên ảnh"></canvas><p id="image-crop-hint" class="tiny muted">Chạm kéo trên ảnh để chọn vùng muốn đọc lại.</p><div class="actions">${btn("image-ocr-crop", "Đọc lại vùng chọn", "camera", "small")}${btn("image-ocr-full", "Đọc lại toàn ảnh", "camera", "small ghost")}</div></details><div class="progress" id="import-progress"></div><div class="form-section"><span>Văn bản OCR · sửa khi cần</span>${btn("image-sample", "Dùng dữ liệu mẫu", null, "small ghost")}</div><textarea id="image-text" rows="8" placeholder="VN0506/-- VVNB/ZGGG&#10;OUT 06:00&#10;OFF 06:13&#10;ON 07:35&#10;IN 07:58"></textarea><div id="image-ocr-feedback" class="source-card" aria-live="polite" hidden></div><div class="error" data-error hidden></div></div>`,
+    )}${input("image-date", "Ngày OUT · UTC", target ? target.date : todayInputDate(), "date", 'id="image-date" required')}</div><div class="file-zone flight-scan-sources"><strong>Scan Flight Log · MCDU / AOC / ACARS</strong><div class="flight-scan-pickers"><label class="btn primary flight-scan-picker">${icon("camera")}<span>Chụp ảnh mới</span><input type="file" id="image-file" aria-label="Chụp ảnh mới" accept="image/jpeg,image/png,image/webp" capture="environment"></label><label class="btn flight-scan-picker">${icon("image")}<span>Chọn ảnh đã chụp</span><input type="file" id="image-gallery" aria-label="Chọn ảnh đã chụp từ thư viện" accept="image/jpeg,image/png,image/webp"></label></div><span class="tiny muted">JPG / PNG / WebP · tối đa 6 MB</span></div><details class="source-card"><summary>Ảnh mẫu E190 · ACARS OOOI</summary><img class="image-preview" src="/examples/e190-oooi.png" alt="Mẫu màn hình E190: OUT/OFF và IN/ON theo hai cột"><p>Chọn E190 khi đọc mẫu này. Kiểm tra riêng số chuyến, sân bay, ngày OUT và bốn mốc giờ; thông tin chưa rõ có thể sửa tay.</p></details><div id="image-evidence"></div><div class="actions">${btn("image-ai-read","Đọc bằng AI (Groq)","camera","small")}</div><details id="image-crop-tools" class="source-card" hidden><summary>Smart Scan V4 · khoanh vùng màn hình / đọc lại</summary><p>Khung viền là vùng AviLog tự tìm. Nếu thiếu chữ hoặc giờ, kéo trực tiếp lên ảnh từ góc trái trên đến góc phải dưới để chọn lại toàn bộ màn hình AOC (gồm FLT ID, DEP/DEST và các giờ).</p><canvas id="image-crop-canvas" class="image-crop-canvas" aria-label="Chạm kéo để chọn vùng AOC trên ảnh"></canvas><p id="image-crop-hint" class="tiny muted">Chạm kéo trên ảnh để chọn vùng muốn đọc lại.</p><div class="actions">${btn("image-ocr-crop", "Đọc lại vùng chọn", "camera", "small")}${btn("image-ocr-full", "Đọc lại toàn ảnh", "camera", "small ghost")}</div></details><div class="progress" id="import-progress"></div><div class="form-section"><span>Văn bản OCR · sửa khi cần</span>${btn("image-sample", "Dùng dữ liệu mẫu", null, "small ghost")}</div><textarea id="image-text" rows="8" placeholder="VN0506/-- VVNB/ZGGG&#10;OUT 06:00&#10;OFF 06:13&#10;ON 07:35&#10;IN 07:58"></textarea><div id="image-ocr-feedback" class="source-card" aria-live="polite" hidden></div><div class="error" data-error hidden></div></div>`,
     `${btn(target ? "image-cancel" : "close", target ? "Quay lại chuyến bay" : "Hủy", null, "ghost")}${btn("image-parse", "Xem trước Actual", "arrow", "primary", targetId ? `data-id="${e(targetId)}"` : "")}`,
   );
   if(target){
@@ -1038,7 +1074,7 @@ function imageImport(targetId) {
     modal.querySelector('#image-evidence').replaceChildren();
     modal.querySelector('#image-crop-tools').hidden=true;
     scanFeedback('');
-    imageIsSample = false;imageFile=file;imageCropRect=null;const capture=asyncCapture(),generation=++imageScanGeneration;formDirty=true;
+    imageIsSample = false;imageReadByAI=false;imageFile=file;imageCropRect=null;const capture=asyncCapture(),generation=++imageScanGeneration;formDirty=true;
     setImportBusy(true);
     try {
       if (file.size > 6 * 1024 * 1024) throw Error("Ảnh tối đa 6 MB");
@@ -1048,6 +1084,15 @@ function imageImport(targetId) {
       modal.querySelector("#image-evidence").innerHTML =
         `<img class="image-preview" src="${safeImage(imageAttachment)}" alt="Ảnh FLT LOG đang nhập">`;
       setupImageCrop(imageAttachment);
+      if(modal.querySelector('#image-read-method').value==='ai'){
+        if(modal.querySelector('[name="family"]').value!=='A320')throw Error('AI hiện hỗ trợ A320/A321.');
+        if(!confirm('Gửi ảnh MCDU đến Groq để đọc? Chỉ tiếp tục nếu hãng cho phép.')){importProgress('Ảnh đã chọn. Bấm đọc lại OCR hoặc AI khi sẵn sàng.');return;}
+        importProgress('Groq AI · đang đọc ảnh…');
+        const result=await readFlightVision(file,capture);
+        assertAsync(capture);if(generation!==imageScanGeneration)return;
+        imageReadByAI=true;modal.querySelector('#image-text').value=result;scanFeedback(result);
+        importProgress('AI đã đọc. Kiểm tra các trường rồi bấm Xem trước Actual.');return;
+      }
       const text=await extractImage(file,text=>{if(asyncCurrent(capture)&&generation===imageScanGeneration)importProgress(text);},{family:modal.querySelector('[name="family"]').value,onRegion:r=>{if(asyncCurrent(capture)&&generation===imageScanGeneration&&r){imageCropRect=r;redrawImageCrop();modal.querySelector('#image-crop-hint').textContent='Đã tìm vùng màn hình tự động. Kéo để chỉnh nếu cần.';}}});
       assertAsync(capture);if(generation!==imageScanGeneration)return;modal.querySelector("#image-text").value=text;scanFeedback(text);
       // Only open the prefilled draft automatically when this AOC layout is fully cross-checked.
@@ -1099,7 +1144,7 @@ function previewImage(targetId) {
       const imported=prepareScanDraft(old,f);
 
       imported.attachment=imageAttachment||old?.attachment;
-      imported.source=imageIsSample?'sample text · '+f.aircraft:f.source;
+      imported.source=imageIsSample?'sample text · '+f.aircraft:imageReadByAI?'image AI · Groq Qwen · A320/A321':f.source;
       if(old&&scanComparison(old,f).some(row=>row.state==='missing'))imported.source=(imported.source+' + dữ liệu cũ cần kiểm tra').slice(0,120);
       editFlight(old,imported,f.note,f);
       if(targetCapture)modal._formCapture=targetCapture;
@@ -1683,7 +1728,7 @@ document.addEventListener("click", async (ev) => {
         imageFile = null;
         imageCropRect = null;
         imageScanGeneration++;
-        imageIsSample = true;
+        imageIsSample = true;imageReadByAI=false;
         modal.querySelector("#image-evidence").innerHTML = "";
         modal.querySelector('#image-crop-tools').hidden = true;
         scanFeedback(modal.querySelector('#image-text').value);
@@ -1691,6 +1736,8 @@ document.addEventListener("click", async (ev) => {
       case "image-parse":
         previewImage(id);
         break;
+      case "image-ai-read":
+        await rescanVision();break;
       case "image-ocr-crop":
         await rescanSelectedImage('manual');
         break;
