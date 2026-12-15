@@ -40,6 +40,7 @@ export function parseAircraft(text, family, date) {
     );
   if(family==='E190')return parseE190(text,date);
   const scan = readA320Scan(text);
+  if(scan.screenDay&&Number(String(date).slice(-2))!==scan.screenDay)throw Error('Ngày FLT ID/DATE trên ảnh là '+scan.screenDay+'; chọn đúng ngày OUT UTC trước khi xem trước.');
   if (!Object.keys(scan.clocks).length)
     throw Error("Không nhận ra OUT/OFF/ON/IN. Sửa văn bản OCR hoặc nhập tay.");
   const hasUnknownAirport = [scan.dep,scan.dest].some(code => code && !(code in airportAliases));
@@ -56,7 +57,7 @@ export function parseAircraft(text, family, date) {
     actual: normalizeEvents(date, scan.clocks),
     scheduled: {},
     confirmed: false,
-    source: "image OCR · A320/A321 Smart Scan V2",
+    source: scan.fltLogPage?"image OCR · A320/A321 FLT LOG":"image OCR · A320/A321 OOOI",
     confidence: Math.max(0, scan.confidence - (hasUnknownAirport?8:0)),
     ...(warnings.length ? {note: warnings.join(' ')} : {}),
     role: "PF",
