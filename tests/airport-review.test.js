@@ -109,3 +109,15 @@ test('one METAR banner for multiple runways, no visible true heading jargon; rec
 });
 
 test('airport wind context excludes old or wrong-station observations',()=>{const now=Date.parse('2026-12-11T05:15:00Z'),report={station:'VVTS',fetchedAt:'2026-12-11T05:01:00Z',metar:'VVTS 110500Z 22015KT'};assert.equal(airportWindContext(report,{now})?.wind.speed,15);assert.equal(airportWindContext({...report,station:'VVNB'},{now}),null);assert.equal(airportWindContext(report,{now:now+3*3600000}),null);});
+
+test('wind components stay visible when observation is missing, variable or expired',()=>{
+ const r={leIdent:'07',heIdent:'25',leHeadingTrue:70,heHeadingTrue:250,lengthFt:10000,widthFt:148};
+ const data={station:'VVTS',name:'Test',runways:[r],frequencies:[],fetchedAt:'2026-12-15T00:00:00Z'};
+ for(const context of [null,{wind:parseAirportWind('VVTS 150000Z VRB05KT')}]){
+  const html=airportReviewHTML('VVTS',{data},escape,context,{error:true});
+  assert(html.includes('Wind Component'));assert(html.includes('RWY 07'));assert(html.includes('RWY 25'));
+  assert(html.includes('HW/TW —'));assert(html.includes('XW —'));assert(!html.includes('airport-wind-values'));
+ }
+ const html=airportReviewHTML('VVTS',{data},escape,{wind:parseAirportWind('VVTS 150000Z 22015G25KT')},{error:true});
+ assert(html.includes('HW 13.0 kt'));assert(html.includes('TW 13.0 kt'));assert(html.includes('XW 7.5 kt R'));assert(html.includes('Gust:'));
+});
