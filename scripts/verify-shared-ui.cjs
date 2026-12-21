@@ -21,7 +21,7 @@ function contrast(a,b){const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.m
   await p.waitForFunction(()=>getComputedStyle(document.documentElement).getPropertyValue('--ui-revision').trim()==='avilog-shared-v1',null,{timeout:5000});
   await p.locator(cardSelector).filter({visible:true}).first().waitFor();
   const values=await p.evaluate(sel=>{
-   const cs=n=>getComputedStyle(n),r=cs(document.documentElement),card=document.querySelector(sel);
+   const cs=n=>getComputedStyle(n),r=cs(document.documentElement),card=[...document.querySelectorAll(sel)].find(n=>n.getBoundingClientRect().width>0&&n.getBoundingClientRect().height>0);
    const header=document.querySelector('#app .topbar,.atpl-header,.app>.topbar');
    return {accent:r.getPropertyValue('--ui-accent').trim(),text:r.getPropertyValue('--ui-ink').trim(),paper:r.getPropertyValue('--ui-surface').trim(),muted:r.getPropertyValue('--ui-muted').trim(),font:cs(document.body).fontFamily,overflow:document.documentElement.scrollWidth>innerWidth+2,card:card&&{radius:cs(card).borderRadius,background:cs(card).backgroundColor},header:header&&{background:cs(header).backgroundColor,height:header.getBoundingClientRect().height},token:r.getPropertyValue('--ui-radius-card').trim()};
   },cardSelector);
@@ -65,7 +65,7 @@ function contrast(a,b){const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.m
        await p.evaluate(async theme=>{const m=await import('/lib/appearance.js');m.setAppearance({theme})},theme);
        for(const tab of ['schedule','logbook','crew','statistics','weather','settings']){
         await navigate(p,tab);
-        const card={schedule:'.w5-briefing-summary,.w5-briefing-empty',logbook:'.nv-flight-card',crew:'.crew-card',statistics:'.w5-pilot-card',weather:'.weather-group,.weather-watch-card',settings:'.settings-section'}[tab];
+        const card={schedule:'.briefing-day-summary',logbook:'.nv-flight-card',crew:'.crew-card',statistics:'.w5-pilot-card',weather:'.weather-group,.weather-watch-card',settings:'.settings-section'}[tab];
         await verify(p,`${name} ${width} ${tab}`,theme,card);
         if([390,820,1440].includes(width))await p.screenshot({path:path.join(root,`${name}-${width}-${theme}-${tab}.png`)});
        }

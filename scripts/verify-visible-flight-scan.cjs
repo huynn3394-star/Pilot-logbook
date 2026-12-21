@@ -107,11 +107,26 @@ const report={scope:'Real local app; synthetic guest flights and OCR text; exter
      if(width===390&&theme==='dark'){
       await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
       const cached=await p.evaluate(async()=>{const k=(await caches.keys()).find(k=>k.includes('scan-shortcuts'));if(!k)return false;const c=await caches.open(k);return !!(await c.match('/ui/flight-scan-shortcuts.js'))&&!!(await c.match('/ui/flight-scan-shortcuts.css'));});assert(cached);
-      unavailable=true;assert(await p.evaluate(()=>fetch('/api/health',{cache:'no-store'}).then(()=>false).catch(()=>true)));
-      await p.reload({waitUntil:'domcontentloaded'});await p.locator('[data-workspace-account]').waitFor({state:'attached'});await ready();await navigate(p,'logbook');
+      unavailable=true;
+      // Block uncached API/network in both browsers; Chromium also supports the offline flag.
+      if(engineName==='chromium')await context.setOffline(true);
+      assert(await p.evaluate(()=>fetch('/api/health',{cache:'no-store'}).then(()=>false).catch(()=>true)));
+      // Exercise a fresh navigation on the installed shell separately from hard reload;
+      // retain the existing reload check and report any failure without hiding it.
+      await p.goto(origin+'/?tab=logbook',{waitUntil:'domcontentloaded'});
+      await p.locator('[data-workspace-account]').waitFor({state:'attached'});await ready();
+      assert(await p.evaluate(()=>fetch('/api/health?offline-probe='+Date.now(),{cache:'no-store'}).then(()=>false).catch(()=>true)));
+      await navigate(p,'logbook');
       await p.locator('[data-navy-month]').fill('2026-10');await p.locator('[data-filter=search]').fill('VN99');
       await p.locator(`[data-flight-scan-shortcut=list][data-id="${records[0].id}"]`).click();await p.locator('[data-image-flight-target]').waitFor();assert.match(await p.locator('[data-image-flight-target]').innerText(),/VN9911/);
-      report.checks.push({label:`${engineName} offline shortcut opens correct saved flight; OCR not invoked`});unavailable=false;
+      report.checks.push({label:`${engineName} offline navigation opens correct saved flight; OCR not invoked`});
+      await p.locator('[data-action=image-cancel]').last().click();await close();
+      await p.reload({waitUntil:'domcontentloaded'});
+      await p.locator('[data-workspace-account]').waitFor({state:'attached'});await ready();
+      await p.locator('[data-navy-month]').fill('2026-10');await p.locator('[data-filter=search]').fill('VN99');
+      await p.locator(`[data-flight-scan-shortcut=list][data-id="${records[0].id}"]`).click();
+      await p.locator('[data-image-flight-target]').waitFor();assert.match(await p.locator('[data-image-flight-target]').innerText(),/VN9911/);
+      report.checks.push({label:`${engineName} offline reload retains saved flight and shortcut`});unavailable=false;if(engineName==='chromium')await context.setOffline(false);
      }
     }catch(error){await p.screenshot({path:path.join(out,`${engineName}-${width}-${theme}-failure.png`),fullPage:true}).catch(()=>{});throw error;}
     finally{unavailable=false;await context.close();}

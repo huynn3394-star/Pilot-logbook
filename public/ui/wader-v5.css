@@ -1214,3 +1214,20 @@ html[data-theme] #app .facility-inputs label{font-size:11px;display:grid;gap:2px
 html[data-theme] #app .facility-inputs input{min-width:0;width:100%;font-size:16px;min-height:40px;padding:5px 6px}
 html[data-theme] #app .facility-edit>small{display:block;font-size:10px;margin-top:3px;color:var(--ui-muted)}
 html[data-theme] #app .facility-links{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;margin-top:4px}
+
+/* Upgrade 02: narrow-screen Briefing and menu containment. */
+@media(max-width:720px){
+ html[data-theme] #app :is(.workspace-account-popover,.page-management-content,[data-weather-manage] .weather-watch-tools){box-sizing:border-box;max-width:calc(100vw - 2 * var(--mobile-gutter,16px));min-width:0;max-height:calc(100dvh - 150px);overflow:auto;overscroll-behavior:contain}
+ html[data-theme] #app .page-management-content .btn{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+ html[data-theme] #app .briefing-sector{background:var(--ui-surface);border-radius:14px;min-width:0}
+ html[data-theme] #app .briefing-sector-meta span{min-width:0;overflow-wrap:anywhere}
+ html[data-theme] #app .briefing-day-summary small{overflow-wrap:anywhere}
+ html[data-theme] #app .briefing-sector-actions .btn{min-height:44px;min-width:0}
+}
+@media(max-width:359px){
+ html[data-theme] #app .briefing-date-bar{gap:4px}
+ html[data-theme] #app .briefing-date-bar button{min-width:36px;padding-inline:6px}
+ html[data-theme] #app .briefing-date-bar strong{font-size:15px}
+ html[data-theme] #app .briefing-day-summary>div{padding:10px 4px}
+ html[data-theme] #app .briefing-sector-actions .btn{flex:1 1 42%}
+}
