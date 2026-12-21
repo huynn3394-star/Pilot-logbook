@@ -25,13 +25,13 @@ const visibleArea=(page,host,area)=>page.waitForFunction(show=>document.body.cla
    page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(r.isNavigationRequest())navigations.push(r.url());});page.setDefaultTimeout(15000);
    try{
     await page.clock.setFixedTime(new Date('2026-11-22T10:10:00Z'));
-    await page.goto(origin+'/?tab=logbook');await page.locator('[data-navy-logbook]').waitFor();
+    await page.goto(origin+'/?tab=logbook');await require('./ui-controls.cjs').enterWorkspace(page);await page.locator('[data-navy-logbook]').waitFor();
     await page.evaluate(async()=>{
      const {sampleState}=await import('/lib/sample.js'),{writeState}=await import('/lib/storage.js'),state=sampleState(),model=state.flights.find(f=>f.confirmed);
      state.flights=Array.from({length:3000},(_,i)=>{let date=new Date(Date.UTC(2026,0,1+Math.floor(i/6))).toISOString().slice(0,10);if(date==='2026-11-22')date='2026-11-21';return {...structuredClone(model),id:'perf-'+i,date,flightNo:'VN'+(1000+i),scheduled:{out:date+'T03:00:00Z',in:date+'T05:00:00Z'},actual:{out:date+'T03:00:00Z',off:date+'T03:10:00Z',on:date+'T04:50:00Z',in:date+'T05:00:00Z'},confirmed:true};});
      state.settings.weatherAirports=[];state.settings.weatherGroups=[];state.demo=false;await writeState(state);
     });
-    await page.goto(origin+(host==='app'?'/?tab=logbook':bank.url));
+    await page.goto(origin+(host==='app'?'/?tab=logbook':bank.url));if(host==='app')await require('./ui-controls.cjs').enterWorkspace(page);
     let app=page,study=page;
     if(host==='app'){
      await page.locator('[data-navy-logbook]').waitFor();await appTab(page,'atpl',width);study=await companionFrame(page);
@@ -109,7 +109,7 @@ const visibleArea=(page,host,area)=>page.waitForFunction(show=>document.body.cla
   }finally{await authContext.close();}
   const weatherContext=await browser.newContext({serviceWorkers:'block'}),weatherPage=await weatherContext.newPage();
   try{
-   await weatherPage.clock.setFixedTime(new Date('2026-11-22T10:10:00Z'));await weatherPage.goto(origin+'/?tab=weather');await weatherPage.locator('[data-weather-search]').waitFor();
+   await weatherPage.clock.setFixedTime(new Date('2026-11-22T10:10:00Z'));await weatherPage.goto(origin+'/?tab=weather');await require('./ui-controls.cjs').enterWorkspace(weatherPage);await weatherPage.locator('[data-weather-search]').waitFor();
    await weatherPage.evaluate(async()=>{const {readState,writeState}=await import('/lib/storage.js'),state=await readState();state.settings.weatherAirports=['VVPC'];state.settings.weatherGroups=[{id:'fixture',name:'Quốc nội',airports:['VVPC']}];await writeState(state);});
    await weatherPage.reload();await weatherPage.locator('.weather-row-current').waitFor();
    await weatherPage.locator('.sidebar [data-tab=atpl]').click();const study=await companionFrame(weatherPage);await study.locator('[data-bank=POF]').waitFor();await weatherPage.waitForFunction(()=>document.body.classList.contains('companion-active'));
@@ -122,7 +122,7 @@ const visibleArea=(page,host,area)=>page.waitForFunction(show=>document.body.cla
   }finally{await weatherContext.close();}
   const upgradeContext=await browser.newContext(),upgradePage=await upgradeContext.newPage();
   try{
-   await upgradePage.goto(origin+'/?tab=logbook');await upgradePage.locator('[data-navy-logbook]').waitFor();await upgradePage.waitForFunction(()=>!!navigator.serviceWorker.controller);
+   await upgradePage.goto(origin+'/?tab=logbook');await require('./ui-controls.cjs').enterWorkspace(upgradePage);await upgradePage.locator('[data-navy-logbook]').waitFor();await upgradePage.waitForFunction(()=>!!navigator.serviceWorker.controller);
    const proof=await upgradePage.evaluate(async url=>{
     const response=await fetch(url,{cache:'reload'}),bytes=await response.arrayBuffer(),digest=async bytes=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(v=>v.toString(16).padStart(2,'0')).join('');
     const hash=await digest(bytes),headers=Object.fromEntries(response.headers);headers['x-frame-options']='DENY';headers['content-security-policy']="img-src 'self' data:; frame-ancestors 'none'";headers['x-atpl-verified-sha256']=hash;

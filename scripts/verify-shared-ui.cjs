@@ -57,7 +57,7 @@ function contrast(a,b){const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.m
      try{
       await p.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
       await p.clock.setFixedTime(new Date('2026-10-09T12:00:00Z'));
-      await p.goto(origin,{waitUntil:'domcontentloaded'});await p.locator('[data-workspace-account]').waitFor();
+      await p.goto(origin,{waitUntil:'domcontentloaded'});await require('./ui-controls.cjs').enterWorkspace(p);await p.locator('[data-workspace-account]').waitFor();
       for(const theme of ['light','dark']){
        await p.waitForFunction(()=>getComputedStyle(document.documentElement).getPropertyValue('--ui-revision').trim()==='avilog-shared-v1');
        await p.evaluate(async theme=>{const m=await import('/lib/appearance.js');m.setAppearance({theme})},theme);
@@ -101,7 +101,7 @@ function contrast(a,b){const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.m
         await p.locator('#dialog[open]').waitFor();assert(await p.locator('#dialog').evaluate(n=>n.scrollWidth<=n.clientWidth+2));
         await p.keyboard.press('Escape');
        }
-       await p.goto(origin,{waitUntil:'domcontentloaded'});await p.locator('[data-workspace-account]').waitFor();
+       await p.goto(origin,{waitUntil:'domcontentloaded'});await require('./ui-controls.cjs').enterWorkspace(p);await p.locator('[data-workspace-account]').waitFor();
       }
       assert.deepEqual(errors,[],name+' '+width+' runtime errors');
      }catch(e){await diagnostics(p,name+'-'+width);throw e}finally{await context.close()}
@@ -110,7 +110,7 @@ function contrast(a,b){const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.m
     try{
      lastLabel=name+' offline';
      await context.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort());
-     await p.goto(origin,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
+     await p.goto(origin,{waitUntil:'domcontentloaded'});await require('./ui-controls.cjs').enterWorkspace(p);await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
      const state=await p.evaluate(async()=>{localStorage.setItem('shared-ui-sentinel','keep');const c=await caches.keys();const k=c.find(k=>k.includes('navy-teal-unified'));const cache=k&&await caches.open(k);return{key:k,css:!!(cache&&await cache.match('/ui/system.css')),tokens:!!(cache&&await cache.match('/ui/tokens.css'))}});
      assert(state.css&&state.tokens,'both shared sheets must be precached');
      if(name==='chromium')await context.setOffline(true);else unavailable=true;

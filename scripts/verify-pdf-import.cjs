@@ -30,7 +30,7 @@ function rosterPDF(pages=1){
    try{
     const page=await browser.newPage(),errors=[];
     page.on('pageerror',error=>errors.push(error.message));
-    await page.goto('http://127.0.0.1:'+server.address().port);
+    await page.goto('http://127.0.0.1:'+server.address().port);await require('./ui-controls.cjs').enterWorkspace(page);
     const text=await page.evaluate(async pdf=>{
      const {extractPDF}=await import('/lib/importers.js');
      return extractPDF(new File([pdf],'synthetic-roster.pdf',{type:'application/pdf'}));

@@ -16,3 +16,12 @@ async function flightTab(page,name='log'){const tab=page.locator('[data-flight-t
 async function flightCrew(page){await flightTab(page,'log');const details=page.locator('[data-fe-crew-details]');if(await details.count()&&!await details.evaluate(n=>n.open))await details.locator(':scope>summary').click();}
 async function flightScheduled(page){await flightTab(page,'log');const details=page.locator('details[data-fe-scheduled]');if(await details.count()&&!await details.evaluate(n=>n.open))await details.locator(':scope>summary').click();}
 Object.assign(module.exports,{flightTab,flightCrew,flightScheduled});
+
+// A clean browser must explicitly enter as a guest. Never bypass the app's auth gate.
+async function enterWorkspace(page){
+ await page.locator('[data-welcome-guest], [data-workspace-account]').first().waitFor({state:'attached',timeout:20000});
+ const guest=page.locator('[data-welcome-guest]');
+ if(await guest.isVisible())await guest.click();
+ await page.locator('[data-workspace-account]').waitFor({state:'attached',timeout:20000});
+}
+module.exports.enterWorkspace=enterWorkspace;

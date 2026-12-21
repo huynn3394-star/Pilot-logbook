@@ -10,7 +10,7 @@ const {chromium,webkit}=require('playwright');
    label=name+' '+width;const context=await browser.newContext({viewport:{width,height:900}}),root=await context.newPage(),errors=[];let p=root;p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(15000);
    try{
     await p.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
-    await p.goto(origin+'/?tab=logbook');await p.locator('[data-navy-logbook]').waitFor();
+    await p.goto(origin+'/?tab=logbook');await require('./ui-controls.cjs').enterWorkspace(p);await p.locator('[data-navy-logbook]').waitFor();
     if(width<=720){await p.locator('[data-action=navy-more]').click();await p.locator('#modal [data-tab=atpl]').click();}else await p.locator('.sidebar [data-tab=atpl]').click();
     await root.waitForURL('**/atpl/');await root.locator('iframe[data-companion-frame]').waitFor({state:'attached'});p=await(await root.locator('iframe[data-companion-frame]').elementHandle()).contentFrame();await p.locator('.study-shell [data-bank=MB]').waitFor();
     assert.equal(await p.locator('html').getAttribute('data-theme'),'dark');
@@ -63,7 +63,7 @@ const {chromium,webkit}=require('playwright');
      assert(await p.evaluate(()=>fetch('/api/health?offline=1',{cache:'no-store'}).then(()=>false).catch(()=>true)));
      await p.reload();await p.locator('.study-shell [data-bank=MB]').waitFor();await p.goto(origin+url);await p.locator('.study-shell [data-study-subject]').waitFor();
      assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage.getItem('atpl_mb_v2_state'))),progress);
-     await p.goto(origin+'/?tab=logbook');await p.locator('[data-navy-logbook]').waitFor();report.checks.push({browser:name,offlineStudyAndReturnToLogbook:true,progressRetained:true});
+     await p.goto(origin+'/?tab=logbook');await require('./ui-controls.cjs').enterWorkspace(p);await p.locator('[data-navy-logbook]').waitFor();report.checks.push({browser:name,offlineStudyAndReturnToLogbook:true,progressRetained:true});
      unavailable=false;await context.setOffline(false);await p.goto(origin+'/atpl/');await p.locator('[data-bank=INS] a').click();await p.locator('#atpl-offline-button').waitFor({state:'attached'});await p.locator('[data-action=study]').first().click();await p.locator('#dock [data-action=picker]').click();await p.locator('[data-action=range][data-range="1"]').click();await p.locator('[data-action=jump][data-qid="148"]').click();
      assert.deepEqual(await p.locator('.answer-option .letter').allTextContents(),['E','F','G','H']);const insKey=await p.evaluate(()=>JSON.parse(document.getElementById('bank-data').textContent).INS.questions.find(q=>q.id===148).answer);await p.locator('[data-action=answer][data-key="'+insKey+'"]').click();assert.equal(await p.locator('.answer-option.correct').count(),1);
      const source=p.locator('[data-action=source],[data-action=image]').first();await source.evaluate(el=>{for(let parent=el.parentElement;parent;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;});await source.click();await p.locator('#image-dialog img').evaluate(img=>img.decode());assert(await p.locator('#image-dialog img').evaluate(img=>img.naturalWidth>500));assert.equal(await p.locator('#image-dialog .image-stage').evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(255, 255, 255)');await root.screenshot({path:path.join(out,name+'-source-image.png')});await p.locator('[data-action=image-close]').click();

@@ -36,12 +36,12 @@ const token=sub=>'eyJhbGciOiJSUzI1NiJ9.'+Buffer.from(JSON.stringify({aud:'demo-a
    const context=await browser.newContext({viewport:{width:390,height:844}}),p=await context.newPage();
    try{
     const before=store.overview().summary.today,events=[];p.on('request',r=>{if(r.url().endsWith('/api/usage/event'))events.push(JSON.parse(r.postData()));});
-    const collected=p.waitForResponse(r=>r.url().endsWith('/api/usage/event')&&r.status()===204);await p.goto(origin,{waitUntil:'domcontentloaded'});await p.locator('[data-workspace-account]').waitFor();await collected;
+    const collected=p.waitForResponse(r=>r.url().endsWith('/api/usage/event')&&r.status()===204);await p.goto(origin,{waitUntil:'domcontentloaded'});await require('./ui-controls.cjs').enterWorkspace(p);await p.locator('[data-workspace-account]').waitFor();await collected;
     assert.equal(store.overview().summary.today,before+1);const switched=p.waitForResponse(r=>r.url().endsWith('/api/usage/event')&&r.status()===204);await p.locator('.bottom-nav [data-tab=logbook]').click();await switched;
     assert(events.some(e=>e.feature==='logbook'));assert(events.every(e=>Object.keys(e).sort().join(',')==='device,eventId,feature,kind,sessionId,visitorId'));
     report.checks.push({browser:name,anonymousCollection:true,tabUsage:true,privateFieldsAbsent:true});
    }finally{await context.close();}
-   const dnt=await browser.newContext(),p2=await dnt.newPage();try{await p2.addInitScript(()=>Object.defineProperty(navigator,'doNotTrack',{get:()=> '1'}));await p2.goto(origin,{waitUntil:'domcontentloaded'});await p2.locator('[data-workspace-account]').waitFor();assert.equal(await p2.evaluate(()=>localStorage.getItem('avilog_usage_browser_v1')),null);report.checks.push({browser:name,doNotTrack:true});}finally{await dnt.close();}
+   const dnt=await browser.newContext(),p2=await dnt.newPage();try{await p2.addInitScript(()=>Object.defineProperty(navigator,'doNotTrack',{get:()=> '1'}));await p2.goto(origin,{waitUntil:'domcontentloaded'});await require('./ui-controls.cjs').enterWorkspace(p2);await p2.locator('[data-workspace-account]').waitFor();assert.equal(await p2.evaluate(()=>localStorage.getItem('avilog_usage_browser_v1')),null);report.checks.push({browser:name,doNotTrack:true});}finally{await dnt.close();}
   }finally{await browser.close();}
  }}catch(error){report.errors.push(error.stack||String(error));process.exitCode=1;}finally{await new Promise(r=>{server.close(r);server.closeAllConnections();});await fs.rm(directory,{recursive:true,force:true});await fs.writeFile(path.join(output,'QA.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));}
 })();

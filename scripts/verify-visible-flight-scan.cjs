@@ -20,7 +20,7 @@ const report={scope:'Real local app; synthetic guest flights and OCR text; exter
      await context.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
      await p.route('**/api/weather**',r=>r.fulfill({status:503,contentType:'application/json',body:'{"error":"Synthetic UI check"}'}));
      await p.clock.setFixedTime(new Date('2026-10-26T12:00:00Z'));
-     await p.goto(origin,{waitUntil:'domcontentloaded'});await p.locator('[data-workspace-account]').waitFor();await ready();
+     await p.goto(origin,{waitUntil:'domcontentloaded'});await require('./ui-controls.cjs').enterWorkspace(p);await p.locator('[data-workspace-account]').waitFor();await ready();
      await p.evaluate(async theme=>(await import('/lib/appearance.js')).setAppearance({theme}),theme);
      await navigate(p,'logbook');
      const form=p.locator('#flight-form'),records=[];

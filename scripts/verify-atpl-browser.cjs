@@ -16,7 +16,7 @@ const accountReady=p=>p.waitForFunction(()=>!!document.querySelector('[data-acco
  try{for(const [name,type]of Object.entries({chromium,webkit})){
   const browser=await type.launch({headless:true}),context=await browser.newContext({viewport:{width:1024,height:1366},hasTouch:true}),rootPage=await context.newPage(),errors=[];let p=rootPage;p.on('pageerror',e=>errors.push({message:e.message,stack:e.stack,url:p.url()}));
   // Finish installing the shell before the first navigation can interrupt registration.
-  await p.goto(base);await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
+  await p.goto(base);await require('./ui-controls.cjs').enterWorkspace(p);await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
   await p.locator('[data-action="tab"][data-tab="atpl"]:visible').first().click();await p.waitForURL('**/atpl/');await p.locator('iframe[data-companion-frame]').waitFor({state:'attached'});p=await(await p.locator('iframe[data-companion-frame]').elementHandle()).contentFrame();await p.locator('[data-bank]').first().waitFor();await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
   await accountReady(p);
   const catalog=await p.evaluate(async()=>await(await fetch('/atpl/catalog.json')).json()),visibleBanks=catalog.banks.filter(b=>!b.reference);assert.equal(await p.locator('[data-bank]').count(),13);assert.equal(await p.locator('[data-bank=MBR]').count(),0);
@@ -86,7 +86,7 @@ const accountReady=p=>p.waitForFunction(()=>!!document.querySelector('[data-acco
    banks[b.code]=grade;console.log('OFFLINE PASS',name,b.code,grade.correct);
   }
   assert(popupCount>=8,'real offline source-image popups required');
-  await p.goto(base);const after=await p.evaluate(async()=>{const m=await import('/lib/storage.js');return JSON.stringify(await m.readState())});assert.equal(after,state,'Logbook IndexedDB unchanged');
+  await p.goto(base);await require('./ui-controls.cjs').enterWorkspace(p);const after=await p.evaluate(async()=>{const m=await import('/lib/storage.js');return JSON.stringify(await m.readState())});assert.equal(after,state,'Logbook IndexedDB unchanged');
   await p.locator('[data-action="tab"][data-tab="atpl"]:visible').first().click();await p.waitForURL('**/atpl/');await p.locator('iframe[data-companion-frame]').waitFor({state:'attached'});const offlineLibrary=await(await p.locator('iframe[data-companion-frame]').elementHandle()).contentFrame();await offlineLibrary.locator('[data-bank="POF"] [data-ready]').filter({hasText:'✓'}).waitFor();await p.screenshot({path:path.join(out,name+'-ipad-offline.png'),fullPage:true});
   await accountReady(offlineLibrary);
   assert(!(await offlineLibrary.locator('#atpl-status').innerText()).includes('load failed'),'Offline must not display a script registration error');

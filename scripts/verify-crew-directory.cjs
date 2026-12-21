@@ -11,7 +11,7 @@ const {chromium,webkit}=require('playwright');
    const context=await browser.newContext({viewport:{width:1100,height:850},serviceWorkers:'block'});
    const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
    await context.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort());
-   await page.goto(origin+'/?tab=crew');
+   await page.goto(origin+'/?tab=crew');await require('./ui-controls.cjs').enterWorkspace(page);
    await page.locator('[data-crew-person]').first().waitFor();
    for(let i=1;i<=4;i++){
     await page.locator('[data-page-manage]>summary').click();

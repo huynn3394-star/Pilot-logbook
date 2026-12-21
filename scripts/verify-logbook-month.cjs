@@ -27,7 +27,7 @@ const monthButton = (page, action) => page.locator('[data-navy-logbook] [data-ac
 async function checkManualSelection(page, origin) {
   // December in Vietnam, even though the UTC date is still in November.
   await page.clock.setFixedTime(new Date('2026-11-30T17:05:00Z'));
-  await page.goto(origin + '/?tab=logbook');
+  await page.goto(origin + '/?tab=logbook');await require('./ui-controls.cjs').enterWorkspace(page);
   await expectMonth(page, '2026-12');
   await page.locator('.nv-empty').waitFor();
 
@@ -70,7 +70,7 @@ async function checkManualSelection(page, origin) {
 async function checkAutomaticRollover(page, origin) {
   // Still December in Honolulu at this UTC timestamp in January.
   await page.clock.install({ time: new Date('2027-01-01T09:59:00Z') });
-  await page.goto(origin + '/?tab=schedule');
+  await page.goto(origin + '/?tab=schedule');await require('./ui-controls.cjs').enterWorkspace(page);
   await page.locator('.w5-calendar-section > summary').click();
   await page.locator('[data-action=month-prev]').click();
   await navigate(page, 'logbook');
