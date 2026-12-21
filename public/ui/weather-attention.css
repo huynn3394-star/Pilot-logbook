@@ -111,3 +111,13 @@ html[data-theme] #app .topbar [data-weather-manage] .weather-manager{display:blo
 @media(max-width:359px){#app .weather-product-meta{grid-template-columns:minmax(0,1fr)}}
 
 #app .airport-heading-source{display:block;color:var(--ui-muted);font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+
+#app .trend-coverage{padding:12px;margin:8px 0 12px;background:var(--ui-surface);border:1px solid var(--ui-line);border-radius:12px}
+#app .trend-coverage h3{margin:0;font-size:14px}
+#app .trend-coverage p{margin:6px 0;font-size:12px}
+#app .trend-coverage-days{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin:10px 0}
+#app .trend-coverage-day{display:grid;justify-items:center;gap:4px;min-width:0;font-size:11px}
+#app .trend-coverage-day small{font-size:9px;white-space:nowrap}
+#app .trend-coverage-track{width:70%;max-width:24px;height:40px;display:flex;align-items:flex-end;background:var(--ui-soft);border-radius:3px;overflow:hidden}
+#app .trend-coverage-track i{display:block;background:#0d9488;width:100%}
+#app .trend-coverage>small{font-size:11px;color:var(--ui-muted)}

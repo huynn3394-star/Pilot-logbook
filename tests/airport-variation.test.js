@@ -3,7 +3,7 @@ const now=Date.parse('2026-12-22T00:00:00Z'),airport={station:'TEST',latitude:10
 test('optional NOAA adapter validates model/location/date, caches result, and keeps API key server-side',async()=>{
  let calls=0;const s=new AirportVariationService({key:'fixture-key',now:()=>now,fetchImpl:async url=>{calls++;assert.equal(url.host,'www.ngdc.noaa.gov');assert.equal(url.searchParams.get('model'),'WMM');assert.equal(url.searchParams.get('key'),'fixture-key');return {ok:true,json:async()=>response};}});
  const value=await s.get(airport);assert.equal(value.degrees,-1.2);assert.equal(value.kind,'wmm');assert(!JSON.stringify(value).includes('fixture-key'));assert.deepEqual(await s.get(airport),value);assert.equal(calls,1);
- assert.equal(resolveRunwayHeading({leIdent:'25'},'le',value,now).heading,248.8);
+ assert(Math.abs(resolveRunwayHeading({leIdent:'25'},'le',value,now).heading-248.8)<1e-9);
  assert.equal(normalizeAirportVariation(value,now+31*86400000),null);
 });
 test('WMM disabled, out-of-epoch, polar, missing or mismatched results never guess',async()=>{

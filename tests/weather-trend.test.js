@@ -18,3 +18,12 @@ test('significant weather counts unique local dates and hours, excluding forecas
  const result=trendSignificantWeather(rows,at,'Asia/Ho_Chi_Minh'),item=k=>result.items.find(x=>x.key===k);assert.equal(result.days,10);assert.equal(result.observedDays,2);assert.equal(item('tsra').days,2);assert.equal(item('tsra').reports,3);assert.equal(item('tsra').peakHours[0].hour,6);assert.equal(item('tsra').peakHours[0].days,2);assert.equal(item('cb').reports,3);assert.equal(item('lowvis').reports,3);assert.equal(item('lowceil').reports,3);assert.equal(item('br').days,1);assert.equal(item('fg').reports,1);assert.equal(item('tsra').hours[7].days,0);assert.equal(item('tsra').hours[7].observed,1);assert.equal(item('tsra').hours[3].observed,0);
 });
 test('empty history is explicitly unobserved',()=>{const result=trendSignificantWeather([],now,'Asia/Tokyo');assert.equal(result.observedDays,0);assert(result.items.every(i=>i.days===0&&i.peakHours.length===0));});
+
+import {trendVisibleObservations,trendCoverage} from '../public/workspace/weather-trend-data.js';
+test('coverage counts distinct local hours, excludes future and NIL, shows all ten local dates',()=>{
+ const t=Date.parse('2026-12-14T01:00:00Z'),r=(time,raw='METAR VVTS 140000Z 00000KT')=>({time:Date.parse(time),raw});
+ const rows=[r('2026-12-13T23:05Z'),r('2026-12-13T23:35Z'),r('2026-12-14T00:05Z'),r('2026-12-14T00:40Z','METAR VVTS 140040Z NIL'),r('2026-12-14T01:02Z')];
+ assert.equal(trendVisibleObservations(rows,t).length,3);
+ const c=trendCoverage(rows,t,'Asia/Ho_Chi_Minh');assert.equal(c.days.length,10);assert.equal(c.observedDays,1);assert.equal(c.reports,3);assert.deepEqual(c.days.at(-1),{day:'2026-12-14',reports:3,observedHours:2});assert.equal(c.days[0].observedHours,0);
+ const d=trendCoverage(rows,t,'UTC');assert.equal(d.observedDays,2);assert.equal(d.days.at(-2).observedHours,1);
+});

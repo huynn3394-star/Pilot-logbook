@@ -31,6 +31,20 @@ export function trendLocalParts(time,timeZone='UTC'){
  const p=Object.fromEntries(localClocks.get(timeZone).formatToParts(new Date(time)).map(({type,value})=>[type,value]));
  return {day:p.year+'-'+p.month+'-'+p.day,hour:Number(p.hour),minute:p.minute,clock:p.hour+':'+p.minute};
 }
+// Only observations at or before the view clock enter charts and summaries.
+// Keep the existing tolerance for storage, but not for displayed history.
+export function trendVisibleObservations(rows,now=Date.now()){
+ return mergeTrendObservations([],rows,now).filter(r=>r.time<=now&&!/\b(?:NIL|CNL)\b/.test(r.raw.split(/\s+RMK\b/)[0]));
+}
+export function trendCoverage(rows,now=Date.now(),timeZone='UTC'){
+ const today=trendLocalParts(now,timeZone).day,start=Date.parse(today+'T00:00:00Z')-(TREND_DAYS-1)*86400000;
+ const days=Array.from({length:TREND_DAYS},(_,i)=>({day:new Date(start+i*86400000).toISOString().slice(0,10),reports:0,hours:new Set()})),byDay=new Map(days.map(d=>[d.day,d]));
+ for(const row of trendVisibleObservations(rows,now)){
+  const p=trendLocalParts(row.time,timeZone),d=byDay.get(p.day);
+  if(d){d.reports++;d.hours.add(p.hour);}
+ }
+ return {observedDays:days.filter(d=>d.reports>0).length,days:days.map(d=>({day:d.day,reports:d.reports,observedHours:d.hours.size})),reports:days.reduce((n,d)=>n+d.reports,0)};
+}
 export function trendHourBuckets(rows,key,now=Date.now(),timeZone='UTC'){
  const today=trendLocalParts(now,timeZone).day,start=Date.parse(today+'T00:00:00Z')-(TREND_DAYS-1)*86400000;
  const days=Array.from({length:TREND_DAYS},(_,d)=>({day:new Date(start+d*86400000).toISOString().slice(0,10),cells:Array.from({length:24},()=>[])})),byDay=new Map(days.map(d=>[d.day,d.cells]));
