@@ -109,3 +109,5 @@ html[data-theme] #app .topbar [data-weather-manage] .weather-manager{display:blo
 #app .weather-product-meta .weather-validity{grid-column:1/-1}
 #app .weather-product-meta a{color:var(--ui-accent);text-decoration:underline}
 @media(max-width:359px){#app .weather-product-meta{grid-template-columns:minmax(0,1fr)}}
+
+#app .airport-heading-source{display:block;color:var(--ui-muted);font-size:10px;line-height:1.5;overflow-wrap:anywhere}

@@ -121,3 +121,21 @@ test('wind components stay visible when observation is missing, variable or expi
  const html=airportReviewHTML('VVTS',{data},escape,{wind:parseAirportWind('VVTS 150000Z 22015G25KT')},{error:true});
  assert(html.includes('HW 13.0 kt'));assert(html.includes('TW 13.0 kt'));assert(html.includes('XW 7.5 kt R'));assert(html.includes('Gust:'));
 });
+
+import {resolveRunwayHeading,runwayCoordinateBearing,runwayWindHTML} from '../public/workspace/airport-review.js';
+test('runway bearing uses true source first, coordinates second, then reciprocal only',()=>{
+ const r={leIdent:'09',heIdent:'27',leLatitude:0,leLongitude:10,heLatitude:0,heLongitude:10.02,leHeadingTrue:91,heHeadingTrue:271};
+ assert.deepEqual(resolveRunwayHeading(r,'le'),{heading:91,source:'published'});
+ assert.deepEqual(resolveRunwayHeading({...r,leHeadingTrue:null},'le'),{heading:90,source:'coordinates'});
+ assert.deepEqual(resolveRunwayHeading({...r,heHeadingTrue:null},'he'),{heading:270,source:'coordinates'});
+ assert.deepEqual(resolveRunwayHeading({leHeadingTrue:null,heHeadingTrue:271},'le'),{heading:91,source:'reciprocal'});
+ assert.equal(resolveRunwayHeading({leIdent:'09',heIdent:'27'},'le'),null);
+ assert.equal(runwayCoordinateBearing(0,10,0,10),null);assert.equal(runwayCoordinateBearing(null,10,0,10.02),null);assert.equal(runwayCoordinateBearing(0,10,1,10),null);
+ assert(Math.abs(runwayCoordinateBearing(0,179.99,0,-179.99)-90)<1e-6);
+ const html=runwayWindHTML({...r,leHeadingTrue:null},{wind:parseAirportWind('VVTS 110500Z 09020G30KT')},escape);
+ assert.match(html,/HW 20\.0 kt/);assert.match(html,/Calculated · tọa độ RWY/);
+});
+test('airport index preserves threshold coordinates without fabricating missing values',()=>{
+ const r=buildAirportIndex([{id:'1',icao_code:'TEST'}],[{airport_ref:'1',closed:'0',le_ident:'09',he_ident:'27',le_latitude_deg:'0',le_longitude_deg:'10',he_latitude_deg:'0',he_longitude_deg:'10.02'}],[]).get('TEST').runways[0];
+ assert.equal(r.leHeadingTrue,null);assert.equal(r.leLatitude,0);assert.equal(r.heLongitude,10.02);assert.equal(resolveRunwayHeading(r,'le').source,'coordinates');
+});
