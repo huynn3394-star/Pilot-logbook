@@ -3,7 +3,7 @@ import {normalizeAirports} from './weather-watch.js';
 import {validateWeatherGroups} from './weather-groups.js';
 import {mountWeatherTrend} from './weather-trend-ui.js';
 import {weatherICAO,weatherIATA,weatherAirportLabel,readWeatherCodeMode,saveWeatherCodeMode} from './weather-airport-codes.js';
-import {weatherProductFreshness} from './weather-report.js';
+import {weatherProductFreshness,weatherSourceURL} from './weather-report.js';
 import {isViewVisible} from '../ui/companion-navigation.js';
 import {formatMETARReport,formatTAFReport,highlightWeatherReport,collectSpeciAlerts,renderSpeciAlerts,renderWeatherStationIdentity} from './weather-attention.js';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -18,7 +18,17 @@ export function weatherGroupProduct(viewState,groupId){
  return products&&Object.hasOwn(products,groupId)&&products[groupId]==='taf'?'taf':'metar';
 }
 export function weatherProductState(report,product,{now=Date.now(),offline=false,error=false}={}){
- return weatherProductFreshness(report,product,{now});
+ const freshness=weatherProductFreshness(report,product,{now}),hasReport=Boolean(report?.[product]);
+ const retained=hasReport&&Boolean(error||report?.stale||report?.staleProducts?.[product]);
+ const unavailable=hasReport&&Boolean(offline||retained);
+ return {...freshness,retained,offline:hasReport&&offline,saved:hasReport&&(freshness.saved||unavailable||freshness.timing?.cancelled)};
+}
+const utcLabel=value=>Number.isFinite(Date.parse(value))?new Date(value).toISOString().slice(0,16).replace('T',' ')+' UTC':'Chưa xác định';
+export function weatherProductMetadata(report,product,options={}){
+ if(!report?.[product])return null;
+ const state=weatherProductState(report,product,options),t=state.timing,station=report.station,source=report.sources?.[product];
+ const flags=[state.offline?'OFFLINE · BẢN ĐÃ LƯU':'',state.retained?'CHƯA CẬP NHẬT ĐƯỢC · GIỮ BẢN CŨ':'',state.invalid?'GIỜ BẢN TIN CẦN KIỂM TRA':'',t?.cancelled?'BẢN TIN HỦY':'',state.expired?'HẾT HIỆU LỰC':state.old?'BẢN TIN CŨ':'',state.due&&!state.expired&&!state.old&&!t?.cancelled?'ĐANG CHỜ KỲ MỚI':''].filter(Boolean);
+ return {issued:utcLabel(t?.issuedAt),received:utcLabel(report.productFetchedAt?.[product]||report.fetchedAt),validFrom:t?.validFrom?utcLabel(t.validFrom):null,validTo:t?.validTo?utcLabel(t.validTo):null,source:weatherSourceURL(source,station,product)?source:null,flags};
 }
 export function mountWeatherWatch({element,watch,getGroups,onGroups,viewState={},notesScope=null,isCurrent=()=>true,onError=()=>{}}){
  let disposed=false,optionsKey='',managerKey='',cardsHTML='',searchActive=false,timer;
@@ -137,14 +147,14 @@ export function mountWeatherWatch({element,watch,getGroups,onGroups,viewState={}
   speciHost.hidden=!speciAlerts.length;if(speciHost.innerHTML!==speciHTML)speciHost.innerHTML=speciHTML;
   if(!groups.some(g=>g.id===viewState.selectedGroup))viewState.selectedGroup=groups[0]?.id||'legacy';
   const options=groups.length?groups:[{id:'legacy',name:'Danh sách hiện tại'}],key=JSON.stringify(options.map(g=>[g.id,g.name]));if(key!==optionsKey){optionsKey=key;select.innerHTML=options.map(g=>'<option value="'+esc(g.id)+'"'+(g.id===viewState.selectedGroup?' selected':'')+'>'+esc(g.name)+'</option>').join('');}select.value=viewState.selectedGroup;renderManager(groups);
-  status.textContent=(offline?'Offline · xem bản tin trên máy. ':data.loading.length?'Đang cập nhật '+data.loading.length+' sân bay… ':'Tự kiểm tra mỗi phút khi mở Weather. ')+(data.cacheError||'Current: chưa đến kỳ mới · Bản lưu: đang chờ bản mới.');refreshButton.disabled=offline||data.loading.length>0;
+  status.textContent=(offline?'Offline · xem bản tin trên máy. ':data.loading.length?'Đang cập nhật '+data.loading.length+' sân bay… ':'Tự kiểm tra theo kỳ phát hành khi mở Weather. ')+(data.cacheError||'Current: chưa đến kỳ mới · Bản lưu: dữ liệu giữ lại hoặc chưa xác minh bản mới.');refreshButton.disabled=offline||data.loading.length>0;
   const stationRow=(group,station,index)=>{
    const r=data.reports[station],key=group.id+':'+station,preview=weatherGroupProduct(viewState,group.id),hasSpeci=speciStations.has(station);
    const {saved}=weatherProductState(r,preview,{offline,error:data.errors[station]});
-   const product=name=>{const raw=r?.[name],{timing,expired,old,invalid}=weatherProductState(r,name,{offline,error:data.errors[station]});
-    const flags=[r?.staleProducts?.[name]?'CHƯA CẬP NHẬT ĐƯỢC · GIỮ BẢN CŨ':'',raw&&invalid?'GIỜ BẢN TIN CẦN KIỂM TRA':'',expired?'HẾT HIỆU LỰC':old?'BẢN TIN CŨ':'',timing?.cancelled?'BẢN TIN HỦY':''].filter(Boolean);
+   const product=name=>{const raw=r?.[name],meta=weatherProductMetadata(r,name,{offline,error:data.errors[station]});
     const display=raw?(name==='taf'?formatTAFReport(raw):formatMETARReport(raw)):'Chưa có bản tin hiện hành.';
-    return '<section class="weather-product"><h3>'+(name==='metar'&&hasSpeci?'SPECI':name.toUpperCase())+'</h3>'+(flags.length?'<p class="weather-error">'+esc(flags.join(' · '))+'</p>':'')+'<pre class="weather-report">'+highlightWeatherReport(display)+'</pre></section>';};
+    const provenance=meta?'<dl class="weather-product-meta"><div><dt>Phát hành</dt><dd>'+esc(meta.issued)+'</dd></div><div><dt>Lấy dữ liệu</dt><dd>'+esc(meta.received)+'</dd></div>'+(meta.validFrom&&meta.validTo?'<div class="weather-validity"><dt>Hiệu lực TAF</dt><dd>'+esc(meta.validFrom)+' → '+esc(meta.validTo)+'</dd></div>':'')+(meta.source?'<div><dt>Nguồn</dt><dd><a target="_blank" rel="noopener noreferrer" href="'+esc(meta.source)+'">'+esc(new URL(meta.source).host)+'</a></dd></div>':'<div><dt>Nguồn</dt><dd>Chưa xác minh</dd></div>')+'</dl>':'';
+    return '<section class="weather-product"><h3>'+(name==='metar'&&hasSpeci?'SPECI':name.toUpperCase())+'</h3>'+(meta?.flags.length?'<p class="weather-error">'+esc(meta.flags.join(' · '))+'</p>':'')+'<pre class="weather-report">'+highlightWeatherReport(display)+'</pre>'+provenance+'</section>';};
    const previewRaw=r?.[preview],previewText=previewRaw?(preview==='taf'?formatTAFReport(previewRaw):formatMETARReport(previewRaw)):'Chưa có '+preview.toUpperCase()+' đã lưu';
    return '<details class="weather-station-row'+(hasSpeci?' weather-has-speci':'')+'" data-weather-station="'+station+'" data-open-key="'+esc(key)+'"><summary>'+renderWeatherStationIdentity(station,{saved,hasSpeci,current:Boolean(r?.[preview])&&!saved,label:label(station)})+'<span class="weather-row-brief" data-weather-preview="'+preview+'">'+highlightWeatherReport(previewText)+'</span></summary><div class="weather-station-detail">'+(data.errors[station]?'<p class="weather-error" role="status">'+esc(data.errors[station])+' Bản đã lưu được giữ lại.</p>':'')+product('metar')+product('taf')+'<div data-airport-review></div><div data-airport-notes></div></div></details>';
   };
@@ -210,7 +220,7 @@ export function mountWeatherWatch({element,watch,getGroups,onGroups,viewState={}
   const delay=navigator.onLine===false?Math.min(60000,remaining>0?remaining:60000):remaining;
   timer=setTimeout(autoRefresh,Math.max(100,Math.min(2147483647,delay)));
  };
- const autoRefresh=()=>{if(disposed||!isCurrent())return;if(!isViewVisible()){schedule();return;}paint(watch.snapshot());return watch.refresh().finally(schedule);};
+ const autoRefresh=()=>{if(disposed||!isCurrent())return;if(!isViewVisible()){schedule();return;}paint(watch.snapshot());if(navigator.onLine===false){schedule();return;}return watch.refresh().finally(schedule);};
  const refresh=()=>watch.refresh({force:true}).finally(schedule),visibility=()=>{if(isViewVisible())autoRefresh();else schedule();};
  const selectGroup=()=>{viewState.selectedGroup=select.value;};groupForm.addEventListener('submit',create);airportForm.addEventListener('submit',add);select.addEventListener('change',selectGroup);cards.addEventListener('click',click);cards.addEventListener('toggle',renderAirportReviews,true);managerList.addEventListener('click',click);managerList.addEventListener('change',transfer);editButton.addEventListener('click',edit);refreshButton.addEventListener('click',refresh);window.addEventListener('online',autoRefresh);window.addEventListener('offline',autoRefresh);document.addEventListener('visibilitychange',visibility);window.addEventListener('avilog-view-visibility',visibility);
  searchInput.addEventListener('input',applySearch);searchInput.addEventListener('search',applySearch);searchInput.addEventListener('keydown',searchKey);clearSearchButton.addEventListener('click',clearSearch);

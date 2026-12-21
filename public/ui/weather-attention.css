@@ -100,3 +100,12 @@ html[data-theme] #app .topbar [data-weather-manage] .weather-manager{display:blo
 #app .trend-wind-strip{display:block;width:100%;max-height:42px;color:var(--ui-accent,#0d9488)}#app .trend-wind-legend{display:block;font-size:11px;line-height:1.5;color:var(--ui-muted,var(--muted))}#app .trend-wind-cell{display:flex;align-items:center;justify-content:center;gap:2px;white-space:nowrap}#app .trend-wind-icon{display:inline-block;width:16px;height:16px;flex:0 0 16px;color:var(--ui-text,var(--ink));vertical-align:middle}
 
 #app .trend-significant-caption{font-size:12px;color:var(--ui-muted,var(--muted));margin:0 0 8px}#app .trend-significant-scroll{max-width:100%;overflow-x:auto}#app .trend-significant-scroll table{width:100%;border-collapse:collapse;font-size:12px;min-width:280px}#app .trend-significant-scroll :is(th,td){text-align:left;padding:8px 6px;border-bottom:1px solid var(--ui-line,var(--line));vertical-align:top;overflow-wrap:anywhere}#app .trend-significant-scroll thead th{font-size:11px;color:var(--ui-muted,var(--muted))}#app .trend-significant-scroll tbody th{font-weight:600}#app .trend-significant-scroll td:nth-child(2){white-space:nowrap}#app .trend-significant-scroll td small{display:block;font-size:10px;color:var(--ui-muted,var(--muted))}#app .trend-significant-hours{margin:10px 0}#app .trend-significant-hours summary{font-size:12px;font-weight:600;cursor:pointer}#app .trend-significant-hours .trend-heat th:first-child{white-space:normal;text-align:left;max-width:110px}#app .trend-significant-hit{background:var(--ui-accent-soft);color:var(--ui-accent,var(--ink));font-weight:700}#app .trend-significant>small{font-size:11px;line-height:1.5;color:var(--ui-muted,var(--muted))}
+
+/* Per-bulletin provenance: quiet, compact, no additional color except links. */
+#app .weather-product-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin:8px 0 0;padding:8px 0 0;border-top:1px solid var(--ui-line);font-size:11px;line-height:1.5}
+#app .weather-product-meta>div{min-width:0}
+#app .weather-product-meta dt{color:var(--ui-muted);margin:0}
+#app .weather-product-meta dd{color:var(--ui-ink);margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#app .weather-product-meta .weather-validity{grid-column:1/-1}
+#app .weather-product-meta a{color:var(--ui-accent);text-decoration:underline}
+@media(max-width:359px){#app .weather-product-meta{grid-template-columns:minmax(0,1fr)}}
