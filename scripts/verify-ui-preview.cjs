@@ -28,6 +28,8 @@ const out=path.resolve('test-results/ui-preview');
      await flightScheduled(p);
      for(const [field,value] of Object.entries({s_out:'06:00',s_out_date:'2026-10-26',s_in:'08:00',s_in_date:'2026-10-26'}))await f.locator('[name='+field+']').fill(value);
      await p.locator('.fe-save').click();await p.locator('#modal').waitFor({state:'hidden'});
+     // Capture the settled screen, not the temporary saved-flight toast.
+     await p.waitForFunction(()=>!document.querySelector('#toast')?.classList.contains('show'),null,{timeout:10000});
      for(const theme of ['light','dark']){
       await p.evaluate(async theme=>(await import('/lib/appearance.js')).setAppearance({theme}),theme);
       for(const tab of ['schedule','logbook','weather','crew','statistics','settings']){
@@ -37,7 +39,8 @@ const out=path.resolve('test-results/ui-preview');
         if(tab==='schedule'){await p.locator('.briefing-day-summary').waitFor();await p.locator('[data-action=today]:visible').first().click();await p.locator('.briefing-sector').filter({hasText:'VN9911'}).waitFor();}
         await p.screenshot({path:path.join(out,label+'.png'),animations:'disabled'});
         const metrics=await p.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth+2,rail:[...document.querySelectorAll('.avilog-rail .nav a,.avilog-rail .nav button')].filter(n=>n.getBoundingClientRect().width>0).map(n=>({text:n.innerText,font:parseFloat(getComputedStyle(n).fontSize),height:n.getBoundingClientRect().height,overflow:n.scrollWidth>n.clientWidth+2}))}));
-        assert(!metrics.overflow,label+' page overflow');for(const item of metrics.rail){assert(item.font>=10,label+' rail font');assert(item.height>=44,label+' rail touch target');assert(!item.overflow,label+' rail item overflow');}
+        assert(!metrics.overflow,label+' page overflow');
+        if(tab==='schedule'&&width>=1061)assert(await p.locator('.w5-briefing').evaluate(n=>n.getBoundingClientRect().width<=1041),label+' readable desktop briefing width');for(const item of metrics.rail){assert(item.font>=10,label+' rail font');assert(item.height>=44,label+' rail touch target');assert(!item.overflow,label+' rail item overflow');}
         report.checks.push({label,metrics});
        }catch(e){report.errors.push({label,error:e.message});await p.screenshot({path:path.join(out,label+'-failure.png')}).catch(()=>{});}
       }

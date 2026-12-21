@@ -1239,3 +1239,11 @@ html[data-theme] #app .nv-card-foot>span{min-width:0;overflow-wrap:anywhere}
 html[data-theme] #app .nv-flight-status-pill{font-size:10px;letter-spacing:0;flex-shrink:0}
 html[data-theme] #app .nv-flight-number strong{font-weight:600}
 @media(max-width:359px){html[data-theme] #app .nv-card-foot{font-size:10px}html[data-theme] #app .nv-card-caption{font-size:9px}}
+
+/* Large screens: keep the daily briefing readable without stretching flight details. */
+@media(min-width:1061px){
+ html[data-theme] #app [data-screen=schedule] .w5-briefing{max-width:1040px;margin-inline:auto;width:100%;box-sizing:border-box}
+ html[data-theme] #app [data-screen=schedule] .w5-calendar-section{max-width:1040px;margin-inline:auto;box-sizing:border-box}
+ html[data-theme] #app .briefing-sector-actions .btn{flex:0 1 200px}
+ html[data-theme] #app .briefing-sector-actions{justify-content:flex-start}
+}
