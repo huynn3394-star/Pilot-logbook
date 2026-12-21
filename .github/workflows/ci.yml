@@ -141,6 +141,8 @@ jobs:
       - run: npm run build:atpl-account
       - run: npx playwright install --with-deps chromium webkit
       - run: node scripts/verify-ui-preview.cjs
+      - run: node scripts/verify-weather-upgrade.cjs
+        if: ${{ !cancelled() && startsWith(github.ref, 'refs/heads/fix/security-ci-avilog-upgrade-06') }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
