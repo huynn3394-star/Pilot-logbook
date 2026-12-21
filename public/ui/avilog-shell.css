@@ -180,3 +180,7 @@ html[data-theme] :is(#app,.study-shell) .avilog-rail .nav :is(a,button).active{f
 html[data-theme] :is(#app,.study-shell) :is(.avilog-rail-brand,.avilog-rail-add,.avilog-rail .nav a,.avilog-rail .nav button,.bottom-nav a,.bottom-nav button,.topbar .iconbtn,.study-header .iconbtn):focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}
 html[data-theme] #app .topbar .nv-avatar{width:44px;height:44px;min-width:44px;min-height:44px}
 @media (hover:hover){html[data-theme] :is(#app,.study-shell) .avilog-rail .nav :is(a,button):not(.active):hover{background:var(--ui-soft);color:var(--ui-ink)}}
+
+/* Same AviLog identity on the study library back control and workspace header. */
+html[data-theme] .study-shell .atpl-header .ui-back:has(.avilog-study-brand-icon){background:transparent;border:0;padding:0;min-width:44px;min-height:44px;width:44px;height:44px;border-radius:12px}
+.avilog-study-brand-icon{display:block;width:32px;height:32px;border-radius:8px;object-fit:contain}

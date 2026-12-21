@@ -128,10 +128,13 @@ const report={scope:'Real local app; synthetic guest flights and OCR text; exter
       await p.locator('[data-image-flight-target]').waitFor();assert.match(await p.locator('[data-image-flight-target]').innerText(),/VN9911/);
       report.checks.push({label:`${engineName} offline reload retains saved flight and shortcut`});unavailable=false;if(engineName==='chromium')await context.setOffline(false);
      }
-    }catch(error){await p.screenshot({path:path.join(out,`${engineName}-${width}-${theme}-failure.png`),fullPage:true}).catch(()=>{});throw error;}
+    }catch(error){
+     report.failurePage=await p.evaluate(async()=>({url:location.href,title:document.title,ready:document.readyState,online:navigator.onLine,controller:navigator.serviceWorker?.controller?.scriptURL||null,text:document.body?.innerText.slice(0,600),cacheKeys:await caches.keys().catch(()=>[])})).catch(e=>({diagnosticError:e.message}));
+     await p.screenshot({path:path.join(out,`${engineName}-${width}-${theme}-failure.png`),fullPage:true}).catch(()=>{});throw error;
+    }
     finally{unavailable=false;await context.close();}
    }}finally{await browser.close();}
   }
  }catch(error){report.errors.push(error.stack||String(error));process.exitCode=1;}
- finally{await new Promise(r=>{server.close(r);server.closeAllConnections();});await fs.writeFile(path.join(out,'QA.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({scope:report.scope,passed:report.checks.length,labels:report.checks.map(c=>c.label),errors:report.errors,lastMeasurement:report.lastMeasurement},null,2));}
+ finally{await new Promise(r=>{server.close(r);server.closeAllConnections();});await fs.writeFile(path.join(out,'QA.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({scope:report.scope,passed:report.checks.length,labels:report.checks.map(c=>c.label),errors:report.errors,lastMeasurement:report.lastMeasurement,failurePage:report.failurePage},null,2));}
 })().catch(error=>{console.error(error);process.exitCode=1});

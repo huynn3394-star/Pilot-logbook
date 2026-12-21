@@ -1231,3 +1231,11 @@ html[data-theme] #app .facility-links{display:flex;gap:12px;flex-wrap:wrap;font-
  html[data-theme] #app .briefing-day-summary>div{padding:10px 4px}
  html[data-theme] #app .briefing-sector-actions .btn{flex:1 1 42%}
 }
+
+/* Legibility pass after reviewing the actual 390px screenshots. */
+html[data-theme] #app .nv-card-caption{font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+html[data-theme] #app .nv-card-foot{font-size:11px;line-height:1.4;flex-wrap:wrap;gap:3px 8px}
+html[data-theme] #app .nv-card-foot>span{min-width:0;overflow-wrap:anywhere}
+html[data-theme] #app .nv-flight-status-pill{font-size:10px;letter-spacing:0;flex-shrink:0}
+html[data-theme] #app .nv-flight-number strong{font-weight:600}
+@media(max-width:359px){html[data-theme] #app .nv-card-foot{font-size:10px}html[data-theme] #app .nv-card-caption{font-size:9px}}

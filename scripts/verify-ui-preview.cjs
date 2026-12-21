@@ -14,13 +14,14 @@ const out=path.resolve('test-results/ui-preview');
   for(const [name,engine] of Object.entries({chromium,webkit})){
    const browser=await engine.launch();
    try{for(const width of [320,390,820,1440]){
-    const context=await browser.newContext({viewport:{width,height:width<721?844:1000},serviceWorkers:'block'});
+    const context=await browser.newContext({viewport:{width,height:width<721?844:1000}});
     const p=await context.newPage();p.setDefaultTimeout(15000);
     const errors=[];p.on('pageerror',e=>errors.push({message:e.message,url:p.url()}));
     try{
      await context.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
      await p.clock.setFixedTime(new Date('2026-10-26T12:00:00Z'));
      await p.goto(origin+'/?tab=logbook');await enterWorkspace(p);
+     await p.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:60000});
      await p.locator('[data-action=add]:visible').first().click();
      const f=p.locator('#flight-form');await f.waitFor();
      for(const [field,value] of Object.entries({flightNo:'VN9911',date:'2026-10-26',dep:'SGN',dest:'HAN',reg:'VN-A603'}))await f.locator('[name='+field+']').fill(value);
