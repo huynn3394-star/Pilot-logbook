@@ -60,7 +60,9 @@ const accountReady=p=>p.waitForFunction(()=>!!document.querySelector('[data-acco
   await require('./ui-controls.cjs').libraryManage(p,'HUM');await p.locator('[data-download="HUM"]').click();await p.waitForFunction(()=>!document.querySelector('[data-download="HUM"]').disabled);
   // New SW activation must retain the ATPL cache and unrelated caches.
   await p.evaluate(async()=>{await(await caches.open('unrelated-app-cache')).put('/keep',new Response('keep'));await(await caches.open('avilog-shell-obsolete')).put('/old',new Response('old'));await navigator.serviceWorker.register('/sw.js?qa-update=1',{scope:'/'});});
-  await p.waitForFunction(()=>navigator.serviceWorker.controller?.scriptURL.includes('qa-update=1') && navigator.serviceWorker.controller.state==='activated');
+  // Updating the shell can reload its host and detach the companion iframe.
+  p=rootPage;
+  await p.waitForFunction(()=>navigator.serviceWorker.controller?.scriptURL.includes('qa-update=1') && navigator.serviceWorker.controller.state==='activated',null,{timeout:60000});
   const cacheKeys=await p.evaluate(()=>caches.keys());assert(cacheKeys.includes('avilog-atpl-v1'));assert(cacheKeys.includes('unrelated-app-cache'));assert(!cacheKeys.includes('avilog-shell-obsolete'));
   // Playwright WebKit offline emulation rejects even literal SW navigations:
   // https://github.com/microsoft/playwright/issues/42775 . Refuse all origin

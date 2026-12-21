@@ -16,7 +16,7 @@ const out=path.resolve('test-results/ui-preview');
    try{for(const width of [320,390,820,1440]){
     const context=await browser.newContext({viewport:{width,height:width<721?844:1000},serviceWorkers:'block'});
     const p=await context.newPage();p.setDefaultTimeout(15000);
-    const errors=[];p.on('pageerror',e=>errors.push(e.message));
+    const errors=[];p.on('pageerror',e=>errors.push({message:e.message,url:p.url()}));
     try{
      await context.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
      await p.clock.setFixedTime(new Date('2026-10-26T12:00:00Z'));
@@ -42,9 +42,11 @@ const out=path.resolve('test-results/ui-preview');
       }
       const label=name+'-'+width+'-'+theme+'-atpl';
       try{await p.goto(origin+'/atpl/');await p.locator('[data-bank]').first().waitFor();await p.screenshot({path:path.join(out,label+'.png'),animations:'disabled'});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));report.checks.push({label});}catch(e){report.errors.push({label,error:e.message});}
+      // Complete optional account bootstrap before replacing the library document.
+      await p.waitForFunction(()=>!!document.querySelector('[data-account-content] button'),null,{timeout:15000});
       await p.goto(origin+'/?tab=logbook');await enterWorkspace(p);
      }
-     if(errors.length)report.errors.push({label:name+'-'+width,error:errors.join('; ')});
+     if(errors.length)report.errors.push({label:name+'-'+width,error:JSON.stringify(errors)});
     }catch(e){report.errors.push({label:name+'-'+width,error:e.message});await p.screenshot({path:path.join(out,name+'-'+width+'-setup-failure.png')}).catch(()=>{});}
     finally{await context.close();}
    }}finally{await browser.close();}
