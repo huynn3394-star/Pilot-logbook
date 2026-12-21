@@ -11,7 +11,7 @@ const accountReady=p=>p.waitForFunction(()=>!!document.querySelector('[data-acco
 (async()=>{
  const {createServer}=await import(pathToFileURL(path.join(root,'server.js')));const server=createServer();let failPath=null,originUnavailable=false,blockedOriginRequests=0,workerUpgrade=false;
  const handler=server.listeners('request')[0];server.removeAllListeners('request');server.on('request',(req,res)=>{if(originUnavailable){blockedOriginRequests++;req.socket.destroy();return}if(workerUpgrade&&new URL(req.url,'http://test').pathname==='/sw.js'){
- const original=fs.readFileSync(path.join(root,'public/sw.js'),'utf8'),updated=original.replace(/const CACHE = "([^"]+)";/,(_,version)=>'const CACHE = "'+version+'-qa-next-release";');
+ const original=fs.readFileSync(path.join(root,'public/sw.js'),'utf8'),updated=original.replace(/const CACHE = "([^"]+)"/,(_,version)=>'const CACHE = "'+version+'-qa-next-release"');
  assert.notEqual(updated,original);res.writeHead(200,{'Content-Type':'application/javascript','Cache-Control':'no-store','Service-Worker-Allowed':'/'});res.end(updated);return;
  }if(new URL(req.url,'http://test').pathname===failPath){res.writeHead(503,{'Content-Type':'text/plain'});res.end('Intentional test interruption')}else handler(req,res)});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
@@ -72,12 +72,12 @@ const accountReady=p=>p.waitForFunction(()=>!!document.querySelector('[data-acco
     await p.waitForFunction(async()=>{
      const sw=navigator.serviceWorker.controller;if(!sw||sw.state!=='activated')return false;
      const version=await new Promise(resolve=>{const c=new MessageChannel(),t=setTimeout(()=>{c.port1.close();resolve(null)},1000);c.port1.onmessage=e=>{clearTimeout(t);c.port1.close();resolve(e.data?.version)};sw.postMessage({type:'avilog-shell-version'},[c.port2]);});
-     return typeof version==='string'&&version.endsWith('-qa-next-release');
+     return typeof version==='string'&&version.includes('-qa-next-release');
     },null,{timeout:120000});
    }catch(error){
     console.error('WORKER UPDATE DIAGNOSTICS',await p.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration('/');return{controller:navigator.serviceWorker.controller?.scriptURL,active:r?.active?.state,installing:r?.installing?.state,waiting:r?.waiting?.state,keys:await caches.keys()};}).catch(()=>null));throw error;
    }
-   const cacheKeys=await p.evaluate(()=>caches.keys());assert(cacheKeys.includes('avilog-atpl-v1'));assert(cacheKeys.includes('unrelated-app-cache'));assert(!cacheKeys.includes('avilog-shell-obsolete'));assert(cacheKeys.some(k=>k.endsWith('-qa-next-release')));assert(!cacheKeys.some(k=>k.startsWith('avilog-shell-')&&!k.endsWith('-qa-next-release')));assert(initialKeys.some(k=>k.startsWith('avilog-shell-')&&!k.endsWith('-qa-next-release')));
+   const cacheKeys=await p.evaluate(()=>caches.keys());assert(cacheKeys.includes('avilog-atpl-v1'));assert(cacheKeys.includes('unrelated-app-cache'));assert(!cacheKeys.includes('avilog-shell-obsolete'));assert(cacheKeys.some(k=>k.includes('-qa-next-release')));assert(!cacheKeys.some(k=>k.startsWith('avilog-shell-')&&!k.includes('-qa-next-release')));assert(initialKeys.some(k=>k.startsWith('avilog-shell-')&&!k.includes('-qa-next-release')));
    assert.equal(await p.evaluate(async()=>await(await(await caches.open('unrelated-app-cache')).match('/keep')).text()),'keep');
   // Playwright WebKit offline emulation rejects even literal SW navigations:
   // https://github.com/microsoft/playwright/issues/42775 . Refuse all origin

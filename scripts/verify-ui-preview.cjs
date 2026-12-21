@@ -7,6 +7,9 @@ const out=path.resolve('test-results/ui-preview');
  await fs.mkdir(out,{recursive:true});
  const {createServer}=await import('../server.js');
  const server=createServer({firebaseConfig:{enabled:false},weather:{get:async()=>{throw Error('Demo: no live weather feed');}}});
+ let unavailable=false;
+ const handler=server.listeners('request')[0];server.removeAllListeners('request');
+ server.on('request',(req,res)=>unavailable?req.socket.destroy():handler(req,res));
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const origin='http://127.0.0.1:'+server.address().port;
  const report={scope:'Actual local app; synthetic guest records; Chromium/WebKit, not physical devices',checks:[],errors:[]};
@@ -20,22 +23,63 @@ const out=path.resolve('test-results/ui-preview');
     try{
      await context.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
      await p.clock.setFixedTime(new Date('2026-10-26T12:00:00Z'));
-     await p.goto(origin+'/?tab=logbook');await enterWorkspace(p);
+     // Fresh launch must preserve the welcome gate and open Home after guest entry.
+     await p.goto(origin+'/');await p.locator('[data-welcome-guest]').waitFor();
+     assert.equal(await p.locator('.home-overview').count(),0);
+     await enterWorkspace(p);await p.locator('[data-screen=home] .home-overview').waitFor();
      await p.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:60000});
+     // A returning workspace opens the same default screen without the welcome gate.
+     await p.reload();await p.locator('[data-screen=home] .home-overview').waitFor();
+     assert.equal(await p.locator('[data-welcome-guest]').count(),0);
+     assert(await p.locator('.home-card').filter({hasText:'Chuyến bay tiếp theo'}).locator('button').count());
+     await p.screenshot({path:path.join(out,name+'-'+width+'-home-initial.png'),animations:'disabled'});
+     await navigate(p,'logbook');
      await p.locator('[data-action=add]:visible').first().click();
      const f=p.locator('#flight-form');await f.waitFor();
      for(const [field,value] of Object.entries({flightNo:'VN9911',date:'2026-10-26',dep:'SGN',dest:'HAN',reg:'VN-A603'}))await f.locator('[name='+field+']').fill(value);
      await flightScheduled(p);
      for(const [field,value] of Object.entries({s_out:'06:00',s_out_date:'2026-10-26',s_in:'08:00',s_in_date:'2026-10-26'}))await f.locator('[name='+field+']').fill(value);
      await p.locator('.fe-save').click();await p.locator('#modal').waitFor({state:'hidden'});
+     // Add an upcoming sector in the same UTC day, separate from the overdue sector.
+     await p.locator('[data-action=add]:visible').first().click();await f.waitFor();
+     for(const [field,value] of Object.entries({flightNo:'VN9912',date:'2026-10-26',dep:'HAN',dest:'SGN',reg:'VN-A604'}))await f.locator('[name='+field+']').fill(value);
+     await flightScheduled(p);
+     for(const [field,value] of Object.entries({s_out:'16:00',s_out_date:'2026-10-26',s_in:'18:00',s_in_date:'2026-10-26'}))await f.locator('[name='+field+']').fill(value);
+     await p.locator('.fe-save').click();await p.locator('#modal').waitFor({state:'hidden'});
      // Capture the settled screen, not the temporary saved-flight toast.
      await p.waitForFunction(()=>!document.querySelector('#toast')?.classList.contains('show'),null,{timeout:10000});
      for(const theme of ['light','dark']){
       await p.evaluate(async theme=>(await import('/lib/appearance.js')).setAppearance({theme}),theme);
-      for(const tab of ['schedule','logbook','weather','crew','statistics','settings']){
+      for(const tab of ['home','schedule','logbook','weather','crew','statistics','settings']){
        const label=name+'-'+width+'-'+theme+'-'+tab;
        try{
         await navigate(p,tab);await p.locator('[data-screen='+tab+']').waitFor();
+        if(tab==='home'){
+         await p.locator('.home-overview').waitFor();
+         const upcoming=p.locator('.home-card').filter({hasText:'Chuyến bay tiếp theo'});
+         assert.match(await upcoming.innerText(),/VN9912/);
+         const overdue=p.locator('.home-card').filter({hasText:'Actual cần đối chiếu'});
+         await p.locator('[data-action=home-pending]').click();
+         assert.equal(await p.evaluate(()=>document.activeElement?.id),'home-pending-list');
+         await p.evaluate(()=>window.scrollTo(0,0));
+         assert.match(await overdue.innerText(),/VN9911/);
+         assert(!((await overdue.innerText()).includes('VN9912')));
+         // Flight actions use the real editor and close without changing records.
+         const before=await p.evaluate(async()=>JSON.stringify(await (await import('/lib/storage.js')).readState()));
+         await upcoming.locator('[data-action=edit]').click();await p.locator('#flight-form').waitFor();
+         assert.equal(await p.locator('#flight-form [name=flightNo]').inputValue(),'VN9912');
+         await p.locator('#modal [data-action=close]').first().click();await p.locator('#modal').waitFor({state:'hidden'});
+         assert.equal(await p.evaluate(async()=>JSON.stringify(await (await import('/lib/storage.js')).readState())),before);
+         await p.locator('.home-shortcut[data-tab=weather]').click();await p.locator('[data-screen=weather]').waitFor();
+         await navigate(p,'home');await p.locator('.home-overview').waitFor();
+         // Home's today link must override a previously selected briefing day.
+         await navigate(p,'schedule');
+         await p.locator('[data-action=day][data-day="2026-10-25"]').first().click();
+         await navigate(p,'home');
+         await p.locator('[data-home-today]').click();
+         await p.locator('.briefing-sector').filter({hasText:'VN9912'}).waitFor();
+         await navigate(p,'home');await p.locator('.home-overview').waitFor();
+        }
         if(tab==='schedule'){await p.locator('.briefing-day-summary').waitFor();await p.locator('[data-action=today]:visible').first().click();await p.locator('.briefing-sector').filter({hasText:'VN9911'}).waitFor();}
         await p.screenshot({path:path.join(out,label+'.png'),animations:'disabled'});
         const metrics=await p.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth+2,rail:[...document.querySelectorAll('.avilog-rail .nav a,.avilog-rail .nav button')].filter(n=>n.getBoundingClientRect().width>0).map(n=>({text:n.innerText,font:parseFloat(getComputedStyle(n).fontSize),height:n.getBoundingClientRect().height,overflow:n.scrollWidth>n.clientWidth+2}))}));
@@ -53,6 +97,35 @@ const out=path.resolve('test-results/ui-preview');
       // Complete optional account bootstrap before replacing the library document.
       await p.waitForFunction(()=>!!document.querySelector('[data-account-content] button'),null,{timeout:15000});
       await p.goto(origin+'/?tab=logbook');await enterWorkspace(p);
+     }
+     if(width===390){
+      const label=name+'-390-home-offline';
+      await p.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:60000});
+      const cached=await p.evaluate(async()=>{
+       const k=(await caches.keys()).find(k=>k.startsWith('avilog-shell-'));
+       if(!k)return false;
+       const c=await caches.open(k);
+       return !!(await c.match('/'))&&!!(await c.match('/ui/home.js'))&&!!(await c.match('/ui/home.css'));
+      });assert(cached,label+' Home installed');
+      const before=await p.evaluate(async()=>JSON.stringify(await (await import('/lib/storage.js')).readState()));
+      try{
+       unavailable=true;if(name==='chromium')await context.setOffline(true);
+       assert(await p.evaluate(()=>fetch('/api/health',{cache:'no-store'}).then(()=>false).catch(()=>true)),label+' uncached request must fail');
+       await p.goto(origin+'/?tab=home',{waitUntil:'domcontentloaded'});
+       await p.locator('[data-screen=home] .home-overview').waitFor();
+       assert.match(await p.locator('.home-card').filter({hasText:'Chuyến bay tiếp theo'}).innerText(),/VN9912/);
+       assert.match(await p.locator('#home-pending-list').innerText(),/VN9911/);
+       assert.equal(await p.locator('[data-welcome-guest]').count(),0);
+       assert.equal(await p.evaluate(async()=>JSON.stringify(await (await import('/lib/storage.js')).readState())),before);
+       if(name==='chromium'){
+        if(await p.evaluate(()=>navigator.onLine)){await context.setOffline(false);await context.setOffline(true);}
+        await p.waitForFunction(()=>navigator.onLine===false,null,{timeout:10000});
+        await p.locator('.home-connection').filter({hasText:'Ngoại tuyến'}).waitFor();
+        assert(await p.evaluate(()=>fetch('/api/health?home-offline-confirm='+Date.now(),{cache:'no-store'}).then(()=>false).catch(()=>true)),label+' origin still unavailable');
+       }
+       await p.screenshot({path:path.join(out,label+'.png'),animations:'disabled'});
+       report.checks.push({label,mode:name==='chromium'?'Browser offline':'Origin connections refused'});
+      }finally{unavailable=false;if(name==='chromium')await context.setOffline(false);}
      }
      if(errors.length)report.errors.push({label:name+'-'+width,error:JSON.stringify(errors)});
     }catch(e){report.errors.push({label:name+'-'+width,error:e.message});await p.screenshot({path:path.join(out,name+'-'+width+'-setup-failure.png')}).catch(()=>{});}

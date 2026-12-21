@@ -1,3 +1,4 @@
+import {renderHome} from './ui/home.js';
 import {navigationItems,renderSidebar,renderBottomNavigation} from './ui/navigation.js';
 import {normalizeCrewContact,readCrewContact,writeCrewContact,crewContactHTML,crewCodeHTML,resolveCrewContact,hasCrewContactOverride,crewMatchesSearch,crewQuickActionsHTML,indexCrewFlights,makeCrewSearchIndex,matchesCrewSearchIndex,compileCrewQuery,crewSearchScore,exportCrewDirectory,parseCrewDirectory,previewCrewDirectory} from './lib/crew-contacts.js';
 import {setupCompanionNavigation,companionReady} from './ui/companion-navigation.js';
@@ -96,7 +97,7 @@ const e = (x) =>
 const app = document.querySelector("#app"),
   modal = document.querySelector("#modal");
 let state,
-  tab = navigationItems.some(([id])=>id!=="atpl"&&id===new URLSearchParams(location.search).get("tab"))?new URLSearchParams(location.search).get("tab"):"weather",
+  tab = navigationItems.some(([id])=>id!=="atpl"&&id===new URLSearchParams(location.search).get("tab"))?new URLSearchParams(location.search).get("tab"):"home",
   day = todayInputDate(),
   month = day.slice(0, 7),
   logbookMonthOverride = null,
@@ -133,7 +134,7 @@ for(const event of ['online','offline'])window.addEventListener(event,()=>{if(we
 let navyFilters=defaultFilters(),navyLimit=80;
 let workspaceSession=null,account=null,workspaceController=null,evidenceTransfers=null,accountUI=null,backupUI=null,renderCapture=null,formDirty=false,pendingRemote=false,transitioning=false,draftPrepared=false,bootVersion=0,weatherCollector=null,weatherWatch=null,weatherWatchUI=null,weatherViewState={},accountViewState={},pageViewState={};
 const companion=setupCompanionNavigation({area:'app',onNavigate:async path=>{
- const url=new URL(path,location.origin),nextTab=url.searchParams.get('tab')||'weather',same=tab===nextTab;
+ const url=new URL(path,location.origin),nextTab=url.searchParams.get('tab')||'home',same=tab===nextTab;
  if(!url.searchParams.has('compose'))modal.close();
  if(!same){tab=nextTab;modal.close();render();window.scrollTo(0,0);}
  if(url.searchParams.get('compose')==='flight'&&welcomeRequired()){history.replaceState(history.state,'',url.pathname+url.search);return {preserveScroll:false,path:url.pathname+url.search};}
@@ -161,8 +162,9 @@ async function refreshBriefingWeather(force=false){
  finally{foregroundWeatherPending=false;}
 }
 async function collectTodayWeather({id,refresh=false}={}){const current=workspaceSession,outcomes=[];if(!current?.writable||!weatherCollector||!navigator.onLine)return outcomes;for(const flight of current.view().flights.filter(f=>f.date===new Date().toISOString().slice(0,10)&&(!id||f.id===id))){const token=current.token,result=await weatherCollector.collect(flight,{token,refresh});outcomes.push(result);if(current!==workspaceSession||!current.isCurrent())return outcomes;if(result.weather&&JSON.stringify(result.weather)!==JSON.stringify(flight.weather)){const form=current.captureForm(),next=current.view(),latest=next.flights.find(f=>f.id===flight.id);if(!latest||latest.date!==flight.date||latest.dep!==flight.dep||latest.dest!==flight.dest)continue;latest.weather=result.weather;await current.saveView({...form,next});}}return outcomes;}
-window.addEventListener('offline',()=>{workspaceController?.syncNow();accountUI?.render();});
-window.addEventListener('online',()=>{workspaceController?.schedule();evidenceTransfers?.pump();collectTodayWeather().catch(()=>{});});window.addEventListener('focus',()=>workspaceController?.schedule());
+function refreshHomeConnection(){const node=app.querySelector('.home-connection');if(node)node.textContent=navigator.onLine?'Có kết nối mạng':'Ngoại tuyến';}
+window.addEventListener('offline',()=>{workspaceController?.syncNow();accountUI?.render();refreshHomeConnection();});
+window.addEventListener('online',()=>{workspaceController?.schedule();evidenceTransfers?.pump();collectTodayWeather().catch(()=>{});refreshHomeConnection();});window.addEventListener('focus',()=>workspaceController?.schedule());
 modal.addEventListener('close',()=>{if(modal.open)return;modal._flightEditor?.dispose();modal._flightEditor=null;if(transitioning)return;const presentationOnly=modal.classList.contains('nv-sheet')||modal.classList.contains('nv-filter-modal'),refresh=pendingRemote;formDirty=false;pendingRemote=false;if(workspaceSession?.isCurrent()&&(!presentationOnly||refresh)){state=workspaceSession.view();render();}});
 document.addEventListener('click',event=>{for(const menu of app.querySelectorAll('[data-page-manage][open],[data-weather-manage][open]'))if(!event.composedPath().includes(menu))menu.open=false;});
 document.addEventListener('keydown',event=>{if(event.key==='Escape')for(const menu of app.querySelectorAll('[data-page-manage][open],[data-weather-manage][open]')){menu.open=false;menu.querySelector('summary').focus();}});
@@ -170,6 +172,7 @@ document.addEventListener('input',event=>{if(event.target.closest('#modal:not(.n
 window.addEventListener('pagehide',()=>{workspaceController?.stop();evidenceTransfers?.stop();workspaceSession?.release();weatherCollector?.clear();weatherWatchUI?.dispose();weatherWatch?.dispose();});window.addEventListener('pageshow',event=>{if(event.persisted)location.reload();});
 window.addEventListener('avilog-workspace-update',()=>{if(workspaceSession?.isCurrent())workspaceSession.refresh().catch(err=>error(err.message));});
 const titles = {
+  home: "Home",
   schedule: "Briefing",
   logbook: "Logbook",
   crew: "Crew / People",
@@ -260,7 +263,7 @@ function render() {
   applyAppearance();
   const fs = ['schedule','statistics'].includes(tab)?getFlights():[],
     s = ['schedule','statistics'].includes(tab)?statistics(fs):null;
-  app.innerHTML = `<div data-screen="${tab}" class="app-shell w5-shell${tab==='logbook'?' nv-logbook-shell':''}">${renderSidebar({active:tab})}<section class="workspace"><header class="topbar"><div class="topbar-main"><button type="button" class="iconbtn nv-avatar" data-action="navy-account" aria-label="Mở tài khoản và đồng bộ">${e((state.settings.name||"P").slice(0,2).toUpperCase())}</button><div class="breadcrumbs">Workspace <span>/</span> <strong>${titles[tab]}</strong></div><div class="mobile-brand"><span class="brandmark"><img src="/icon.svg" alt="" width="24" height="24" class="avilog-brand-icon" aria-hidden="true"></span>AviLog</div><div class="top-actions"><button type="button" class="iconbtn w5-theme-button" data-action="appearance-theme" aria-label="Chuyển sang ban đêm">☾</button><button type="button" class="iconbtn w5-refresh" data-action="w5-refresh" aria-label="Cập nhật dữ liệu">↻</button><span class="utc-clock mono" id="utc-clock">${new Date().toISOString().slice(11, 16)} <b>UTC</b></span><button class="iconbtn notification-btn" data-action="reminders" aria-label="Thông báo">${icon("bell")}</button><div data-page-tools></div><section class="workspace-account" data-workspace-account aria-label="Tài khoản AviLog"></section></div></div></header><main class="main${tab === "weather" ? " weather-main" : ""}"><div class="page-heading"><div><div style="display:flex;gap:10px;align-items:center"><h1>${titles[tab]}</h1><span class="badge-preview">PREVIEW</span></div><p>${{ schedule: "Mỗi hành trình, một câu chuyện. Sẵn sàng cho chuyến bay tiếp theo.", logbook: "Ghi lại hành trình. Giữ trọn từng phút bay.", crew: "Những người đồng hành trên mỗi chuyến bay.", statistics: "Một góc nhìn rõ hơn về hành trình của bạn.", weather: "Theo dõi METAR / SPECI và TAF nguyên văn của các sân bay bạn chọn.", settings: "Thiết lập không gian bay của riêng bạn." }[tab]}</p></div><div class="actions">${["schedule", "logbook"].includes(tab) ? `${btn("import", "Import roster", "upload")}${btn("add", "Thêm chuyến bay", "plus", "primary")}` : tab === "crew" ? `${btn("add-person", "Thêm người", "plus", "primary")}${btn("shared-crew", "Danh bạ dùng chung", "people")}${btn("publish-shared-crew", "Xuất bản Crew Code (Admin)", "upload")}${btn("crew-export", "Xuất danh bạ Crew", "download")}${btn("crew-import", "Nhập danh bạ Crew", "upload")}` : tab === "statistics" ? btn("csv", "Xuất CSV", "download") : ""}</div></div>${tab === "schedule" ? schedule(fs, s) : tab === "logbook" ? logbook() : tab === "crew" ? crew() : tab === "statistics" ? statsPage(fs, s) : tab === "weather" ? '<div data-weather-watch></div>' : settingsPage()}<footer class="footer"><span>${icon("shield")} Lưu offline theo không gian đang chọn · All times in UTC · AviLog</span><span>Made for the journey, logged for you.</span></footer></main></section>${renderBottomNavigation({active:tab,icon})}</div>`;
+  app.innerHTML = `<div data-screen="${tab}" class="app-shell w5-shell${tab==='logbook'?' nv-logbook-shell':''}">${renderSidebar({active:tab})}<section class="workspace"><header class="topbar"><div class="topbar-main"><button type="button" class="iconbtn nv-avatar" data-action="navy-account" aria-label="Mở tài khoản và đồng bộ">${e((state.settings.name||"P").slice(0,2).toUpperCase())}</button><div class="breadcrumbs">Workspace <span>/</span> <strong>${titles[tab]}</strong></div><button type="button" class="mobile-brand home-brand" data-action="tab" data-tab="home" aria-label="AviLog · Home"><span class="brandmark"><img src="/icon.svg" alt="" width="24" height="24" class="avilog-brand-icon" aria-hidden="true"></span>AviLog</button><div class="top-actions"><button type="button" class="iconbtn w5-theme-button" data-action="appearance-theme" aria-label="Chuyển sang ban đêm">☾</button><button type="button" class="iconbtn w5-refresh" data-action="w5-refresh" aria-label="Cập nhật dữ liệu">↻</button><span class="utc-clock mono" id="utc-clock">${new Date().toISOString().slice(11, 16)} <b>UTC</b></span><button class="iconbtn notification-btn" data-action="reminders" aria-label="Thông báo">${icon("bell")}</button><div data-page-tools></div><section class="workspace-account" data-workspace-account aria-label="Tài khoản AviLog"></section></div></div></header><main class="main${tab === "weather" ? " weather-main" : ""}"><div class="page-heading"><div><div style="display:flex;gap:10px;align-items:center"><h1>${titles[tab]}</h1><span class="badge-preview">PREVIEW</span></div><p>${{ home: "Tổng quan công việc hằng ngày", schedule: "Mỗi hành trình, một câu chuyện. Sẵn sàng cho chuyến bay tiếp theo.", logbook: "Ghi lại hành trình. Giữ trọn từng phút bay.", crew: "Những người đồng hành trên mỗi chuyến bay.", statistics: "Một góc nhìn rõ hơn về hành trình của bạn.", weather: "Theo dõi METAR / SPECI và TAF nguyên văn của các sân bay bạn chọn.", settings: "Thiết lập không gian bay của riêng bạn." }[tab]}</p></div><div class="actions">${["schedule", "logbook"].includes(tab) ? `${btn("import", "Import roster", "upload")}${btn("add", "Thêm chuyến bay", "plus", "primary")}` : tab === "crew" ? `${btn("add-person", "Thêm người", "plus", "primary")}${btn("shared-crew", "Danh bạ dùng chung", "people")}${btn("publish-shared-crew", "Xuất bản Crew Code (Admin)", "upload")}${btn("crew-export", "Xuất danh bạ Crew", "download")}${btn("crew-import", "Nhập danh bạ Crew", "upload")}` : tab === "statistics" ? btn("csv", "Xuất CSV", "download") : ""}</div></div>${tab === "home" ? renderHome(state,{now:new Date(),online:navigator.onLine}) : tab === "schedule" ? schedule(fs, s) : tab === "logbook" ? logbook() : tab === "crew" ? crew() : tab === "statistics" ? statsPage(fs, s) : tab === "weather" ? '<div data-weather-watch></div>' : settingsPage()}<footer class="footer"><span>${icon("shield")} Lưu offline theo không gian đang chọn · All times in UTC · AviLog</span><span>Made for the journey, logged for you.</span></footer></main></section>${renderBottomNavigation({active:tab,icon})}</div>`;
   mountPageLayout();applyAppearance();mountWorkspaceControls();
   // Navy V2.1.5 mobile header: reuse existing management action and real account controls.
   if(tab==='logbook'){
@@ -1689,6 +1692,7 @@ document.addEventListener("click", async (ev) => {
         if(!canLeaveDraft())break;
         if (b.dataset.tab === "atpl") {if(await beforeAccountSwitch()){const discard=formDirty;modal.close();if(discard){formDirty=false;state=workspaceSession.view();render();}draftPrepared=false;await companion.open('/atpl/');}break;}
         modal.close();
+        if(b.hasAttribute("data-home-today")&&b.dataset.tab==="schedule"){day=todayInputDate();month=day.slice(0,7);}
         await companion.open('/?tab='+encodeURIComponent(b.dataset.tab));
         companionReady();
         break;
@@ -1708,6 +1712,11 @@ document.addEventListener("click", async (ev) => {
         d.setUTCMonth(d.getUTCMonth() + (action === "month-next" ? 1 : -1));
         selectFlightDate(d.toISOString().slice(0, 10));
         render();
+        break;
+      }
+      case "home-pending": {
+        const section=app.querySelector('#home-pending-list');
+        if(section){section.focus({preventScroll:true});section.scrollIntoView({block:'start',behavior:'auto'});}
         break;
       }
       case "today":
