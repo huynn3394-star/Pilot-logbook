@@ -22,20 +22,48 @@ const out=path.resolve('test-results/ui-preview');
      await p.clock.setFixedTime(new Date('2026-10-26T12:00:00Z'));
      await p.goto(origin+'/?tab=logbook');await enterWorkspace(p);
      await p.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:60000});
+     // Empty state and direct URL before creating any synthetic records.
+     await p.goto(origin+'/?tab=home');await enterWorkspace(p);
+     await p.locator('.home-overview').waitFor();
+     assert(await p.locator('.home-card').filter({hasText:'Chuyến bay tiếp theo'}).locator('button').count());
+     await p.screenshot({path:path.join(out,name+'-'+width+'-home-initial.png'),animations:'disabled'});
+     await navigate(p,'logbook');
      await p.locator('[data-action=add]:visible').first().click();
      const f=p.locator('#flight-form');await f.waitFor();
      for(const [field,value] of Object.entries({flightNo:'VN9911',date:'2026-10-26',dep:'SGN',dest:'HAN',reg:'VN-A603'}))await f.locator('[name='+field+']').fill(value);
      await flightScheduled(p);
      for(const [field,value] of Object.entries({s_out:'06:00',s_out_date:'2026-10-26',s_in:'08:00',s_in_date:'2026-10-26'}))await f.locator('[name='+field+']').fill(value);
      await p.locator('.fe-save').click();await p.locator('#modal').waitFor({state:'hidden'});
+     // Add an upcoming sector in the same UTC day, separate from the overdue sector.
+     await p.locator('[data-action=add]:visible').first().click();await f.waitFor();
+     for(const [field,value] of Object.entries({flightNo:'VN9912',date:'2026-10-26',dep:'HAN',dest:'SGN',reg:'VN-A604'}))await f.locator('[name='+field+']').fill(value);
+     await flightScheduled(p);
+     for(const [field,value] of Object.entries({s_out:'16:00',s_out_date:'2026-10-26',s_in:'18:00',s_in_date:'2026-10-26'}))await f.locator('[name='+field+']').fill(value);
+     await p.locator('.fe-save').click();await p.locator('#modal').waitFor({state:'hidden'});
      // Capture the settled screen, not the temporary saved-flight toast.
      await p.waitForFunction(()=>!document.querySelector('#toast')?.classList.contains('show'),null,{timeout:10000});
      for(const theme of ['light','dark']){
       await p.evaluate(async theme=>(await import('/lib/appearance.js')).setAppearance({theme}),theme);
-      for(const tab of ['schedule','logbook','weather','crew','statistics','settings']){
+      for(const tab of ['home','schedule','logbook','weather','crew','statistics','settings']){
        const label=name+'-'+width+'-'+theme+'-'+tab;
        try{
         await navigate(p,tab);await p.locator('[data-screen='+tab+']').waitFor();
+        if(tab==='home'){
+         await p.locator('.home-overview').waitFor();
+         const upcoming=p.locator('.home-card').filter({hasText:'Chuyến bay tiếp theo'});
+         assert.match(await upcoming.innerText(),/VN9912/);
+         const overdue=p.locator('.home-card').filter({hasText:'Actual cần đối chiếu'});
+         assert.match(await overdue.innerText(),/VN9911/);
+         assert(!((await overdue.innerText()).includes('VN9912')));
+         // Flight actions use the real editor and close without changing records.
+         const before=await p.evaluate(async()=>JSON.stringify(await (await import('/lib/storage.js')).readState()));
+         await upcoming.locator('[data-action=edit]').click();await p.locator('#flight-form').waitFor();
+         assert.equal(await p.locator('#flight-form [name=flightNo]').inputValue(),'VN9912');
+         await p.locator('#modal [data-action=close]').first().click();await p.locator('#modal').waitFor({state:'hidden'});
+         assert.equal(await p.evaluate(async()=>JSON.stringify(await (await import('/lib/storage.js')).readState())),before);
+         await p.locator('.home-shortcut[data-tab=weather]').click();await p.locator('[data-screen=weather]').waitFor();
+         await navigate(p,'home');await p.locator('.home-overview').waitFor();
+        }
         if(tab==='schedule'){await p.locator('.briefing-day-summary').waitFor();await p.locator('[data-action=today]:visible').first().click();await p.locator('.briefing-sector').filter({hasText:'VN9911'}).waitFor();}
         await p.screenshot({path:path.join(out,label+'.png'),animations:'disabled'});
         const metrics=await p.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth+2,rail:[...document.querySelectorAll('.avilog-rail .nav a,.avilog-rail .nav button')].filter(n=>n.getBoundingClientRect().width>0).map(n=>({text:n.innerText,font:parseFloat(getComputedStyle(n).fontSize),height:n.getBoundingClientRect().height,overflow:n.scrollWidth>n.clientWidth+2}))}));
