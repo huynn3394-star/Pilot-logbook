@@ -169,3 +169,7 @@ html[data-theme] .study-shell .app>.topbar .brand small {font-size:var(--avilog-
  html[data-theme] .study-shell .app>.topbar .brand small {font-size:12px}
  html[data-theme] .study-shell .app>.topbar .top-tools {gap:4px}
 }
+
+/* Use the same approved paper-plane app icon in both workspace and study branding. */
+html[data-theme] :is(#app,.study-shell) .brandmark:has(.avilog-brand-icon){background:transparent;padding:0;border:0;overflow:hidden}
+html[data-theme] :is(#app,.study-shell) .brandmark .avilog-brand-icon{display:block;width:100%;height:100%;object-fit:contain;border-radius:6px;flex:none}
