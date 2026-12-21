@@ -1,0 +1,30 @@
+/* Home uses the existing shared AviLog palette. */
+#app .home-brand{border:0;background:none;padding:0;font:inherit;cursor:pointer}
+#app .home-overview{max-width:1100px;margin-inline:auto;min-width:0;display:grid;gap:14px}
+#app .home-heading,#app .home-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#app .home-heading h2{font-size:24px;margin:4px 0;overflow-wrap:anywhere}
+#app .home-heading p,#app .home-muted{font-size:12px;color:var(--ui-muted);margin:0;line-height:1.6}
+#app .home-heading small,#app .home-card-head>span{font-size:12px;color:var(--ui-muted)}
+#app .home-connection{font-size:11px;color:var(--ui-muted);border:1px solid var(--ui-line);border-radius:10px;padding:6px;flex:none}
+#app .home-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#app .home-metrics>div,#app .home-card{background:var(--ui-surface);border:1px solid var(--ui-line);border-radius:var(--ui-radius-card);padding:14px;min-width:0}
+#app .home-metrics small{display:block;color:var(--ui-muted);font-size:10px;overflow-wrap:anywhere}
+#app .home-metrics strong{display:block;font-size:24px;font-variant-numeric:tabular-nums;margin:5px 0}
+#app .home-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#app .home-card{display:flex;flex-direction:column;gap:12px}
+#app .home-card h3{font-size:15px;margin:0}
+#app .home-card button{min-height:44px}
+#app .home-flight-id{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#app .home-flight-id small{color:var(--ui-muted)}
+#app .home-route{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px}
+#app .home-route>div:last-child{text-align:right}
+#app .home-route strong{display:block;font-size:28px;overflow-wrap:anywhere}
+#app .home-route span{font-variant-numeric:tabular-nums}
+#app .home-flight-row,#app .home-shortcut{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;text-align:left;border:0;border-bottom:1px solid var(--ui-line);background:transparent;color:var(--ui-ink);padding:8px 0;font:inherit;overflow-wrap:anywhere}
+#app .home-flight-row>span:first-child,#app .home-shortcut>span:nth-child(2){flex:1;min-width:0}
+#app .home-flight-row small,#app .home-shortcut small{display:block;font-size:11px;color:var(--ui-muted);margin-top:3px}
+#app .home-flight-row>span:last-child{font-size:11px;color:var(--ui-muted);text-align:right}
+#app .home-shortcut svg{width:22px;height:22px;color:var(--ui-accent);flex:none}
+#app .home-shortcut strong{font-size:14px}
+#app .home-shortcut:focus-visible,#app .home-flight-row:focus-visible,#app .home-brand:focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}
+@media(max-width:720px){#app .home-columns{grid-template-columns:minmax(0,1fr)}#app .home-metrics>div{padding:10px 7px}#app .home-metrics strong{font-size:21px}#app .home-heading h2{font-size:20px}#app .home-card{padding:12px}}
