@@ -41,6 +41,7 @@ import {
 import { sampleState, sampleRoster, sampleAOC } from "./lib/sample.js";
 import { getCoordinator } from './account/coordinator.js';
 import { getAccountClient } from './account/client.js';
+import {renderWelcome,shouldShowWelcome} from './ui/welcome.js';
 import { openWorkspaceSession } from './workspace/session.js';
 import { createWorkspaceController } from './workspace/controller.js';
 import { createTransfers } from './workspace/transfers.js';
@@ -113,6 +114,16 @@ let state,
   redrawImageCrop = () => {},
   notificationShown = new Set();
 const coordinator=getCoordinator();
+let welcomeGuest=coordinator.isExplicitGuest(),welcomeBusy=false,welcomeError='';
+const welcomeRequired=()=>shouldShowWelcome({uid:workspaceSession?.uid,guestChosen:welcomeGuest});
+function showWelcome(){
+ renderWelcome({element:app,account,online:navigator.onLine,busy:welcomeBusy,error:welcomeError,onLogin:async()=>{
+  if(welcomeBusy)return;welcomeBusy=true;welcomeError='';showWelcome();
+  try{if(!account)throw Error('Đang chuẩn bị đăng nhập.');if(await beforeAccountSwitch())await account.login();}
+  catch(err){welcomeError=err.message;}finally{welcomeBusy=false;if(welcomeRequired()&&workspaceSession?.isCurrent())showWelcome();}
+ },onGuest:()=>{welcomeGuest=true;welcomeError='';try{coordinator.selectGuest();}catch(err){welcomeGuest=false;welcomeError=err.message;showWelcome();return;}if(workspaceSession?.isCurrent())render();else transitionAccount();}});
+}
+for(const event of ['online','offline'])window.addEventListener(event,()=>{if(welcomeRequired()&&app.querySelector('[data-avilog-welcome]'))showWelcome();});
 let navyFilters=defaultFilters(),navyLimit=80;
 let workspaceSession=null,account=null,workspaceController=null,evidenceTransfers=null,accountUI=null,backupUI=null,renderCapture=null,formDirty=false,pendingRemote=false,transitioning=false,draftPrepared=false,bootVersion=0,weatherCollector=null,weatherWatch=null,weatherWatchUI=null,weatherViewState={},accountViewState={},pageViewState={};
 const companion=setupCompanionNavigation({area:'app',onNavigate:async path=>{
@@ -233,7 +244,8 @@ const toUTC = (value) =>
 const timeInput = (name, label, t) =>
   input(name, label, t?.slice(0, 16) || "", "datetime-local");
 function render() {
-  if(!workspaceSession||!state)return;
+  if(!workspaceSession||!state||!workspaceSession.isCurrent())return;
+  if(welcomeRequired()){accountUI?.dispose();backupUI?.dispose();weatherWatchUI?.dispose();showWelcome();return;}
   crewDirectoryObserver?.disconnect();crewDirectoryObserver=null;
   if(tab!=='crew'){crewDirectoryIndex.clear();crewFlightIndex.clear();}
   if(app.dataset.layoutUid===(workspaceSession.uid||'guest'))for(const node of app.querySelectorAll('[data-layout-key]'))pageViewState[node.dataset.layoutKey]=node.open;
@@ -1885,8 +1897,8 @@ document.addEventListener("click", async (ev) => {
     error(err.message);
   }
 });
-try {await bootWorkspace();if(new URLSearchParams(location.search).get("compose")==="flight"){tab="logbook";history.replaceState(null,"","/?tab=logbook");render();editFlight();}companionReady();} catch(err){app.innerHTML=`<div class="loading"><h2>Không mở được bộ nhớ logbook</h2><p>${e(err.message)}</p><p>Cho phép lưu dữ liệu website rồi tải lại.</p></div>`;}
-getAccountClient().then(client=>{account=client;client.subscribe(()=>{if(workspaceSession&&!workspaceSession.isCurrent())transitionAccount();else accountUI?.render();});connectWorkspaceServices();}).catch(err=>toast('Đăng nhập chưa sẵn sàng: '+err.message));
+try {await bootWorkspace();if(!welcomeRequired()&&new URLSearchParams(location.search).get("compose")==="flight"){tab="logbook";history.replaceState(null,"","/?tab=logbook");render();editFlight();}companionReady();} catch(err){app.innerHTML=`<div class="loading"><h2>Không mở được bộ nhớ logbook</h2><p>${e(err.message)}</p><p>Cho phép lưu dữ liệu website rồi tải lại.</p></div>`;}
+getAccountClient().then(client=>{account=client;client.subscribe(()=>{if(workspaceSession&&!workspaceSession.isCurrent())transitionAccount();else if(workspaceSession&&welcomeRequired())showWelcome();else accountUI?.render();});connectWorkspaceServices();}).catch(err=>{if(welcomeRequired()){welcomeError='Đăng nhập chưa sẵn sàng. '+err.message;showWelcome();}else toast('Đăng nhập chưa sẵn sàng: '+err.message);});
 if ("serviceWorker" in navigator){
   const sw=navigator.serviceWorker;
   let hadController=!!sw.controller,lastCheck=0,reloading=false;
