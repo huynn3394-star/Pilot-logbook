@@ -40,6 +40,10 @@ const out=path.resolve('test-results/ui-preview');
         await p.screenshot({path:path.join(out,label+'.png'),animations:'disabled'});
         const metrics=await p.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth+2,rail:[...document.querySelectorAll('.avilog-rail .nav a,.avilog-rail .nav button')].filter(n=>n.getBoundingClientRect().width>0).map(n=>({text:n.innerText,font:parseFloat(getComputedStyle(n).fontSize),height:n.getBoundingClientRect().height,overflow:n.scrollWidth>n.clientWidth+2}))}));
         assert(!metrics.overflow,label+' page overflow');
+        const controls=await p.evaluate(()=>Array.from(document.querySelectorAll('#app .topbar .top-actions>.iconbtn,#app .topbar .workspace-account-menu>summary,#app .topbar .page-management>summary,#app .topbar [data-weather-manage]>summary')).filter(n=>n.getBoundingClientRect().width>0&&n.getBoundingClientRect().height>0&&getComputedStyle(n).visibility==='visible').map(n=>({label:n.getAttribute('aria-label')||n.textContent.trim(),foreground:getComputedStyle(n).color,background:getComputedStyle(n).backgroundColor})));
+        const luminance=c=>{const rgb=c.match(/[\d.]+/g).slice(0,3).map(Number).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722};
+        for(const control of controls){const fg=luminance(control.foreground),bg=luminance(control.background);const ratio=(Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05);assert(ratio>=4.5,label+' header contrast '+JSON.stringify(control)+' ratio '+ratio);}
+        metrics.controls=controls;
         if(tab==='schedule'&&width>=1061)assert(await p.locator('.w5-briefing').evaluate(n=>n.getBoundingClientRect().width<=1041),label+' readable desktop briefing width');for(const item of metrics.rail){assert(item.font>=10,label+' rail font');assert(item.height>=44,label+' rail touch target');assert(!item.overflow,label+' rail item overflow');}
         report.checks.push({label,metrics});
        }catch(e){report.errors.push({label,error:e.message});await p.screenshot({path:path.join(out,label+'-failure.png')}).catch(()=>{});}
