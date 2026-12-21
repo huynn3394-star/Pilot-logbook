@@ -5,7 +5,7 @@ body.avilog-study-page .study-shell{display:block;min-height:100dvh;background:v
 body.avilog-study-page .study-workspace{min-width:0;margin-left:0;margin-right:var(--study-rail);background:var(--ui-bg)}
 .study-shell .study-header{position:sticky;top:0;z-index:30;background:var(--ui-bg);color:var(--ui-ink);border:0;box-shadow:none}
 .study-shell .atpl-header{display:flex;align-items:center;flex-wrap:nowrap;gap:12px;margin:0;background:var(--ui-bg)}
-.study-shell .atpl-header .ui-back{display:grid;place-items:center;width:40px;height:40px;min-width:40px;padding:0;border:2px solid var(--ui-accent);border-radius:50%;background:#688b44;color:white;text-decoration:none;font-size:16px;font-weight:550}
+.study-shell .atpl-header .ui-back{display:grid;place-items:center;width:40px;height:40px;min-width:40px;padding:0;border:1px solid var(--ui-accent-line);border-radius:50%;background:var(--ui-accent-soft);color:var(--ui-accent);text-decoration:none;font-size:16px;font-weight:550}
 .study-shell .atpl-header .atpl-tag{margin-right:auto;font-size:16px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--ui-ink)}
 .study-shell .ui-header-actions{display:flex;align-items:center;flex-wrap:nowrap;gap:10px;margin-left:auto}
 .study-shell .study-header :where(.iconbtn,.study-theme,.library-account-menu>summary,.bank-management>summary){display:grid;place-items:center;width:42px;height:42px;min-height:42px;min-width:42px;padding:0;border:1px solid var(--ui-line);border-radius:50%;background:var(--ui-soft);color:var(--ui-ink);box-shadow:inset 0 1px #ffffff08;font-size:19px}

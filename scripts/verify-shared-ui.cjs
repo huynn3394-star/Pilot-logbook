@@ -34,6 +34,8 @@ function contrast(a,b){const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.m
   }
   values.fontAudit=fontAudit;
   assert(!values.overflow,label+' horizontal overflow');
+  const rail=await p.evaluate(()=>{const nav=document.querySelector('.avilog-rail .nav');if(!nav||!nav.getBoundingClientRect().width)return null;return [...nav.querySelectorAll('a,button')].map(n=>({height:n.getBoundingClientRect().height,font:parseFloat(getComputedStyle(n).fontSize),overflow:n.scrollWidth>n.clientWidth+2}));});
+  if(rail)for(const item of rail){assert(item.height>=44,label+' rail touch height');assert(item.font>=10,label+' readable rail label');assert(!item.overflow,label+' rail item overflow');}
   assert(values.card,label+' representative surface exists');
   assert.equal(values.token,'22px',label+' shared Wader card token');
   const cssColor=await p.evaluate(v=>{const n=document.createElement('span');document.body.append(n);const out={};for(const[k,c]of Object.entries(v)){n.style.color=c;out[k]=getComputedStyle(n).color}n.remove();return out},{text:values.text,paper:values.paper,muted:values.muted,accent:values.accent});
@@ -65,7 +67,7 @@ function contrast(a,b){const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.m
         await navigate(p,tab);
         const card={schedule:'.w5-briefing-summary,.w5-briefing-empty',logbook:'.nv-flight-card',crew:'.crew-card',statistics:'.w5-pilot-card',weather:'.weather-group,.weather-watch-card',settings:'.settings-section'}[tab];
         await verify(p,`${name} ${width} ${tab}`,theme,card);
-        if(width===390)await p.screenshot({path:path.join(root,`${name}-${theme}-${tab}.png`)});
+        if([390,820,1440].includes(width))await p.screenshot({path:path.join(root,`${name}-${width}-${theme}-${tab}.png`)});
        }
        await navigate(p,'logbook');
        await p.locator('[data-action=add]:visible').first().click();
@@ -79,7 +81,7 @@ function contrast(a,b){const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.m
        const library=await(await p.locator('iframe[data-companion-frame]').elementHandle()).contentFrame();
        await library.locator('[data-bank]').first().waitFor();await verify(library,`${name} ${width} ATPL library`,theme,'.atpl-card');
        const h1=await library.locator('h1').evaluate(n=>getComputedStyle(n).fontSize);assert.equal(h1,width<=720?'26px':'28px');
-       if(width===390)await p.screenshot({path:path.join(root,`${name}-${theme}-library.png`)});
+       if([390,820,1440].includes(width))await p.screenshot({path:path.join(root,`${name}-${width}-${theme}-library.png`)});
        const banks=await p.evaluate(async()=>await(await fetch('/atpl/catalog.json')).json());
        for(const bank of width===390?banks.banks:banks.banks.slice(0,1)){
         lastLabel=`${name} ${width} open bank ${bank.code}`;

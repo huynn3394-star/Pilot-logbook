@@ -301,7 +301,7 @@ html[data-theme] #modal .fe-time-caption{display:none}
 .w5-calendar-section[open]>summary:after,.w5-dashboard-more[open]>summary:after{content:'⌃'}
 .w5-dashboard{display:grid;gap:14px}
 .w5-pilot-card{display:flex;align-items:center;gap:14px;padding:18px 20px;border:1px solid var(--ui-line);border-radius:22px;background:var(--w5-gradient)}
-.w5-pilot-avatar{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:3px solid var(--ui-accent);background:#688b44;color:#fff;font-size:22px;flex-shrink:0}
+.w5-pilot-avatar{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:1px solid var(--ui-accent-line);background:var(--ui-accent-soft);color:var(--ui-accent);font-size:22px;flex-shrink:0}
 .w5-pilot-card h2{font-size:20px;font-weight:550;margin:0}.w5-pilot-card p{font-size:11px;color:var(--ui-muted);margin:5px 0 0}.w5-pilot-card>.iconbtn{margin-left:auto;border-radius:50%;color:var(--ui-accent);background:var(--ui-accent-soft)}
 .w5-dashboard-top{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
 .w5-total-card,.w5-activity-card,.w5-fleet{padding:18px 20px;border:1px solid var(--ui-line);border-radius:22px;background:var(--w5-gradient)}
