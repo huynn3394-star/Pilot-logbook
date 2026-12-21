@@ -56,6 +56,10 @@ jobs:
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [core, scan, shared, atpl]
     env:
       ATPL_ACCOUNTS_ENABLED: 'false'
       AVILOG_WORKSPACE_SYNC_ENABLED: 'false'
@@ -71,29 +75,49 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm run build:atpl-account
-      - run: npx playwright install --with-deps chromium webkit
+      - name: Install browser engines
+        id: browser_setup
+        run: npx playwright install --with-deps chromium webkit
       - run: node scripts/verify-wader-csv.cjs
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' && matrix.suite == 'core' }}
       - run: node scripts/verify-admin.cjs
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' && matrix.suite == 'core' }}
       - run: node scripts/verify-weather-batch.cjs
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' && matrix.suite == 'core' }}
       - run: node scripts/verify-weather-schedule.cjs
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' && matrix.suite == 'core' }}
       - run: node scripts/verify-companion-navigation.cjs
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' && matrix.suite == 'core' }}
       - run: node scripts/verify-mb-original.cjs
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' && matrix.suite == 'core' }}
       - run: node scripts/verify-subject-entry.cjs
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' && matrix.suite == 'core' }}
       - run: node scripts/verify-atpl-additions.cjs
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' && matrix.suite == 'core' }}
       - run: node scripts/verify-weather-view.cjs
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' && matrix.suite == 'core' }}
       - run: node scripts/verify-weather-attention.cjs
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' && matrix.suite == 'core' }}
       - run: node scripts/verify-pdf-import.cjs
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' && matrix.suite == 'core' }}
       - run: node scripts/verify-visible-flight-scan.cjs
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' && matrix.suite == 'scan' }}
       - run: node scripts/verify-shared-ui.cjs
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' && matrix.suite == 'shared' }}
       - run: node scripts/verify-crew-directory.cjs
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' && matrix.suite == 'shared' }}
       - run: node scripts/verify-logbook-month.cjs
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' && matrix.suite == 'shared' }}
       - run: npm run test:navy-ui
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' && matrix.suite == 'shared' }}
       - run: npm run test:study-ui
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' && matrix.suite == 'shared' }}
       - run: node scripts/verify-atpl-browser.cjs
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' && matrix.suite == 'atpl' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: avilog-browser-results
+          name: avilog-browser-results-${{ matrix.suite }}
           path: test-results/
           retention-days: 7
 
