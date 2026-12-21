@@ -10,7 +10,7 @@ export function companionDestination(value,origin=globalThis.location?.origin){
   if(url.origin!==origin||url.username||url.password||url.hash)return null;
   if(url.pathname==='/'){
    if([...url.searchParams.keys()].some(k=>!['tab','compose'].includes(k)))return null;
-   const tab=url.searchParams.get('tab')||'weather';
+   const tab=url.searchParams.get('tab')||(url.searchParams.get('compose')==='flight'?'logbook':'home');
    if(!appTabs.has(tab)||url.searchParams.has('compose')&&url.searchParams.get('compose')!=='flight')return null;
    return {area:'app',path:'/?tab='+tab+(url.searchParams.has('compose')?'&compose=flight':'')};
   }

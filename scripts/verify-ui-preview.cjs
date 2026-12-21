@@ -20,11 +20,14 @@ const out=path.resolve('test-results/ui-preview');
     try{
      await context.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
      await p.clock.setFixedTime(new Date('2026-10-26T12:00:00Z'));
-     await p.goto(origin+'/?tab=logbook');await enterWorkspace(p);
+     // Fresh launch must preserve the welcome gate and open Home after guest entry.
+     await p.goto(origin+'/');await p.locator('[data-welcome-guest]').waitFor();
+     assert.equal(await p.locator('.home-overview').count(),0);
+     await enterWorkspace(p);await p.locator('[data-screen=home] .home-overview').waitFor();
      await p.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:60000});
-     // Empty state and direct URL before creating any synthetic records.
-     await p.goto(origin+'/?tab=home');await enterWorkspace(p);
-     await p.locator('.home-overview').waitFor();
+     // A returning workspace opens the same default screen without the welcome gate.
+     await p.reload();await p.locator('[data-screen=home] .home-overview').waitFor();
+     assert.equal(await p.locator('[data-welcome-guest]').count(),0);
      assert(await p.locator('.home-card').filter({hasText:'Chuyến bay tiếp theo'}).locator('button').count());
      await p.screenshot({path:path.join(out,name+'-'+width+'-home-initial.png'),animations:'disabled'});
      await navigate(p,'logbook');

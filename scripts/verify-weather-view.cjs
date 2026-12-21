@@ -24,7 +24,7 @@ function luminance(rgb){
    const context=await browser.newContext({viewport:{width,height:1000}}),p=await context.newPage(),errors=[];p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(e.message));
    try{
     await p.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());await p.clock.setFixedTime(new Date(NOW));
-    await p.goto(origin,{waitUntil:'domcontentloaded'});await require('./ui-controls.cjs').enterWorkspace(p);await p.locator('[data-workspace-account]').waitFor();await p.evaluate(async theme=>(await import('/lib/appearance.js')).setAppearance({theme}),theme);
+    await p.goto(origin+'/?tab=weather',{waitUntil:'domcontentloaded'});await require('./ui-controls.cjs').enterWorkspace(p);await p.locator('[data-workspace-account]').waitFor();await p.evaluate(async theme=>(await import('/lib/appearance.js')).setAppearance({theme}),theme);
     await p.locator('[data-wx-tab=trend]').waitFor({state:'visible'});await p.locator('[data-wx-tab=trend]').click();await p.locator('[data-trend-add]').waitFor({state:'visible'});assert.equal(await p.locator('[data-wx-view=watchlist]').isVisible(),false);await p.locator('[data-wx-tab=watchlist]').click();assert.equal(await p.locator('[data-wx-view=trend]').isVisible(),false);await p.locator('[data-weather-search]').waitFor({state:'visible'});
     const group=label=>p.locator('[data-weather-group]').filter({has:p.locator('.weather-group-heading>span:first-of-type').filter({hasText:label})});
     const create=async label=>{await weatherManage(p);await p.getByLabel('Tên nhóm mới',{exact:true}).fill(label);await p.getByRole('button',{name:'Tạo nhóm',exact:true}).click();await group(label).waitFor();};

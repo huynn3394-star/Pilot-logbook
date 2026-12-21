@@ -97,7 +97,7 @@ const e = (x) =>
 const app = document.querySelector("#app"),
   modal = document.querySelector("#modal");
 let state,
-  tab = navigationItems.some(([id])=>id!=="atpl"&&id===new URLSearchParams(location.search).get("tab"))?new URLSearchParams(location.search).get("tab"):"weather",
+  tab = navigationItems.some(([id])=>id!=="atpl"&&id===new URLSearchParams(location.search).get("tab"))?new URLSearchParams(location.search).get("tab"):"home",
   day = todayInputDate(),
   month = day.slice(0, 7),
   logbookMonthOverride = null,
@@ -134,7 +134,7 @@ for(const event of ['online','offline'])window.addEventListener(event,()=>{if(we
 let navyFilters=defaultFilters(),navyLimit=80;
 let workspaceSession=null,account=null,workspaceController=null,evidenceTransfers=null,accountUI=null,backupUI=null,renderCapture=null,formDirty=false,pendingRemote=false,transitioning=false,draftPrepared=false,bootVersion=0,weatherCollector=null,weatherWatch=null,weatherWatchUI=null,weatherViewState={},accountViewState={},pageViewState={};
 const companion=setupCompanionNavigation({area:'app',onNavigate:async path=>{
- const url=new URL(path,location.origin),nextTab=url.searchParams.get('tab')||'weather',same=tab===nextTab;
+ const url=new URL(path,location.origin),nextTab=url.searchParams.get('tab')||'home',same=tab===nextTab;
  if(!url.searchParams.has('compose'))modal.close();
  if(!same){tab=nextTab;modal.close();render();window.scrollTo(0,0);}
  if(url.searchParams.get('compose')==='flight'&&welcomeRequired()){history.replaceState(history.state,'',url.pathname+url.search);return {preserveScroll:false,path:url.pathname+url.search};}
