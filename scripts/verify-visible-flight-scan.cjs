@@ -14,7 +14,7 @@ const report={scope:'Real local app; synthetic guest flights and OCR text; exter
    const browser=await engine.launch({headless:true});
    try{for(const width of [320,390,820,1440])for(const theme of ['light','dark']){
     const context=await browser.newContext({viewport:{width,height:1000}}),p=await context.newPage(),errors=[];
-    p.on('dialog',d=>d.accept());p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(e.message));
+    let scanDialogDecision='accept',scanDialogMessages=[];p.on('dialog',async d=>{if(d.type()==='confirm'&&d.message().includes('Ảnh có thể thuộc')){scanDialogMessages.push(d.message());if(scanDialogDecision==='dismiss'){await d.dismiss();return;}}await d.accept();});p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(e.message));
     const ready=()=>p.waitForFunction(()=>getComputedStyle(document.documentElement).getPropertyValue('--ui-revision').trim()==='avilog-shared-v1',null,{timeout:15000});
     try{
      await context.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
@@ -77,7 +77,19 @@ const report={scope:'Real local app; synthetic guest flights and OCR text; exter
      if(width===390)await p.screenshot({path:path.join(out,`${engineName}-${theme}-logbook.png`),fullPage:true});
      const raw=(code,time='06:00')=>`AOC FLT LOG\nFLT ID/DATE DEPT/DEST\n${code}/-- VVNB/ZGGG\nOUT ${time}\nOFF 06:13\nON 07:35\nIN 07:58`;
      await p.locator(`[data-flight-scan-shortcut=list][data-id="${records[0].id}"]`).click();
-     await p.locator('#image-text').fill(raw('VN9912'));await p.locator('[data-action=image-parse]').click();assert.match(await p.locator('#modal [data-error]').innerText(),/không khớp/);
+     // A conflicting photo without a matching record is blocked.
+     await p.locator('#image-text').fill(raw('VN9913'));await p.locator('[data-action=image-parse]').click();assert.match(await p.locator('#modal [data-error]').innerText(),/khác chuyến|Không cập nhật/);
+     // A matching different record may be opened only after explicit confirmation.
+     const storedBefore=await p.evaluate(async()=>JSON.stringify(await (await import('/lib/storage.js')).readState()));
+     scanDialogDecision='dismiss';
+     await p.locator('#image-text').fill(raw('VN9912'));await p.locator('[data-action=image-parse]').click();
+     assert.match(scanDialogMessages.at(-1)||'',/VN9912/);assert.match(await p.locator('[data-image-flight-target]').innerText(),/VN9911/);
+     scanDialogDecision='accept';
+     await p.locator('[data-action=image-parse]').click();await form.waitFor();
+     assert.equal(await form.getAttribute('data-id'),records[1].id);
+     assert.equal(await p.evaluate(async()=>JSON.stringify(await (await import('/lib/storage.js')).readState())),storedBefore,'Opening alternate draft must not save');
+     await close();
+     await p.locator(`[data-flight-scan-shortcut=list][data-id="${records[0].id}"]`).click();
      await p.locator('#image-text').fill(raw('VN9911'));await p.locator('[data-action=image-parse]').click();await form.waitFor();assert.equal(await form.getAttribute('data-id'),records[0].id);assert.equal(await form.locator('[name=a_out]').inputValue(),'06:00');await close();
      await p.locator(`[data-flight-scan-shortcut=list][data-id="${records[0].id}"]`).click();await p.locator('[data-action=image-cancel]').last().click();assert.equal(await form.locator('[name=a_out]').inputValue(),'','preview did not save');await close();
      // FINAL may be opened through the shortcut, but saving changes still requires consent.
