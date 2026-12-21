@@ -1,0 +1,53 @@
+/* Actual local app screenshots, synthetic guest browser contexts only. */
+const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path');
+const {chromium,webkit}=require('playwright');
+const {enterWorkspace,navigate,flightScheduled}=require('./ui-controls.cjs');
+const out=path.resolve('test-results/ui-preview');
+(async()=>{
+ await fs.mkdir(out,{recursive:true});
+ const {createServer}=await import('../server.js');
+ const server=createServer({firebaseConfig:{enabled:false},weather:{get:async()=>{throw Error('Demo: no live weather feed');}}});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const origin='http://127.0.0.1:'+server.address().port;
+ const report={scope:'Actual local app; synthetic guest records; Chromium/WebKit, not physical devices',checks:[],errors:[]};
+ try{
+  for(const [name,engine] of Object.entries({chromium,webkit})){
+   const browser=await engine.launch();
+   try{for(const width of [320,390,820,1440]){
+    const context=await browser.newContext({viewport:{width,height:width<721?844:1000},serviceWorkers:'block'});
+    const p=await context.newPage();p.setDefaultTimeout(15000);
+    const errors=[];p.on('pageerror',e=>errors.push(e.message));
+    try{
+     await context.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
+     await p.clock.setFixedTime(new Date('2026-10-26T12:00:00Z'));
+     await p.goto(origin+'/?tab=logbook');await enterWorkspace(p);
+     await p.locator('[data-action=add]:visible').first().click();
+     const f=p.locator('#flight-form');await f.waitFor();
+     for(const [field,value] of Object.entries({flightNo:'VN9911',date:'2026-10-26',dep:'SGN',dest:'HAN',reg:'VN-A603'}))await f.locator('[name='+field+']').fill(value);
+     await flightScheduled(p);
+     for(const [field,value] of Object.entries({s_out:'06:00',s_out_date:'2026-10-26',s_in:'08:00',s_in_date:'2026-10-26'}))await f.locator('[name='+field+']').fill(value);
+     await p.locator('.fe-save').click();await p.locator('#modal').waitFor({state:'hidden'});
+     for(const theme of ['light','dark']){
+      await p.evaluate(async theme=>(await import('/lib/appearance.js')).setAppearance({theme}),theme);
+      for(const tab of ['schedule','logbook','weather','crew','statistics','settings']){
+       const label=name+'-'+width+'-'+theme+'-'+tab;
+       try{
+        await navigate(p,tab);await p.locator('[data-screen='+tab+']').waitFor();
+        if(tab==='schedule'){await p.locator('.briefing-day-summary').waitFor();await p.locator('[data-action=today]:visible').first().click();await p.locator('.briefing-sector').filter({hasText:'VN9911'}).waitFor();}
+        await p.screenshot({path:path.join(out,label+'.png'),animations:'disabled'});
+        const metrics=await p.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth+2,rail:[...document.querySelectorAll('.avilog-rail .nav a,.avilog-rail .nav button')].filter(n=>n.getBoundingClientRect().width>0).map(n=>({text:n.innerText,font:parseFloat(getComputedStyle(n).fontSize),height:n.getBoundingClientRect().height,overflow:n.scrollWidth>n.clientWidth+2}))}));
+        assert(!metrics.overflow,label+' page overflow');for(const item of metrics.rail){assert(item.font>=10,label+' rail font');assert(item.height>=44,label+' rail touch target');assert(!item.overflow,label+' rail item overflow');}
+        report.checks.push({label,metrics});
+       }catch(e){report.errors.push({label,error:e.message});await p.screenshot({path:path.join(out,label+'-failure.png')}).catch(()=>{});}
+      }
+      const label=name+'-'+width+'-'+theme+'-atpl';
+      try{await p.goto(origin+'/atpl/');await p.locator('[data-bank]').first().waitFor();await p.screenshot({path:path.join(out,label+'.png'),animations:'disabled'});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));report.checks.push({label});}catch(e){report.errors.push({label,error:e.message});}
+      await p.goto(origin+'/?tab=logbook');await enterWorkspace(p);
+     }
+     if(errors.length)report.errors.push({label:name+'-'+width,error:errors.join('; ')});
+    }catch(e){report.errors.push({label:name+'-'+width,error:e.message});await p.screenshot({path:path.join(out,name+'-'+width+'-setup-failure.png')}).catch(()=>{});}
+    finally{await context.close();}
+   }}finally{await browser.close();}
+  }
+ }finally{server.closeAllConnections();await new Promise(r=>server.close(r));await fs.writeFile(path.join(out,'QA.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({checks:report.checks.length,errors:report.errors},null,2));if(report.errors.length)process.exitCode=1;}
+})().catch(e=>{console.error(e);process.exitCode=1});

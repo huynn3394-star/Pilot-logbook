@@ -97,6 +97,33 @@ jobs:
           path: test-results/
           retention-days: 7
 
+  ui-preview:
+    if: startsWith(github.ref, 'refs/heads/fix/security-ci-avilog-upgrade-02')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ATPL_ACCOUNTS_ENABLED: 'false'
+      AVILOG_WORKSPACE_SYNC_ENABLED: 'false'
+      AVILOG_EVIDENCE_SYNC_ENABLED: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.12.0
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build:atpl-account
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node scripts/verify-ui-preview.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: avilog-ui-preview
+          path: test-results/ui-preview/
+          retention-days: 7
+
   admin-container:
     runs-on: ubuntu-latest
     timeout-minutes: 15
