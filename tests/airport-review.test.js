@@ -139,3 +139,17 @@ test('airport index preserves threshold coordinates without fabricating missing 
  const r=buildAirportIndex([{id:'1',icao_code:'TEST'}],[{airport_ref:'1',closed:'0',le_ident:'09',he_ident:'27',le_latitude_deg:'0',le_longitude_deg:'10',he_latitude_deg:'0',he_longitude_deg:'10.02'}],[]).get('TEST').runways[0];
  assert.equal(r.leHeadingTrue,null);assert.equal(r.leLatitude,0);assert.equal(r.heLongitude,10.02);assert.equal(resolveRunwayHeading(r,'le').source,'coordinates');
 });
+
+import {windComponentRange} from '../public/workspace/airport-review.js';
+test('variable wind direction range includes interior extrema and crosses north safely',()=>{
+ const w=parseAirportWind('METAR VVTS 110500Z 36020G30KT 330V030');
+ const range=windComponentRange(w,0);assert.equal(range.steady.headMax,20);
+ assert(Math.abs(range.steady.headMin-20*Math.cos(Math.PI/6))<1e-8);
+ assert(Math.abs(range.steady.crossMin+10)<1e-8);assert(Math.abs(range.steady.crossMax-10)<1e-8);
+ assert.equal(range.gust.headMax,30);
+ const perpendicular=windComponentRange(w,270);assert.equal(perpendicular.steady.crossMax,20);
+ assert.equal(windComponentRange({...w,range:'330V330'},0),null);
+ assert.equal(windComponentRange({...w,range:'999V030'},0),null);
+ assert.equal(windComponentRange({...w,dir:null},0),null);
+ assert.match(runwayWindHTML({leIdent:'36',leHeadingTrue:0},{wind:w},escape),/Dải hướng 330V030/);
+});

@@ -59,6 +59,25 @@ export function windComponents(wind,heading){
  const parts=s=>({head:clean(s*Math.cos(rad)),cross:clean(s*Math.sin(rad))});
  return {...parts(wind.speed),gust:wind.gust===null?null:parts(wind.gust)};
 }
+// Range of mathematical components for the reported clockwise direction arc.
+// It is not a prediction of simultaneous peak gust and direction, nor a limit.
+export function windComponentRange(wind,heading){
+ if(!wind||wind.dir===null||!validHeading(heading)||!Number.isFinite(wind.speed)||wind.speed<0)return null;
+ const match=typeof wind.range==='string'&&wind.range.match(/^(\d{3})V(\d{3})$/);
+ if(!match)return null;
+ const a=+match[1],b=+match[2];if(a<1||a>360||b<1||b>360)return null;
+ const span=wrapHeading(b-a);if(span===0||span>=180)return null;
+ const start=wrapHeading(a),angles=[start,start+span];
+ for(const delta of [0,90,180,270]){
+  const candidate=start+wrapHeading(heading+delta-start);
+  if(candidate<=start+span)angles.push(candidate);
+ }
+ const bounds=speed=>{
+  const parts=angles.map(dir=>windComponents({dir,speed,gust:null},heading));
+  return {headMin:Math.min(...parts.map(p=>p.head)),headMax:Math.max(...parts.map(p=>p.head)),crossMin:Math.min(...parts.map(p=>p.cross)),crossMax:Math.max(...parts.map(p=>p.cross))};
+ };
+ return {steady:bounds(wind.speed),gust:Number.isFinite(wind.gust)&&wind.gust>=0?bounds(wind.gust):null};
+}
 // One physical wind-flow diagram per horizontal runway. The left threshold
 // faces screen-right; the right threshold faces screen-left. Arrows point TO,
 // whereas the METAR wind direction is FROM. Numbers are nominal, not limits.
@@ -85,15 +104,17 @@ export function runwayWindHTML(r,context,esc){
  const w=context?.wind;
  const fmt=v=>Math.abs(v).toFixed(1)+' kt';
  const signed=(value,kind)=>kind==='head'?(value<0?'TW ':'HW ')+fmt(value):'XW '+fmt(value)+(Math.abs(value)<0.05?'':value>0?' R':' L');
- const end=(ident,resolved)=>{if(!ident)return '';const c=resolved?windComponents(w,resolved.heading):null;
- return '<div class="airport-wind-end"><strong>RWY '+esc(ident)+'</strong>'+(c?'<div class="airport-wind-values"><span class="'+(c.head<0?'airport-wind-tail':'airport-wind-head')+'">'+esc(signed(c.head,'head'))+'</span><span>'+esc(signed(c.cross,'cross'))+'</span></div>'+(c.gust?'<small>Gust: '+esc(signed(c.gust.head,'head')+' · '+signed(c.gust.cross,'cross'))+'</small>':'')+'<small class="airport-heading-source">'+esc(Math.round(resolved.heading)%360+'°T · '+headingLabel(resolved.source))+'</small>':'<div class="airport-wind-unavailable"><span>HW/TW —</span><span>XW —</span></div><small>'+esc(!w?'METAR chưa hợp lệ hoặc quá hạn':w.dir===null?'VRB · Không xác định hướng':'Thiếu True Bearing · không suy từ số RWY')+'</small>')+'</div>';};
+ const end=(ident,resolved)=>{if(!ident)return '';const c=resolved?windComponents(w,resolved.heading):null,range=c?windComponentRange(w,resolved.heading):null;
+ const interval=(b)=>signed(b.headMin,'head')+' → '+signed(b.headMax,'head')+' · '+signed(b.crossMin,'cross')+' → '+signed(b.crossMax,'cross');
+ const rangeHTML=range?'<small class="airport-wind-range">Dải hướng '+esc(w.range)+': '+esc(interval(range.steady))+'</small>'+(range.gust?'<small class="airport-wind-range">Gust giả định trong dải: '+esc(interval(range.gust))+'</small>':''):'';
+ return '<div class="airport-wind-end"><strong>RWY '+esc(ident)+'</strong>'+(c?'<div class="airport-wind-values"><span class="'+(c.head<0?'airport-wind-tail':'airport-wind-head')+'">'+esc(signed(c.head,'head'))+'</span><span>'+esc(signed(c.cross,'cross'))+'</span></div>'+(c.gust?'<small>Gust: '+esc(signed(c.gust.head,'head')+' · '+signed(c.gust.cross,'cross'))+'</small>':'')+rangeHTML+'<small class="airport-heading-source">'+esc(Math.round(resolved.heading)%360+'°T · '+headingLabel(resolved.source))+'</small>':'<div class="airport-wind-unavailable"><span>HW/TW —</span><span>XW —</span></div><small>'+esc(!w?'METAR chưa hợp lệ hoặc quá hạn':w.dir===null?'VRB · Không xác định hướng':'Thiếu True Bearing · không suy từ số RWY')+'</small>')+'</div>';};
  const left=end(r.leIdent??String(r.ends||'').split('/')[0],resolveRunwayHeading(r,'le')),right=end(r.heIdent??String(r.ends||'').split('/')[1],resolveRunwayHeading(r,'he'));
  return '<div class="airport-wind-ends" aria-label="Wind component"><small class="airport-wind-heading">Wind Component · kt</small>'+left+right+'</div>';
 }
 export function airportWindBanner(context,esc){
  const w=context?.wind;
  if(!w)return '<div class="airport-wind-banner"><small>Chưa có METAR/SPECI hợp lệ trong 2 giờ gần nhất. Cập nhật thời tiết để tính gió.</small></div>';
- return '<div class="airport-wind-banner"><span>METAR / SPECI</span><strong>'+esc(w.code)+'</strong><small>'+esc(context.issue||'')+(context.saved?' · BẢN LƯU / CŨ':'')+'</small>'+(w.dir===null?'<small>VRB · Không xác định thành phần theo hướng</small>':w.range?'<small>'+esc(w.range)+' · Chỉ tính hướng trung bình, không phải trường hợp xấu nhất</small>':'')+'</div>';
+ return '<div class="airport-wind-banner"><span>METAR / SPECI</span><strong>'+esc(w.code)+'</strong><small>'+esc(context.issue||'')+(context.saved?' · BẢN LƯU / CŨ':'')+'</small>'+(w.dir===null?'<small>VRB · Không xác định thành phần theo hướng</small>':w.range?'<small>'+esc(w.range)+' · Hướng trung bình và khoảng tính toán nếu dải hợp lệ; không phải giới hạn khai thác</small>':'')+'</div>';
 }
 export function airportWindContext(report,{now=Date.now(),offline=false,error=false}={}){
  const f=weatherProductFreshness(report,'metar',{now});
