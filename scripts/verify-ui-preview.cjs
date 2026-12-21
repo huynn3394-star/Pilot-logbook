@@ -7,6 +7,9 @@ const out=path.resolve('test-results/ui-preview');
  await fs.mkdir(out,{recursive:true});
  const {createServer}=await import('../server.js');
  const server=createServer({firebaseConfig:{enabled:false},weather:{get:async()=>{throw Error('Demo: no live weather feed');}}});
+ let unavailable=false;
+ const handler=server.listeners('request')[0];server.removeAllListeners('request');
+ server.on('request',(req,res)=>unavailable?req.socket.destroy():handler(req,res));
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const origin='http://127.0.0.1:'+server.address().port;
  const report={scope:'Actual local app; synthetic guest records; Chromium/WebKit, not physical devices',checks:[],errors:[]};
@@ -94,6 +97,30 @@ const out=path.resolve('test-results/ui-preview');
       // Complete optional account bootstrap before replacing the library document.
       await p.waitForFunction(()=>!!document.querySelector('[data-account-content] button'),null,{timeout:15000});
       await p.goto(origin+'/?tab=logbook');await enterWorkspace(p);
+     }
+     if(width===390){
+      const label=name+'-390-home-offline';
+      await p.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:60000});
+      const cached=await p.evaluate(async()=>{
+       const k=(await caches.keys()).find(k=>k.startsWith('avilog-shell-'));
+       if(!k)return false;
+       const c=await caches.open(k);
+       return !!(await c.match('/'))&&!!(await c.match('/ui/home.js'))&&!!(await c.match('/ui/home.css'));
+      });assert(cached,label+' Home installed');
+      const before=await p.evaluate(async()=>JSON.stringify(await (await import('/lib/storage.js')).readState()));
+      try{
+       unavailable=true;if(name==='chromium')await context.setOffline(true);
+       assert(await p.evaluate(()=>fetch('/api/health',{cache:'no-store'}).then(()=>false).catch(()=>true)),label+' uncached request must fail');
+       await p.goto(origin+'/?tab=home',{waitUntil:'domcontentloaded'});
+       await p.locator('[data-screen=home] .home-overview').waitFor();
+       assert.match(await p.locator('.home-card').filter({hasText:'Chuyến bay tiếp theo'}).innerText(),/VN9912/);
+       assert.match(await p.locator('#home-pending-list').innerText(),/VN9911/);
+       assert.equal(await p.locator('[data-welcome-guest]').count(),0);
+       assert.equal(await p.evaluate(async()=>JSON.stringify(await (await import('/lib/storage.js')).readState())),before);
+       if(name==='chromium')assert.match(await p.locator('.home-connection').innerText(),/Ngoại tuyến/);
+       await p.screenshot({path:path.join(out,label+'.png'),animations:'disabled'});
+       report.checks.push({label,mode:name==='chromium'?'Browser offline':'Origin connections refused'});
+      }finally{unavailable=false;if(name==='chromium')await context.setOffline(false);}
      }
      if(errors.length)report.errors.push({label:name+'-'+width,error:JSON.stringify(errors)});
     }catch(e){report.errors.push({label:name+'-'+width,error:e.message});await p.screenshot({path:path.join(out,name+'-'+width+'-setup-failure.png')}).catch(()=>{});}
