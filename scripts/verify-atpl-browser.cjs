@@ -9,12 +9,16 @@ const jump=(p,n)=>p.evaluate(n=>{const b=document.createElement('button');b.data
 // navigation with deliberately withheld cloud UI is covered by subject-entry.
 const accountReady=p=>p.waitForFunction(()=>!!document.querySelector('[data-account-content] button'),null,{timeout:15000});
 (async()=>{
- const {createServer}=await import(pathToFileURL(path.join(root,'server.js')));const server=createServer();let failPath=null,originUnavailable=false,blockedOriginRequests=0;
- const handler=server.listeners('request')[0];server.removeAllListeners('request');server.on('request',(req,res)=>{if(originUnavailable){blockedOriginRequests++;req.socket.destroy();return}if(new URL(req.url,'http://test').pathname===failPath){res.writeHead(503,{'Content-Type':'text/plain'});res.end('Intentional test interruption')}else handler(req,res)});
+ const {createServer}=await import(pathToFileURL(path.join(root,'server.js')));const server=createServer();let failPath=null,originUnavailable=false,blockedOriginRequests=0,workerUpgrade=false;
+ const handler=server.listeners('request')[0];server.removeAllListeners('request');server.on('request',(req,res)=>{if(originUnavailable){blockedOriginRequests++;req.socket.destroy();return}if(workerUpgrade&&new URL(req.url,'http://test').pathname==='/sw.js'){
+ const original=fs.readFileSync(path.join(root,'public/sw.js'),'utf8'),updated=original.replace(/const CACHE = "([^"]+)";/,(_,version)=>'const CACHE = "'+version+'-qa-next-release";');
+ assert.notEqual(updated,original);res.writeHead(200,{'Content-Type':'application/javascript','Cache-Control':'no-store','Service-Worker-Allowed':'/'});res.end(updated);return;
+ }if(new URL(req.url,'http://test').pathname===failPath){res.writeHead(503,{'Content-Type':'text/plain'});res.end('Intentional test interruption')}else handler(req,res)});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
  const report={date:new Date().toISOString(),browsers:{}};
  try{for(const [name,type]of Object.entries({chromium,webkit})){
-  const browser=await type.launch({headless:true}),context=await browser.newContext({viewport:{width:1024,height:1366},hasTouch:true}),rootPage=await context.newPage(),errors=[];let p=rootPage;p.on('pageerror',e=>errors.push({message:e.message,stack:e.stack,url:p.url()}));
+  workerUpgrade=false;
+   const browser=await type.launch({headless:true}),context=await browser.newContext({viewport:{width:1024,height:1366},hasTouch:true}),rootPage=await context.newPage(),errors=[];let p=rootPage;p.on('pageerror',e=>errors.push({message:e.message,stack:e.stack,url:p.url()}));
   // Finish installing the shell before the first navigation can interrupt registration.
   await p.goto(base);await require('./ui-controls.cjs').enterWorkspace(p);await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
   await p.locator('[data-action="tab"][data-tab="atpl"]:visible').first().click();await p.waitForURL('**/atpl/');await p.locator('iframe[data-companion-frame]').waitFor({state:'attached'});p=await(await p.locator('iframe[data-companion-frame]').elementHandle()).contentFrame();await p.locator('[data-bank]').first().waitFor();await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
@@ -59,11 +63,22 @@ const accountReady=p=>p.waitForFunction(()=>!!document.querySelector('[data-acco
   assert.equal(quota.error,'QuotaExceededError');assert.equal(quota.ready,false);assert(quota.message.includes('Chưa tải xong'));
   await require('./ui-controls.cjs').libraryManage(p,'HUM');await p.locator('[data-download="HUM"]').click();await p.waitForFunction(()=>!document.querySelector('[data-download="HUM"]').disabled);
   // New SW activation must retain the ATPL cache and unrelated caches.
-  await p.evaluate(async()=>{await(await caches.open('unrelated-app-cache')).put('/keep',new Response('keep'));await(await caches.open('avilog-shell-obsolete')).put('/old',new Response('old'));await navigator.serviceWorker.register('/sw.js?qa-update=1',{scope:'/'});});
-  // Updating the shell can reload its host and detach the companion iframe.
-  p=rootPage;
-  await p.waitForFunction(()=>navigator.serviceWorker.controller?.scriptURL.includes('qa-update=1') && navigator.serviceWorker.controller.state==='activated',null,{timeout:60000});
-  const cacheKeys=await p.evaluate(()=>caches.keys());assert(cacheKeys.includes('avilog-atpl-v1'));assert(cacheKeys.includes('unrelated-app-cache'));assert(!cacheKeys.includes('avilog-shell-obsolete'));
+   // Serve changed bytes at the canonical URL, as on a real release.
+   await p.evaluate(async()=>{await(await caches.open('unrelated-app-cache')).put('/keep',new Response('keep'));await(await caches.open('avilog-shell-obsolete')).put('/old',new Response('old'));});
+   p=rootPage;workerUpgrade=true;
+   const initialKeys=await p.evaluate(()=>caches.keys());
+   try{await p.evaluate(async()=>{const reg=await navigator.serviceWorker.getRegistration('/');if(!reg)throw Error('No installed worker');await reg.update();});}catch(error){if(!/Execution context was destroyed|navigation|frame was detached/i.test(error.message))throw error;}
+   try{
+    await p.waitForFunction(async()=>{
+     const sw=navigator.serviceWorker.controller;if(!sw||sw.state!=='activated')return false;
+     const version=await new Promise(resolve=>{const c=new MessageChannel(),t=setTimeout(()=>{c.port1.close();resolve(null)},1000);c.port1.onmessage=e=>{clearTimeout(t);c.port1.close();resolve(e.data?.version)};sw.postMessage({type:'avilog-shell-version'},[c.port2]);});
+     return typeof version==='string'&&version.endsWith('-qa-next-release');
+    },null,{timeout:120000});
+   }catch(error){
+    console.error('WORKER UPDATE DIAGNOSTICS',await p.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration('/');return{controller:navigator.serviceWorker.controller?.scriptURL,active:r?.active?.state,installing:r?.installing?.state,waiting:r?.waiting?.state,keys:await caches.keys()};}).catch(()=>null));throw error;
+   }
+   const cacheKeys=await p.evaluate(()=>caches.keys());assert(cacheKeys.includes('avilog-atpl-v1'));assert(cacheKeys.includes('unrelated-app-cache'));assert(!cacheKeys.includes('avilog-shell-obsolete'));assert(cacheKeys.some(k=>k.endsWith('-qa-next-release')));assert(!cacheKeys.some(k=>k.startsWith('avilog-shell-')&&!k.endsWith('-qa-next-release')));assert(initialKeys.some(k=>k.startsWith('avilog-shell-')&&!k.endsWith('-qa-next-release')));
+   assert.equal(await p.evaluate(async()=>await(await(await caches.open('unrelated-app-cache')).match('/keep')).text()),'keep');
   // Playwright WebKit offline emulation rejects even literal SW navigations:
   // https://github.com/microsoft/playwright/issues/42775 . Refuse all origin
   // connections for WebKit instead; Chromium uses the actual offline flag.
