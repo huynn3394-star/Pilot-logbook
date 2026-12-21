@@ -32,3 +32,12 @@
 #app .home-route>div>span{display:block;overflow-wrap:anywhere}
 #app .home-heading>div{min-width:0}
 #app .home-heading h2{line-height:1.25}
+
+#app .home-pending-metric{min-width:0;background:var(--ui-surface);color:var(--ui-ink);border:1px solid var(--ui-line);border-radius:var(--ui-radius-card);padding:14px;text-align:left;font:inherit;cursor:pointer}
+#app .home-pending-metric small:last-child{color:var(--ui-accent)}
+#app .home-pending-metric:focus-visible,#app #home-pending-list:focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}
+#app #home-pending-list{scroll-margin-top:80px}
+#app .home-demo-note{font-size:12px;line-height:1.5;margin:0;padding:9px 12px;border:1px solid var(--ui-line);border-radius:12px;background:var(--ui-soft);color:var(--ui-ink)}
+#app .home-demo-note button{color:var(--ui-accent);min-height:32px}
+#app .home-shortcut{width:100%}
+@media(max-width:720px){#app .home-pending-metric{padding:10px 7px}}

@@ -53,6 +53,9 @@ const out=path.resolve('test-results/ui-preview');
          const upcoming=p.locator('.home-card').filter({hasText:'Chuyến bay tiếp theo'});
          assert.match(await upcoming.innerText(),/VN9912/);
          const overdue=p.locator('.home-card').filter({hasText:'Actual cần đối chiếu'});
+         await p.locator('[data-action=home-pending]').click();
+         assert.equal(await p.evaluate(()=>document.activeElement?.id),'home-pending-list');
+         await p.evaluate(()=>window.scrollTo(0,0));
          assert.match(await overdue.innerText(),/VN9911/);
          assert(!((await overdue.innerText()).includes('VN9912')));
          // Flight actions use the real editor and close without changing records.

@@ -1714,6 +1714,11 @@ document.addEventListener("click", async (ev) => {
         render();
         break;
       }
+      case "home-pending": {
+        const section=app.querySelector('#home-pending-list');
+        if(section){section.focus({preventScroll:true});section.scrollIntoView({block:'start',behavior:'auto'});}
+        break;
+      }
       case "today":
         day = todayInputDate();
         month = day.slice(0, 7);
