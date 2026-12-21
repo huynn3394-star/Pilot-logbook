@@ -9,6 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { WeatherService } from "./lib/weather.js";
 import { AirportReviewService } from "./lib/airport-review.js";
+import { AirportVariationService } from "./lib/airport-variation.js";
 import {createFirebaseAuthHandler,readFirebaseConfig} from "./lib/firebase-auth.js";
 import { readATPLImage } from "./lib/atpl-media.js";
 import {createAdminService} from './lib/admin.js';
@@ -28,7 +29,7 @@ const types = {
   ".wasm": "application/wasm",
   ".gz": "application/gzip",
 };
-export function createServer({ weather = new WeatherService(), weatherTrend = new WeatherTrendService(), tropopause = new TropopauseService(), airportReview = new AirportReviewService(), firebaseConfig=readFirebaseConfig(), firebaseFetch=fetch, adminService, flightTracking=createFlightTracking() } = {}) {
+export function createServer({ weather = new WeatherService(), weatherTrend = new WeatherTrendService(), tropopause = new TropopauseService(), airportReview = new AirportReviewService(), airportVariation = new AirportVariationService(), firebaseConfig=readFirebaseConfig(), firebaseFetch=fetch, adminService, flightTracking=createFlightTracking() } = {}) {
   assertV14Bundle(here,firebaseConfig);
   const authHandler=createFirebaseAuthHandler({config:firebaseConfig,fetchImpl:firebaseFetch});
   const admin=adminService||createAdminService({firebaseConfig});
@@ -74,6 +75,12 @@ export function createServer({ weather = new WeatherService(), weatherTrend = ne
       }
       if (url.pathname === "/api/tropopause") {
         const data=await tropopause.get((url.searchParams.get("station")||"").toUpperCase());return send(200,JSON.stringify(data),{"Content-Type":"application/json","Cache-Control":"no-store"});
+      }
+      if (url.pathname === "/api/airport-variation") {
+        const station=(url.searchParams.get("station")||"").toUpperCase();
+        if(!/^[A-Z]{4}$/.test(station))return send(400,JSON.stringify({error:"ICAO required"}),{"Content-Type":"application/json","Cache-Control":"no-store"});
+        const value=airportVariation.enabled?await airportVariation.get(await airportReview.get(station)):null;
+        return send(200,JSON.stringify({station,enabled:airportVariation.enabled,variation:value}),{"Content-Type":"application/json","Cache-Control":"no-store"});
       }
       if (url.pathname === "/api/airport-review") {
         if(url.searchParams.has("stations")){const data=await airportReview.getMany((url.searchParams.get("stations")||"").toUpperCase().split(","));return send(200,JSON.stringify(data),{"Content-Type":"application/json","Cache-Control":"no-store"});}

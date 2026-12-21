@@ -1,4 +1,4 @@
-import {readAirportVariation,writeAirportVariation,airportReviewHTML,airportWindContext,airportNoteCategories,readAirportNotes,writeAirportNote,airportNotesHTML,AIRPORT_REVIEW_TTL_MS,airportReviewCacheState,readAirportReviewCache,saveAirportReviewCache} from './airport-review.js';
+import {normalizeAirportVariation,resolveRunwayHeading,readAirportVariation,writeAirportVariation,airportReviewHTML,airportWindContext,airportNoteCategories,readAirportNotes,writeAirportNote,airportNotesHTML,AIRPORT_REVIEW_TTL_MS,airportReviewCacheState,readAirportReviewCache,saveAirportReviewCache} from './airport-review.js';
 import {normalizeAirports} from './weather-watch.js';
 import {validateWeatherGroups} from './weather-groups.js';
 import {mountWeatherTrend} from './weather-trend-ui.js';
@@ -32,7 +32,17 @@ export function weatherProductMetadata(report,product,options={}){
 }
 export function mountWeatherWatch({element,watch,getGroups,onGroups,viewState={},notesScope=null,isCurrent=()=>true,onError=()=>{}}){
  let disposed=false,optionsKey='',managerKey='',cardsHTML='',searchActive=false,timer;
- const airportReviews=new Map(),airportPending=new Set(),tropopauseCache=new Map(),tropopausePending=new Set();
+ const airportReviews=new Map(),airportPending=new Set(),tropopauseCache=new Map(),tropopausePending=new Set(),modelVariations=new Map(),modelPending=new Set();let modelDisabled=false;
+ function requestModelVariation(station,state,manual){
+  if(manual||modelDisabled||disposed||!isCurrent()||!isViewVisible()||navigator.onLine===false||modelPending.size||!state?.data?.runways?.some(r=>!resolveRunwayHeading(r,'le')||!resolveRunwayHeading(r,'he')))return;
+  const previous=modelVariations.get(station);if(previous&&Date.now()<previous.retryAt)return;
+  modelPending.add(station);
+  fetch('/api/airport-variation?station='+encodeURIComponent(station),{cache:'no-store',signal:AbortSignal.timeout(12000)}).then(async r=>{
+   if(!r.ok)throw Error('WMM unavailable');const data=await r.json();if(data.station!==station)throw Error('Invalid station');if(data.enabled===false)modelDisabled=true;
+   const value=data.variation?.kind==='wmm'?normalizeAirportVariation(data.variation):null;
+   modelVariations.set(station,{value,retryAt:Date.now()+(value?30*86400000:10*60000)});
+  }).catch(()=>modelVariations.set(station,{value:null,retryAt:Date.now()+10*60000})).finally(()=>{modelPending.delete(station);if(!disposed&&isCurrent())renderAirportReviews();});
+ }
  function requestTropopause(station){if(disposed||!isCurrent()||navigator.onLine===false||!isViewVisible()||tropopausePending.has(station))return;const old=tropopauseCache.get(station);if(old&&Date.now()<old.retryAt)return;tropopausePending.add(station);fetch('/api/tropopause?station='+station,{signal:AbortSignal.timeout(22000),cache:'no-store'}).then(async r=>{if(!r.ok)throw Error('unavailable');const data=await r.json();if(data.station!==station||!Number.isFinite(data.heightGpm)||data.heightGpm<4000||data.heightGpm>24000||!Number.isFinite(Date.parse(data.validAt))||Math.abs(Date.parse(data.validAt)-Date.now())>3*3600000)throw Error('invalid');tropopauseCache.set(station,{data,retryAt:Date.now()+(data.stale?2:30)*60000});}).catch(()=>tropopauseCache.set(station,{...(old?.data?{data:{...old.data,stale:true}}:{}),error:true,retryAt:Date.now()+2*60000})).finally(()=>{tropopausePending.delete(station);if(!disposed&&isCurrent())renderAirportReviews();});}
  function preloadAirportReviews(){
   if(disposed||!isCurrent())return;
@@ -68,7 +78,7 @@ export function mountWeatherWatch({element,watch,getGroups,onGroups,viewState={}
   for(const node of cards.querySelectorAll('[data-airport-review]')){
    const row=node.closest('[data-weather-station]'),station=row?.dataset.weatherStation;
    if(!station||!row.open||row.hidden||row.closest('[data-weather-group]')?.hidden||!row.closest('[data-weather-group]')?.querySelector(':scope>details')?.open)continue;
-   requestTropopause(station);const trop=tropopauseCache.get(station);const state=airportReviews.get(station),context=airportWindContext(snapshot.reports[station],{offline:navigator.onLine===false,error:snapshot.errors[station]}),display=state?.data?{...state,data:{...state.data,stale:state.data.stale||now-Date.parse(state.data.fetchedAt)>=AIRPORT_REVIEW_TTL_MS}}:state,html=airportReviewHTML(station,display||(navigator.onLine===false?{error:'Chưa có dữ liệu sân bay lưu trên thiết bị. Xem mLido/AIP.'}:null),esc,context,trop?.data&&Math.abs(Date.parse(trop.data.validAt)-now)<=3*3600000?{data:trop.data}:trop?.error||navigator.onLine===false?{error:true}:null,{enabled:Boolean(notesScope),value:notesScope?readAirportVariation(window.localStorage,notesScope,station):null});
+   requestTropopause(station);const trop=tropopauseCache.get(station);const state=airportReviews.get(station),manual=notesScope?readAirportVariation(window.localStorage,notesScope,station):null;requestModelVariation(station,state,manual);const context=airportWindContext(snapshot.reports[station],{offline:navigator.onLine===false,error:snapshot.errors[station]}),display=state?.data?{...state,data:{...state.data,stale:state.data.stale||now-Date.parse(state.data.fetchedAt)>=AIRPORT_REVIEW_TTL_MS}}:state,html=airportReviewHTML(station,display||(navigator.onLine===false?{error:'Chưa có dữ liệu sân bay lưu trên thiết bị. Xem mLido/AIP.'}:null),esc,context,trop?.data&&Math.abs(Date.parse(trop.data.validAt)-now)<=3*3600000?{data:trop.data}:trop?.error||navigator.onLine===false?{error:true}:null,{enabled:Boolean(notesScope),value:manual,model:modelVariations.get(station)?.value});
    const noteHost=row.querySelector('[data-airport-notes]');if(noteHost&&notesScope){let notes={};try{notes=readAirportNotes(window.localStorage,notesScope,station);}catch{}const noteHTML=airportNotesHTML(notes,esc);if(noteHost.innerHTML!==noteHTML)noteHost.innerHTML=noteHTML;}
    if(node.innerHTML!==html)node.innerHTML=html;
   }
