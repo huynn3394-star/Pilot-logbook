@@ -153,3 +153,21 @@ test('variable wind direction range includes interior extrema and crosses north 
  assert.equal(windComponentRange({...w,dir:null},0),null);
  assert.match(runwayWindHTML({leIdent:'36',leHeadingTrue:0},{wind:w},escape),/Dải hướng 330V030/);
 });
+
+import {normalizeAirportVariation,readAirportVariation,writeAirportVariation} from '../public/workspace/airport-review.js';
+test('designator fallback needs explicit, recently checked variation and never outranks true bearing',()=>{
+ const now=Date.parse('2026-12-22T00:00:00Z'),v={degrees:3,source:'Synthetic test AIP',checkedDate:'2026-12-01'},r={leIdent:'25R',heIdent:'07L'};
+ assert.equal(resolveRunwayHeading(r,'le',null,now),null);
+ assert.equal(resolveRunwayHeading(r,'le',v,now).heading,253);
+ assert.equal(resolveRunwayHeading(r,'he',{...v,degrees:-3},now).heading,67);
+ assert.equal(resolveRunwayHeading({...r,leHeadingTrue:249},'le',v,now).source,'published');
+ assert.equal(resolveRunwayHeading({...r,heHeadingTrue:70},'le',v,now).source,'reciprocal');
+ assert.equal(resolveRunwayHeading({leIdent:'37'},'le',v,now),null);
+ assert.equal(normalizeAirportVariation({...v,checkedDate:'2025-12-01'},now),null);
+ assert.equal(normalizeAirportVariation({...v,checkedDate:'2027-01-01'},now),null);
+ assert.equal(normalizeAirportVariation({...v,source:''},now),null);
+ const m=new Map(),storage={getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};
+ writeAirportVariation(storage,'uid:a','VVTS',v,now);assert.deepEqual(readAirportVariation(storage,'uid:a','VVTS',now),v);
+ assert.equal(readAirportVariation(storage,'uid:b','VVTS',now),null);assert.equal(readAirportVariation(storage,'uid:a','VVNB',now),null);
+ writeAirportVariation(storage,'uid:a','VVTS',null,now);assert.equal(readAirportVariation(storage,'uid:a','VVTS',now),null);
+});

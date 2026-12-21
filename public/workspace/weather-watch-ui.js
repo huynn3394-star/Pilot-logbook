@@ -1,4 +1,4 @@
-import {airportReviewHTML,airportWindContext,airportNoteCategories,readAirportNotes,writeAirportNote,airportNotesHTML,AIRPORT_REVIEW_TTL_MS,airportReviewCacheState,readAirportReviewCache,saveAirportReviewCache} from './airport-review.js';
+import {readAirportVariation,writeAirportVariation,airportReviewHTML,airportWindContext,airportNoteCategories,readAirportNotes,writeAirportNote,airportNotesHTML,AIRPORT_REVIEW_TTL_MS,airportReviewCacheState,readAirportReviewCache,saveAirportReviewCache} from './airport-review.js';
 import {normalizeAirports} from './weather-watch.js';
 import {validateWeatherGroups} from './weather-groups.js';
 import {mountWeatherTrend} from './weather-trend-ui.js';
@@ -68,7 +68,7 @@ export function mountWeatherWatch({element,watch,getGroups,onGroups,viewState={}
   for(const node of cards.querySelectorAll('[data-airport-review]')){
    const row=node.closest('[data-weather-station]'),station=row?.dataset.weatherStation;
    if(!station||!row.open||row.hidden||row.closest('[data-weather-group]')?.hidden||!row.closest('[data-weather-group]')?.querySelector(':scope>details')?.open)continue;
-   requestTropopause(station);const trop=tropopauseCache.get(station);const state=airportReviews.get(station),context=airportWindContext(snapshot.reports[station],{offline:navigator.onLine===false,error:snapshot.errors[station]}),display=state?.data?{...state,data:{...state.data,stale:state.data.stale||now-Date.parse(state.data.fetchedAt)>=AIRPORT_REVIEW_TTL_MS}}:state,html=airportReviewHTML(station,display||(navigator.onLine===false?{error:'Chưa có dữ liệu sân bay lưu trên thiết bị. Xem mLido/AIP.'}:null),esc,context,trop?.data&&Math.abs(Date.parse(trop.data.validAt)-now)<=3*3600000?{data:trop.data}:trop?.error||navigator.onLine===false?{error:true}:null);
+   requestTropopause(station);const trop=tropopauseCache.get(station);const state=airportReviews.get(station),context=airportWindContext(snapshot.reports[station],{offline:navigator.onLine===false,error:snapshot.errors[station]}),display=state?.data?{...state,data:{...state.data,stale:state.data.stale||now-Date.parse(state.data.fetchedAt)>=AIRPORT_REVIEW_TTL_MS}}:state,html=airportReviewHTML(station,display||(navigator.onLine===false?{error:'Chưa có dữ liệu sân bay lưu trên thiết bị. Xem mLido/AIP.'}:null),esc,context,trop?.data&&Math.abs(Date.parse(trop.data.validAt)-now)<=3*3600000?{data:trop.data}:trop?.error||navigator.onLine===false?{error:true}:null,{enabled:Boolean(notesScope),value:notesScope?readAirportVariation(window.localStorage,notesScope,station):null});
    const noteHost=row.querySelector('[data-airport-notes]');if(noteHost&&notesScope){let notes={};try{notes=readAirportNotes(window.localStorage,notesScope,station);}catch{}const noteHTML=airportNotesHTML(notes,esc);if(noteHost.innerHTML!==noteHTML)noteHost.innerHTML=noteHTML;}
    if(node.innerHTML!==html)node.innerHTML=html;
   }
@@ -180,6 +180,25 @@ export function mountWeatherWatch({element,watch,getGroups,onGroups,viewState={}
  const add=event=>{event.preventDefault();try{const groups=getGroups(),id=select.value;let group=groups.find(g=>g.id===id);if(!group){group={id:'legacy',name:'Danh sách hiện tại',airports:[]};groups.push(group);}const station=normalizeAirports([input.value])[0];if(group.airports.includes(station)){managerMessage(station+' đã có trong nhóm này.');input.select();return;}group.airports=normalizeAirports([...group.airports,station]);viewState.open['group:'+group.id]=true;change(groups,{clearAirport:true});}catch(error){managerMessage(error.message);}};
  const edit=()=>{manage.open=false;manage.querySelector('summary').focus();};
  const click=event=>{
+  const variationButton=event.target.closest('[data-airport-variation]');
+  if(variationButton){
+   if(disposed||!isCurrent()||!notesScope)return;
+   const station=variationButton.closest('[data-weather-station]')?.dataset.weatherStation;
+   if(!station)return;
+   try{
+    const old=readAirportVariation(window.localStorage,notesScope,station);
+    const value=prompt(station+' · Magnetic variation (độ Đông dương, Tây âm; 0 nếu nguồn ghi 0; để trống để xóa)',old?String(old.degrees):'');
+    if(value===null||!isCurrent())return;
+    if(!value.trim()){if(old&&confirm('Xóa VAR tham khảo của '+station+'?'))writeAirportVariation(window.localStorage,notesScope,station,null);renderAirportReviews();return;}
+    if(!/^[+-]?\d+(?:[.,]\d+)?$/.test(value.trim()))throw Error('Nhập số độ có dấu, ví dụ +2.5 hoặc -4.');
+    const source=prompt('Nguồn đã đối chiếu (ví dụ AIP / mLido, ghi rõ bản hoặc ngày hiệu lực)',old?.source||'');
+    if(source===null||!isCurrent())return;
+    const checkedDate=prompt('Ngày thực tế đã đối chiếu nguồn (YYYY-MM-DD)',old?.checkedDate||'');
+    if(checkedDate===null||!isCurrent())return;
+    writeAirportVariation(window.localStorage,notesScope,station,{degrees:Number(value.trim().replace(',','.')),source,checkedDate:checkedDate.trim()});
+    renderAirportReviews();
+   }catch(err){onError(err.message||'Không lưu được VAR.');}return;
+  }
   const noteButton=event.target.closest('[data-airport-note]');
   if(noteButton){
    if(disposed||!isCurrent()||!notesScope)return;
