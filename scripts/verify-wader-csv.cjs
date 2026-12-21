@@ -21,6 +21,7 @@ const { chromium, webkit } = require('playwright');
         page.setDefaultTimeout(10000);
         await page.clock.setFixedTime(new Date('2026-11-12T12:00:00Z'));
         await page.goto(origin + '/?tab=logbook');
+        await page.getByRole('button',{name:/Tiếp tục ở chế độ khách/}).click();
         await page.waitForFunction(() => getComputedStyle(document.documentElement).getPropertyValue('--ui-revision').trim() === 'avilog-shared-v1');
         const file = page.locator('[data-wader-file]');
         const preview = page.locator('[data-wader-preview]');

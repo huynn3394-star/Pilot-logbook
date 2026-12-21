@@ -48,8 +48,11 @@ test('A320 time OCR O/0 and I/1 corrections are flagged and shown as draft',()=>
 });
 test('A320 contradictory duplicate timestamps need manual review',()=>{
  const scan=readA320Scan(photoText+'\nOUT 06:41');
- assert.equal(scan.clocks.out,'06:00');
+ assert.equal(scan.clocks.out,undefined,'Ambiguous OUT must be left for manual entry');
  assert.match(scan.warnings.join(' '),/mâu thuẫn/);
+ assert.match(scan.warnings.join(' '),/Chưa có giờ OUT hợp lệ/);
+ assert.equal(scan.clocks.off,'06:13');
+ assert.equal(scan.computed.block,null);
 });
 test('A320 preserves midnight rollover and matches both displayed durations',()=>{
  const text='VN7388 VVTS/VVDL OUT 23:55 OFF 00:05 ON 00:52 IN 01:07 FLIGHT 00:47 BLOCK 01:12';
