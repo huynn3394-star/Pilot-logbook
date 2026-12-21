@@ -10,3 +10,8 @@ test('Home uses UTC, separates planned from confirmed and never changes records'
 test('Empty Home does not manufacture a flight or weather report',()=>{
  const h=renderHome({settings:{},flights:[],duties:[]},{now});assert(h.includes('Chưa có chuyến bay'));assert(!h.includes('data-id='));assert(h.includes('data-tab="weather"'));
 });
+
+test('Home excludes started flights from next flight and marks partial Actual for review',()=>{
+ const state={settings:{},duties:[],flights:[{id:'started',date:'2026-12-21',scheduled:{out:'2026-12-21T09:00:00Z'},actual:{off:'2026-12-21T07:55:00Z'}},{id:'next',date:'2026-12-21',scheduled:{out:'2026-12-21T23:00:00Z',in:'2026-12-22T01:00:00Z'}}]};
+ const m=homeSummary(state,now);assert.equal(m.next.id,'next');assert.deepEqual(m.pending.map(f=>f.id),['started']);assert.match(renderHome(state,{now}),/01:00 · 12-22/);
+});

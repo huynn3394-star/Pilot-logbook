@@ -28,3 +28,7 @@
 #app .home-shortcut strong{font-size:14px}
 #app .home-shortcut:focus-visible,#app .home-flight-row:focus-visible,#app .home-brand:focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}
 @media(max-width:720px){#app .home-columns{grid-template-columns:minmax(0,1fr)}#app .home-metrics>div{padding:10px 7px}#app .home-metrics strong{font-size:21px}#app .home-heading h2{font-size:20px}#app .home-card{padding:12px}}
+
+#app .home-route>div>span{display:block;overflow-wrap:anywhere}
+#app .home-heading>div{min-width:0}
+#app .home-heading h2{line-height:1.25}

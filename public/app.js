@@ -162,8 +162,9 @@ async function refreshBriefingWeather(force=false){
  finally{foregroundWeatherPending=false;}
 }
 async function collectTodayWeather({id,refresh=false}={}){const current=workspaceSession,outcomes=[];if(!current?.writable||!weatherCollector||!navigator.onLine)return outcomes;for(const flight of current.view().flights.filter(f=>f.date===new Date().toISOString().slice(0,10)&&(!id||f.id===id))){const token=current.token,result=await weatherCollector.collect(flight,{token,refresh});outcomes.push(result);if(current!==workspaceSession||!current.isCurrent())return outcomes;if(result.weather&&JSON.stringify(result.weather)!==JSON.stringify(flight.weather)){const form=current.captureForm(),next=current.view(),latest=next.flights.find(f=>f.id===flight.id);if(!latest||latest.date!==flight.date||latest.dep!==flight.dep||latest.dest!==flight.dest)continue;latest.weather=result.weather;await current.saveView({...form,next});}}return outcomes;}
-window.addEventListener('offline',()=>{workspaceController?.syncNow();accountUI?.render();});
-window.addEventListener('online',()=>{workspaceController?.schedule();evidenceTransfers?.pump();collectTodayWeather().catch(()=>{});});window.addEventListener('focus',()=>workspaceController?.schedule());
+function refreshHomeConnection(){const node=app.querySelector('.home-connection');if(node)node.textContent=navigator.onLine?'Có kết nối mạng':'Ngoại tuyến';}
+window.addEventListener('offline',()=>{workspaceController?.syncNow();accountUI?.render();refreshHomeConnection();});
+window.addEventListener('online',()=>{workspaceController?.schedule();evidenceTransfers?.pump();collectTodayWeather().catch(()=>{});refreshHomeConnection();});window.addEventListener('focus',()=>workspaceController?.schedule());
 modal.addEventListener('close',()=>{if(modal.open)return;modal._flightEditor?.dispose();modal._flightEditor=null;if(transitioning)return;const presentationOnly=modal.classList.contains('nv-sheet')||modal.classList.contains('nv-filter-modal'),refresh=pendingRemote;formDirty=false;pendingRemote=false;if(workspaceSession?.isCurrent()&&(!presentationOnly||refresh)){state=workspaceSession.view();render();}});
 document.addEventListener('click',event=>{for(const menu of app.querySelectorAll('[data-page-manage][open],[data-weather-manage][open]'))if(!event.composedPath().includes(menu))menu.open=false;});
 document.addEventListener('keydown',event=>{if(event.key==='Escape')for(const menu of app.querySelectorAll('[data-page-manage][open],[data-weather-manage][open]')){menu.open=false;menu.querySelector('summary').focus();}});
@@ -1691,6 +1692,7 @@ document.addEventListener("click", async (ev) => {
         if(!canLeaveDraft())break;
         if (b.dataset.tab === "atpl") {if(await beforeAccountSwitch()){const discard=formDirty;modal.close();if(discard){formDirty=false;state=workspaceSession.view();render();}draftPrepared=false;await companion.open('/atpl/');}break;}
         modal.close();
+        if(b.hasAttribute("data-home-today")&&b.dataset.tab==="schedule"){day=todayInputDate();month=day.slice(0,7);}
         await companion.open('/?tab='+encodeURIComponent(b.dataset.tab));
         companionReady();
         break;

@@ -63,6 +63,13 @@ const out=path.resolve('test-results/ui-preview');
          assert.equal(await p.evaluate(async()=>JSON.stringify(await (await import('/lib/storage.js')).readState())),before);
          await p.locator('.home-shortcut[data-tab=weather]').click();await p.locator('[data-screen=weather]').waitFor();
          await navigate(p,'home');await p.locator('.home-overview').waitFor();
+         // Home's today link must override a previously selected briefing day.
+         await navigate(p,'schedule');
+         await p.locator('[data-action=day][data-day="2026-10-25"]').first().click();
+         await navigate(p,'home');
+         await p.locator('[data-home-today]').click();
+         await p.locator('.briefing-sector').filter({hasText:'VN9912'}).waitFor();
+         await navigate(p,'home');await p.locator('.home-overview').waitFor();
         }
         if(tab==='schedule'){await p.locator('.briefing-day-summary').waitFor();await p.locator('[data-action=today]:visible').first().click();await p.locator('.briefing-sector').filter({hasText:'VN9911'}).waitFor();}
         await p.screenshot({path:path.join(out,label+'.png'),animations:'disabled'});
