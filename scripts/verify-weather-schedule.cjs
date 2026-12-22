@@ -51,8 +51,12 @@ const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=r
     await page.locator('.weather-row-saved').waitFor();assert.equal(await due('metar'),true);assert.equal(calls,2,'offline boundary repaints without requests');
     await page.locator('[data-weather-product=taf]').click();await page.locator('.weather-row-saved').waitFor();assert.equal(await due('taf'),false,'TAF publication deadline remains independent');assert.equal(calls,2);
     await page.locator('[data-weather-station=VVPC]>summary').click();
-    assert.match(await page.locator('.weather-product-meta').first().innerText(),/2026-11-22 10:30 UTC/);
-    assert.match(await page.locator('.weather-validity').innerText(),/2026-11-23 09:00 UTC/);
+    assert.equal(await page.locator('[data-wx-compact=metar]').getAttribute('data-wx-tone'),'orange');
+    assert.match(await page.locator('[data-wx-compact=metar]').innerText(),/Lấy 29p trước/);
+    assert.equal(await page.locator('.weather-product-meta,.weather-validity').count(),0);
+    assert.equal(await page.locator('[data-wx-compact=taf]').getAttribute('data-wx-tone'),'orange');
+    assert.match(await page.locator('[data-wx-compact=taf]').innerText(),/Lấy (?:\d+g(?: \d+p)?|\d+p) trước/);
+    await page.clock.fastForward(60000);assert.match(await page.locator('[data-wx-compact=metar]').innerText(),/Lấy 30p trước/);assert.equal(calls,2);
     assert.deepEqual(errors,[]);
     await page.screenshot({path:path.join(out,`${name}-${width}-${theme}.png`),fullPage:true});
     checks.push({engine:name,width,theme,checks:'no initial/remount requests, exact boundary, unchanged stays saved, persisted retry, newer returns Current, offline boundary, independent TAF'});

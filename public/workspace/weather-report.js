@@ -133,3 +133,25 @@ export function weatherRefreshAt(report,attemptedAt,now=Date.now(),retryMs=WEATH
  // An attempt just before a new cycle must not delay that cycle's first check.
  return due<=now&&Number.isFinite(attempt)&&attempt<=now&&attempt>=boundary?Math.max(due,attempt+retryMs):due;
 }
+
+// Compact presentation only. Receipt age must never renew the issue or validity.
+export function weatherRelativeAge(value,now=Date.now()){
+ const at=Date.parse(value);if(!Number.isFinite(at)||!Number.isFinite(now)||at>now)return '—';
+ const minutes=Math.floor((now-at)/60000),hours=Math.floor(minutes/60),rest=minutes%60;
+ return hours?hours+'g'+(rest?' '+rest+'p':''):minutes+'p';
+}
+export function weatherCompactStatus(report,product,{now=Date.now(),offline=false,error=false}={}){
+ if(!report?.[product])return {tone:'neutral',age:'—',label:'Chưa có bản tin'};
+ const f=weatherProductFreshness(report,product,{now}),t=f.timing;
+ const age=weatherRelativeAge(report.productFetchedAt?.[product]||report.fetchedAt,now);
+ const from=Date.parse(t?.validFrom),to=Date.parse(t?.validTo),issue=Date.parse(t?.issuedAt);
+ let label='Còn hiệu lực',tone='green';
+ if(f.invalid||t?.station!==report.station||age==='—'||issue>now){label='Kiểm tra thời gian';tone='orange';}
+ else if(t?.cancelled){label='Bản tin hủy';tone='orange';}
+ else if(product==='taf'&&(!Number.isFinite(from)||!Number.isFinite(to)||now<from||now>=to)){label=now<from?'Chưa hiệu lực':'Hết hiệu lực';tone='orange';}
+ else if(product==='metar'&&(f.old||f.due)){label=f.old?'Bản tin cũ':'Chờ kỳ mới';tone='orange';}
+ else if(product==='taf'&&f.old){label='Bản tin cũ';tone='orange';}
+ else if(offline||error||report.stale||report.staleProducts?.[product]){label=offline?'Offline · bản lưu':'Bản lưu · chưa xác minh';tone='orange';}
+ if(product==='metar'&&tone==='green')label='Trong kỳ';
+ return {tone,age,label};
+}

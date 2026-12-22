@@ -1,4 +1,4 @@
-import {savedReportTiming,weatherSourceURL,weatherProductFreshness} from './weather-report.js';
+import {savedReportTiming,weatherSourceURL,weatherProductFreshness,weatherRelativeAge,weatherCompactStatus} from './weather-report.js';
 
 const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -69,14 +69,13 @@ export function collectSpeciAlerts(groups,snapshot,{now=Date.now(),offline=false
   if(!Number.isFinite(issued)||!Number.isFinite(fetched)||issued>now+600000||fetched>now+600000)flags.push('GIỜ BẢN TIN CẦN KIỂM TRA');
   else if(now-issued>7200000)flags.push('BẢN TIN CŨ · TRÊN 2 GIỜ');
   else if(weatherProductFreshness(report,'metar',{now}).due&&!offline)flags.push('BẢN LƯU · ĐANG CHỜ KỲ MỚI');
-  alerts.push({...entry,groups:names,flags});
+  alerts.push({...entry,groups:names,flags,compact:weatherCompactStatus(report,'metar',{now,offline,error:snapshot.errors?.[station]})});
  }
  return alerts.sort((a,b)=>(Date.parse(b.issuedAt)||0)-(Date.parse(a.issuedAt)||0)||a.station.localeCompare(b.station));
 }
-const utc=value=>{const time=Date.parse(value);return Number.isFinite(time)?new Date(time).toISOString().slice(0,16).replace('T',' ')+' UTC':'chưa xác định';};
 export function renderSpeciAlerts(alerts,{label=station=>station}={}){
  if(!alerts.length)return '';
- return '<h2>SPECI · '+alerts.length+' sân bay</h2><p class="weather-speci-hint">Bản tin đặc biệt trong danh sách đã lưu · kiểm tra giờ và nguồn.</p>'+alerts.map(a=>'<article class="weather-speci-item"><div class="weather-speci-head"><strong>'+escapeHTML(label(a.station))+(label(a.station)!==a.station?' / '+escapeHTML(a.station):'')+' · SPECI</strong><button type="button" class="btn small" data-speci-open="'+escapeHTML(a.station)+'">Xem bản tin</button></div><p>Phát hành: '+escapeHTML(a.issuedAt?utc(a.issuedAt):a.issueCode+' · chưa xác định ngày đầy đủ')+'<br>Lấy dữ liệu: '+escapeHTML(utc(a.fetchedAt))+'</p><p class="weather-speci-groups">'+escapeHTML(a.groups.join(' · '))+'</p>'+(a.flags.length?'<p class="weather-speci-flags">'+escapeHTML(a.flags.join(' · '))+'</p>':'')+'</article>').join('');
+ return '<h2>SPECI · '+alerts.length+' sân bay</h2>'+alerts.map(a=>{const c=a.compact||{tone:'orange',age:weatherRelativeAge(a.fetchedAt),label:'Bản lưu'};return '<article class="weather-speci-item"><div class="weather-speci-head"><strong>'+escapeHTML(label(a.station))+(label(a.station)!==a.station?' / '+escapeHTML(a.station):'')+' · SPECI</strong><button type="button" class="btn small" data-speci-open="'+escapeHTML(a.station)+'">Xem bản tin</button></div><p class="weather-compact-status" data-speci-age="'+escapeHTML(a.station)+'" data-wx-tone="'+c.tone+'">'+(c.age!=='—'?'Lấy '+escapeHTML(c.age)+' trước · ':'')+escapeHTML(c.label)+'</p>'+(a.flags.length?'<p class="weather-speci-flags">'+escapeHTML(a.flags.join(' · '))+'</p>':'')+'</article>';}).join('');
 }
 
 // Keep status labels with the airport, not on an extra row below the report.
