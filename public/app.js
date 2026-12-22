@@ -588,7 +588,7 @@ function bars(entries, format = duration) {
   return `<div class="bars">${entries.map(([name, n]) => `<div class="bar-row"><span>${e(name)}</span><div class="bar-track"><div style="width:${Math.round((n / max) * 100)}%"></div></div><b class="mono">${format(n)}</b></div>`).join("") || '<div class="empty">Chưa có Actual đã xác nhận.</div>'}</div>`;
 }
 function statsPage(fs, s) {
-  return `${renderDashboardOverview(fs,state.settings,state.flights)}<details class="w5-dashboard-more"><summary>Phân tích chi tiết · ${month}</summary>${metrics(s)}<div class="panel" style="margin-bottom:20px"><div class="panel-head">${monthControls()}<span class="pill gray">Confirmed actual only</span></div></div><div class="two-columns"><section class="panel"><div class="panel-head"><h3>Aircraft type</h3>${icon("plane")}</div>${bars(Object.entries(s.aircraft))}</section><section class="panel"><div class="panel-head"><h3>PF / PM & thao tác</h3>${icon("stats")}</div>${bars(
+  return `<div class="panel w5-stat-period"><div class="panel-head">${monthControls()}<span class="pill gray">Confirmed actual only</span></div></div>${renderDashboardOverview(fs,state.settings,state.flights)}<details class="w5-dashboard-more"><summary>Phân tích chi tiết · ${month}</summary>${metrics(s)}<div class="two-columns"><section class="panel"><div class="panel-head"><h3>Aircraft type</h3>${icon("plane")}</div>${bars(Object.entries(s.aircraft))}</section><section class="panel"><div class="panel-head"><h3>PF / PM & thao tác</h3>${icon("stats")}</div>${bars(
     [
       ["PF", s.pf],
       ["PM", s.pm],
