@@ -69,14 +69,26 @@ const accountReady=p=>p.waitForFunction(()=>!!document.querySelector('[data-acco
    const initialKeys=await p.evaluate(()=>caches.keys());
    try{await p.evaluate(async()=>{const reg=await navigator.serviceWorker.getRegistration('/');if(!reg)throw Error('No installed worker');await reg.update();});}catch(error){if(!/Execution context was destroyed|navigation|frame was detached/i.test(error.message))throw error;}
    try{
-    await p.waitForFunction(async()=>{
-     const sw=navigator.serviceWorker.controller;if(!sw||sw.state!=='activated')return false;
-     const version=await new Promise(resolve=>{const c=new MessageChannel(),t=setTimeout(()=>{c.port1.close();resolve(null)},1000);c.port1.onmessage=e=>{clearTimeout(t);c.port1.close();resolve(e.data?.version)};sw.postMessage({type:'avilog-shell-version'},[c.port2]);});
-     if(typeof version!=='string'||!version.includes('-qa-next-release'))return false;
-     // Both the controller and actual CacheStorage cleanup must settle.
-     const keys=await caches.keys();
-     return keys.includes(version)&&!keys.some(k=>k.startsWith('avilog-shell-')&&k!==version);
-    },null,{timeout:120000});
+    // Await the boolean value in Node. An asynchronous browser predicate may
+    // resolve to false after waitForFunction has already accepted its Promise.
+    // Keep the exact same activation and cleanup requirements.
+    const deadline=Date.now()+120000;let settled=null;
+    while(Date.now()<deadline){
+     try{
+      settled=await p.evaluate(async()=>{
+       const sw=navigator.serviceWorker.controller;
+       if(!sw||sw.state!=='activated')return null;
+       const version=await new Promise(resolve=>{const c=new MessageChannel(),t=setTimeout(()=>{c.port1.close();resolve(null)},1000);c.port1.onmessage=e=>{clearTimeout(t);c.port1.close();resolve(e.data?.version)};sw.postMessage({type:'avilog-shell-version'},[c.port2]);});
+       if(typeof version!=='string'||!version.includes('-qa-next-release'))return null;
+       const keys=await caches.keys();
+       return keys.includes(version)&&!keys.some(k=>k.startsWith('avilog-shell-')&&k!==version)?{version,keys}:null;
+      });
+     }catch(error){if(!/Execution context was destroyed|navigation|frame was detached/i.test(error.message))throw error;}
+     if(settled)break;
+     await new Promise(resolve=>setTimeout(resolve,250));
+    }
+    assert(settled,'Canonical updated worker must control page AND finish deleting old shell caches');
+    console.log('WORKER UPDATE PASS',name,settled.version.slice(-80),settled.keys.length);
    }catch(error){
     console.error('WORKER UPDATE DIAGNOSTICS',await p.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration('/');return{controller:navigator.serviceWorker.controller?.scriptURL,active:r?.active?.state,installing:r?.installing?.state,waiting:r?.waiting?.state,keys:await caches.keys()};}).catch(()=>null));throw error;
    }
