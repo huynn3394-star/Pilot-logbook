@@ -19,7 +19,11 @@ const choose=document.getElementById('choose-subject');choose.textContent='Môn 
 mountMeteoHints();
 mountSubjectHints();
 const bankStore=await window.ATPL_ACCOUNT_READY;
-mountQuickReview({uid:bankStore.uid,writable:bankStore.writable});
+mountQuickReview({uid:bankStore.uid,writable:bankStore.writable,readProgress:()=>{
+ if(bankStore.transitioning)return null;
+ if(bankStore.uid)return bankStore.getEnvelope?.().state||null;
+ try{return JSON.parse(bankStore.engineStorage?.getItem('atpl_'+window.ATPL_SUBJECT.toLowerCase()+'_v2_state')||'null');}catch{return null;}
+}});
 const button=document.createElement('button');button.type='button';button.id='atpl-offline-button';button.textContent='Tải offline';manage.lastElementChild.append(button);
 const line=document.createElement('div');line.id='atpl-offline-status';line.className='storage-line';line.setAttribute('role','status');manage.lastElementChild.append(line);
 let active,bank,preparing;

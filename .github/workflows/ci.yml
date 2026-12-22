@@ -122,7 +122,7 @@ jobs:
           retention-days: 7
 
   ui-preview:
-    if: startsWith(github.ref, 'refs/heads/fix/security-ci-avilog-upgrade-02') || startsWith(github.ref, 'refs/heads/fix/security-ci-avilog-upgrade-04') || startsWith(github.ref, 'refs/heads/fix/security-ci-avilog-upgrade-05') || startsWith(github.ref, 'refs/heads/fix/security-ci-avilog-upgrade-06') || startsWith(github.ref, 'refs/heads/fix/security-ci-avilog-integrated')
+    if: startsWith(github.ref, 'refs/heads/fix/security-ci-avilog-upgrade-02') || startsWith(github.ref, 'refs/heads/fix/security-ci-avilog-upgrade-04') || startsWith(github.ref, 'refs/heads/fix/security-ci-avilog-upgrade-05') || startsWith(github.ref, 'refs/heads/fix/security-ci-avilog-upgrade-07') || startsWith(github.ref, 'refs/heads/fix/security-ci-avilog-upgrade-06') || startsWith(github.ref, 'refs/heads/fix/security-ci-avilog-integrated')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
