@@ -12,7 +12,8 @@ import {todayInputDate,flightTimeInput,readUTCInput,bindUTCInputs} from './lib/u
 import {applyAppearance} from './lib/appearance.js';
 import {mountCrewEntry,resolveFlightPeople} from './lib/crew-entry.js';
 import {defaultFilters,selectFlights,renderLogbook,renderFilters,mountSheet} from './ui/navy-v2.js';
-import {renderBriefingOverview,renderDashboardOverview,renderRouteMap} from './ui/wader-v5.js';
+import {renderBriefingOverview,renderDashboardOverview,renderRouteMap,renderBriefingAirport,loadBriefingAirportReference} from './ui/wader-v5.js';
+import {readAirportReviewCache,readAirportVariation} from './workspace/airport-review.js';
 import {readWeatherGroups,saveWeatherGroups} from './workspace/weather-groups.js';
 import {
   uid,
@@ -277,6 +278,7 @@ function render() {
     s = ['schedule','statistics'].includes(tab)?statistics(fs):null;
   app.innerHTML = `<div data-screen="${tab}" class="app-shell w5-shell${tab==='logbook'?' nv-logbook-shell':''}">${renderSidebar({active:tab})}<section class="workspace"><header class="topbar"><div class="topbar-main"><button type="button" class="iconbtn nv-avatar" data-action="navy-account" aria-label="Mở tài khoản và đồng bộ">${e((state.settings.name||"P").slice(0,2).toUpperCase())}</button><div class="breadcrumbs">Workspace <span>/</span> <strong>${titles[tab]}</strong></div><button type="button" class="mobile-brand home-brand" data-action="tab" data-tab="home" aria-label="AviLog · Home"><span class="brandmark"><img src="/icon.svg" alt="" width="24" height="24" class="avilog-brand-icon" aria-hidden="true"></span>AviLog</button><div class="top-actions"><button type="button" class="iconbtn w5-theme-button" data-action="appearance-theme" aria-label="Chuyển sang ban đêm">☾</button><button type="button" class="iconbtn w5-refresh" data-action="w5-refresh" aria-label="Cập nhật dữ liệu">↻</button><span class="utc-clock mono" id="utc-clock">${new Date().toISOString().slice(11, 16)} <b>UTC</b></span><button class="iconbtn notification-btn" data-action="reminders" aria-label="Thông báo">${icon("bell")}</button><div data-page-tools></div><section class="workspace-account" data-workspace-account aria-label="Tài khoản AviLog"></section></div></div></header><main class="main${tab === "weather" ? " weather-main" : ""}"><div class="page-heading"><div><div style="display:flex;gap:10px;align-items:center"><h1>${titles[tab]}</h1><span class="badge-preview">PREVIEW</span></div><p>${{ home: "Tổng quan công việc hằng ngày", schedule: "Mỗi hành trình, một câu chuyện. Sẵn sàng cho chuyến bay tiếp theo.", logbook: "Ghi lại hành trình. Giữ trọn từng phút bay.", crew: "Những người đồng hành trên mỗi chuyến bay.", statistics: "Một góc nhìn rõ hơn về hành trình của bạn.", weather: "Theo dõi METAR / SPECI và TAF nguyên văn của các sân bay bạn chọn.", settings: "Thiết lập không gian bay của riêng bạn." }[tab]}</p></div><div class="actions">${["schedule", "logbook"].includes(tab) ? `${btn("import", "Import roster", "upload")}${btn("add", "Thêm chuyến bay", "plus", "primary")}` : tab === "crew" ? `${btn("add-person", "Thêm người", "plus", "primary")}${btn("shared-crew", "Danh bạ dùng chung", "people")}${btn("publish-shared-crew", "Xuất bản Crew Code (Admin)", "upload")}${btn("crew-export", "Xuất danh bạ Crew", "download")}${btn("crew-import", "Nhập danh bạ Crew", "upload")}` : tab === "statistics" ? btn("csv", "Xuất CSV", "download") : ""}</div></div>${tab === "home" ? renderHome(state,{now:new Date(),online:navigator.onLine}) : tab === "schedule" ? schedule(fs, s) : tab === "logbook" ? logbook() : tab === "crew" ? crew() : tab === "statistics" ? statsPage(fs, s) : tab === "weather" ? '<div data-weather-watch></div>' : settingsPage()}<footer class="footer"><span>${icon("shield")} Lưu offline theo không gian đang chọn · All times in UTC · AviLog</span><span>Made for the journey, logged for you.</span></footer></main></section>${renderBottomNavigation({active:tab,icon})}</div>`;
   mountPageLayout();applyAppearance();mountWorkspaceControls();
+  if(tab==='schedule')for(const node of app.querySelectorAll('[data-briefing-airport][open]'))populateBriefingAirport(node);
   // Navy V2.1.5 mobile header: reuse existing management action and real account controls.
   if(tab==='logbook'){
     const management=app.querySelector('.nv-collection-actions [data-action="navy-management"]');
@@ -292,6 +294,24 @@ function render() {
     app.querySelector('[data-page-tools]').append(manage);
   }
 }
+async function populateBriefingAirport(node){
+ if(tab!=='schedule'||!node.open||node.dataset.loading||!node.isConnected||!workspaceSession?.isCurrent())return;
+ const current=workspaceSession,station=node.dataset.briefingAirport,id=node.closest('[data-briefing-flight]')?.dataset.briefingFlight,flight=state.flights.find(f=>f.id===id),body=node.querySelector('[data-briefing-airport-body]');
+ if(!flight||!body||!['dep','dest'].some(k=>icaoFor(flight[k])===station))return;
+ const alive=()=>node.isConnected&&node.open&&tab==='schedule'&&current===workspaceSession&&current.isCurrent();
+ const options=()=>({now:new Date(),offline:navigator.onLine===false,variation:readAirportVariation(window.localStorage,current.uid?'uid:'+current.uid:'guest',station)});
+ let storage;try{storage=window.localStorage;}catch{}
+ node.dataset.loading='1';
+ try{
+  const cached=readAirportReviewCache(storage,station);
+  if(cached)body.innerHTML=renderBriefingAirport(flight,station,cached,options());
+  else body.textContent=navigator.onLine?'Đang tải dữ liệu sân bay…':'Chưa có dữ liệu sân bay lưu trên máy.';
+  const reference=await loadBriefingAirportReference(station,{storage,offline:!navigator.onLine,isCurrent:alive});
+  if(alive())body.innerHTML=renderBriefingAirport(flight,station,reference,options());
+ }catch{if(alive())body.textContent='Chưa mở được dữ liệu sân bay. Xem AIP / mLido.';}
+ finally{delete node.dataset.loading;}
+}
+app.addEventListener('toggle',event=>{const node=event.target;if(node.matches?.('[data-briefing-airport]')&&node.open)populateBriefingAirport(node);},true);
 function mountPageLayout(){
  app.dataset.layoutUid=workspaceSession.uid||'guest';
  const topbar=app.querySelector('.topbar');
