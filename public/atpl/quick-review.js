@@ -78,7 +78,29 @@ export function saveReviewPosition(storage,key,question,filters){
  try{storage.setItem(key,JSON.stringify({question:String(question.uid||question.id),search:filters.search,topic:filters.topic}));return true;}catch{return false;}
 }
 // Read-only learning analytics: historical attempts are not a prediction of exam performance.
-export function learningTopicModel(questions,state={}){
+// Suggested intervals derived from existing aggregate history, not a new
+// mastery score or a record of spaced-repetition grading events.
+export function spacedReviewPlan(questions,state={},now=Date.now()){
+ const wrong=new Set(Array.isArray(state?.wrong)?state.wrong.map(String):[]),progress=state?.progress||{},due=[],later=[],undated=[];
+ for(const q of questions){
+  if(!q.valid||!Object.hasOwn(progress,String(q.id)))continue;
+  const p=progress[q.id];
+  if(!Number.isSafeInteger(p?.attempts)||p.attempts<1||!Number.isSafeInteger(p.correct)||p.correct<0||p.correct>p.attempts)continue;
+  const markedWrong=wrong.has(String(q.id)),lastWrong=typeof p.lastSelected==='string'&&Object.hasOwn(q.options||{},p.lastSelected)&&p.lastSelected!==q.answer;
+  const rate=p.correct/p.attempts;
+  const interval=markedWrong||lastWrong?0:rate<.6?1:rate<.8?3:p.correct<2?1:p.correct<4?3:p.correct<7?7:14;
+  const last=typeof p.lastAt==='number'?p.lastAt:typeof p.lastAt==='string'?Date.parse(p.lastAt):NaN;
+  const row={id:q.id,uid:q.uid||String(q.id),interval,rate,wrong:markedWrong||lastWrong};
+  if(!Number.isFinite(last)||last<=0||last>now){undated.push(row);continue;}
+  row.dueAt=last+interval*86400000;
+  (row.dueAt<=now?due:later).push(row);
+ }
+ const cmp=(a,b)=>Number(b.wrong)-Number(a.wrong)||a.rate-b.rate||(a.dueAt||0)-(b.dueAt||0)||String(a.uid).localeCompare(String(b.uid));
+ due.sort(cmp);undated.sort(cmp);later.sort((a,b)=>a.dueAt-b.dueAt||cmp(a,b));
+ const queue=[...due,...undated];
+ return {due:due.length,undated:undated.length,later:later.length,nextDueAt:later[0]?.dueAt??null,queue:queue.slice(0,20)};
+}
+export function learningTopicModel(questions,state={},now=Date.now()){
  const groups=new Map(),wrong=new Set(Array.isArray(state?.wrong)?state.wrong.map(String):[]),progress=state?.progress||{};
  const all={total:0,seen:0,attempts:0,correct:0,wrong:0},priority=[];
  for(const q of questions){
@@ -92,11 +114,13 @@ export function learningTopicModel(questions,state={}){
  }
  const topics=[...groups.values()].map(g=>({...g,accuracy:g.attempts?Math.round(g.correct/g.attempts*100):null,sample:g.seen>=5?'adequate':'small'})).sort((a,b)=>b.wrong-a.wrong||(a.accuracy??101)-(b.accuracy??101)||a.topic.localeCompare(b.topic));
  priority.sort((a,b)=>a.rate-b.rate||String(a.uid).localeCompare(String(b.uid)));
- return {...all,accuracy:all.attempts?Math.round(all.correct/all.attempts*100):null,topics,priority:priority.slice(0,10)};
+ return {...all,accuracy:all.attempts?Math.round(all.correct/all.attempts*100):null,topics,priority:priority.slice(0,10),review:spacedReviewPlan(questions,state,now)};
 }
 export function renderLearningTopics(model){
  const rows=model.topics.slice(0,100).map((g,i)=>'<div class="smart-topic-row"><div><strong>'+esc(g.topic||'Chưa phân nhóm')+'</strong><small>'+g.seen+'/'+g.total+' đã làm · '+g.wrong+' câu cần ôn'+(g.sample==='small'?' · Ít dữ liệu':'')+'</small></div><span>'+ (g.accuracy===null?'—':g.accuracy+'%')+'</span>'+(g.topic?'<button type="button" class="quiet" data-smart-topic="'+i+'">Ôn</button>':'')+'</div>').join('');
- return '<div class="smart-learning-title"><strong>Smart Learning</strong><small>Dựa trên lịch sử đã lưu của môn này</small></div><div class="smart-learning-metrics"><div><small>Đã làm</small><strong>'+model.seen+'/'+model.total+'</strong></div><div><small>Đúng theo lượt</small><strong>'+(model.accuracy===null?'—':model.accuracy+'%')+'</strong></div><div><small>Cần ôn lại</small><strong>'+model.wrong+'</strong></div></div><details class="smart-learning-topics"><summary>Phân tích chủ đề</summary>'+rows+'<p>Ít dữ liệu: dưới 5 câu khác nhau đã làm. Không phải dự báo điểm thi.</p></details>'+(model.priority.length?'<button type="button" class="quiet" data-smart-priority>Ôn '+model.priority.length+' câu ưu tiên</button>':'<p>Chưa có câu sai được ghi nhận trong tiến độ hiện tại.</p>');
+ const review=model.review||{due:0,undated:0,later:0,queue:[]};
+ const schedule='<section class="smart-review-plan"><div class="smart-learning-title"><strong>Ôn theo lịch</strong><small>Gợi ý từ lượt trả lời đã lưu</small></div><div class="smart-learning-metrics"><div><small>Đến hạn</small><strong>'+review.due+'</strong></div><div><small>Thiếu mốc giờ</small><strong>'+review.undated+'</strong></div><div><small>Chưa đến hạn</small><strong>'+review.later+'</strong></div></div>'+(review.queue.length?'<button type="button" class="quiet" data-smart-due>Ôn '+review.queue.length+' câu theo lịch</button>':'<p>Chưa có câu đến hạn hoặc thiếu mốc giờ.</p>')+'<p>Câu sai: ôn ngay. Câu đúng: gợi ý 1, 3, 7 hoặc 14 ngày. Xem đáp án không tính là một lượt trả lời.</p></section>';
+ return '<div class="smart-learning-title"><strong>Smart Learning</strong><small>Dựa trên lịch sử đã lưu của môn này</small></div><div class="smart-learning-metrics"><div><small>Đã làm</small><strong>'+model.seen+'/'+model.total+'</strong></div><div><small>Đúng theo lượt</small><strong>'+(model.accuracy===null?'—':model.accuracy+'%')+'</strong></div><div><small>Cần ôn lại</small><strong>'+model.wrong+'</strong></div></div><details class="smart-learning-topics"><summary>Phân tích chủ đề</summary>'+rows+'<p>Ít dữ liệu: dưới 5 câu khác nhau đã làm. Không phải dự báo điểm thi.</p></details>'+(model.priority.length?'<button type="button" class="quiet" data-smart-priority>Ôn '+model.priority.length+' câu ưu tiên</button>':'<p>Chưa có câu sai được ghi nhận trong tiến độ hiện tại.</p>')+schedule;
 }
 export function mountQuickReview({uid=null,writable=true,readProgress=()=>null}={}){
  const view=document.getElementById('view');
@@ -111,7 +135,7 @@ export function mountQuickReview({uid=null,writable=true,readProgress=()=>null}=
  panel.innerHTML=`<div class="quick-review-header"><button type="button" class="quiet" data-review-back aria-label="Trở về luyện tập">← Thoát</button><h1 id="quick-review-title" tabindex="-1">Ôn nhanh</h1><p data-review-save role="status" class="quick-review-note"></p></div><details class="quick-review-filter-box"><summary>Tìm / Chủ đề</summary><div class="quick-review-filters"><label>Tìm câu hỏi<input type="search" data-review-search placeholder="Mã câu, nội dung hoặc đáp án…" autocomplete="off"></label><label>Chủ đề<select data-review-topic><option value="">Tất cả chủ đề</option>${topics.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('')}</select></label><button type="button" class="quiet" data-review-clear>Xóa bộ lọc</button></div></details><div class="quick-review-position"><p data-review-count role="status" aria-live="polite"></p><form data-review-jump><label for="quick-review-number">Đến câu</label><input id="quick-review-number" type="number" min="1" inputmode="numeric" required aria-label="Số thứ tự trong danh sách đang ôn"><button type="submit" class="quiet">Đi</button></form></div><ol class="quick-review-list" aria-label="Câu hỏi hiện tại"></ol><p data-review-empty hidden>Không tìm thấy câu hỏi phù hợp. Hãy thử từ khóa khác hoặc xóa bộ lọc.</p><nav class="quick-review-nav" aria-label="Chuyển câu"><button type="button" class="quiet" data-review-prev>← Câu trước</button><button type="button" data-review-next>Câu tiếp →</button></nav>`;
  const search=panel.querySelector('[data-review-search]'),topic=panel.querySelector('[data-review-topic]'),number=panel.querySelector('#quick-review-number'),prev=panel.querySelector('[data-review-prev]'),next=panel.querySelector('[data-review-next]'),jump=panel.querySelector('[data-review-jump]');
  const filterBox=panel.querySelector('.quick-review-filter-box'),saveLabel=panel.querySelector('[data-review-save]');
- let questions=[],index=0,previousScroll=0,opener,priorityIds=null;
+ let questions=[],index=0,previousScroll=0,opener,priorityIds=null,selectedOrder=null;
  function draw({move=false}={}){
   const q=questions[index];
   panel.querySelector('.quick-review-list').innerHTML=q?questionRow(q,media,data.lessons||{}):'';
@@ -119,21 +143,23 @@ export function mountQuickReview({uid=null,writable=true,readProgress=()=>null}=
   panel.querySelector('[data-review-empty]').hidden=Boolean(q);
   prev.disabled=!q||index===0;next.disabled=!q||index>=questions.length-1;
   number.max=String(Math.max(1,questions.length));number.value=q?String(index+1):'';number.disabled=!q;jump.querySelector('button').disabled=!q;
-  if(q){const saved=writable&&!transitioning&&saveReviewPosition(storage,key,q,{search:search.value,topic:topic.value});saveLabel.textContent=saved?'✓ Đã lưu':'Chưa lưu được vị trí';}
+  if(q&&selectedOrder){saveLabel.textContent='Danh sách gợi ý · không thay đổi vị trí ôn thường';}
+  else if(q){const saved=writable&&!transitioning&&saveReviewPosition(storage,key,q,{search:search.value,topic:topic.value});saveLabel.textContent=saved?'✓ Đã lưu':'Chưa lưu được vị trí';}
   else saveLabel.textContent='Giữ vị trí trước đó';
   if(move&&q){const heading=panel.querySelector('.quick-review-question h2');heading.tabIndex=-1;heading.focus({preventScroll:true});window.scrollTo(0,0);}
  }
  function filter(){
   const current=questions[index],id=current&&String(current.uid||current.id);
   questions=questionList(data.questions,{search:search.value,topic:topic.value}).filter(q=>!priorityIds||priorityIds.has(String(q.id)));
+  if(selectedOrder)questions.sort((a,b)=>selectedOrder.get(String(a.id))-selectedOrder.get(String(b.id)));
   index=Math.max(0,questions.findIndex(q=>String(q.uid||q.id)===id));draw();
  }
  function open(button,selection=null){
-  opener=button;previousScroll=window.scrollY;priorityIds=null;
+  if(transitioning)return;opener=button;previousScroll=window.scrollY;priorityIds=null;selectedOrder=null;
   const restored=resumeReview(data.questions,readReviewPosition(storage,key));
   search.value=restored.search;topic.value=restored.topic;
   if(topic.value!==restored.topic){topic.value='';questions=questionList(data.questions,{search:search.value,topic:''});index=Math.max(0,questions.findIndex(q=>String(q.uid||q.id)===String(restored.list[restored.index]?.uid||restored.list[restored.index]?.id)));}else{questions=restored.list;index=restored.index;}
-  if(selection){search.value='';topic.value=selection.topic||'';priorityIds=selection.ids?new Set(selection.ids.map(String)):null;questions=questionList(data.questions,{topic:topic.value}).filter(q=>!priorityIds||priorityIds.has(String(q.id)));index=0;}
+  if(selection){search.value='';topic.value=selection.topic||'';priorityIds=selection.ids?new Set(selection.ids.map(String)):null;selectedOrder=selection.ids?new Map(selection.ids.map((id,i)=>[String(id),i])):null;questions=questionList(data.questions,{topic:topic.value}).filter(q=>!priorityIds||priorityIds.has(String(q.id)));if(selectedOrder)questions.sort((a,b)=>selectedOrder.get(String(a.id))-selectedOrder.get(String(b.id)));index=0;}
   filterBox.open=false;view.hidden=true;panel.hidden=false;document.body.classList.add('quick-review-active');draw();
   panel.querySelector('h1').focus({preventScroll:true});window.scrollTo(0,0);
  }
@@ -142,7 +168,7 @@ export function mountQuickReview({uid=null,writable=true,readProgress=()=>null}=
   if(!modes.querySelector('[data-smart-learning]')){
    const smart=document.createElement('section');smart.className='smart-learning-card';smart.dataset.smartLearning='';
    let model;try{model=learningTopicModel(data.questions,readProgress()||{});}catch{model=learningTopicModel(data.questions);}
-   smart.innerHTML=renderLearningTopics(model);smart.addEventListener('click',event=>{if(transitioning)return;const topicButton=event.target.closest('[data-smart-topic]'),priorityButton=event.target.closest('[data-smart-priority]');if(topicButton){const row=model.topics[Number(topicButton.dataset.smartTopic)];if(row?.topic)open(topicButton,{topic:row.topic});}else if(priorityButton&&model.priority.length)open(priorityButton,{ids:model.priority.map(q=>q.id)});});modes.prepend(smart);
+   smart.innerHTML=renderLearningTopics(model);smart.addEventListener('click',event=>{if(transitioning)return;const topicButton=event.target.closest('[data-smart-topic]'),priorityButton=event.target.closest('[data-smart-priority]'),dueButton=event.target.closest('[data-smart-due]');if(topicButton){const row=model.topics[Number(topicButton.dataset.smartTopic)];if(row?.topic)open(topicButton,{topic:row.topic});}else if(priorityButton&&model.priority.length)open(priorityButton,{ids:model.priority.map(q=>q.id)});else if(dueButton&&model.review.queue.length)open(dueButton,{ids:model.review.queue.map(q=>q.id)});});modes.prepend(smart);
   }
   if(modes.querySelector('[data-quick-review]'))return;
   const button=document.createElement('button');button.type='button';button.className='mode';button.dataset.quickReview='';button.innerHTML='<strong>Ôn nhanh</strong><small>Từng câu · Đáp án in đậm · Tự lưu vị trí ôn.</small>';button.addEventListener('click',()=>open(button));modes.prepend(button);
@@ -150,7 +176,7 @@ export function mountQuickReview({uid=null,writable=true,readProgress=()=>null}=
  addEntry();new MutationObserver(addEntry).observe(view,{childList:true});
  panel.querySelector('[data-review-back]').addEventListener('click',()=>{panel.hidden=true;view.hidden=false;document.body.classList.remove('quick-review-active');opener?.focus({preventScroll:true});window.scrollTo(0,previousScroll);});
  search.addEventListener('input',filter);topic.addEventListener('change',filter);
- panel.querySelector('[data-review-clear]').addEventListener('click',()=>{priorityIds=null;search.value='';topic.value='';filter();search.focus();});
+ panel.querySelector('[data-review-clear]').addEventListener('click',()=>{priorityIds=null;selectedOrder=null;search.value='';topic.value='';filter();search.focus();});
  prev.addEventListener('click',()=>{if(index>0){index--;draw({move:true});}});
  next.addEventListener('click',()=>{if(index+1<questions.length){index++;draw({move:true});}});
  jump.addEventListener('submit',event=>{event.preventDefault();const target=Number(number.value)-1;if(Number.isInteger(target)&&target>=0&&target<questions.length){index=target;draw({move:true});}});
