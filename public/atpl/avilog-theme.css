@@ -26,3 +26,5 @@
 .smart-review-plan{border-top:1px solid var(--ui-line);margin-top:12px;padding-top:12px}.smart-review-plan [data-smart-due]{min-height:44px;width:100%;white-space:normal}.smart-review-plan .smart-learning-metrics{margin:8px 0}
 
 .quick-review-source-status{font-size:11px;color:var(--ui-muted);margin:8px 0;line-height:1.5}.quick-review-explanation [data-mapped-source]{border-top:1px solid var(--ui-line);padding:8px 0;overflow-wrap:anywhere}.quick-review-explanation [data-mapped-source] small{color:var(--ui-muted)}.quick-review-explanation [data-mapped-source] figure img{max-width:100%;height:auto;object-fit:contain}
+
+.smart-exam-plan{border-top:1px solid var(--ui-line);margin-top:12px;padding-top:12px}.smart-exam-plan summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:12px;font-weight:600}.smart-exam-scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.smart-exam-scores strong,.smart-exam-scores small{display:block;overflow-wrap:anywhere}.smart-exam-plan[data-exam-readiness=goal] .smart-learning-title small{font-weight:650}.smart-exam-plan p{margin:6px 0;line-height:1.5}

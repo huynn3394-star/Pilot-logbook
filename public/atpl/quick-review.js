@@ -115,6 +115,26 @@ export function spacedReviewPlan(questions,state={},now=Date.now()){
  const queue=[...due,...undated];
  return {due:due.length,undated:undated.length,later:later.length,nextDueAt:later[0]?.dueAt??null,queue:queue.slice(0,20)};
 }
+// Exam practice indicators, not an official examination pass threshold.
+export function examReadiness(state,coverage,now=Date.now()){
+ const minScore=85,minCoverage=80,minSize=30,minReports=3,windowDays=30;
+ const rows=[],seen=new Set();
+ for(const r of Array.isArray(state?.examHistory)?state.examHistory:[]){
+  const at=typeof r?.at==='number'?r.at:typeof r?.at==='string'?Date.parse(r.at):NaN;
+  if(!Number.isFinite(at)||at<=0||at>now||now-at>windowDays*86400000||!Number.isSafeInteger(r.size)||r.size<minSize||!Number.isSafeInteger(r.correct)||r.correct<0||r.correct>r.size)continue;
+  const key=at+':'+r.size+':'+r.correct;if(seen.has(key))continue;seen.add(key);
+  rows.push({at,size:r.size,correct:r.correct,percent:Math.round(100*r.correct/r.size)});
+ }
+ rows.sort((a,b)=>b.at-a.at);
+ const recent=rows.slice(0,minReports),total=recent.reduce((n,r)=>n+r.size,0),correct=recent.reduce((n,r)=>n+r.correct,0);
+ const enough=recent.length>=minReports,covered=coverage.total>0?Math.round(coverage.seen/coverage.total*100):null;
+ const goal=enough&&covered!==null&&coverage.seen/coverage.total>=minCoverage/100&&recent.every(r=>r.correct/r.size>=minScore/100);
+ return {coverage:covered,recent,average:total?Math.round(100*correct/total):null,goal,status:!enough?'insufficient':goal?'goal':'review',minScore,minCoverage,minSize,minReports,windowDays};
+}
+function readinessHTML(r){
+ const label=r.status==='goal'?'Đạt mục tiêu ôn nội bộ':r.status==='insufficient'?'Chưa đủ bài thi thử':'Cần củng cố thêm';
+ return '<section class="smart-exam-plan" data-exam-readiness="'+r.status+'"><div class="smart-learning-title"><strong>Exam Readiness</strong><small>'+label+'</small></div><div class="smart-learning-metrics"><div><small>Độ bao phủ</small><strong>'+(r.coverage===null?'—':r.coverage+'%')+'</strong></div><div><small>Điểm thi thử TB</small><strong>'+(r.average===null?'—':r.average+'%')+'</strong></div><div><small>Bài đủ điều kiện</small><strong>'+r.recent.length+'/'+r.minReports+'</strong></div></div><details><summary>Chi tiết mục tiêu</summary>'+(r.recent.length?'<div class="smart-exam-scores">'+r.recent.map((v,i)=>'<div><small>Bài '+(i+1)+' · '+v.correct+'/'+v.size+' câu</small><strong>'+v.percent+'%</strong></div>').join('')+'</div>':'<p>Chưa có bài thi thử phù hợp.</p>')+'<p>Mục tiêu tự ôn: bao phủ ít nhất 80%, 3 bài gần nhất trong 30 ngày, mỗi bài ít nhất 30 câu và đạt 85%. Đây là tiêu chí nội bộ, không phải chuẩn thi chính thức hay dự báo khả năng đậu. Có thể lặp lại câu đã gặp.</p></details></section>';
+}
 export function learningTopicModel(questions,state={},now=Date.now()){
  const groups=new Map(),wrong=new Set(Array.isArray(state?.wrong)?state.wrong.map(String):[]),progress=state?.progress||{};
  const all={total:0,seen:0,attempts:0,correct:0,wrong:0},priority=[];
@@ -129,13 +149,13 @@ export function learningTopicModel(questions,state={},now=Date.now()){
  }
  const topics=[...groups.values()].map(g=>({...g,accuracy:g.attempts?Math.round(g.correct/g.attempts*100):null,sample:g.seen>=5?'adequate':'small'})).sort((a,b)=>b.wrong-a.wrong||(a.accuracy??101)-(b.accuracy??101)||a.topic.localeCompare(b.topic));
  priority.sort((a,b)=>a.rate-b.rate||String(a.uid).localeCompare(String(b.uid)));
- return {...all,accuracy:all.attempts?Math.round(all.correct/all.attempts*100):null,topics,priority:priority.slice(0,10),review:spacedReviewPlan(questions,state,now)};
+ return {...all,accuracy:all.attempts?Math.round(all.correct/all.attempts*100):null,topics,priority:priority.slice(0,10),review:spacedReviewPlan(questions,state,now),readiness:examReadiness(state,all,now)};
 }
 export function renderLearningTopics(model){
  const rows=model.topics.slice(0,100).map((g,i)=>'<div class="smart-topic-row"><div><strong>'+esc(g.topic||'Chưa phân nhóm')+'</strong><small>'+g.seen+'/'+g.total+' đã làm · '+g.wrong+' câu cần ôn'+(g.sample==='small'?' · Ít dữ liệu':'')+'</small></div><span>'+ (g.accuracy===null?'—':g.accuracy+'%')+'</span>'+(g.topic?'<button type="button" class="quiet" data-smart-topic="'+i+'">Ôn</button>':'')+'</div>').join('');
  const review=model.review||{due:0,undated:0,later:0,queue:[]};
  const schedule='<section class="smart-review-plan"><div class="smart-learning-title"><strong>Ôn theo lịch</strong><small>Gợi ý từ lượt trả lời đã lưu</small></div><div class="smart-learning-metrics"><div><small>Đến hạn</small><strong>'+review.due+'</strong></div><div><small>Thiếu mốc giờ</small><strong>'+review.undated+'</strong></div><div><small>Chưa đến hạn</small><strong>'+review.later+'</strong></div></div>'+(review.queue.length?'<button type="button" class="quiet" data-smart-due>Ôn '+review.queue.length+' câu theo lịch</button>':'<p>Chưa có câu đến hạn hoặc thiếu mốc giờ.</p>')+'<p>Câu sai: ôn ngay. Câu đúng: gợi ý 1, 3, 7 hoặc 14 ngày. Xem đáp án không tính là một lượt trả lời.</p></section>';
- return '<div class="smart-learning-title"><strong>Smart Learning</strong><small>Dựa trên lịch sử đã lưu của môn này</small></div><div class="smart-learning-metrics"><div><small>Đã làm</small><strong>'+model.seen+'/'+model.total+'</strong></div><div><small>Đúng theo lượt</small><strong>'+(model.accuracy===null?'—':model.accuracy+'%')+'</strong></div><div><small>Cần ôn lại</small><strong>'+model.wrong+'</strong></div></div><details class="smart-learning-topics"><summary>Phân tích chủ đề</summary>'+rows+'<p>Ít dữ liệu: dưới 5 câu khác nhau đã làm. Không phải dự báo điểm thi.</p></details>'+(model.priority.length?'<button type="button" class="quiet" data-smart-priority>Ôn '+model.priority.length+' câu ưu tiên</button>':'<p>Chưa có câu sai được ghi nhận trong tiến độ hiện tại.</p>')+schedule;
+ return '<div class="smart-learning-title"><strong>Smart Learning</strong><small>Dựa trên lịch sử đã lưu của môn này</small></div><div class="smart-learning-metrics"><div><small>Đã làm</small><strong>'+model.seen+'/'+model.total+'</strong></div><div><small>Đúng theo lượt</small><strong>'+(model.accuracy===null?'—':model.accuracy+'%')+'</strong></div><div><small>Cần ôn lại</small><strong>'+model.wrong+'</strong></div></div><details class="smart-learning-topics"><summary>Phân tích chủ đề</summary>'+rows+'<p>Ít dữ liệu: dưới 5 câu khác nhau đã làm. Không phải dự báo điểm thi.</p></details>'+(model.priority.length?'<button type="button" class="quiet" data-smart-priority>Ôn '+model.priority.length+' câu ưu tiên</button>':'<p>Chưa có câu sai được ghi nhận trong tiến độ hiện tại.</p>')+schedule+(model.readiness?readinessHTML(model.readiness):'');
 }
 export function mountQuickReview({uid=null,writable=true,readProgress=()=>null}={}){
  const view=document.getElementById('view');
