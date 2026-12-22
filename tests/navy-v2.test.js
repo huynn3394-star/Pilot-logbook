@@ -48,3 +48,5 @@ test('Navy 10,000-record results bound the initial DOM and totals include unload
  assert.match(html,/10000 chuyến/);assert.match(html,/13333:20/);assert.match(html,/navy-more-records/);
  console.log(JSON.stringify({records:10000,initialCards:80,filterAndRenderMs:Math.round(performance.now()-start)}));
 });
+
+test('compact card preserves status and UTC source, including partial Actual; no decorative timeline or repeated ICAO',()=>{const partial={...flight,confirmed:false,actual:{off:flight.actual.off}};const h=renderFlightCard(partial);assert.match(h,/DRAFT/);assert.match(h,/OUT · Actual/);assert.match(h,/Chưa tính vào tổng Actual/);assert.doesNotMatch(h,/nv-timeline|nv-station-role|nv-card-day/);assert.match(renderFlightCard({...flight,confirmed:false,actual:{}}),/OUT · Plan/);assert.match(renderFlightCard(flight),/IN \+1d/);assert.equal((h.match(/data-flight-scan-shortcut="list"/g)||[]).length,1);});

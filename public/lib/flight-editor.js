@@ -307,7 +307,7 @@ export function mountFlightEditor(modal,{title='Chi tiết chuyến bay',icon=()
    emitInput(form);
   }else if(event.target.closest('[data-fe-next-actual]')){
    const progressButton=event.target.closest('[data-fe-next-actual]');const key=progressButton.dataset.feNextActual;
-   if(['out','off','on','in'].includes(key)){const input=form.elements.namedItem('a_'+key);if(input&&!input.disabled){show('log',{restore:false});input.focus({preventScroll:true});input.select();input.scrollIntoView({block:'nearest'});}}
+   if(['out','off','on','in'].includes(key)){const input=form.elements.namedItem('a_'+key);if(input&&!input.disabled){event.preventDefault();input.scrollIntoView({block:'nearest'});input.focus();}}
   }else if(editAllocation){
    const input=form.elements.namedItem(editAllocation.dataset.feEditAllocation);
    const details=input?.closest('details');
