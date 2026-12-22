@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {routeMapModel,renderRouteMap,renderDashboardOverview,renderBriefingOverview} from '../public/ui/wader-v5.js';
+import {routeMapModel,renderRouteMap,renderDashboardOverview,renderBriefingOverview,briefingDayModel} from '../public/ui/wader-v5.js';
 const flight={id:'w5',date:'2026-11-06',dep:'SGN',dest:'BKK',aircraft:'A321',confirmed:true,role:'PF',picMinutes:0,nightMinutes:0,actual:{out:'2026-11-06T04:29:15.123Z',off:'2026-11-06T04:39:15.123Z',on:'2026-11-06T05:50:15.123Z',in:'2026-11-06T06:00:15.123Z'}};
 test('route map deduplicates reciprocal routes, resolves supported aliases, and omits unknown coordinates',()=>{
  const source=[flight,{...flight,dep:'VVTS',dest:'VTBS'},{...flight,dep:'BKK',dest:'SGN'},{...flight,dep:'ZZZZ'}],before=structuredClone(source),r=routeMapModel(source);
@@ -25,3 +25,6 @@ test('briefing sector links to its own scan and labels saved unconfirmed actual 
  assert.match(html,/Actual \(nháp\)/);
  assert.match(html,/OFF 04:39/);
 });
+
+test('briefing daily plan keeps roster times separate, next sector excludes started, preserves UTC dates',()=>{const now=new Date('2026-11-06T10:00:00Z'),a={...flight,id:'a',confirmed:false,actual:{out:'2026-11-06T08:00:00Z'},scheduled:{out:'2026-11-06T08:00:00Z',in:'2026-11-06T09:00:00Z'}},b={...flight,id:'b',confirmed:false,actual:{},dep:'BKK',dest:'SGN',flightNo:'VN2',scheduled:{out:'2026-11-06T23:00:00Z',in:'2026-11-07T01:00:00Z'}},rows=[b,a],duties=[{type:'FLIGHT',report:'2026-11-06T07:00:00Z',release:'2026-11-07T01:30:00Z'}],before=JSON.stringify({rows,duties});const m=briefingDayModel(rows,duties,now);assert.equal(m.next.id,'b');assert.equal(m.review,1);assert.equal(m.firstOut,'2026-11-06T08:00:00.000Z');assert.equal(m.lastIn,'2026-11-07T01:00:00.000Z');assert.equal(m.turnarounds[0].minutes,840);const html=renderBriefingOverview(rows,{day:flight.date,duties,now});assert.match(html,/REPORT \(ROSTER\)/);assert.match(html,/Tiếp theo: VN2/);assert.match(html,/1 log cần đối chiếu/);assert.match(html,/Không phải tính FDP/);assert.equal(JSON.stringify({rows,duties}),before);});
+test('briefing does not invent duty times or turnaround across different airports',()=>{const a={...flight,scheduled:{out:'2026-11-06T01:00:00Z',in:'2026-11-06T02:00:00Z'}},b={...flight,id:'b',dep:'HAN',scheduled:{out:'2026-11-06T03:00:00Z',in:'2026-11-06T04:00:00Z'}};const m=briefingDayModel([a,b],[],new Date('2026-11-06T00:00:00Z'));assert.equal(m.report,null);assert.equal(m.release,null);assert.equal(m.turnarounds[0].minutes,null);assert.equal(m.next,null);});
