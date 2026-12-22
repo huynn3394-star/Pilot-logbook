@@ -154,8 +154,8 @@ export function learningTopicModel(questions,state={},now=Date.now()){
 export function renderLearningTopics(model){
  const rows=model.topics.slice(0,100).map((g,i)=>'<div class="smart-topic-row"><div><strong>'+esc(g.topic||'Chưa phân nhóm')+'</strong><small>'+g.seen+'/'+g.total+' đã làm · '+g.wrong+' câu cần ôn'+(g.sample==='small'?' · Ít dữ liệu':'')+'</small></div><span>'+ (g.accuracy===null?'—':g.accuracy+'%')+'</span>'+(g.topic?'<button type="button" class="quiet" data-smart-topic="'+i+'">Ôn</button>':'')+'</div>').join('');
  const review=model.review||{due:0,undated:0,later:0,queue:[]};
- const schedule='<section class="smart-review-plan"><div class="smart-learning-title"><strong>Ôn theo lịch</strong><small>Gợi ý từ lượt trả lời đã lưu</small></div><div class="smart-learning-metrics"><div><small>Đến hạn</small><strong>'+review.due+'</strong></div><div><small>Thiếu mốc giờ</small><strong>'+review.undated+'</strong></div><div><small>Chưa đến hạn</small><strong>'+review.later+'</strong></div></div>'+(review.queue.length?'<button type="button" class="quiet" data-smart-due>Ôn '+review.queue.length+' câu theo lịch</button>':'<p>Chưa có câu đến hạn hoặc thiếu mốc giờ.</p>')+'<p>Câu sai: ôn ngay. Câu đúng: gợi ý 1, 3, 7 hoặc 14 ngày. Xem đáp án không tính là một lượt trả lời.</p></section>';
- return '<div class="smart-learning-title"><strong>Smart Learning</strong><small>Dựa trên lịch sử đã lưu của môn này</small></div><div class="smart-learning-metrics"><div><small>Đã làm</small><strong>'+model.seen+'/'+model.total+'</strong></div><div><small>Đúng theo lượt</small><strong>'+(model.accuracy===null?'—':model.accuracy+'%')+'</strong></div><div><small>Cần ôn lại</small><strong>'+model.wrong+'</strong></div></div><details class="smart-learning-topics"><summary>Phân tích chủ đề</summary>'+rows+'<p>Ít dữ liệu: dưới 5 câu khác nhau đã làm. Không phải dự báo điểm thi.</p></details>'+(model.priority.length?'<button type="button" class="quiet" data-smart-priority>Ôn '+model.priority.length+' câu ưu tiên</button>':'<p>Chưa có câu sai được ghi nhận trong tiến độ hiện tại.</p>')+schedule+(model.readiness?readinessHTML(model.readiness):'');
+ const schedule='<section class="smart-review-plan"><div class="smart-learning-title"><strong>Ôn theo lịch</strong><small>'+review.due+' đến hạn'+(review.undated?' · '+review.undated+' thiếu mốc':'')+'</small></div><details class="smart-review-detail"><summary>Chi tiết lịch ôn</summary><div class="smart-learning-metrics"><div><small>Đến hạn</small><strong>'+review.due+'</strong></div><div><small>Thiếu mốc giờ</small><strong>'+review.undated+'</strong></div><div><small>Chưa đến hạn</small><strong>'+review.later+'</strong></div></div></details>'+(review.queue.length?'<button type="button" class="quiet" data-smart-due>Ôn '+review.queue.length+' câu theo lịch</button>':'<p>Chưa có câu đến hạn hoặc thiếu mốc giờ.</p>')+'<p class="smart-review-disclaimer">Xem đáp án không tính là lượt trả lời.</p></section>';
+ return '<div class="smart-learning-title"><strong>Smart Learning</strong><small>Dựa trên lịch sử đã lưu của môn này</small></div><div class="smart-learning-metrics"><div><small>Đã làm</small><strong data-smart-seen>'+model.seen+'/'+model.total+'</strong></div><div><small>Đúng theo lượt</small><strong>'+(model.accuracy===null?'—':model.accuracy+'%')+'</strong></div><div><small>Cần ôn lại</small><strong data-smart-wrong>'+model.wrong+'</strong></div></div><details class="smart-learning-topics"><summary>Phân tích chủ đề</summary>'+rows+'<p>Ít dữ liệu: dưới 5 câu khác nhau đã làm. Không phải dự báo điểm thi.</p></details>'+(model.priority.length?'<button type="button" class="quiet" data-smart-priority>Ôn '+model.priority.length+' câu ưu tiên</button>':'<p>Chưa có câu sai được ghi nhận trong tiến độ hiện tại.</p>')+schedule+(model.readiness?readinessHTML(model.readiness):'');
 }
 export function mountQuickReview({uid=null,writable=true,readProgress=()=>null}={}){
  const view=document.getElementById('view');
@@ -198,18 +198,28 @@ export function mountQuickReview({uid=null,writable=true,readProgress=()=>null}=
   filterBox.open=false;view.hidden=true;panel.hidden=false;document.body.classList.add('quick-review-active');draw();
   panel.querySelector('h1').focus({preventScroll:true});window.scrollTo(0,0);
  }
+ let displayedModel=null,displayedHTML='';
+ function refreshSmart({force=false}={}){
+  if(transitioning||view.hidden||document.hidden)return;
+  const smart=view.querySelector('[data-smart-learning]');if(!smart||(!force&&smart.contains(document.activeElement)))return;
+  let model;try{model=learningTopicModel(data.questions,readProgress()||{});}catch{model=learningTopicModel(data.questions);}
+  const html=renderLearningTopics(model);
+  displayedModel=model;if(html===displayedHTML&&smart.childElementCount)return;
+  const open=[...smart.querySelectorAll('details')].map(d=>d.open);
+  smart.innerHTML=html;smart.querySelectorAll('details').forEach((d,i)=>{d.open=Boolean(open[i]);});displayedHTML=html;
+ }
  function addEntry(){
   const modes=view.querySelector('.modes');if(!modes)return;
   if(!modes.querySelector('[data-smart-learning]')){
    const smart=document.createElement('section');smart.className='smart-learning-card';smart.dataset.smartLearning='';
-   let model;try{model=learningTopicModel(data.questions,readProgress()||{});}catch{model=learningTopicModel(data.questions);}
-   smart.innerHTML=renderLearningTopics(model);smart.addEventListener('click',event=>{if(transitioning)return;const topicButton=event.target.closest('[data-smart-topic]'),priorityButton=event.target.closest('[data-smart-priority]'),dueButton=event.target.closest('[data-smart-due]');if(topicButton){const row=model.topics[Number(topicButton.dataset.smartTopic)];if(row?.topic)open(topicButton,{topic:row.topic});}else if(priorityButton&&model.priority.length)open(priorityButton,{ids:model.priority.map(q=>q.id)});else if(dueButton&&model.review.queue.length)open(dueButton,{ids:model.review.queue.map(q=>q.id)});});modes.prepend(smart);
+   smart.addEventListener('click',event=>{if(transitioning)return;const model=displayedModel;if(!model)return;const topicButton=event.target.closest('[data-smart-topic]'),priorityButton=event.target.closest('[data-smart-priority]'),dueButton=event.target.closest('[data-smart-due]');if(topicButton){const row=model.topics[Number(topicButton.dataset.smartTopic)];if(row?.topic)open(topicButton,{topic:row.topic});}else if(priorityButton&&model.priority.length)open(priorityButton,{ids:model.priority.map(q=>q.id)});else if(dueButton&&model.review.queue.length)open(dueButton,{ids:model.review.queue.map(q=>q.id)});});modes.prepend(smart);displayedHTML='';refreshSmart({force:true});
   }
   if(modes.querySelector('[data-quick-review]'))return;
   const button=document.createElement('button');button.type='button';button.className='mode';button.dataset.quickReview='';button.innerHTML='<strong>Ôn nhanh</strong><small>Từng câu · Đáp án in đậm · Tự lưu vị trí ôn.</small>';button.addEventListener('click',()=>open(button));modes.prepend(button);
  }
  addEntry();new MutationObserver(addEntry).observe(view,{childList:true});
- panel.querySelector('[data-review-back]').addEventListener('click',()=>{panel.hidden=true;view.hidden=false;document.body.classList.remove('quick-review-active');opener?.focus({preventScroll:true});window.scrollTo(0,previousScroll);});
+ const refresh=()=>refreshSmart();window.addEventListener('focus',refresh);window.addEventListener('atpl-local-change',refresh);document.addEventListener('visibilitychange',refresh);const refreshTimer=setInterval(refresh,60000);window.addEventListener('pagehide',()=>{clearInterval(refreshTimer);window.removeEventListener('focus',refresh);window.removeEventListener('atpl-local-change',refresh);document.removeEventListener('visibilitychange',refresh);},{once:true});
+ panel.querySelector('[data-review-back]').addEventListener('click',()=>{panel.hidden=true;view.hidden=false;document.body.classList.remove('quick-review-active');opener?.focus({preventScroll:true});window.scrollTo(0,previousScroll);refreshSmart();});
  search.addEventListener('input',filter);topic.addEventListener('change',filter);
  panel.querySelector('[data-review-clear]').addEventListener('click',()=>{priorityIds=null;selectedOrder=null;search.value='';topic.value='';filter();search.focus();});
  prev.addEventListener('click',()=>{if(index>0){index--;draw({move:true});}});

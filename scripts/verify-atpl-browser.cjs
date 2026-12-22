@@ -115,6 +115,19 @@ const accountReady=p=>p.waitForFunction(()=>!!document.querySelector('[data-acco
    assert(!(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2)),b.code+' overflow');
    await p.reload();await p.locator('[data-action="resume"]').first().click();await jump(p,id);assert.equal(await p.locator('[data-action="bookmark"]').innerText(),'★');await accountReady(p);
    if(b.code==='MB')assert.equal(await p.locator('.mb-mode-link,.bank-edition,.mb-edition').count(),0,'MB shows only the Word-source edition');
+   if(b.code==='COM'){
+    const target=await p.evaluate(id=>Object.values(JSON.parse(document.getElementById('bank-data').textContent))[0].questions.find(q=>q.valid&&q.id!==id&&Object.keys(q.options).some(k=>k!==q.answer)),id);
+    await jump(p,target.id);await p.locator('[data-action="answer"][data-key="'+Object.keys(target.options).find(k=>k!==target.answer)+'"]').click();
+    await p.locator('[data-action=home]').first().click();await p.locator('[data-smart-learning]').waitFor();
+    const before=await p.evaluate(()=>localStorage.getItem('atpl_com_v2_state'));
+    const state=JSON.parse(before);assert(state.wrong.includes(target.id));
+    const model=await p.evaluate(async()=>{const q=Object.values(JSON.parse(document.getElementById('bank-data').textContent))[0].questions;return (await import('/atpl/quick-review.js')).learningTopicModel(q,JSON.parse(localStorage.getItem('atpl_com_v2_state')));});
+    assert.equal(await p.locator('[data-smart-wrong]').innerText(),String(model.wrong));assert.equal(await p.locator('[data-smart-seen]').innerText(),model.seen+'/'+model.total);
+    await p.locator('[data-smart-priority]').click();await p.locator('#quick-review').waitFor();assert.equal(await p.locator('[data-review-id]').getAttribute('data-review-id'),String(model.priority[0].id));await p.locator('[data-review-back]').click();
+    await p.locator('[data-smart-due]').click();assert.equal(await p.locator('[data-review-id]').getAttribute('data-review-id'),String(model.review.queue[0].id));await p.locator('[data-review-back]').click();assert.equal(await p.evaluate(()=>localStorage.getItem('atpl_com_v2_state')),before,'Viewing recommended answers must not change scored progress');
+    assert.equal(await p.locator('[data-exam-readiness]').getAttribute('data-exam-readiness'),'insufficient');
+    for(const width of [390,820,1440]){await p.setViewportSize({width,height:1000});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));await p.locator('[data-smart-learning]').screenshot({path:path.join(out,name+'-smart-learning-'+width+'.png')});}await p.setViewportSize({width:1024,height:1366});
+   }
    banks[b.code]=grade;console.log('OFFLINE PASS',name,b.code,grade.correct);
   }
   assert(popupCount>=8,'real offline source-image popups required');
