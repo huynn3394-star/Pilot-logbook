@@ -11,10 +11,24 @@ export function renderTimeFields(f,{enabled=true}={}){
 }
 const scanLabels={dep:'DEP',dest:'DEST','actual.out':'OUT','actual.off':'OFF','actual.on':'ON','actual.in':'IN'};
 function display(value){if(value===null||value===undefined||value==='')return '—';if(typeof value==='object')return JSON.stringify(value,null,2);return String(value);}
+// Read-only summary of scan comparison; never mark a record confirmed.
+export function scanReviewSummary(previous,scan){
+ const rows=scanComparison(previous,scan);
+ const times=rows.filter(r=>r.key.startsWith('actual.'));
+ const read=times.filter(r=>r.after!==null);
+ const changed=rows.filter(r=>r.state==='different');
+ const retained=rows.filter(r=>r.state==='missing'&&r.before!==null);
+ const missing=times.filter(r=>r.state==='missing'&&r.before===null);
+ const available=Object.fromEntries(times.map(r=>[r.key.slice(7),r.after||r.before||null]));
+ const keys=['out','off','on','in'],stamps=keys.filter(k=>available[k]!==null).map(k=>Date.parse(available[k]));
+ const invalidOrder=stamps.some((v,i)=>!Number.isFinite(v)||(i>0&&v<stamps[i-1]))||(stamps.length>1&&stamps.at(-1)-stamps[0]>86400000);
+ return {readTimes:read.length,changed:changed.length,retained:retained.length,missingTimes:missing.length,invalidOrder};
+}
 export function renderScanComparison(previous,scan){
  if(!scan)return '';
- const rows=scanComparison(previous,scan);
- return `<section class="fe-card fe-scan-review" data-scan-comparison><div class="fe-card-heading"><h3>Đối chiếu ảnh cuối chuyến</h3><span>UTC</span></div><div class="fe-comparison-head"><span>Trường</span><span>Đang lưu</span><span>Đọc từ ảnh</span></div>${rows.map(r=>`<div class="fe-comparison-row" data-scan-state="${r.state}"><strong>${scanLabels[r.key]}<small>${{same:'Khớp',different:'Khác',missing:'Chưa đọc',new:'Mới'}[r.state]}</small></strong><span>${esc(display(r.before))}</span><span>${esc(display(r.after))}</span></div>`).join('')}<p class="fe-help fe-inset">Trường ảnh chưa đọc được vẫn giữ giá trị cũ nếu có; không coi đó là dữ liệu đã đọc từ ảnh. Sửa các ô bên dưới và kiểm tra cả ngày UTC.</p><label class="check fe-scan-check"><input type="checkbox" name="scanReviewed"><span>Tôi đã đối chiếu ảnh và các trường giữ lại<small>Cần chọn trước khi chốt FINAL. Scan không tự lưu.</small></span></label></section>`;
+ const rows=scanComparison(previous,scan),summary=scanReviewSummary(previous,scan);
+ const metrics=`<div class="fe-scan-metrics" aria-label="Tóm tắt đọc ảnh"><div><small>Giờ đọc được</small><strong>${summary.readTimes}/4</strong></div><div><small>Khác bản lưu</small><strong>${summary.changed}</strong></div><div><small>Giữ bản cũ</small><strong>${summary.retained}</strong></div></div><p class="fe-help fe-inset" data-scan-summary>${summary.invalidOrder?'Kiểm tra thứ tự và ngày UTC của Actual. ':''}${summary.missingTimes?'Còn '+summary.missingTimes+' giờ Actual chưa có. ':''}Đối chiếu từng trường; không tự xác nhận.</p>`;
+ return `<section class="fe-card fe-scan-review" data-scan-comparison><div class="fe-card-heading"><h3>Đối chiếu ảnh cuối chuyến</h3><span>UTC</span></div>${metrics}<div class="fe-comparison-head"><span>Trường</span><span>Đang lưu</span><span>Đọc từ ảnh</span></div>${rows.map(r=>`<div class="fe-comparison-row" data-scan-state="${r.state}"><strong>${scanLabels[r.key]}<small>${{same:'Khớp',different:'Khác',missing:'Chưa đọc',new:'Mới'}[r.state]}</small></strong><span>${esc(display(r.before))}</span><span>${esc(display(r.after))}</span></div>`).join('')}<p class="fe-help fe-inset">Trường ảnh chưa đọc được vẫn giữ giá trị cũ nếu có; không coi đó là dữ liệu đã đọc từ ảnh. Sửa các ô bên dưới và kiểm tra cả ngày UTC.</p><label class="check fe-scan-check"><input type="checkbox" name="scanReviewed"><span>Tôi đã đối chiếu ảnh và các trường giữ lại<small>Cần chọn trước khi chốt FINAL. Scan không tự lưu.</small></span></label></section>`;
 }
 const auditLabels={date:'Ngày UTC',flightNo:'Số hiệu',actual:'Actual UTC',confirmed:'FINAL',dep:'DEP',dest:'DEST',aircraft:'Loại tàu bay',reg:'Registration',role:'PF/PM',picMinutes:'PIC phút',nightMinutes:'Night phút',takeoffBy:'Takeoff by',landingBy:'Landing by',landingMode:'Landing mode',captainId:'Captain ID',foId:'FO ID',crewIds:'Crew IDs',source:'Nguồn',logbook:'Phân bổ giờ',note:'Ghi chú',confidence:'Độ tin cậy',evidenceHash:'SHA-256 ảnh'};
 export function renderAuditTrail(f){
