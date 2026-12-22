@@ -1,0 +1,3 @@
+# Vietnam regional VAR fallback
+
+User-approved rough reference, not published airport VAR. Values are degrees east-positive/west-negative. VVTS -0.6, VVNB -1.7, VVDN -1.8 (rounded regional city estimates from magnetic-declination.com WMM2025 city pages reviewed 2026-12-22); VVCT -0.5 and VVCM -0.4 rough regional assumptions; other VV ICAO stations -1.0 as a coarse default. No fallback for non-VV stations. Expires 365 days after the 2026-12-22 reference date. Manual checked variation > optional WMM > Vietnam estimate; published/coordinate/reciprocal true runway heading always takes priority. Rounded runway numbers and approximate VAR are indicative only; use approved AIP, ATIS and performance data for operations. No live WMM required.

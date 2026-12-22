@@ -5,7 +5,7 @@ import {statistics,duration,clock,minutes} from '../lib/domain.js';
 import {escapeHTML as e} from './navy-v2.js';
 import {weatherProductFreshness,weatherSourceURL,savedReportTiming} from '../workspace/weather-report.js';
 import {formatMETARReport,formatTAFReport,highlightWeatherReport,speciObservation} from '../workspace/weather-attention.js';
-import {airportReviewCacheState,readAirportReviewCache,saveAirportReviewCache,readAirportVariation,airportWindContext,airportWindBanner,runwayGraphic,runwayWindHTML} from '../workspace/airport-review.js';
+import {airportReviewCacheState,readAirportReviewCache,saveAirportReviewCache,readAirportVariation,airportVariationReference,airportWindContext,airportWindBanner,runwayGraphic,runwayWindHTML} from '../workspace/airport-review.js';
 const point=code=>{const value=mapAirports[icaoFor(code)];return value?{x:(value[0]+180)/360*1000,y:(90-value[1])/180*500,code,name:value[3]}:null;};
 export function routeMapModel(flights){
  const routes=[],stations=new Map(),seen=new Set();let omitted=0;
@@ -96,6 +96,7 @@ export function renderBriefingAirport(f,station,reference,{now=new Date(),offlin
  const current=f.date===now.toISOString().slice(0,10),r=current&&f.weather?.day===f.date?f.weather.reports?.find(x=>x.station===station):null;
  const valid=r&&briefingWeatherModel(f,{now,offline}).some(s=>s.station===station&&s.products[0].raw&&s.products[0].state!=='cancelled');
  const wind=valid?airportWindContext(r,{now:+now,offline}):null;
+ variation=airportVariationReference(station,variation,null,+now);
  const ctx=wind?{...wind,variation}:null;
  const runways=a.runways.filter(x=>x&&typeof x==='object').slice(0,40).map(r=>'<div class="briefing-airport-runway">'+runwayGraphic(r,e)+runwayWindHTML(r,ctx,e)+'</div>').join('');
  const freqs=a.frequencies.filter(x=>x&&typeof x==='object').slice(0,80).map(x=>'<div><span>'+e([x.type,x.description].filter(Boolean).join(' · ')||'—')+'</span><strong>'+e(x.mhz??'—')+' MHz</strong></div>').join('');

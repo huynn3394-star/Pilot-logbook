@@ -29,12 +29,26 @@ export function runwayCoordinateBearing(lat1,lon1,lat2,lon2){
  const x=Math.sin(d)*Math.cos(b),y=Math.cos(a)*Math.sin(b)-Math.sin(a)*Math.cos(b)*Math.cos(d);
  return wrapHeading(Math.atan2(x,y)/rad);
 }
-// An optional, explicitly user-entered airport magnetic variation. No inferred
-// or default declination; the source label is user-provided, not verified.
+// Coarse regional fallback explicitly approved for indicative wind components.
+// Rounded city estimates, not aerodrome AIP values; other Vietnamese airports use -1°.
+const vnVariationDegrees=Object.freeze({VVNB:-1.7,VVDN:-1.8,VVTS:-0.6,VVCT:-0.5,VVCM:-0.4});
+const vnVariationSource='Vietnam regional estimate 2026 (not AIP)';
+export function vietnamAirportVariation(station,now=Date.now()){
+ if(typeof station!=='string'||!/^VV[A-Z]{2}$/.test(station))return null;
+ return normalizeAirportVariation({degrees:vnVariationDegrees[station]??-1,source:vnVariationSource,checkedDate:'2026-12-22',kind:'vn-estimate'},now);
+}
+export function airportVariationReference(station,manual,model,now=Date.now()){
+ return normalizeAirportVariation(manual,now)||normalizeAirportVariation(model,now)||vietnamAirportVariation(station,now);
+}
+// User-provided source labels are not independently verified.
 export function normalizeAirportVariation(value,now=Date.now()){
  if(!value||typeof value.degrees!=='number'||!Number.isFinite(value.degrees)||Math.abs(value.degrees)>180||typeof value.source!=='string'||!value.source.trim()||value.source.length>160||typeof value.checkedDate!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value.checkedDate))return null;
  const date=Date.parse(value.checkedDate+'T00:00:00Z');
  if(!Number.isFinite(date)||new Date(date).toISOString().slice(0,10)!==value.checkedDate||date>now||now-date>365*86400000)return null;
+ if(value.kind==='vn-estimate'){
+  if(value.source!==vnVariationSource||value.checkedDate!=='2026-12-22'||![-1.7,-1.8,-0.6,-0.5,-0.4,-1].includes(value.degrees))return null;
+  return {degrees:value.degrees,source:value.source,checkedDate:value.checkedDate,kind:'vn-estimate'};
+ }
  if(value.kind==='wmm'){
   if(value.source!=='NOAA WMM2025 (model estimate)'||now-date>30*86400000||now>=Date.UTC(2030,0,1)||!Number.isFinite(value.uncertainty)||value.uncertainty<0||value.uncertainty>2)return null;
   return {degrees:value.degrees,source:value.source,checkedDate:value.checkedDate,kind:'wmm',uncertainty:value.uncertainty};
@@ -188,8 +202,8 @@ export function airportReviewHTML(station,state,esc,windContext,tropopause=null,
  const row=(k,v)=>'<div class="airport-review-data-row"><span>'+esc(k)+'</span><strong class="airport-review-data-value">'+v+'</strong></div>';
  const trop=tropopause?.data,validTrop=trop&&Number.isFinite(trop.heightGpm)&&trop.heightGpm>=4000&&trop.heightGpm<=24000&&Number.isFinite(Date.parse(trop.validAt));
  const tropHTML=row('Tropopause (model)',validTrop?'≈ '+esc(Math.round(trop.heightGpm/0.3048/100)*100).replace(/\B(?=(\d{3})+(?!\d))/g,',')+' ft MSL':tropopause?.error?'Chưa có dữ liệu':'Loading…')+(validTrop?'<small class="airport-trop-meta" title="Geopotential height, not flight level">'+esc(trop.source||'NOAA GFS 0.25°')+' · '+esc(trop.validAt.slice(0,16).replace('T',' '))+'Z'+(trop.stale?' · STALE':'')+'</small>':'');
- const manual=normalizeAirportVariation(variationOptions?.value),variation=manual||normalizeAirportVariation(variationOptions?.model),missingHeading=a.runways.some(r=>!resolveRunwayHeading(r,'le')||!resolveRunwayHeading(r,'he'));
- const variationHTML=variationOptions?.enabled&&(missingHeading||variation)?'<div class="airport-review-data-row"><span>Magnetic variation</span><div><small>'+esc(variation?((variation.degrees>0?'+':'')+variation.degrees+'° · '+variation.source+' · checked '+variation.checkedDate):(variationOptions?.modelState==='disabled'?'WMM chưa được cấu hình · nhập VAR từ nguồn đã đối chiếu':variationOptions?.modelState==='pending'?'Đang kiểm tra WMM…':variationOptions?.modelState==='unavailable'?'WMM chưa có kết quả hợp lệ · nhập VAR từ nguồn đã đối chiếu':'Chưa có VAR đã đối chiếu'))+'</small><button type="button" class="btn small ghost" data-airport-variation>'+ (manual?'Edit':'＋ VAR')+'</button></div></div><small>'+(variation?.kind==='wmm'?'WMM · ước tính từ tọa độ sân bay, độ không đảm bảo mô hình '+esc(variation.uncertainty.toFixed(2))+'°. Không thay cho VAR công bố trong AIP.':'Dữ liệu người dùng nhập, chưa được app xác minh. Kiểm tra lại sau tối đa 365 ngày.')+' Chỉ dùng tham khảo khi thiếu hướng thực; số hiệu RWY làm tròn. <a href="https://www.ngdc.noaa.gov/geomag/calculators/magcalc.shtml" target="_blank" rel="noopener noreferrer">NOAA calculator</a></small>':'';
+ const manual=normalizeAirportVariation(variationOptions?.value),variation=airportVariationReference(station,manual,variationOptions?.model),missingHeading=a.runways.some(r=>!resolveRunwayHeading(r,'le')||!resolveRunwayHeading(r,'he'));
+ const variationHTML=variationOptions?.enabled&&(missingHeading||variation)?'<div class="airport-review-data-row"><span>Magnetic variation</span><div><small>'+esc(variation?((variation.degrees>0?'+':'')+variation.degrees+'° · '+variation.source+' · '+(variation.kind==='vn-estimate'?'mốc ước tính ':'checked ')+variation.checkedDate):(variationOptions?.modelState==='disabled'?'WMM chưa được cấu hình · nhập VAR từ nguồn đã đối chiếu':variationOptions?.modelState==='pending'?'Đang kiểm tra WMM…':variationOptions?.modelState==='unavailable'?'WMM chưa có kết quả hợp lệ · nhập VAR từ nguồn đã đối chiếu':'Chưa có VAR đã đối chiếu'))+'</small><button type="button" class="btn small ghost" data-airport-variation>'+ (manual?'Edit':'＋ VAR')+'</button></div></div><small>'+(variation?.kind==='wmm'?'WMM · ước tính từ tọa độ sân bay, độ không đảm bảo mô hình '+esc(variation.uncertainty.toFixed(2))+'°. Không thay cho VAR công bố trong AIP.':variation?.kind==='vn-estimate'?'VAR ước tính khu vực Việt Nam, không phải VAR công bố; có thể nhập VAR riêng để thay thế.':'Dữ liệu người dùng nhập, chưa được app xác minh. Kiểm tra lại sau tối đa 365 ngày.')+' Chỉ dùng tham khảo khi thiếu hướng thực; số hiệu RWY làm tròn. <a href="https://www.ngdc.noaa.gov/geomag/calculators/magcalc.shtml" target="_blank" rel="noopener noreferrer">NOAA calculator</a></small>':'';
  const runway=a.runways.map(r=>{
  const ctx=windContext?{...windContext,variation}:null,graphic=runwayWindGraphic(r,ctx,esc),components=runwayWindHTML(r,ctx,esc);
  return '<div class="airport-runway-row"><div class="airport-runway-diagram">'+runwayGraphic(r,esc)+'</div>'+(graphic?'<div class="airport-runway-wind">'+graphic+'</div>':'')+components+'</div>';
