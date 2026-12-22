@@ -1,5 +1,5 @@
 const BUNDLE_BUILD = "84b68df18084";
-const CACHE = "avilog-shell-v14-fast-entry-navy-teal-unified-weather-attention-sf-ui-flight-scan-weather-view-scan-shortcuts-report-rows-aligned-private-admin-navy-v2-reference-layout-native-fonts-study-shell-r4-navy-v3-compact-counters-20261105-weather-cache-20261106-wader-v5-20261106-study-20261107-auto-night-20261107-flight-entry-20261108-release-20261108-weather-bulletin-display-20261109-mobile-refresh-20261109-logbook-current-month-wader-csv-sync-performance-weather-batch-row-layout-study-aligned-weather-current-schedule-companion-navigation-mb-original-subject-entry-metadata-guard-fpl-gnav-book-sources-page-images-quick-review-20261126-meteo-hints-20261205-subject-hint-rates-20261207-quick-review-v4-compact-full-question-airport-review-v1-yellow-weather-v3-contrast-runway-graphic-v1-wind-notes-v1-compact-weather-v1-small-runway-v1-wind-vector-v2-airport-cache-10d-runway-wide-v1-tablet-rail-v1-low-cloud-vis-v1-runway-wind-side-v1-airport-prefetch-v1-unified-study-rail-v1-right-freq-grid-v1-crew-contacts-v1-crew-code-v1-shared-weather-header-v1-web-rail-v2-runway-card-v2-integration-fix-v1-shared-css-v2-adaptive-weather-v2-note-contacts-v1-crew-search-v1-compact-directory-v1-performance-v1-crew-columns-v1-directory-share-v1-shared-crew-v1-account-list-v1-weather-trend-v2-weather-manager-v1-iata-v1-wx-tabs-v1-trend-local-time-v1-multi-metric-v1-trend-10d-v1-tropopause-v1-crew-search-v2-trend-list-v1-wind-direction-v1-significant-wx-v1-briefing-v2-flight-tracking-v1-landing-icon-v1-a321-oooi-status-v1-entry-prefix-v1-mcdu-ocr-photo-v2-compact-entry-gallery-v1-scan-identity-v31-shell-recovery-v1-tropopause-mirrors-quick-review-v1-wind-component-v2-a321-flt-log-v32-groq-vision-v4-gate-stand-v1-history-schedule-v1-welcome-login-v4-resume-entry-ui-polish-v5-logbook-entry-preview-v5" + (BUNDLE_BUILD === "source-unbuilt" ? "" : "-sdk-" + BUNDLE_BUILD);
+const CACHE = "avilog-shell-v14-fast-entry-navy-teal-unified-weather-attention-sf-ui-flight-scan-weather-view-scan-shortcuts-report-rows-aligned-private-admin-navy-v2-reference-layout-native-fonts-study-shell-r4-navy-v3-compact-counters-20261105-weather-cache-20261106-wader-v5-20261106-study-20261107-auto-night-20261107-flight-entry-20261108-release-20261108-weather-bulletin-display-20261109-mobile-refresh-20261109-logbook-current-month-wader-csv-sync-performance-weather-batch-row-layout-study-aligned-weather-current-schedule-companion-navigation-mb-original-subject-entry-metadata-guard-fpl-gnav-book-sources-page-images-quick-review-20261126-meteo-hints-20261205-subject-hint-rates-20261207-quick-review-v4-compact-full-question-airport-review-v1-yellow-weather-v3-contrast-runway-graphic-v1-wind-notes-v1-compact-weather-v1-small-runway-v1-wind-vector-v2-airport-cache-10d-runway-wide-v1-tablet-rail-v1-low-cloud-vis-v1-runway-wind-side-v1-airport-prefetch-v1-unified-study-rail-v1-right-freq-grid-v1-crew-contacts-v1-crew-code-v1-shared-weather-header-v1-web-rail-v2-runway-card-v2-integration-fix-v1-shared-css-v2-adaptive-weather-v2-note-contacts-v1-crew-search-v1-compact-directory-v1-performance-v1-crew-columns-v1-directory-share-v1-shared-crew-v1-account-list-v1-weather-trend-v2-weather-manager-v1-iata-v1-wx-tabs-v1-trend-local-time-v1-multi-metric-v1-trend-10d-v1-tropopause-v1-crew-search-v2-trend-list-v1-wind-direction-v1-significant-wx-v1-briefing-v2-flight-tracking-v1-landing-icon-v1-a321-oooi-status-v1-entry-prefix-v1-mcdu-ocr-photo-v2-compact-entry-gallery-v1-scan-identity-v31-shell-recovery-v1-tropopause-mirrors-quick-review-v1-wind-component-v2-a321-flt-log-v32-groq-vision-v4-gate-stand-v1-history-schedule-v1-welcome-login-v4-resume-entry-ui-polish-v5-logbook-entry-preview-v6" + (BUNDLE_BUILD === "source-unbuilt" ? "" : "-sdk-" + BUNDLE_BUILD);
 const SHELL = [
   "/lib/usage.js",
   "/workspace/flight-conflict.js",
@@ -252,4 +252,22 @@ self.addEventListener("notificationclick", (e) => {
   );
 });
 // Readiness is a controller property, not just the presence of a cache bucket.
-self.addEventListener('message',event=>{if(event.data?.type==='avilog-shell-version')event.ports?.[0]?.postMessage({version:CACHE});});
+// Public configuration only. No caller-supplied URLs, tokens or account data.
+async function publicAccountConfig(){
+ const url='/atpl/firebase-config.json';
+ const valid=v=>v&&typeof v==='object'&&!Array.isArray(v)&&typeof v.enabled==='boolean';
+ try{
+  const response=await fetch(url,{cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(3000)});
+  if(response.ok){const config=await response.clone().json();if(valid(config)){try{await(await caches.open(CACHE)).put(url,response);}catch{}return config;}}
+ }catch{}
+ try{const saved=await(await caches.open(CACHE)).match(url),config=saved&&await saved.json();if(valid(config))return config;}catch{}
+ return null;
+}
+self.addEventListener('message',event=>{
+ const port=event.ports?.[0];if(!port)return;
+ if(event.data?.type==='avilog-shell-version'){port.postMessage({version:CACHE});return;}
+ if(event.data?.type==='avilog-public-account-config'){
+  // Keep the worker alive until this bounded public request finishes.
+  event.waitUntil(publicAccountConfig().then(config=>{try{port.postMessage({config});}catch{}}).catch(()=>{try{port.postMessage({config:null});}catch{}}));
+ }
+});
