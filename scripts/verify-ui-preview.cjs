@@ -138,6 +138,24 @@ const out=path.resolve('test-results/ui-preview');
        }
        await p.screenshot({path:path.join(out,label+'.png'),animations:'disabled'});
        report.checks.push({label,mode:name==='chromium'?'Browser offline':'Origin connections refused'});
+       // A separate offline briefing navigation must preserve roster, source
+       // limitations and cached airport data. Do not require WebKit onLine
+       // false when the origin is deliberately unavailable.
+       await navigate(p,'schedule');
+       await p.locator('[data-action=today]:visible').first().click();
+       await p.locator('.briefing-sector').filter({hasText:'VN9911'}).waitFor();
+       const first=p.locator('[data-briefing-flight]').first(),wx=first.locator('[data-briefing-weather]'),ap=first.locator('[data-briefing-airport=VVTS]'),nt=first.locator('[data-briefing-notam]');
+       await wx.locator('summary').click();await nt.locator('summary').click();await ap.locator('summary').click();
+       await ap.getByText('Synthetic airport reference').waitFor();assert.match(await ap.innerText(),/118.1 MHz/);
+       assert.equal(await nt.locator('[data-notam-status=unavailable]').isVisible(),true);
+       assert.equal(await wx.locator('[data-wx-state=missing]').count(),4);
+       await navigate(p,'home');await navigate(p,'schedule');
+       assert.equal(await wx.evaluate(n=>n.open),true);assert.equal(await nt.evaluate(n=>n.open),true);assert.equal(await ap.evaluate(n=>n.open),true);
+       await ap.getByText('Synthetic airport reference').waitFor();
+       assert(await p.evaluate(()=>fetch('/api/health?briefing-offline='+Date.now(),{cache:'no-store'}).then(()=>false).catch(()=>true)));
+       assert.equal(await p.evaluate(async()=>JSON.stringify(await (await import('/lib/storage.js')).readState())),before);
+       await p.screenshot({path:path.join(out,name+'-390-briefing-offline.png'),animations:'disabled'});
+       report.checks.push({label:name+'-390-briefing-offline',mode:name==='chromium'?'Browser offline':'Origin connections refused'});
       }finally{unavailable=false;if(name==='chromium')await context.setOffline(false);}
      }
      if(errors.length)report.errors.push({label:name+'-'+width,error:JSON.stringify(errors)});

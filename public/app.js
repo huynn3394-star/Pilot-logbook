@@ -12,7 +12,7 @@ import {todayInputDate,flightTimeInput,readUTCInput,bindUTCInputs} from './lib/u
 import {applyAppearance} from './lib/appearance.js';
 import {mountCrewEntry,resolveFlightPeople} from './lib/crew-entry.js';
 import {defaultFilters,selectFlights,renderLogbook,renderFilters,mountSheet} from './ui/navy-v2.js';
-import {renderBriefingOverview,renderDashboardOverview,renderRouteMap,renderBriefingAirport,loadBriefingAirportReference} from './ui/wader-v5.js';
+import {renderBriefingOverview,renderDashboardOverview,renderRouteMap,renderBriefingAirport,loadBriefingAirportReference,renderBriefingWeather,renderBriefingNotam} from './ui/wader-v5.js';
 import {readAirportReviewCache,readAirportVariation} from './workspace/airport-review.js';
 import {readWeatherGroups,saveWeatherGroups} from './workspace/weather-groups.js';
 import {
@@ -175,9 +175,33 @@ async function collectTodayWeather({id,refresh=false}={}){const current=workspac
    const next=template.content.firstElementChild;
    if(next&&next.outerHTML!==current.outerHTML)current.replaceWith(next);
  }
- function refreshHomeConnection(){const node=app.querySelector('.home-connection');if(node)node.textContent=navigator.onLine?'Có kết nối mạng':'Ngoại tuyến';}
-window.addEventListener('offline',()=>{workspaceController?.syncNow();accountUI?.render();refreshHomeConnection();});
-window.addEventListener('online',()=>{workspaceController?.schedule();evidenceTransfers?.pump();collectTodayWeather().catch(()=>{});refreshHomeConnection();});window.addEventListener('focus',()=>workspaceController?.schedule());
+ function refreshBriefingConnection(){
+ if(tab!=='schedule'||!state||!workspaceSession?.isCurrent()||document.hidden||busyForm())return;
+ const offline=navigator.onLine===false,now=new Date();
+ const banner=app.querySelector('[data-briefing-connection]');
+ if(banner)banner.textContent=offline?'Offline · Chỉ hiển thị dữ liệu đã lưu. NOTAM / PIB chưa xác minh.':'Dữ liệu roster đã lưu · kiểm tra nguồn thời tiết và NOTAM chính thức.';
+ for(const article of app.querySelectorAll('[data-briefing-flight]')){
+  const flight=state.flights.find(f=>f.id===article.dataset.briefingFlight);
+  if(!flight)continue;
+  for(const [selector,html] of [['[data-briefing-weather]',renderBriefingWeather(flight,{now,offline})],['[data-briefing-notam]',renderBriefingNotam(flight,{offline})]]){
+   const current=article.querySelector(selector);
+   if(!current||current.contains(document.activeElement))continue;
+   const template=document.createElement('template');template.innerHTML=html;
+   const next=template.content.firstElementChild;next.open=current.open;
+   if(next.outerHTML!==current.outerHTML)current.replaceWith(next);
+  }
+  for(const node of article.querySelectorAll('[data-briefing-airport][open]')){
+   const station=node.dataset.briefingAirport,body=node.querySelector('[data-briefing-airport-body]');
+   if(!body||node.dataset.loading||node.contains(document.activeElement))continue;
+   const scope=workspaceSession.uid?'uid:'+workspaceSession.uid:'guest';let storage;try{storage=window.localStorage;}catch{}
+   const cached=readAirportReviewCache(storage,station);
+   if(cached)body.innerHTML=renderBriefingAirport(flight,station,cached,{now,offline,variation:readAirportVariation(storage,scope,station)});
+  }
+ }
+}
+function refreshHomeConnection(){const node=app.querySelector('.home-connection');if(node)node.textContent=navigator.onLine?'Có kết nối mạng':'Ngoại tuyến';}
+window.addEventListener('offline',()=>{workspaceController?.syncNow();accountUI?.render();refreshHomeConnection();refreshBriefingConnection();});
+window.addEventListener('online',()=>{workspaceController?.schedule();evidenceTransfers?.pump();collectTodayWeather().catch(()=>{});refreshHomeConnection();refreshBriefingConnection();});window.addEventListener('focus',()=>workspaceController?.schedule());
 modal.addEventListener('close',()=>{if(modal.open)return;modal._flightEditor?.dispose();modal._flightEditor=null;if(transitioning)return;const presentationOnly=modal.classList.contains('nv-sheet')||modal.classList.contains('nv-filter-modal'),refresh=pendingRemote;formDirty=false;pendingRemote=false;if(workspaceSession?.isCurrent()&&(!presentationOnly||refresh)){state=workspaceSession.view();render();}});
 document.addEventListener('click',event=>{for(const menu of app.querySelectorAll('[data-page-manage][open],[data-weather-manage][open]'))if(!event.composedPath().includes(menu))menu.open=false;});
 document.addEventListener('keydown',event=>{if(event.key==='Escape')for(const menu of app.querySelectorAll('[data-page-manage][open],[data-weather-manage][open]')){menu.open=false;menu.querySelector('summary').focus();}});
@@ -447,8 +471,8 @@ window.addEventListener("focus", refreshLogbookMonth);
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshHomeOverview();});
  modal.addEventListener("close",refreshHomeOverview);
  app.addEventListener('focusout',event=>{if(event.target.closest('.home-overview'))queueMicrotask(refreshHomeOverview);});
-window.addEventListener("focus",()=>refreshBriefingWeather());
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshBriefingWeather();});
+window.addEventListener("focus",()=>{refreshBriefingConnection();refreshBriefingWeather();});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){refreshBriefingConnection();refreshBriefingWeather();}});
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) refreshLogbookMonth();
 });
@@ -1969,6 +1993,7 @@ if ("serviceWorker" in navigator){
 }
 setInterval(() => {
   refreshHomeOverview();
+  refreshBriefingConnection();
   refreshLogbookMonth();
   refreshBriefingWeather();
   const c = document.querySelector("#utc-clock");
