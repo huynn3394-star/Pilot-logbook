@@ -36,7 +36,16 @@ const jump=(p,n)=>p.evaluate(n=>{const b=document.createElement('button');b.data
      await p.locator('[data-action=answer][data-key='+illustrated.answer+']').click();await p.locator('.sourcebox').evaluate(n=>n.open=true);const full=p.locator('.sourcebox [data-action=image]').first();await full.click();await p.locator('#image-dialog img').evaluate(img=>img.decode());assert.equal(await p.locator('#image-dialog img').evaluate(img=>img.naturalWidth),1920);await p.locator('[data-action=image-close]').click();
      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));await p.screenshot({path:path.join(out,`${name}-${width}-${code}.png`),fullPage:true});
      await p.reload();await p.locator('[data-action=resume]').first().click();await jump(p,1);assert.equal(await p.locator('[data-action=bookmark]').innerText(),'★');await p.waitForFunction(()=>!!document.querySelector('[data-account-content] button'));
-     states[code]=await p.evaluate(code=>localStorage.getItem('atpl_'+code.toLowerCase()+'_v2_state'),code);await p.locator('#choose-subject').click();await p.locator('[data-bank=GNAV]').waitFor();await p.waitForFunction(()=>!!document.querySelector('[data-account-content] button'));
+     states[code]=await p.evaluate(code=>localStorage.getItem('atpl_'+code.toLowerCase()+'_v2_state'),code);
+     await p.locator('[data-action=home]').first().click();
+     await p.locator('[data-quick-review]').waitFor();await p.locator('[data-quick-review]').click();
+     await p.locator('.quick-review-filter-box>summary').click();await p.locator('[data-review-search]').fill(data.questions[0].uid);
+     await p.locator('[data-review-explanation]>summary').click();assert.match(await p.locator('[data-review-source-status]').innerText(),/Có ánh xạ trang sách/);
+     await p.locator('[data-review-sources]>summary').click();assert.match(await p.locator('[data-mapped-source]').first().innerText(),/CAE Oxford/);
+     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+     await p.screenshot({path:path.join(out,`${name}-${width}-${code}-quick-source.png`),fullPage:true});
+     await p.locator('[data-review-back]').click();assert.equal(await p.evaluate(code=>localStorage.getItem('atpl_'+code.toLowerCase()+'_v2_state'),code),states[code]);
+     await p.locator('#choose-subject').click();await p.locator('[data-bank=GNAV]').waitFor();await p.waitForFunction(()=>!!document.querySelector('[data-account-content] button'));
     }
     for(const code of Object.keys(states))assert.equal(await p.evaluate(code=>localStorage.getItem('atpl_'+code.toLowerCase()+'_v2_state'),code),states[code]);assert.equal(await p.evaluate(()=>localStorage.getItem('unrelated-progress-proof')),'keep');assert.deepEqual(errors,[]);checks.push({browser:name,width,sourceKeyGrading:1103,figureAndSourceDecode:true,progressIsolatedAndRetained:true,overflow:false});
    }finally{await context.close();}

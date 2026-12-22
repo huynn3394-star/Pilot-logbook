@@ -1,4 +1,5 @@
 // Read the published bank without opening a study session or changing progress.
+import {citationsFor} from './book-citations.js';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const normalize=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
 
@@ -17,6 +18,18 @@ function clean(value){return typeof value==='string'?value.trim():'';}
 function paragraphs(value){return clean(value).split(/\n+/).filter(Boolean).map(p=>'<p>'+esc(p)+'</p>').join('');}
 function safeUrl(value){return typeof value==='string'&&/^https?:\/\//i.test(value)?value:'';}
 function mathLine(label,value){const text=typeof value==='object'&&value!==null?[value.value,value.unit].filter(v=>v!==undefined&&v!==null).join(' '):String(value??'');return text?'<p class="quick-review-math"><b>'+esc(label)+':</b> '+esc(text)+'</p>':'';}
+// Reuse the published question-to-book index; a topic match is not proof.
+export function mappedQuestionSources(uid){
+ if(typeof uid!=='string'||!/^[-A-Za-z0-9_]+$/.test(uid)||['constructor','prototype','__proto__','toString','valueOf','hasOwnProperty','isPrototypeOf','propertyIsEnumerable','toLocaleString','__defineGetter__','__defineSetter__','__lookupGetter__','__lookupSetter__'].includes(uid))return [];
+ try{return citationsFor(uid).filter(s=>s&&s.title&&Number.isInteger(s.pdfPage)&&s.pdfPage>0&&s.pdfPage<=s.pdfPages);}catch{return [];}
+}
+function mappedSourcesHTML(mapped){
+ return mapped.map(s=>{
+  const title=[s.title,s.edition,s.chapter?'Chương '+s.chapter:'',s.section,s.printedPage?'Trang sách '+s.printedPage:'','PDF '+s.pdfPage+'/'+s.pdfPages].filter(Boolean).join(' · ');
+  const link=safeUrl(s.url),image=s.image?.url;
+  return '<article class="quick-review-source" data-mapped-source="'+esc(s.id)+'"><small>'+ (s.role==='primary'?'Nguồn sách chính':'Tài liệu bổ trợ')+'</small><p><b>'+esc(title)+'</b></p>'+paragraphs(s.summaryVi)+paragraphs(s.noteVi)+(typeof image==='string'&&/^\/atpl\/media\/[a-f0-9]{64}\.(webp|png|jpg)$/.test(image)?'<details><summary>Ảnh trang sách</summary>'+figure(image,title)+'</details>':'')+(link?'<p><a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Mở tài liệu</a></p>':s.sourceFile?'<p>Tệp nguồn: '+esc(s.sourceFile)+'</p>':'')+'</article>';
+ }).join('');
+}
 export function questionExplanation(q,media={},lessons={}){
  const a=q.resolution||q.massAudit||q.audit||q.review||{},r=q.review||{},lesson=lessons[r.lesson]||{};
  const vi=clean(a.vi)||clean(r.vi),en=clean(a.en)||clean(r.en);
@@ -42,8 +55,10 @@ export function questionExplanation(q,media={},lessons={}){
  const sources=evidence.map(e=>{const title=[e.title||e.book||e.source,e.chapter,e.section,e.pdfPage?'PDF '+e.pdfPage:'',e.printedPage?'trang in '+e.printedPage:''].filter(Boolean).join(' · ');const link=safeUrl(e.url);return '<div class="quick-review-source"><p><b>'+esc(title)+'</b></p>'+paragraphs(e.finding||e.explanation)+(e.imageKey&&media[e.imageKey]?'<details><summary>Xem ảnh trang nguồn</summary>'+figure(media[e.imageKey],title)+'</details>':'')+(link?'<p><a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Mở nguồn</a></p>':'')+'</div>';}).join('');
  const links=refs.map(e=>{const link=safeUrl(e.url);const label=esc([e.title,e.section].filter(Boolean).join(' · '));return '<p>'+(link?'<a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>':label)+'</p>';}).join('');
  const lessonSource=lesson.pages?.length?'<p>'+esc(lesson.book||'CAE Oxford Principles of Flight (2014)')+' · '+esc(lesson.chapter||'')+' · Trang sách '+esc(lesson.pages.join(', '))+'</p>':'';
+ const mapped=mappedQuestionSources(q.uid),mappedHTML=mappedSourcesHTML(mapped);
+ const sourceStatus=mapped.length?'Có ánh xạ trang sách · '+mapped.length+' nguồn':evidence.length||lessonSource||q.reference?.pdfPage?'Có chỉ dẫn nguồn trong lời giải':refs.length||q.reference?.source?'Có tài liệu tham khảo · chưa có ánh xạ trang sách':'Chưa có nguồn đối chiếu cụ thể';
  const simpleSource=!sources&&!lessonSource&&q.reference?.source?'<p>'+esc(q.reference.source)+(q.reference.pdfPage?' · PDF '+esc(q.reference.pdfPage):'')+'</p>':'';
- return '<details class="quick-review-explanation'+(warn?' quick-review-explanation-warning':'')+'" data-review-explanation><summary>Giải thích – Explanation'+(warn?' <span class="quick-review-explanation-status">· Cần đối chiếu</span>':'')+'</summary><div class="quick-review-explanation-body">'+(labels[status]?'<p class="quick-review-explanation-status">'+esc(labels[status])+'</p>':'')+(conclusion&&conclusion!==q.answer?'<p class="quick-review-explanation-status"><b>Kết luận đối chiếu: '+esc(conclusion)+'</b> · Key gốc: '+esc(q.answer)+'. Không thay đáp án chấm điểm.</p>':'')+(body.join('')||(!englishBody?'<p>Chưa có lời giải chi tiết trong bộ đề.</p>':''))+(englishBody?'<details'+(!body.length?' open':'')+'><summary>English explanation</summary><div lang="en">'+englishBody+'</div></details>':'')+(sources||links||lessonSource||simpleSource?'<details><summary>Tài liệu đối chiếu</summary>'+sources+links+lessonSource+simpleSource+'</details>':'')+'</div></details>';
+ return '<details class="quick-review-explanation'+(warn?' quick-review-explanation-warning':'')+'" data-review-explanation><summary>Giải thích – Explanation'+(warn?' <span class="quick-review-explanation-status">· Cần đối chiếu</span>':'')+'</summary><div class="quick-review-explanation-body">'+(labels[status]?'<p class="quick-review-explanation-status">'+esc(labels[status])+'</p>':'')+(conclusion&&conclusion!==q.answer?'<p class="quick-review-explanation-status"><b>Kết luận đối chiếu: '+esc(conclusion)+'</b> · Key gốc: '+esc(q.answer)+'. Không thay đáp án chấm điểm.</p>':'')+(body.join('')||(!englishBody?'<p>Chưa có lời giải chi tiết trong bộ đề.</p>':''))+(englishBody?'<details'+(!body.length?' open':'')+'><summary>English explanation</summary><div lang="en">'+englishBody+'</div></details>':'')+'<p class="quick-review-source-status" data-review-source-status>'+esc(sourceStatus)+'</p>'+(mappedHTML||sources||links||lessonSource||simpleSource?'<details data-review-sources><summary>Tài liệu đối chiếu</summary>'+mappedHTML+sources+links+lessonSource+simpleSource+'<p>Trang nguồn hỗ trợ nguyên lý hoặc phương pháp; không tự xác nhận đáp án gốc. Tài liệu cũ có thể không phản ánh quy định hiện hành.</p></details>':'')+'</div></details>';
 }
 
 export function questionRow(q,media={},lessons={}){
