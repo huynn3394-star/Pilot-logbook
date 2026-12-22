@@ -162,7 +162,18 @@ async function refreshBriefingWeather(force=false){
  finally{foregroundWeatherPending=false;}
 }
 async function collectTodayWeather({id,refresh=false}={}){const current=workspaceSession,outcomes=[];if(!current?.writable||!weatherCollector||!navigator.onLine)return outcomes;for(const flight of current.view().flights.filter(f=>f.date===new Date().toISOString().slice(0,10)&&(!id||f.id===id))){const token=current.token,result=await weatherCollector.collect(flight,{token,refresh});outcomes.push(result);if(current!==workspaceSession||!current.isCurrent())return outcomes;if(result.weather&&JSON.stringify(result.weather)!==JSON.stringify(flight.weather)){const form=current.captureForm(),next=current.view(),latest=next.flights.find(f=>f.id===flight.id);if(!latest||latest.date!==flight.date||latest.dep!==flight.dep||latest.dest!==flight.dest)continue;latest.weather=result.weather;await current.saveView({...form,next});}}return outcomes;}
-function refreshHomeConnection(){const node=app.querySelector('.home-connection');if(node)node.textContent=navigator.onLine?'Có kết nối mạng':'Ngoại tuyến';}
+// Refresh only Home's read-only content; never replace the workspace, active form,
+ // or keyboard-focused action merely because the clock ticked.
+ function refreshHomeOverview(){
+   if(tab!=='home'||document.hidden||!state||!workspaceSession?.isCurrent()||busyForm())return;
+   const current=app.querySelector('.home-overview');
+   if(!current||current.contains(document.activeElement))return;
+   const template=document.createElement('template');
+   template.innerHTML=renderHome(state,{now:new Date(),online:navigator.onLine});
+   const next=template.content.firstElementChild;
+   if(next&&next.outerHTML!==current.outerHTML)current.replaceWith(next);
+ }
+ function refreshHomeConnection(){const node=app.querySelector('.home-connection');if(node)node.textContent=navigator.onLine?'Có kết nối mạng':'Ngoại tuyến';}
 window.addEventListener('offline',()=>{workspaceController?.syncNow();accountUI?.render();refreshHomeConnection();});
 window.addEventListener('online',()=>{workspaceController?.schedule();evidenceTransfers?.pump();collectTodayWeather().catch(()=>{});refreshHomeConnection();});window.addEventListener('focus',()=>workspaceController?.schedule());
 modal.addEventListener('close',()=>{if(modal.open)return;modal._flightEditor?.dispose();modal._flightEditor=null;if(transitioning)return;const presentationOnly=modal.classList.contains('nv-sheet')||modal.classList.contains('nv-filter-modal'),refresh=pendingRemote;formDirty=false;pendingRemote=false;if(workspaceSession?.isCurrent()&&(!presentationOnly||refresh)){state=workspaceSession.view();render();}});
@@ -411,6 +422,10 @@ function refreshLogbookMonth() {
   if (displayedMonth && displayedMonth !== getLogbookMonth()) refreshLogbook();
 }
 window.addEventListener("focus", refreshLogbookMonth);
+ window.addEventListener("focus",refreshHomeOverview);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshHomeOverview();});
+ modal.addEventListener("close",refreshHomeOverview);
+ app.addEventListener('focusout',event=>{if(event.target.closest('.home-overview'))queueMicrotask(refreshHomeOverview);});
 window.addEventListener("focus",()=>refreshBriefingWeather());
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshBriefingWeather();});
 document.addEventListener("visibilitychange", () => {
@@ -1932,6 +1947,7 @@ if ("serviceWorker" in navigator){
   }).catch(()=>toast('Chưa bật được offline cache. Dữ liệu vẫn lưu trên thiết bị.'));
 }
 setInterval(() => {
+  refreshHomeOverview();
   refreshLogbookMonth();
   refreshBriefingWeather();
   const c = document.querySelector("#utc-clock");

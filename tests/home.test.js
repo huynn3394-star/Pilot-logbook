@@ -20,3 +20,10 @@ test('Home explicitly marks sample workspace and links to pending section',()=>{
  const h=renderHome({demo:true,settings:{},flights:[],duties:[]},{now});assert.match(h,/Kho khách đang có dữ liệu mẫu/);assert.match(h,/data-action="fresh"/);assert.match(h,/aria-controls="home-pending-list"/);assert.match(h,/id="home-pending-list"/);
  assert(!renderHome({settings:{},flights:[],duties:[]},{now}).includes('Kho khách đang có dữ liệu mẫu'));
 });
+
+test('Home UTC day rollover and tomorrow label update with the clock without changing data',()=>{
+ const state={settings:{},flights:[{id:'next',date:'2026-12-22',scheduled:{out:'2026-12-22T01:00:00Z',in:'2026-12-22T03:00:00Z'}}],duties:[]},before=JSON.stringify(state);
+ assert.match(renderHome(state,{now:new Date('2026-12-21T23:59:00Z')}),/Ngày mai/);
+ const next=renderHome(state,{now:new Date('2026-12-22T00:01:00Z')});assert.match(next,/data-home-day="2026-12-22"/);assert.match(next,/Hôm nay/);
+ const overdue=homeSummary(state,new Date('2026-12-22T04:00:00Z'));assert.equal(overdue.next,null);assert.equal(overdue.pending[0].id,'next');assert.equal(JSON.stringify(state),before);
+});

@@ -79,6 +79,19 @@ const out=path.resolve('test-results/ui-preview');
          await p.locator('[data-home-today]').click();
          await p.locator('.briefing-sector').filter({hasText:'VN9912'}).waitFor();
          await navigate(p,'home');await p.locator('.home-overview').waitFor();
+         if(width===390&&theme==='light'){
+          const beforeClock=await p.evaluate(async()=>JSON.stringify(await (await import('/lib/storage.js')).readState()));
+          await p.clock.setFixedTime(new Date('2026-10-27T00:01:00Z'));
+          await p.evaluate(()=>{document.activeElement?.blur();window.dispatchEvent(new Event('focus'));});
+          await p.locator('[data-home-day="2026-10-27"]').waitFor();
+          assert.match(await p.locator('.home-card').filter({hasText:'Chuyến bay tiếp theo'}).innerText(),/Chưa có chuyến bay/);
+          assert.match(await p.locator('#home-pending-list').innerText(),/VN9912/);
+          assert.equal(await p.evaluate(async()=>JSON.stringify(await (await import('/lib/storage.js')).readState())),beforeClock);
+          await p.clock.setFixedTime(new Date('2026-10-26T12:00:00Z'));
+          await p.evaluate(()=>window.dispatchEvent(new Event('focus')));
+          await p.locator('[data-home-day="2026-10-26"]').waitFor();
+          assert.match(await upcoming.innerText(),/VN9912/);
+         }
         }
         if(tab==='schedule'){await p.locator('.briefing-day-summary').waitFor();await p.locator('[data-action=today]:visible').first().click();await p.locator('.briefing-sector').filter({hasText:'VN9911'}).waitFor();}
         await p.screenshot({path:path.join(out,label+'.png'),animations:'disabled'});
