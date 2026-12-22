@@ -11,8 +11,12 @@ const report={scope:'Real local app; synthetic guest flights and OCR text; exter
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
  try{
   for(const [engineName,engine]of Object.entries({chromium,webkit})){
-   const browser=await engine.launch({headless:true});
+   let browser=await engine.launch({headless:true}),scenario=0;
    try{for(const width of [320,390,820,1440])for(const theme of ['light','dark']){
+    // WebKit has intermittently lost its storage/network process across reused
+    // isolated contexts. Start each scenario with its own browser process, but
+    // keep the SAME context throughout online setup, offline navigation and reload.
+    if(engineName==='webkit'&&scenario++>0){await browser.close();browser=await engine.launch({headless:true});}
     const context=await browser.newContext({viewport:{width,height:1000}}),p=await context.newPage(),errors=[];
     let scanDialogDecision='accept',scanDialogMessages=[];p.on('dialog',async d=>{if(d.type()==='confirm'&&d.message().includes('Ảnh có thể thuộc')){scanDialogMessages.push(d.message());if(scanDialogDecision==='dismiss'){await d.dismiss();return;}}await d.accept();});p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(e.message));
     const ready=()=>p.waitForFunction(()=>getComputedStyle(document.documentElement).getPropertyValue('--ui-revision').trim()==='avilog-shared-v1',null,{timeout:15000});
@@ -107,6 +111,9 @@ const report={scope:'Real local app; synthetic guest flights and OCR text; exter
      if(width===390&&theme==='dark'){
       await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
       const cached=await p.evaluate(async()=>{const k=(await caches.keys()).find(k=>k.includes('scan-shortcuts'));if(!k)return false;const c=await caches.open(k);return !!(await c.match('/ui/flight-scan-shortcuts.js'))&&!!(await c.match('/ui/flight-scan-shortcuts.css'));});assert(cached);
+      const beforeOffline=await p.evaluate(async()=>JSON.stringify(await (await import('/lib/storage.js')).readState()));
+      assert(beforeOffline.includes(records[0].id)&&beforeOffline.includes(records[1].id),'Both saved records must exist before offline navigation');
+      await p.evaluate(()=>localStorage.setItem('qa-offline-scan-sentinel','keep'));
       unavailable=true;
       // Block uncached API/network in both browsers; Chromium also supports the offline flag.
       if(engineName==='chromium')await context.setOffline(true);
@@ -115,6 +122,8 @@ const report={scope:'Real local app; synthetic guest flights and OCR text; exter
       // retain the existing reload check and report any failure without hiding it.
       await p.goto(origin+'/?tab=logbook',{waitUntil:'domcontentloaded'});
       await p.locator('[data-workspace-account]').waitFor({state:'attached'});await ready();
+      assert.equal(await p.evaluate(()=>localStorage.getItem('qa-offline-scan-sentinel')),'keep','Same context localStorage after offline navigation');
+      assert.equal(await p.evaluate(async()=>JSON.stringify(await (await import('/lib/storage.js')).readState())),beforeOffline,'Saved flight data must remain unchanged after offline navigation');
       assert(await p.evaluate(()=>fetch('/api/health?offline-probe='+Date.now(),{cache:'no-store'}).then(()=>false).catch(()=>true)));
       await navigate(p,'logbook');
       await p.locator('[data-navy-month]').fill('2026-10');await p.locator('[data-filter=search]').fill('VN99');
@@ -123,13 +132,15 @@ const report={scope:'Real local app; synthetic guest flights and OCR text; exter
       await p.locator('[data-action=image-cancel]').last().click();await close();
       await p.reload({waitUntil:'domcontentloaded'});
       await p.locator('[data-workspace-account]').waitFor({state:'attached'});await ready();
+      assert.equal(await p.evaluate(()=>localStorage.getItem('qa-offline-scan-sentinel')),'keep','Same context localStorage after offline reload');
+      assert.equal(await p.evaluate(async()=>JSON.stringify(await (await import('/lib/storage.js')).readState())),beforeOffline,'Saved flight data must remain unchanged after offline reload');
       await p.locator('[data-navy-month]').fill('2026-10');await p.locator('[data-filter=search]').fill('VN99');
       await p.locator(`[data-flight-scan-shortcut=list][data-id="${records[0].id}"]`).click();
       await p.locator('[data-image-flight-target]').waitFor();assert.match(await p.locator('[data-image-flight-target]').innerText(),/VN9911/);
       report.checks.push({label:`${engineName} offline reload retains saved flight and shortcut`});unavailable=false;if(engineName==='chromium')await context.setOffline(false);
      }
     }catch(error){
-     report.failurePage=await p.evaluate(async()=>({url:location.href,title:document.title,ready:document.readyState,online:navigator.onLine,controller:navigator.serviceWorker?.controller?.scriptURL||null,text:document.body?.innerText.slice(0,600),cacheKeys:await caches.keys().catch(()=>[])})).catch(e=>({diagnosticError:e.message}));
+     report.failurePage=await p.evaluate(async()=>({url:location.href,title:document.title,ready:document.readyState,online:navigator.onLine,controller:navigator.serviceWorker?.controller?.scriptURL||null,text:document.body?.innerText.slice(0,600),cacheKeys:await caches.keys().catch(()=>[]),sentinel:localStorage.getItem('qa-offline-scan-sentinel'),storage:await (async()=>{try{const s=await (await import('/lib/storage.js')).readState();return {count:s?.flights?.length??null,ids:s?.flights?.map(f=>f.id)||[]};}catch(e){return {error:e.name+': '+e.message};}})()})).catch(e=>({diagnosticError:e.message}));
      await p.screenshot({path:path.join(out,`${engineName}-${width}-${theme}-failure.png`),fullPage:true}).catch(()=>{});throw error;
     }
     finally{unavailable=false;await context.close();}
