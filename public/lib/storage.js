@@ -1,12 +1,28 @@
 const DB = "avilog-preview-v1";
-let db;
+let db, pending;
+// Reopen only after transient open failures. Never delete, reset, or replace the
+// database on failure; a permanent storage error remains visible to the user.
+export function openWorkspaceDatabase(factory=globalThis.indexedDB,{attempts=3,delay=ms=>new Promise(r=>setTimeout(r,ms))}={}){
+  const open=()=>new Promise((resolve,reject)=>{
+    const r=factory.open(DB,1);
+    r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains("workspace"))r.result.createObjectStore("workspace");};
+    r.onsuccess=()=>resolve(r.result);
+    r.onerror=()=>reject(r.error);
+  });
+  return (async()=>{for(let i=0;;i++){try{return await open();}catch(error){
+    if(i+1>=attempts||!['UnknownError','AbortError','InvalidStateError'].includes(error?.name))throw error;
+    await delay(250*(i+1));
+  }}})();
+}
 export async function connect() {
-  return (db ||= await new Promise((resolve, reject) => {
-    const r = indexedDB.open(DB, 1);
-    r.onupgradeneeded = () => r.result.createObjectStore("workspace");
-    r.onsuccess = () => resolve(r.result);
-    r.onerror = () => reject(r.error);
-  }));
+  if(db)return db;
+  if(!pending)pending=openWorkspaceDatabase().then(connection=>{
+    db=connection;
+    connection.onversionchange=()=>{connection.close();if(db===connection)db=undefined;};
+    connection.onclose=()=>{if(db===connection)db=undefined;};
+    return connection;
+  }).finally(()=>{pending=undefined;});
+  return pending;
 }
 export async function readState() {
   const d = await connect();

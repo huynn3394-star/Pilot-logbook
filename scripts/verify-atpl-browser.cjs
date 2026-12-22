@@ -72,7 +72,10 @@ const accountReady=p=>p.waitForFunction(()=>!!document.querySelector('[data-acco
     await p.waitForFunction(async()=>{
      const sw=navigator.serviceWorker.controller;if(!sw||sw.state!=='activated')return false;
      const version=await new Promise(resolve=>{const c=new MessageChannel(),t=setTimeout(()=>{c.port1.close();resolve(null)},1000);c.port1.onmessage=e=>{clearTimeout(t);c.port1.close();resolve(e.data?.version)};sw.postMessage({type:'avilog-shell-version'},[c.port2]);});
-     return typeof version==='string'&&version.includes('-qa-next-release');
+     if(typeof version!=='string'||!version.includes('-qa-next-release'))return false;
+     // Both the controller and actual CacheStorage cleanup must settle.
+     const keys=await caches.keys();
+     return keys.includes(version)&&!keys.some(k=>k.startsWith('avilog-shell-')&&k!==version);
     },null,{timeout:120000});
    }catch(error){
     console.error('WORKER UPDATE DIAGNOSTICS',await p.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration('/');return{controller:navigator.serviceWorker.controller?.scriptURL,active:r?.active?.state,installing:r?.installing?.state,waiting:r?.waiting?.state,keys:await caches.keys()};}).catch(()=>null));throw error;
