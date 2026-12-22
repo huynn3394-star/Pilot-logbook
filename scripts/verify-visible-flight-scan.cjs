@@ -31,6 +31,7 @@ const report={scope:'Real local app; synthetic guest flights and OCR text; exter
      for(const [code,final]of [['VN9911',false],['VN9912',true]]){
       await p.locator('[data-action=add]:visible').first().click();await form.waitFor();
       for(const [name,value]of Object.entries({flightNo:code,date:'2026-10-26',dep:'HAN',dest:'CAN',reg:'VN-A603',note:'Preserve '+code}))await form.locator(`[name=${name}]`).fill(value);
+      const nextActual=form.locator('[data-fe-next-actual]');await nextActual.waitFor();assert.match(await form.locator('[data-fe-actual-progress]').innerText(),/0\/4/);await nextActual.click();assert.equal(await form.locator('[name=a_out]').evaluate(n=>document.activeElement===n),true);assert.equal(await form.locator('[name=a_out]').inputValue(),'');
       await flightScheduled(p);
       for(const [name,value]of Object.entries({s_out:'06:00',s_out_date:'2026-10-26',s_in:'08:00',s_in_date:'2026-10-26'}))await form.locator(`[name=${name}]`).fill(value);
       if(final){for(const [name,value]of Object.entries({a_out:'06:00',a_off:'06:13',a_on:'07:35',a_in:'07:58'}))await form.locator(`[name=${name}]`).fill(value);await flightTab(p,'tools');await form.locator('[name=confirmed]').check();}

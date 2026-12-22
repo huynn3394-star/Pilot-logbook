@@ -363,3 +363,8 @@ html[data-theme="dark"] #modal.nv-filter-modal .nv-filter-footer .primary { bord
  html[data-theme="dark"] #modal.flight-editor-modal .nv-count-field .nv-counter input{width:100%;min-width:0;min-height:42px;height:42px;padding:2px 0;text-align:center;font-size:17px;border-radius:13px;}
  html[data-theme="dark"] #modal.flight-editor-modal .nv-count-field .nv-counter input::placeholder{font-size:0;}
 }
+
+/* Smart Scan review summary — read-only, does not replace per-field checks. */
+#flight-form .fe-scan-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px 10px}#flight-form .fe-scan-metrics>div{min-width:0;border:1px solid var(--ui-line);border-radius:8px;padding:6px 8px}#flight-form .fe-scan-metrics small{display:block;font-size:10px;line-height:1.4;overflow-wrap:anywhere;color:var(--ui-muted)}#flight-form .fe-scan-metrics strong{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+
+#flight-form .fe-actual-progress{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;font-size:11px;color:var(--ui-muted);margin:5px 0}#flight-form [data-fe-next-actual]{min-height:44px;padding:4px 8px;font-size:12px}#flight-form [data-fe-next-actual][hidden]{display:none!important}

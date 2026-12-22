@@ -36,6 +36,15 @@ export function flightEditorSummary(actual={},picMinutes=0,nightMinutes=0){
  return{block,airborne,pic,sic:pic===null?null:block-pic,day:night===null?null:block-night,night};
 }
 
+// Read-only entry guidance: missing Actual is never filled from the schedule.
+export function actualEntryProgress(actual={}){
+ const keys=['out','off','on','in'];const present=keys.filter(k=>actual[k]!==null&&actual[k]!==undefined&&actual[k]!=='');
+ const valid=present.filter(k=>typeof actual[k]==='string'&&actual[k].endsWith('Z')&&Number.isFinite(Date.parse(actual[k])));
+ const invalid=present.find(k=>!valid.includes(k));const times=valid.map(k=>Date.parse(actual[k]));
+ const orderInvalid=times.some((v,i)=>i>0&&v<times[i-1])||(times.length>1&&times.at(-1)-times[0]>86400000);
+ return {count:valid.length,next:invalid||keys.find(k=>!present.includes(k))||null,invalid:Boolean(invalid),orderInvalid};
+}
+
 export function renderFlightEditor(f,{original=null,imported=null,warning='',icon=()=>'',scan=null,v14Enabled=true,lastAircraft=null,lastCrew=null}={}){
  const actual=f.actual||{},scheduled=f.scheduled||{},photo=safePhoto(imported?.attachment||original?.attachment);
  const wader=isWaderCsvFlight(f),unknown=wader?[['','Chưa ghi']]:[];
@@ -77,6 +86,7 @@ export function renderFlightEditor(f,{original=null,imported=null,warning='',ico
      <div class="fe-grid fe-route-inputs">
       ${airport('dep','From',f.dep)}${airport('dest','To',f.dest)}
      </div>
+     <div class="fe-actual-progress"><span data-fe-actual-progress role="status" aria-live="polite">Actual · UTC</span><button type="button" class="fe-inline-button" data-fe-next-actual hidden>Nhập giờ tiếp theo</button></div>
      <div class="fe-grid fe-actual-grid" aria-label="Actual times · UTC">
       ${time('a_out','OUT · Off blocks',actual.out,'OUT',icon('pin'))}${time('a_on','ON · Landing',actual.on,'ON',movementIcon(true))}
       ${time('a_off','OFF · Takeoff',actual.off,'OFF',movementIcon())}${time('a_in','IN · On blocks',actual.in,'IN',icon('pin'))}
@@ -143,6 +153,9 @@ export function renderFlightEditor(f,{original=null,imported=null,warning='',ico
 export function updateFlightEditor(form,options={}){
  let data=new FormData(form);const actual={};
  for(const key of ['out','off','on','in'])try{actual[key]=readUTCInput(data,'a_'+key,form._timeValues?.actual?.[key]);}catch{actual[key]='invalid';}
+ const progress=actualEntryProgress(actual),hint=form.querySelector('[data-fe-actual-progress]'),next=form.querySelector('[data-fe-next-actual]');
+ if(hint)hint.textContent=progress.count+'/4 Actual · UTC'+(progress.invalid||progress.orderInvalid?' · Kiểm tra giờ/ngày':progress.next?' · Thiếu '+progress.next.toUpperCase():' · Đủ 4 giờ');
+ if(next){next.hidden=!progress.next;next.dataset.feNextActual=progress.next||'';next.textContent=progress.next?'Nhập '+progress.next.toUpperCase():'';}
  updateAutomaticNight(form,{...options,actual});
  data=new FormData(form);
  let logbook;try{logbook=readLogbookFields(data,form._timeValues?.logbook);}catch{}
@@ -292,6 +305,9 @@ export function mountFlightEditor(modal,{title='Chi tiết chuyến bay',icon=()
   }else if(useLast?.dataset.feUseLast==='crew'&&lastCrew){
    form._crewEntry.apply(lastCrew);
    emitInput(form);
+  }else if(event.target.closest('[data-fe-next-actual]')){
+   const progressButton=event.target.closest('[data-fe-next-actual]');const key=progressButton.dataset.feNextActual;
+   if(['out','off','on','in'].includes(key)){const input=form.elements.namedItem('a_'+key);input?.focus();input?.select();}
   }else if(editAllocation){
    const input=form.elements.namedItem(editAllocation.dataset.feEditAllocation);
    const details=input?.closest('details');
