@@ -1,3 +1,4 @@
+import {watchWorkerActivation} from './ui/worker-update.js';
 import {renderHome} from './ui/home.js';
 import {navigationItems,renderSidebar,renderBottomNavigation} from './ui/navigation.js';
 import {normalizeCrewContact,readCrewContact,writeCrewContact,crewContactHTML,crewCodeHTML,resolveCrewContact,hasCrewContactOverride,crewMatchesSearch,crewQuickActionsHTML,indexCrewFlights,makeCrewSearchIndex,matchesCrewSearchIndex,compileCrewQuery,crewSearchScore,exportCrewDirectory,parseCrewDirectory,previewCrewDirectory} from './lib/crew-contacts.js';
@@ -1932,12 +1933,12 @@ try {await bootWorkspace();resumeWelcomeEntry();companionReady();} catch(err){ap
 getAccountClient().then(client=>{account=client;client.subscribe(()=>{if(workspaceSession&&!workspaceSession.isCurrent())transitionAccount();else if(workspaceSession&&welcomeRequired())showWelcome();else accountUI?.render();});connectWorkspaceServices();}).catch(err=>{if(welcomeRequired()){welcomeError='Đăng nhập chưa sẵn sàng. '+err.message;showWelcome();}else toast('Đăng nhập chưa sẵn sàng: '+err.message);});
 if ("serviceWorker" in navigator){
   const sw=navigator.serviceWorker;
-  let hadController=!!sw.controller,lastCheck=0,reloading=false;
-  sw.addEventListener('controllerchange',()=>{
-    if(!hadController){hadController=true;return;}
+  let lastCheck=0,reloading=false;
+  const stopWorkerWatch=watchWorkerActivation(sw,()=>{
     if(!busyForm()&&!saving&&!reloading){reloading=true;location.reload();return;}
     toast('Có phiên bản AviLog mới. Lưu bản nháp rồi đóng/mở lại app để cập nhật.');
   });
+  window.addEventListener('pagehide',stopWorkerWatch,{once:true});
   sw.register('/sw.js',{updateViaCache:'none'}).then(reg=>{
     const check=()=>{if(!navigator.onLine||document.hidden||Date.now()-lastCheck<60000)return;lastCheck=Date.now();reg.update().catch(()=>{});};
     document.addEventListener('visibilitychange',check);
