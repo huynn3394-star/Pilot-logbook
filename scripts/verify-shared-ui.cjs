@@ -120,6 +120,16 @@ function contrast(a,b){const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.m
      const state=await p.evaluate(async()=>{localStorage.setItem('shared-ui-sentinel','keep');const c=await caches.keys();const k=c.find(k=>k.includes('navy-teal-unified'));const cache=k&&await caches.open(k);return{key:k,css:!!(cache&&await cache.match('/ui/system.css')),tokens:!!(cache&&await cache.match('/ui/tokens.css'))}});
      assert(state.css&&state.tokens,'both shared sheets must be precached');
      assert(await p.evaluate(async()=>{const keys=await caches.keys(),k=keys.find(x=>x.includes('navy-teal-unified'));if(!k)return false;const c=await caches.open(k);return !!await c.match('/atpl/')&&!!await c.match('/atpl/catalog.json');}),'ATPL shell and catalog must be precached before offline navigation');
+     // Establish the normal user journey online: open ATPL once and return to
+     // the root in the same context. Confirm both pages actually run under the
+     // installed controller before cutting the origin. Cold installation is
+     // still tested by the shell/cache assertions above; no asset is seeded.
+     await p.goto(origin+'/atpl/',{waitUntil:'domcontentloaded'});
+     await p.locator('[data-bank]').first().waitFor();
+     await p.waitForFunction(()=>navigator.serviceWorker.controller?.state==='activated');
+     await p.goto(origin,{waitUntil:'domcontentloaded'});await require('./ui-controls.cjs').enterWorkspace(p);
+     await p.waitForFunction(()=>navigator.serviceWorker.controller?.state==='activated');
+     assert.equal(await p.evaluate(()=>localStorage.getItem('shared-ui-sentinel')),'keep');
      if(name==='chromium')await context.setOffline(true);else unavailable=true;
      const refused=await p.evaluate(()=>fetch('/api/health',{cache:'no-store'}).then(()=>false).catch(()=>true));assert(refused,name+' offline origin probe must fail');
      await p.reload({waitUntil:'domcontentloaded'});
@@ -131,9 +141,9 @@ function contrast(a,b){const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.m
      assert.equal(await p.evaluate(()=>localStorage.getItem('shared-ui-sentinel')),'keep');
      assert(await p.evaluate(()=>fetch('/api/health?offline-confirm='+Date.now(),{cache:'no-store'}).then(()=>false).catch(()=>true)),name+' origin must remain unreachable after ATPL navigation');
      report.checks.push({label:name+' main/library offline with shared stylesheet and retained local data'});
-    }catch(e){await diagnostics(p,name+'-offline');throw e}finally{unavailable=false;await context.close()}
+    }catch(e){await diagnostics(p,name+'-offline');report.offlineDetail=await p.evaluate(async()=>({controller:navigator.serviceWorker?.controller?.state,keys:await caches.keys().catch(()=>null),sentinel:localStorage.getItem('shared-ui-sentinel'),body:document.body?.innerText.slice(0,900)})).catch(error=>({error:error.message}));throw e}finally{unavailable=false;await context.close()}
    }finally{await browser.close()}
   }
  }catch(e){report.errors.push(e.stack||String(e));process.exitCode=1}
- finally{await new Promise(r=>server.close(r));await fs.writeFile(path.join(root,'QA.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({passed:report.checks.length,lastLabel,errors:report.errors,diagnostics:report.diagnostics},null,2))}
+ finally{await new Promise(r=>server.close(r));await fs.writeFile(path.join(root,'QA.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({passed:report.checks.length,lastLabel,errors:report.errors,diagnostics:report.diagnostics,offlineDetail:report.offlineDetail},null,2))}
 })().catch(e=>{console.error(e);process.exitCode=1});

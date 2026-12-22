@@ -31,8 +31,17 @@ const rows=[{time:now-86400000,raw:'METAR VVTS 211015Z 36020KT 3000 TSRA BKN020C
     await row.locator('.airport-heading-source').filter({hasText:'Approximate'}).first().waitFor();
     assert.equal(await row.locator('.airport-runway-row').count(),4);assert.match(await row.locator('.airport-heading-source').allTextContents().then(x=>x.join(' ')),/Calculated/);assert.match(await row.locator('.airport-heading-source').allTextContents().then(x=>x.join(' ')),/Estimated/);
     assert.match(await row.locator('.airport-wind-range').first().innerText(),/330V030/);
-    assert.match(await row.locator('.weather-validity').innerText(),/2026-12-23 09:00 UTC/);
-    assert.match(await row.locator('.airport-quick-review').innerText(),/NOAA WMM2025/);
+    // The compact design deliberately removes visible absolute-date metadata.
+    // Preserve the validity requirement by checking the new status, and the actual
+    // UTC interval in the original report/parser, not an obsolete DOM selector.
+    assert.equal(await row.locator('.weather-validity,.weather-product-meta').count(),0);
+    const metarStatus=row.locator('[data-wx-compact=metar]'),tafStatus=row.locator('[data-wx-compact=taf]');
+    assert.equal(await metarStatus.getAttribute('data-wx-tone'),'green');assert.match(await metarStatus.innerText(),/Lấy 14p trước · Trong kỳ/);
+    assert.equal(await tafStatus.getAttribute('data-wx-tone'),'green');assert.match(await tafStatus.innerText(),/Lấy 14p trước · Còn hiệu lực/);
+    assert.match(await row.locator('pre.weather-report').nth(1).innerText(),/2209\/2309/);
+    const validity=await p.evaluate(async r=>{const {savedReportTiming,weatherCompactStatus}=await import('/workspace/weather-report.js');return {timing:savedReportTiming(r,'taf'),expired:weatherCompactStatus(r,'taf',{now:Date.parse('2026-12-23T09:00:00Z')})};},weather(station));
+    assert.equal(validity.timing.validTo,'2026-12-23T09:00:00.000Z');assert.equal(validity.expired.tone,'orange');assert.equal(validity.expired.label,'Hết hiệu lực');
+    await row.locator('.airport-quick-review').filter({hasText:'NOAA WMM2025'}).waitFor();
     assert(modelCalls>0);
     // A source-labelled manual reference must override WMM, without changing real headings.
     if(width===390){const answers=['-3','Synthetic AIP','2026-12-22'];const onDialog=async d=>{await d.accept(answers.shift()||'');};p.on('dialog',onDialog);await row.locator('[data-airport-variation]').click();p.off('dialog',onDialog);await row.locator('.airport-heading-source').filter({hasText:'247°T'}).waitFor();assert.match(await row.locator('.airport-quick-review').innerText(),/Synthetic AIP/);}
