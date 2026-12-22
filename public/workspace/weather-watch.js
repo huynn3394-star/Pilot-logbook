@@ -7,7 +7,18 @@ export function normalizeAirports(list){
  const values=[...new Set(list.map(value=>weatherICAO(value)))];
  if(values.length>40||values.some(v=>!/^[A-Z]{4}$/.test(v)))throw Error('Nhập ICAO 4 chữ cái hoặc IATA có hỗ trợ; tối đa 40 sân bay.');return values;
 }
-async function readCache(key){const db=await connect();return new Promise((resolve,reject)=>{const r=db.transaction('workspace').objectStore('workspace').get(key);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+// Weather is public bulletin data in a workspace-scoped cache. Retry only
+// transient storage failures; never clear or recreate user storage.
+export async function retryWeatherStorage(operation,{delay=ms=>new Promise(r=>setTimeout(r,ms))}={}){
+ for(let attempt=0;;attempt++){
+  try{return await operation();}
+  catch(error){
+   if(attempt>=2||!['UnknownError','AbortError','InvalidStateError','TransactionInactiveError'].includes(error?.name))throw error;
+   await delay(250*(attempt+1));
+  }
+ }
+}
+async function readCache(key){const db=await connect();return new Promise((resolve,reject)=>{const tx=db.transaction('workspace'),r=tx.objectStore('workspace').get(key);let value;r.onsuccess=()=>{value=r.result;};tx.oncomplete=()=>resolve(value);tx.onabort=tx.onerror=()=>reject(tx.error||r.error||new DOMException('Weather cache read aborted','AbortError'));});}
 // Read/merge/write in one transaction: another tab's newer bulletin wins even if
 // this watch loaded its snapshot before that tab refreshed. Preserve other stations.
 async function writeCache(key,value){
@@ -45,11 +56,11 @@ export function createWeatherWatch({uid=null,airports=[],fetchImpl=fetch,now=()=
  const current=()=>active&&isCurrent(),snapshot=()=>({airports:[...selected],reports:structuredClone(Object.fromEntries(Object.entries(reports).filter(([s])=>selected.includes(s)))),errors:{...errors},loading:loading.filter(station=>selected.includes(station)),cacheError});
  const emit=()=>{if(current())for(const fn of listeners)fn(snapshot());};
  // v2 is isolated from pre-upgrade tabs that still overwrite the entire v1 key.
- const ready=(async()=>{try{let cached=await load(key),migrate=false;if(!cached){cached=await load(legacyKey);migrate=Boolean(cached);}if(!current())return;attempts=mergeWeatherCache(null,{attempts:cached?.attempts}).attempts;for(const [station,value]of Object.entries(cached?.reports||{})){if(!selected.includes(station))continue;try{reports[station]=report(value,station);}catch{}}if(migrate)await persist();}catch{cacheError='Không đọc được bản tin đã lưu.';}emit();})();
+ const ready=(async()=>{try{let cached=await retryWeatherStorage(()=>load(key)),migrate=false;if(!cached){cached=await retryWeatherStorage(()=>load(legacyKey));migrate=Boolean(cached);}if(!current())return;attempts=mergeWeatherCache(null,{attempts:cached?.attempts}).attempts;for(const [station,value]of Object.entries(cached?.reports||{})){if(!selected.includes(station))continue;try{reports[station]=report(value,station);}catch{}}if(migrate)await persist();}catch{cacheError='Không đọc được bản tin đã lưu.';}emit();})();
  async function persist(){
   if(!current())return;
   try{
-   const saved=await save(key,{reports:structuredClone(reports),attempts:{...attempts}});
+   const saved=await retryWeatherStorage(()=>save(key,{reports:structuredClone(reports),attempts:{...attempts}}));
    if(!current())return;
    attempts=mergeWeatherCache({attempts},{attempts:saved?.attempts}).attempts;
    // The transaction may include newer bulletins saved by another tab.

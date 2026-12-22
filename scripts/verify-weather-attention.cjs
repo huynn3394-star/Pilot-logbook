@@ -68,7 +68,15 @@ async function savedLabelGeometry(row){
     await p.clock.setFixedTime(new Date('2026-10-25T03:30:00Z'));unavailable=true;
     if(name==='chromium'){await context.setOffline(true);await banner.filter({hasText:'OFFLINE'}).waitFor();}
     report.diagnostics.push({name,width,theme,phase:'before-offline-reload',online:await p.evaluate(()=>navigator.onLine),flags:await banner.innerText()});
-    await p.reload({waitUntil:'domcontentloaded'});await p.locator('[data-weather-speci]').waitFor();await weatherReady(p);
+    await p.reload({waitUntil:'domcontentloaded'});
+    try{await p.locator('[data-weather-speci]').waitFor();await weatherReady(p);}
+    catch(error){
+     report.diagnostics.push({name,width,theme,phase:'offline-reload-failure',detail:await p.evaluate(async()=>{
+      const result={text:document.body?.innerText.slice(0,1400),online:navigator.onLine,controller:navigator.serviceWorker?.controller?.state,keys:await caches.keys().catch(()=>null)};
+      try{const db=await (await import('/lib/storage.js')).connect();const tx=db.transaction('workspace'),r=tx.objectStore('workspace').get('weather-watch:v2:guest');const cached=await new Promise((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);tx.onabort=()=>reject(tx.error);});result.cachedStations=Object.keys(cached?.reports||{});result.cachedMetar=Object.fromEntries(Object.entries(cached?.reports||{}).map(([station,v])=>[station,v.metar]));}catch(e){result.storageError=e.name+': '+e.message;}
+      return result;
+     }).catch(e=>({diagnosticError:e.message}))});throw error;
+    }
     const onlineAfterReload=await p.evaluate(()=>navigator.onLine);
     report.diagnostics.push({name,width,theme,phase:'after-offline-reload',online:onlineAfterReload,flags:await p.locator('[data-weather-speci]').innerText()});
     assert.equal(await p.locator('[data-weather-speci] [data-speci-open]').count(),2);

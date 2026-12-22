@@ -118,3 +118,16 @@ test('dual providers select newer issue and equal-time correction with correct p
  const p=new PriorityWeatherProvider({primary,fallback,now:()=>new Date('2026-11-06T06:40:00Z')});const result=await p.fetch('VVPC');assert.equal(result.metar,cor);assert.equal(result.provenance.metar.provider,'Fallback');assert.equal(result.taf,latest.taf);assert.equal(result.provenance.taf.provider,'Primary');
  primary.fetch=async()=>bulletin('30','2026-10-30T06:40:00Z');assert.equal((await p.fetch('VVPC')).metar,cor);
 });
+
+import {retryWeatherStorage} from '../public/workspace/weather-watch.js';
+test('weather cache retries transient transaction errors without clearing data',async()=>{
+ let calls=0;const delays=[],stored={reports:{VVPC:bulletin()}};
+ const result=await retryWeatherStorage(async()=>{if(++calls<3)throw new DOMException('fixture','UnknownError');return stored;},{delay:async ms=>delays.push(ms)});
+ assert.equal(result,stored);assert.deepEqual(delays,[250,500]);assert.equal(calls,3);
+ calls=0;await assert.rejects(retryWeatherStorage(async()=>{calls++;throw new DOMException('full','QuotaExceededError');},{delay:async()=>{}}),{name:'QuotaExceededError'});assert.equal(calls,1);
+});
+test('watch recovers saved SPECI after a transient cache read error',async()=>{
+ const r={...bulletin(),metar:bulletin().metar.replace('METAR','SPECI')};let calls=0;
+ const w=createWeatherWatch({airports:['VVPC'],readCache:async()=>{if(++calls===1)throw new DOMException('temporary','UnknownError');return {reports:{VVPC:r}};},fetchImpl:async()=>{throw Error('network unavailable');}});
+ await w.ready;assert.equal(w.snapshot().reports.VVPC.metar,r.metar);assert.equal(w.snapshot().cacheError,null);assert.equal(calls,2);w.dispose();
+});
