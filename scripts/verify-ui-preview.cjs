@@ -93,7 +93,7 @@ const out=path.resolve('test-results/ui-preview');
           assert.match(await upcoming.innerText(),/VN9912/);
          }
         }
-        if(tab==='schedule'){await p.locator('.briefing-day-summary').waitFor();await p.locator('[data-action=today]:visible').first().click();await p.locator('.briefing-sector').filter({hasText:'VN9911'}).waitFor();}
+        if(tab==='schedule'){await p.locator('.briefing-day-summary').waitFor();await p.locator('[data-action=today]:visible').first().click();await p.locator('.briefing-sector').filter({hasText:'VN9911'}).waitFor();await p.locator('.briefing-day-plan').waitFor();assert.equal(await p.locator('[data-briefing-gap]').count(),1);assert.match(await p.locator('[data-briefing-gap]').innerText(),/08:00 ground interval theo lịch/);assert.match(await p.locator('.briefing-plan-foot').innerText(),/VN9912/);assert.equal(await p.locator('.briefing-sector').filter({hasText:'VN9911'}).locator('[data-sector-status]').getAttribute('data-sector-status'),'review');}
         await p.screenshot({path:path.join(out,label+'.png'),animations:'disabled'});
         const metrics=await p.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth+2,rail:[...document.querySelectorAll('.avilog-rail .nav a,.avilog-rail .nav button')].filter(n=>n.getBoundingClientRect().width>0).map(n=>({text:n.innerText,font:parseFloat(getComputedStyle(n).fontSize),height:n.getBoundingClientRect().height,overflow:n.scrollWidth>n.clientWidth+2}))}));
         assert(!metrics.overflow,label+' page overflow');
