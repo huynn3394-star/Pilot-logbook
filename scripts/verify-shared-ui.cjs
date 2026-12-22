@@ -51,7 +51,7 @@ function contrast(a,b){const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.m
  }
  try{
   for(const[name,engine]of Object.entries({chromium,webkit})){
-   const browser=await engine.launch({headless:true});
+   let browser=await engine.launch({headless:true});
    try{
     for(const width of [320,390,820,1440]){
      const context=await browser.newContext({viewport:{width,height:1000}}),p=await context.newPage();
@@ -108,6 +108,10 @@ function contrast(a,b){const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.m
       assert.deepEqual(errors,[],name+' '+width+' runtime errors');
      }catch(e){await diagnostics(p,name+'-'+width);throw e}finally{await context.close()}
     }
+    // Start offline acceptance in a fresh browser process, independent of
+    // the many preceding ATPL navigations. Keep its context across reload
+    // and main/library navigation; no retry, reseeding or omitted assertion.
+    if(name==='webkit'){await browser.close();browser=await engine.launch({headless:true});}
     const context=await browser.newContext(),p=await context.newPage();
     try{
      lastLabel=name+' offline';
@@ -115,6 +119,7 @@ function contrast(a,b){const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.m
      await p.goto(origin,{waitUntil:'domcontentloaded'});await require('./ui-controls.cjs').enterWorkspace(p);await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
      const state=await p.evaluate(async()=>{localStorage.setItem('shared-ui-sentinel','keep');const c=await caches.keys();const k=c.find(k=>k.includes('navy-teal-unified'));const cache=k&&await caches.open(k);return{key:k,css:!!(cache&&await cache.match('/ui/system.css')),tokens:!!(cache&&await cache.match('/ui/tokens.css'))}});
      assert(state.css&&state.tokens,'both shared sheets must be precached');
+     assert(await p.evaluate(async()=>{const keys=await caches.keys(),k=keys.find(x=>x.includes('navy-teal-unified'));if(!k)return false;const c=await caches.open(k);return !!await c.match('/atpl/')&&!!await c.match('/atpl/catalog.json');}),'ATPL shell and catalog must be precached before offline navigation');
      if(name==='chromium')await context.setOffline(true);else unavailable=true;
      const refused=await p.evaluate(()=>fetch('/api/health',{cache:'no-store'}).then(()=>false).catch(()=>true));assert(refused,name+' offline origin probe must fail');
      await p.reload({waitUntil:'domcontentloaded'});
@@ -124,6 +129,7 @@ function contrast(a,b){const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.m
      await p.waitForFunction(()=>getComputedStyle(document.documentElement).getPropertyValue('--ui-revision').trim()==='avilog-shared-v1',null,{timeout:10000});
      assert.equal(await p.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--ui-revision').trim()),'avilog-shared-v1');
      assert.equal(await p.evaluate(()=>localStorage.getItem('shared-ui-sentinel')),'keep');
+     assert(await p.evaluate(()=>fetch('/api/health?offline-confirm='+Date.now(),{cache:'no-store'}).then(()=>false).catch(()=>true)),name+' origin must remain unreachable after ATPL navigation');
      report.checks.push({label:name+' main/library offline with shared stylesheet and retained local data'});
     }catch(e){await diagnostics(p,name+'-offline');throw e}finally{unavailable=false;await context.close()}
    }finally{await browser.close()}
