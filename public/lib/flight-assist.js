@@ -100,3 +100,14 @@ export function scanTargetConflict(target,scan){
  }
  return '';
 }
+
+// Every merge candidate must match identity; same number/day is not sufficient.
+export function verifyScanMergeTarget(records,id,scan){
+ const matches=(records||[]).filter(r=>r.id===id);
+ if(matches.length!==1)throw Error('Không tìm thấy duy nhất bản ghi được chọn. Mở lại danh sách.');
+ const record=matches[0];
+ if(!normalizeFlightCode(scan?.flightNo)||!scan?.date)throw Error('Thiếu số hiệu hoặc ngày UTC đã đối chiếu.');
+ const conflict=scanTargetConflict(record,scan);
+ if(conflict)throw Error(conflict+' Không ghép ảnh vào chuyến này.');
+ return structuredClone(record);
+}

@@ -28,7 +28,8 @@ async function savedLabelGeometry(row){
  const server=createServer({firebaseConfig:{enabled:false},weather:{get:async station=>{if(mode==='error')throw Error('Synthetic unavailable');return fixture(station);}}});
  const handler=server.listeners('request')[0];server.removeAllListeners('request');server.on('request',(req,res)=>unavailable?req.socket.destroy():handler(req,res));await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
  try{for(const[name,engine]of Object.entries({chromium,webkit})){
-  const browser=await engine.launch({headless:true});try{for(const width of [320,390,820])for(const theme of ['light','dark']){
+  let browser=await engine.launch({headless:true}),scenario=0;try{for(const width of [320,390,820])for(const theme of ['light','dark']){
+   if(name==='webkit'&&scenario++>0){await browser.close();browser=await engine.launch({headless:true});}
    mode='speci';issue='250255Z';unavailable=false;const context=await browser.newContext({viewport:{width,height:1000}}),p=await context.newPage(),errors=[];p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(e.message));
    try{
     await p.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());await p.clock.setFixedTime(new Date(NOW));
@@ -65,6 +66,8 @@ async function savedLabelGeometry(row){
     mode='speci';issue='250302Z';await refresh();await banner.waitFor();await p.waitForFunction(()=>!!navigator.serviceWorker.controller);const shell=await p.evaluate(async()=>{const keys=await caches.keys(),k=keys.find(x=>x.includes('unified-weather-attention'));const c=k&&await caches.open(k);return !!c&&!!await c.match('/ui/weather-attention.css')&&!!await c.match('/workspace/weather-attention.js')&&!!await c.match('/ui/weather-report-highlights.js');});assert(shell);
     await navigate(p,'logbook');assert.equal(await p.locator('[data-weather-speci]').count(),0,'The SPECI panel is restricted to Weather');await navigate(p,'weather');await banner.waitFor();
     // Refuse real origin connections for both engines so cached reload cannot pass online.
+    const beforeOffline=await p.evaluate(async()=>{const d=await (await import('/lib/storage.js')).connect(),r=d.transaction('workspace').objectStore('workspace').get('weather-watch:v2:guest');return await new Promise((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});});
+    assert.match(beforeOffline?.reports?.VVTS?.metar||'',/SPECI/);assert.match(beforeOffline?.reports?.WSSS?.metar||'',/SPECI/);
     await p.clock.setFixedTime(new Date('2026-10-25T03:30:00Z'));unavailable=true;
     if(name==='chromium'){await context.setOffline(true);await banner.filter({hasText:'OFFLINE'}).waitFor();}
     report.diagnostics.push({name,width,theme,phase:'before-offline-reload',online:await p.evaluate(()=>navigator.onLine),flags:await banner.innerText()});

@@ -3,7 +3,7 @@ import {renderHome} from './ui/home.js';
 import {navigationItems,renderSidebar,renderBottomNavigation} from './ui/navigation.js';
 import {normalizeCrewContact,readCrewContact,writeCrewContact,crewContactHTML,crewCodeHTML,resolveCrewContact,hasCrewContactOverride,crewMatchesSearch,crewQuickActionsHTML,indexCrewFlights,makeCrewSearchIndex,matchesCrewSearchIndex,compileCrewQuery,crewSearchScore,exportCrewDirectory,parseCrewDirectory,previewCrewDirectory} from './lib/crew-contacts.js';
 import {setupCompanionNavigation,companionReady} from './ui/companion-navigation.js';
-import {lookupFlights,normalizeFlightCode,prepareScanDraft,scanComparison,normalizeEntryPrefixes,readEntryPrefixes,writeEntryPrefixes,completeEntryIdentifier,scanTargetConflict} from './lib/flight-assist.js';
+import {lookupFlights,normalizeFlightCode,prepareScanDraft,scanComparison,normalizeEntryPrefixes,readEntryPrefixes,writeEntryPrefixes,completeEntryIdentifier,scanTargetConflict,verifyScanMergeTarget} from './lib/flight-assist.js';
 import {mountFlightAssist} from './lib/flight-v14-ui.js';
 import {readLogbookFields,timeTotals} from './lib/flight-times.js';
 import {requiresFinalPermission,recordFlightRevision,evidenceFingerprint} from './lib/flight-audit.js';
@@ -1223,6 +1223,10 @@ function previewImage(targetId) {
     );
     const found=lookupFlights(state.flights,{flightNo:f.flightNo,date:f.date});
     const show=(old,targetCapture=null)=>{
+      if(old){const latest=verifyScanMergeTarget(workspaceSession.view().flights,old.id,f);
+        if(targetCapture&&JSON.stringify(latest)!==JSON.stringify(old))throw Error('Chuyến đã thay đổi từ lúc mở ảnh. Mở lại chuyến để đối chiếu bản mới.');
+        old=latest;
+      }
       const imported=prepareScanDraft(old,f);
 
       imported.attachment=imageAttachment||old?.attachment;
@@ -1262,8 +1266,9 @@ function previewImage(targetId) {
     }
     if(found.kind==='ambiguous'){
       openModal('Chọn chuyến khớp ảnh',`<div class="modal-body"><p>Nhiều bản ghi cùng số hiệu/ngày. Chọn rõ chuyến cần ghi, không tự chọn kết quả đầu tiên.</p><div data-scan-match-list></div><div class="error" data-error hidden></div></div>`);
-      const list=modal.querySelector('[data-scan-match-list]');
-      for(const record of found.matches){const button=document.createElement('button');button.type='button';button.className='btn';button.textContent=record.flightNo+' · '+record.dep+' → '+record.dest+' · '+(record.reg||'Chưa có reg');button.onclick=()=>{try{show(find(record.id));}catch(err){error(err.message);}};list.append(button);}return;
+      const list=modal.querySelector('[data-scan-match-list]'),capture=asyncCapture();
+      for(const record of found.matches){const button=document.createElement('button');button.type='button';button.className='btn';const conflict=scanTargetConflict(record,f);button.textContent=record.flightNo+' · '+record.dep+' → '+record.dest+' · '+(record.reg||'Chưa có reg')+(conflict?' · Không khớp':'');button.disabled=Boolean(conflict);button.onclick=()=>{try{assertAsync(capture);const latest=verifyScanMergeTarget(workspaceSession.view().flights,record.id,f);show(latest);}catch(err){error(err.message);}};list.append(button);}
+      if(!found.matches.some(record=>!scanTargetConflict(record,f)))error('Không có hành trình khớp ảnh. Kiểm tra ảnh/ngày hoặc mở bản ghi đúng.');return;
     }
     show(found.kind==='same-day'?find(found.matches[0].id):null);
   } catch (err) {

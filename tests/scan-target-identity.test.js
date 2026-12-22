@@ -15,3 +15,6 @@ test('never replace contradictory flight identity with opened flight',()=>{
  assert.equal(scanTargetConflict(target,{flightNo:'VN0112',date:target.date,dep:'VVTS',dest:'VVDN'}),'');
  assert.match(scanTargetConflict(target,{flightNo:'VN0112',date:'2026-12-13'}),/Ngày/);
 });
+
+import {verifyScanMergeTarget} from '../public/lib/flight-assist.js';
+test('scan merge rejects same-day same-code different route, vanished candidate and ambiguous ID',()=>{const a={id:'a',flightNo:'HVN112',date:'2026-12-14',dep:'SGN',dest:'DAD'},b={...a,id:'b',dep:'HAN'},scan={flightNo:'VN0112',date:a.date,dep:'VVTS',dest:'VVDN'},before=JSON.stringify([a,b]);assert.deepEqual(verifyScanMergeTarget([a,b],'a',scan),a);assert.throws(()=>verifyScanMergeTarget([a,b],'b',scan),/Hành trình/);assert.throws(()=>verifyScanMergeTarget([a],'b',scan),/duy nhất/);assert.throws(()=>verifyScanMergeTarget([a,a],'a',scan),/duy nhất/);assert.throws(()=>verifyScanMergeTarget([a],'a',{...scan,flightNo:''}),/Thiếu/);assert.equal(JSON.stringify([a,b]),before);});
