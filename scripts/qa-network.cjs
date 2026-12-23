@@ -15,7 +15,7 @@ exports.knownProviderCancellation=function(event,failures){
  if(!event.message.endsWith(suffix)||!event.message.startsWith('/127.0.0.1:8080/'))return false;
  let diagnostic;try{diagnostic=new URL('http:/'+event.message.slice(0,-suffix.length));}catch{return false;}
  if(!/^\/google\.firestore\.v1\.Firestore\/(Listen|Write)\/channel$/.test(diagnostic.pathname)||!diagnostic.searchParams.get('SID')||!diagnostic.searchParams.get('database'))return false;
- return failures.some(item=>{let request;try{request=new URL(item.url);}catch{return false;}return item.id===event.id&&Math.abs(item.at-event.at)<=2000&&/^(cancelled|canceled|aborted)$/i.test(item.error||'')&&request.origin===diagnostic.origin&&request.pathname===diagnostic.pathname&&request.searchParams.get('SID')===diagnostic.searchParams.get('SID')&&request.searchParams.get('database')===diagnostic.searchParams.get('database');});
+ return failures.some(item=>{let request;try{request=new URL(item.url);}catch{return false;}return item.id===event.id&&Math.abs(item.at-event.at)<=2000&&/^(cancelled|canceled|aborted|load request cancelled)$/i.test(item.error||'')&&request.origin===diagnostic.origin&&request.pathname===diagnostic.pathname&&request.searchParams.get('SID')===diagnostic.searchParams.get('SID')&&request.searchParams.get('database')===diagnostic.searchParams.get('database');});
 };
 
 // A worker update probe may hit the deliberately refused local origin during Safari offline QA.

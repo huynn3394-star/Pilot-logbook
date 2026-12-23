@@ -4,15 +4,32 @@
 import tzlookup from './vendor/tz-lookup.js';
 import {mapAirports} from '../ui/airport-map-data.js';
 
-const aliases=new Map();
-for(const [icao,point] of Object.entries(mapAirports))if(point[2]){
- const code=point[2];aliases.set(code,aliases.has(code)?null:icao);
+// Build the IATA index only if an actual three-letter lookup needs it. No
+// per-airport timezone work during application startup.
+let aliases;
+function airportAliases(){
+ if(aliases)return aliases;
+ const index=new Map();
+ for(const [icao,point] of Object.entries(mapAirports))if(point[2]){
+  const code=point[2];index.set(code,index.has(code)?null:icao);
+ }
+ aliases=index;return index;
 }
-const clocks=new Map(),rad=Math.PI/180;
+const clocks=new Map(),locations=new Map(),rad=Math.PI/180;
+function boundedGet(cache,key,create,limit){
+ if(cache.has(key)){const saved=cache.get(key);cache.delete(key);cache.set(key,saved);return saved;}
+ const value=create();cache.set(key,value);
+ if(cache.size>limit)cache.delete(cache.keys().next().value);
+ return value;
+}
 export function airportLocation(code){
- const key=String(code??'').trim().toUpperCase(),icao=mapAirports[key]?key:aliases.get(key),p=mapAirports[icao];
+ const key=String(code??'').trim().toUpperCase();
+ const icao=Object.hasOwn(mapAirports,key)?key:/^[A-Z]{3}$/.test(key)?airportAliases().get(key):null;
+ const p=icao&&Object.hasOwn(mapAirports,icao)?mapAirports[icao]:null;
  if(!p)return null;
- return {icao,longitude:p[0],latitude:p[1],timeZone:tzlookup(p[1],p[0])};
+ const location=boundedGet(locations,icao,()=>({icao,longitude:p[0],latitude:p[1],timeZone:tzlookup(p[1],p[0])}),256);
+ // Do not expose mutable cached coordinates to other callers.
+ return {...location};
 }
 function timestamp(value){
  if(typeof value!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,3})?Z$/.test(value))return NaN;
@@ -22,8 +39,8 @@ function timestamp(value){
 export function isLocalNight(instant,timeZone){
  const ms=typeof instant==='number'?instant:timestamp(instant);
  if(!Number.isFinite(ms))throw Error('Invalid UTC instant');
- if(!clocks.has(timeZone))clocks.set(timeZone,new Intl.DateTimeFormat('en-GB',{timeZone,hour:'2-digit',hourCycle:'h23'}));
- const hour=Number(clocks.get(timeZone).format(new Date(ms)));
+ const formatter=boundedGet(clocks,timeZone,()=>new Intl.DateTimeFormat('en-GB',{timeZone,hour:'2-digit',hourCycle:'h23'}),128);
+ const hour=Number(formatter.format(new Date(ms)));
  return hour>=18||hour<6;
 }
 /** Shortest great circle, including date-line crossings. Antipodes have no unique route. */

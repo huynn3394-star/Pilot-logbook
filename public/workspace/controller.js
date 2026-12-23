@@ -2,7 +2,7 @@ const transient=new Set(['unavailable','deadline-exceeded','aborted','resource-e
 const authentication=new Set(['unauthenticated','permission-denied','auth/user-token-expired','auth/invalid-user-token','auth/user-disabled','auth/user-not-found','auth/invalid-refresh-token']);
 const key=r=>r.kind+'\0'+(r.recordId??r.id);
 export function createWorkspaceController({account,repository,coordinator,transportFactory=()=>account.workspaceTransport(),onStatus=()=>{},online=()=>globalThis.navigator?.onLine!==false,scheduler={setTimeout:(...args)=>globalThis.setTimeout(...args),clearTimeout:id=>globalThis.clearTimeout(id),random:Math.random}}){
- const token=coordinator.capture();let stopped=false,running=null,timer=null,transport=null,unlisten=()=>{},retries=0,knownRevision=0,current={kind:'local'};
+ const token=coordinator.capture();let stopped=false,running=null,timer=null,transport=null,unlisten=()=>{},retries=0,knownRevision=0,followup=false,current={kind:'local'};
  const alive=()=>!stopped&&coordinator.isCurrent(token)&&token.uid===repository.uid;
  const guard=()=>{if(!alive())throw new Error('Tài khoản đã đổi; dừng đồng bộ.');};
  const set=value=>{if(alive()){current=value;onStatus({...value});}};
@@ -11,7 +11,7 @@ export function createWorkspaceController({account,repository,coordinator,transp
  const cancelIfChanged=()=>{if(!alive()){clear();disconnect();}};
  const offCoordinator=coordinator.subscribe(cancelIfChanged),offAccount=account.subscribe(cancelIfChanged);
  function arm(delay){clear();timer=scheduler.setTimeout(()=>{timer=null;return syncNow();},delay);timer?.unref?.();}
- function schedule(){if(!alive())return;set({kind:online()?'pending':'offline'});if(online())arm(2000);}
+ function schedule(){if(!alive())return;if(!online()){set({kind:'offline'});clear();return;}if(running){followup=true;return;}set({kind:'pending'});arm(2000);}
  async function pull(){const snapshot=await transport.pull();guard();await repository.acceptRemote(snapshot,token);guard();knownRevision=snapshot.cloudRevision;}
  async function run(){
   if(!alive())return;
@@ -44,6 +44,8 @@ export function createWorkspaceController({account,repository,coordinator,transp
    if(transient.has(error.code)&&retries<5)arm(Math.min(60000,2000*2**retries++)*(.8+.4*scheduler.random()));
   }
  }
- function syncNow(){if(!alive())return Promise.resolve();clear();if(running)return running;running=run().finally(()=>{running=null;});return running;}
- return{syncNow,schedule,status:()=>({...current}),stop(){if(stopped)return;stopped=true;clear();disconnect();offAccount();offCoordinator();}};
+ // Requests from local writes or cloud revision notifications during a run
+ // must survive even when the run takes longer than the debounce interval.
+ function syncNow(){if(!alive())return Promise.resolve();if(running)return running;clear();followup=false;running=run().finally(()=>{running=null;const again=followup;followup=false;if(again&&alive()&&online()&&timer===null&&!['reauth','disabled','readonly'].includes(current.kind)){if(current.kind==='synced')set({kind:'pending'});arm(2000);}});return running;}
+ return{syncNow,schedule,status:()=>({...current}),stop(){if(stopped)return;stopped=true;followup=false;clear();disconnect();offAccount();offCoordinator();}};
 }

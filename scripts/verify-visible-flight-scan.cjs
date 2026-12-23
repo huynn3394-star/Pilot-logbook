@@ -11,13 +11,16 @@ const report={scope:'Real local app; synthetic guest flights and OCR text; exter
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
  try{
   for(const [engineName,engine]of Object.entries({chromium,webkit})){
-   let browser=await engine.launch({headless:true}),scenario=0;
+   const browser=engineName==='webkit'?null:await engine.launch({headless:true});
    try{for(const width of [320,390,820,1440])for(const theme of ['light','dark']){
-    // WebKit has intermittently lost its storage/network process across reused
-    // isolated contexts. Start each scenario with its own browser process, but
-    // keep the SAME context throughout online setup, offline navigation and reload.
-    if(engineName==='webkit'&&scenario++>0){await browser.close();browser=await engine.launch({headless:true});}
-    const context=await browser.newContext({viewport:{width,height:1000}}),p=await context.newPage(),errors=[];
+    // Installed PWA storage is persistent. Use a fresh on-disk WebKit profile
+    // per scenario rather than an ephemeral context whose storage can vanish.
+    // Keep the SAME context/profile for online setup, offline navigation and reload.
+    const profile=engineName==='webkit'?await fs.mkdtemp(path.join(require('node:os').tmpdir(),'avilog-scan-')):null;
+    let context;
+    try{context=profile?await engine.launchPersistentContext(profile,{headless:true,viewport:{width,height:1000}}):await browser.newContext({viewport:{width,height:1000}});}
+    catch(error){if(profile)await fs.rm(profile,{recursive:true,force:true});throw error;}
+    const p=context.pages()[0]||await context.newPage(),errors=[];
     let scanDialogDecision='accept',scanDialogMessages=[];p.on('dialog',async d=>{if(d.type()==='confirm'&&d.message().includes('Ảnh có thể thuộc')){scanDialogMessages.push(d.message());if(scanDialogDecision==='dismiss'){await d.dismiss();return;}}await d.accept();});p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(e.message));
     const ready=()=>p.waitForFunction(()=>getComputedStyle(document.documentElement).getPropertyValue('--ui-revision').trim()==='avilog-shared-v1',null,{timeout:15000});
     try{
@@ -115,6 +118,7 @@ const report={scope:'Real local app; synthetic guest flights and OCR text; exter
       const beforeOffline=await p.evaluate(async()=>JSON.stringify(await (await import('/lib/storage.js')).readState()));
       assert(beforeOffline.includes(records[0].id)&&beforeOffline.includes(records[1].id),'Both saved records must exist before offline navigation');
       await p.evaluate(()=>localStorage.setItem('qa-offline-scan-sentinel','keep'));
+       assert.equal(await p.evaluate(()=>localStorage.getItem('qa-offline-scan-sentinel')),'keep','Storage sentinel exists before network loss');
       unavailable=true;
       // Block uncached API/network in both browsers; Chromium also supports the offline flag.
       if(engineName==='chromium')await context.setOffline(true);
@@ -144,8 +148,8 @@ const report={scope:'Real local app; synthetic guest flights and OCR text; exter
      report.failurePage=await p.evaluate(async()=>({url:location.href,title:document.title,ready:document.readyState,online:navigator.onLine,controller:navigator.serviceWorker?.controller?.scriptURL||null,text:document.body?.innerText.slice(0,600),cacheKeys:await caches.keys().catch(()=>[]),sentinel:localStorage.getItem('qa-offline-scan-sentinel'),storage:await (async()=>{try{const s=await (await import('/lib/storage.js')).readState();return {count:s?.flights?.length??null,ids:s?.flights?.map(f=>f.id)||[]};}catch(e){return {error:e.name+': '+e.message};}})()})).catch(e=>({diagnosticError:e.message}));
      await p.screenshot({path:path.join(out,`${engineName}-${width}-${theme}-failure.png`),fullPage:true}).catch(()=>{});throw error;
     }
-    finally{unavailable=false;await context.close();}
-   }}finally{await browser.close();}
+    finally{unavailable=false;try{await context.close();}finally{if(profile)await fs.rm(profile,{recursive:true,force:true});}}
+   }}finally{await browser?.close();}
   }
  }catch(error){report.errors.push(error.stack||String(error));process.exitCode=1;}
  finally{await new Promise(r=>{server.close(r);server.closeAllConnections();});await fs.writeFile(path.join(out,'QA.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({scope:report.scope,passed:report.checks.length,labels:report.checks.map(c=>c.label),errors:report.errors,lastMeasurement:report.lastMeasurement,failurePage:report.failurePage},null,2));}

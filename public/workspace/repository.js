@@ -1,5 +1,6 @@
 import {clone,canonical,sha256,bytes,validUID,validateRecord,validateOperation,validateEvidence,MAX_RECORDS,MAX_OPERATION_BYTES} from './schema.js';
 import {emptySnapshot,applyChanges,mergeRecord} from './model.js';
+import {inspectConflictResolution} from './flight-conflict.js';
 
 const DB='avilog-workspaces-v1',STORES=['workspaces','outbox','conflicts','blobs','transfers','recoveries','devicePreferences'];
 let connection;
@@ -165,13 +166,24 @@ export async function openWorkspace({uid,token,isCurrent,locks=globalThis.naviga
    if(!blob||!refs.length||refs.some(r=>!r.evidence.cloudReady)||rows.transfers.some(r=>r.hash===hash&&r.state!=='complete')||rows.outbox.some(r=>retained(r.operation))||rows.recoveries.some(retained)||rows.conflicts.some(retained))return false;
    tx.objectStore('blobs').delete([uid,hash]);return true;
   });},
-  async resolveConflict({conflictId,changes},t=token){await transaction(['workspaces','outbox','conflicts','recoveries'],'readwrite',t,true,(rows,tx)=>{
-   const conflict=rows.conflicts.find(r=>r.id===conflictId);if(!conflict)throw new Error('Không có xung đột này.');const state=getState(rows),old=rows.outbox.find(r=>r.id===conflict.operationId);
+  async resolveConflict({conflictId,expected,changes},t=token){const result=await transaction(['workspaces','outbox','conflicts','recoveries'],'readwrite',t,true,(rows,tx)=>{
+   const conflict=rows.conflicts.find(r=>r.id===conflictId),state=getState(rows);
+   const check=inspectConflictResolution({conflict,expected,baseline:state.baseline,outbox:rows.outbox,changes});
+   if(check.kind==='stale-review')throw Error('Xung đột đã thay đổi. Đóng và mở lại để đối chiếu.');
+   if(check.kind==='receipt-pending')throw Error('Cần nhận biên nhận đồng bộ trước khi giải quyết xung đột.');
+   if(check.kind==='remote-advanced'){
+    // Keep the original reviewed branch in recovery before publishing the
+    // newer remote version. Do not stage a resolution until the user reviews it.
+    tx.objectStore('recoveries').put({uid,id:crypto.randomUUID(),type:'conflict-review-refresh',source:clone(conflict)});
+    tx.objectStore('conflicts').put({...clone(conflict),remote:clone(check.latest),groups:['record'],reason:'Bản cloud đã thay đổi. Đối chiếu lại toàn bộ hai phiên bản.'});
+    return 'remote-advanced';
+   }
+   const old=rows.outbox.find(r=>r.id===conflict.operationId);
    tx.objectStore('recoveries').put({uid,id:crypto.randomUUID(),type:'resolution',source:clone({conflict,operation:old?.operation||null})});
    const carry=old?old.operation.changes.filter(c=>keyOf(c)!==keyOf({kind:conflict.kind,id:conflict.recordId})&&!rows.conflicts.some(f=>f.id!==conflictId&&f.kind===c.kind&&f.recordId===c.id)):[];
    if(old){tx.objectStore('outbox').delete([uid,old.id]);rows.outbox=rows.outbox.filter(r=>r.id!==old.id);}
-   tx.objectStore('conflicts').delete([uid,conflictId]);rows.conflicts=rows.conflicts.filter(r=>r.id!==conflictId);stage(state,rows,[...carry,...changes],tx,{priority:true});rebase(state,rows,tx);tx.objectStore('workspaces').put(state);
-  },['workspaces','outbox','conflicts']);notify({localQueue:true});},
+   tx.objectStore('conflicts').delete([uid,conflictId]);rows.conflicts=rows.conflicts.filter(r=>r.id!==conflictId);stage(state,rows,[...carry,...changes],tx,{priority:true});rebase(state,rows,tx);tx.objectStore('workspaces').put(state);return 'resolved';
+  },['workspaces','outbox','conflicts']);if(result==='remote-advanced'){notify();throw Error('Bản cloud vừa thay đổi. Chưa lưu lựa chọn; đóng và mở lại bảng xung đột để đối chiếu.');}notify({localQueue:true});},
   release(){if(released)return;released=true;writable=false;unlock();}
  };
  return api;

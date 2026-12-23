@@ -122,7 +122,7 @@ jobs:
           retention-days: 7
 
   ui-preview:
-    if: startsWith(github.ref, 'refs/heads/fix/security-ci-avilog-upgrade-02') || startsWith(github.ref, 'refs/heads/fix/security-ci-avilog-upgrade-04') || startsWith(github.ref, 'refs/heads/fix/security-ci-avilog-upgrade-05') || startsWith(github.ref, 'refs/heads/fix/security-ci-avilog-upgrade-07') || startsWith(github.ref, 'refs/heads/fix/security-ci-avilog-upgrade-06') || startsWith(github.ref, 'refs/heads/fix/security-ci-avilog-integrated')
+    if: startsWith(github.ref, 'refs/heads/fix/security-ci-avilog-upgrade-02') || startsWith(github.ref, 'refs/heads/fix/security-ci-avilog-upgrade-04') || startsWith(github.ref, 'refs/heads/fix/security-ci-avilog-upgrade-05') || startsWith(github.ref, 'refs/heads/fix/security-ci-avilog-upgrade-07') || startsWith(github.ref, 'refs/heads/fix/security-ci-avilog-upgrade-08') || startsWith(github.ref, 'refs/heads/fix/security-ci-avilog-upgrade-06') || startsWith(github.ref, 'refs/heads/fix/security-ci-avilog-integrated')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -141,13 +141,17 @@ jobs:
       - run: npm run build:atpl-account
       - run: npx playwright install --with-deps chromium webkit
       - run: node scripts/verify-ui-preview.cjs
+      - run: node scripts/verify-performance.cjs
+        if: ${{ !cancelled() && startsWith(github.ref, 'refs/heads/fix/security-ci-avilog-upgrade-08') }}
       - run: node scripts/verify-weather-upgrade.cjs
         if: ${{ !cancelled() && (startsWith(github.ref, 'refs/heads/fix/security-ci-avilog-upgrade-04') || startsWith(github.ref, 'refs/heads/fix/security-ci-avilog-upgrade-06') || startsWith(github.ref, 'refs/heads/fix/security-ci-avilog-integrated')) }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: avilog-ui-preview
-          path: test-results/ui-preview/
+          path: |
+            test-results/ui-preview/
+            test-results/performance/
           retention-days: 7
 
   admin-container:

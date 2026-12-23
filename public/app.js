@@ -1,4 +1,4 @@
-import {watchWorkerActivation} from './ui/worker-update.js';
+import {watchWorkerActivation,requestWaitingWorkerActivation} from './ui/worker-update.js';
 import {renderHome} from './ui/home.js';
 import {navigationItems,renderSidebar,renderBottomNavigation} from './ui/navigation.js';
 import {normalizeCrewContact,readCrewContact,writeCrewContact,crewContactHTML,crewCodeHTML,resolveCrewContact,hasCrewContactOverride,crewMatchesSearch,crewQuickActionsHTML,indexCrewFlights,makeCrewSearchIndex,matchesCrewSearchIndex,compileCrewQuery,crewSearchScore,exportCrewDirectory,parseCrewDirectory,previewCrewDirectory} from './lib/crew-contacts.js';
@@ -34,7 +34,7 @@ import {
   normalizeEvents,
   isWaderCsvFlight,
 } from "./lib/domain.js";
-import { WADER_CSV_MAX_BYTES, newWaderCsvRecords, parseWaderCsv } from "./lib/wader-csv.js";
+// CSV parsing is only needed after the user chooses a CSV file.
 import {
   parseRoster,
   parseAircraft,
@@ -53,7 +53,9 @@ import { mountBackupUI } from './workspace/backup-ui.js';
 import { createWeatherCollector,createWeatherWatch } from './workspace/weather.js';
 import {mountWeatherWatch} from './workspace/weather-watch-ui.js';
 import { evaluateRules } from "./lib/rules.js";
-import { extractPDF, extractImage, asDataURL } from "./lib/importers.js";
+// Keep the large import path out of the startup module graph. The service
+// worker still precaches the same files for offline imports.
+import { extractPDF, extractImage, asDataURL, loadWaderCsv } from "./lib/lazy-imports.js";
 import { readA320Scan } from "./lib/a320-scan.js";
 const paths = {
   plane: "m22 2-7 20-4-9-9-4Z M22 2 11 13",
@@ -151,10 +153,10 @@ async function draftContent(){if(!formDirty)return null;const forms=[...document
 function exportDraft(draft){download('avilog-unsaved-draft.json',JSON.stringify({format:'avilog-workspace-recovery',version:1,draft}),'application/json');return true;}
 async function beforeAccountSwitch(){const current=workspaceSession,draft=await draftContent();const ok=await current.prepareSwitch({draft,exportDraft:async value=>exportDraft(value),confirmDiscard:async()=>confirm('Không lưu được bản nháp. Bỏ bản nháp và đổi tài khoản?')});if(ok)draftPrepared=true;return ok;}
 async function transitionAccount(){if(transitioning||!workspaceSession)return;transitioning=true;try{if(formDirty&&!draftPrepared){const draft=await draftContent();openModal('Tài khoản đã thay đổi','<div class="modal-body"><p>Bản nháp thuộc tài khoản cũ. Hãy xuất bản nháp hoặc chủ động bỏ trước khi mở dữ liệu tài khoản mới.</p><button class="btn primary" data-workspace-draft="export">Xuất bản nháp rồi tiếp tục</button><button class="btn ghost" data-workspace-draft="discard">Bỏ bản nháp rồi tiếp tục</button></div>');modal.querySelector('.modal-head button').hidden=true;await new Promise(resolve=>{const cancel=event=>event.preventDefault();modal.addEventListener('cancel',cancel);const click=event=>{const button=event.target.closest('[data-workspace-draft]');if(!button)return;if(button.dataset.workspaceDraft==='export')exportDraft(draft);modal.removeEventListener('click',click);modal.removeEventListener('cancel',cancel);resolve();};modal.addEventListener('click',click);});}formDirty=false;draftPrepared=false;modal.close();await bootWorkspace();resumeWelcomeEntry();}catch(err){error(err.message);}finally{transitioning=false;}}
-function connectWorkspaceServices(){if(!workspaceSession?.isCurrent())return;workspaceController?.stop();evidenceTransfers?.stop();workspaceController=null;evidenceTransfers=null;if(account&&workspaceSession.uid){const current=workspaceSession;const update=area=>status=>{if(workspaceSession===current&&current.isCurrent()){coordinator.publishAreaStatus({uid:current.uid,area,status});accountUI?.render();}};workspaceController=createWorkspaceController({account,repository:current.repository,coordinator,onStatus:update('workspace')});evidenceTransfers=createTransfers({account,repository:current.repository,coordinator,onStatus:update('evidence')});account.ready.then(()=>{if(workspaceSession===current&&current.isCurrent()){workspaceController.schedule();evidenceTransfers.pump();}});}mountWorkspaceControls();}
+function connectWorkspaceServices({mount=true}={}){if(!workspaceSession?.isCurrent())return;workspaceController?.stop();evidenceTransfers?.stop();workspaceController=null;evidenceTransfers=null;if(account&&workspaceSession.uid){const current=workspaceSession;const update=area=>status=>{if(workspaceSession===current&&current.isCurrent()){coordinator.publishAreaStatus({uid:current.uid,area,status});accountUI?.render();}};workspaceController=createWorkspaceController({account,repository:current.repository,coordinator,onStatus:update('workspace')});evidenceTransfers=createTransfers({account,repository:current.repository,coordinator,onStatus:update('evidence')});account.ready.then(()=>{if(workspaceSession===current&&current.isCurrent()){workspaceController.schedule();evidenceTransfers.pump();}});}if(mount)mountWorkspaceControls();}
 function mountWorkspaceControls(){accountUI?.dispose();backupUI?.dispose();if(!workspaceSession||!state)return;const host=document.querySelector('[data-workspace-account]');if(host)accountUI=mountWorkspaceUI({element:host,viewState:accountViewState,session:workspaceSession,account,coordinator,controller:workspaceController,transfers:evidenceTransfers,beforeSwitch:beforeAccountSwitch,openDialog:(title,body)=>{openModal(title,body);return modal;},onError:error,onChanged:()=>{},onBackup:navyBackup,onLegacyImport:()=>{tab="settings";render();document.querySelector('[data-workspace-backup="import"]')?.click();}});const backups=document.querySelector('[data-workspace-backups]');if(backups)backupUI=mountBackupUI({element:backups,session:workspaceSession,v14Enabled:()=>account?.config?.logbookV14Enabled===true,transfers:evidenceTransfers,openDialog:(title,body)=>{openModal(title,body);return modal;},onChanged:()=>{workspaceController?.schedule();evidenceTransfers?.pump();}});}
 // Auth can advance again while a new session opens; discard that stale opening and use the latest generation.
-async function bootWorkspace(){const previousUID=workspaceSession?.uid,version=++bootVersion;workspaceController?.stop();evidenceTransfers?.stop();workspaceSession?.release();weatherCollector?.clear();weatherWatchUI?.dispose();weatherWatch?.dispose();let candidate;const openingToken=coordinator.capture();try{candidate=await openWorkspaceSession({coordinator,v14Enabled:()=>account?.config?.logbookV14Enabled===true,onLocalChange:()=>{if(workspaceSession===candidate&&candidate.isCurrent()){workspaceController?.schedule();evidenceTransfers?.pump();}},onView:next=>{if(workspaceSession!==candidate)return;if(busyForm()){pendingRemote=true;accountUI?.render();}else{state=next;render();}},onTransition:()=>{transitionAccount();}});}catch(err){if(version===bootVersion&&!coordinator.isCurrent(openingToken))return bootWorkspace();throw err;}if(version!==bootVersion){candidate.release();return;}workspaceSession=candidate;state=candidate.view();if(previousUID!==candidate.uid){weatherViewState={};accountViewState={};pageViewState={};navyFilters=defaultFilters();navyLimit=80;query='';logFilter='all';}weatherWatch=createWeatherWatch({adaptive:true,uid:candidate.uid,airports:state.settings.weatherAirports||[],isCurrent:()=>workspaceSession===candidate&&candidate.isCurrent()});formDirty=false;pendingRemote=false;render();connectWorkspaceServices();weatherCollector=createWeatherCollector({isCurrent:token=>candidate.isCurrent()&&coordinator.isCurrent(token)});collectTodayWeather().catch(()=>{});}
+async function bootWorkspace(){const previousUID=workspaceSession?.uid,version=++bootVersion;workspaceController?.stop();evidenceTransfers?.stop();workspaceSession?.release();weatherCollector?.clear();weatherWatchUI?.dispose();weatherWatch?.dispose();let candidate;const openingToken=coordinator.capture();try{candidate=await openWorkspaceSession({coordinator,v14Enabled:()=>account?.config?.logbookV14Enabled===true,onLocalChange:()=>{if(workspaceSession===candidate&&candidate.isCurrent()){workspaceController?.schedule();evidenceTransfers?.pump();}},onView:next=>{if(workspaceSession!==candidate)return;if(busyForm()){pendingRemote=true;accountUI?.render();}else{state=next;render();}},onTransition:()=>{transitionAccount();}});}catch(err){if(version===bootVersion&&!coordinator.isCurrent(openingToken))return bootWorkspace();throw err;}if(version!==bootVersion){candidate.release();return;}workspaceSession=candidate;state=candidate.view();if(previousUID!==candidate.uid){weatherViewState={};accountViewState={};pageViewState={};navyFilters=defaultFilters();navyLimit=80;query='';logFilter='all';}weatherWatch=createWeatherWatch({adaptive:true,uid:candidate.uid,airports:state.settings.weatherAirports||[],isCurrent:()=>workspaceSession===candidate&&candidate.isCurrent()});formDirty=false;pendingRemote=false;connectWorkspaceServices({mount:false});render();weatherCollector=createWeatherCollector({isCurrent:token=>candidate.isCurrent()&&coordinator.isCurrent(token)});collectTodayWeather().catch(()=>{});}
 let foregroundWeatherPending=false,lastForegroundWeather=0;
 async function refreshBriefingWeather(force=false){
  if(tab!=='schedule'||busyForm()||saving||document.hidden||!navigator.onLine||foregroundWeatherPending)return;
@@ -888,8 +890,10 @@ function importWaderCsv() {
     if (!file) return;
     formDirty = true;
     try {
-      if (file.size > WADER_CSV_MAX_BYTES) throw Error("CSV tối đa 10 MB.");
       progress.textContent = "Đang đọc Wader CSV…";
+      const {WADER_CSV_MAX_BYTES,parseWaderCsv,newWaderCsvRecords}=await loadWaderCsv();
+      if (!asyncCurrent(capture) || current !== generation) return;
+      if (file.size > WADER_CSV_MAX_BYTES) throw Error("CSV tối đa 10 MB.");
       const result = await parseWaderCsv(await file.text());
       if (!asyncCurrent(capture) || current !== generation) return;
       parsed = result;
@@ -912,6 +916,8 @@ function importWaderCsv() {
         throw Error("Tài khoản này chưa bật phân bổ giờ Logbook V14. CSV chưa được lưu.");
       save.disabled = fileInput.disabled = confirmImport.disabled = true;
       saving = true;
+      const {newWaderCsvRecords}=await loadWaderCsv();
+      assertAsync(capture);
       const { view: updated, records } = await workspaceSession.appendImport(view => newWaderCsvRecords(view, parsed), capture.token);
       if (!asyncCurrent(capture)) return;
       state = updated;
@@ -1989,11 +1995,18 @@ if ("serviceWorker" in navigator){
   });
   window.addEventListener('pagehide',stopWorkerWatch,{once:true});
   sw.register('/sw.js',{updateViaCache:'none'}).then(reg=>{
-    const check=()=>{if(!navigator.onLine||document.hidden||Date.now()-lastCheck<60000)return;lastCheck=Date.now();reg.update().catch(()=>{});};
+    const activateWaiting=()=>requestWaitingWorkerActivation(reg,sw,()=>!busyForm()&&!saving&&!document.hidden&&!reloading);
+    let watched=null;
+    const installed=()=>{if(watched?.state==='installed')activateWaiting();};
+    const watchInstall=()=>{watched?.removeEventListener('statechange',installed);watched=reg.installing;watched?.addEventListener('statechange',installed);activateWaiting();};
+    const check=()=>{activateWaiting();if(!navigator.onLine||document.hidden||Date.now()-lastCheck<60000)return;lastCheck=Date.now();reg.update().then(activateWaiting).catch(()=>{});};
+    reg.addEventListener('updatefound',watchInstall);
     document.addEventListener('visibilitychange',check);
     window.addEventListener('focus',check);
     window.addEventListener('online',check);
-    check();
+    modal.addEventListener('close',activateWaiting);
+    window.addEventListener('pagehide',()=>{watched?.removeEventListener('statechange',installed);reg.removeEventListener('updatefound',watchInstall);document.removeEventListener('visibilitychange',check);window.removeEventListener('focus',check);window.removeEventListener('online',check);modal.removeEventListener('close',activateWaiting);},{once:true});
+    watchInstall();check();
   }).catch(()=>toast('Chưa bật được offline cache. Dữ liệu vẫn lưu trên thiết bị.'));
 }
 setInterval(() => {

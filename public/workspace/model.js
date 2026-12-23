@@ -23,8 +23,17 @@ export function mergeRecord({base,local,remote}){
   if(name==='actual'&&base.data.confirmed!==true&&remote.data.confirmed===true&&!same(l,r)){conflicts.push(name);continue;}
   for(const k of keys)if(Object.hasOwn(local.data,k))result.data[k]=clone(local.data[k]);else delete result.data[k];
  }
+ // A newly confirmed server flight protects identity and evidence as well as
+ // Actual. Compare hashes rather than transfer metadata: cloudReady alone
+ // is not a change to the evidence itself.
+ if(local.kind==='flight'&&base.data.confirmed!==true&&remote.data.confirmed===true){
+  const identityChanged=['date','flightNo'].some(key=>!same(dataValue(local,[key]),dataValue(base,[key]))&&!same(dataValue(local,[key]),dataValue(remote,[key])));
+  if(identityChanged&&!conflicts.includes('identity')&&!conflicts.includes('actual'))conflicts.push('identity');
+  const hash=record=>record.evidence?.sha256||'';
+  if(hash(local)!==hash(base)&&hash(local)!==hash(remote)&&!conflicts.includes('evidence'))conflicts.push('evidence');
+ }
  const b=base.evidence??null,l=local.evidence??null,r=remote.evidence??null;
- if(!same(l,b)){if(!same(r,b)&&!same(l,r)){if(l&&r&&same({...l,cloudReady:false},{...r,cloudReady:false}))result.evidence={...l,cloudReady:l.cloudReady||r.cloudReady};else conflicts.push('evidence');}else if(l)result.evidence=clone(l);else delete result.evidence;}
+ if(!same(l,b)){if(!same(r,b)&&!same(l,r)){if(l&&r&&same({...l,cloudReady:false},{...r,cloudReady:false}))result.evidence={...l,cloudReady:l.cloudReady||r.cloudReady};else if(!conflicts.includes('evidence'))conflicts.push('evidence');}else if(l)result.evidence=clone(l);else delete result.evidence;}
  if(la){result.archived=local.archived;if(local.archive)result.archive=clone(local.archive);else delete result.archive;}
  if(conflicts.length)return conflict(base,local,remote,conflicts);if(lc&&local.data.updatedAt!==undefined)result.data.updatedAt=local.data.updatedAt;
  try{validateRecord(result);}catch{return conflict(base,local,remote,['validation'],'Các thay đổi kết hợp không còn hợp lệ; cần xem lại.');}return {record:result,conflict:null};
