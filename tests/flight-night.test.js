@@ -82,3 +82,5 @@ test('great-circle routes cross the date line and handle identical points withou
 test('night modules and geographic lookup are cached for offline entry',()=>{
  const sw=readFileSync('public/sw.js','utf8');for(const path of ['/lib/flight-night.js','/lib/flight-night-ui.js','/lib/vendor/tz-lookup.js','/ui/airport-map-data.js'])assert(sw.includes('"'+path+'"'));
 });
+
+test('repeated airport lookup returns isolated values and preserves unknown/ambiguous handling',()=>{const original=airportLocation('SGN'),modified=airportLocation('VVTS');modified.latitude=90;modified.timeZone='UTC';assert.deepEqual(airportLocation('VVTS'),original);assert.notEqual(airportLocation('SGN'),original);for(const code of ['constructor','__proto__','ZZZZ',''])assert.equal(airportLocation(code),null);assert.equal(calculateFlightNight(flight('10:30','11:30')).nightMinutes,30);});

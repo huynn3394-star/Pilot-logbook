@@ -26,7 +26,11 @@ const {performance}=require('node:perf_hooks');const {chromium,webkit}=require('
     unavailable=true;if(name==='chromium')await context.setOffline(true);
     const offline=await p.evaluate(async()=>{const m=await import('/lib/lazy-imports.js'),i=await m.loadImporters(),csv=await m.loadWaderCsv();return {pdf:typeof i.extractPDF,image:typeof i.extractImage,csv:typeof csv.parseWaderCsv,unreachable:await fetch('/api/health?performance-offline='+Date.now(),{cache:'no-store'}).then(()=>false,()=>true)};});
     assert.deepEqual(offline,{pdf:'function',image:'function',csv:'function',unreachable:true});assert.equal(await p.evaluate(async()=>JSON.stringify(await(await import('/lib/storage.js')).readState())),before);assert.deepEqual(errors,[]);
-    report.checks.push({browser:name,width,welcomeMs,guestHomeMs,warmHomeMs,uniqueDocumentResources:unique.length,decodedBytesReported:unique.reduce((s,e)=>s+e.decoded,0),transferBytesReported:unique.reduce((s,e)=>s+e.transfer,0),transitions,lazyImports:true,offlineImports:true,stateUnchanged:true});
+    // Read-only cache inventory: never evict user downloads or enumerate private
+    // IDB/evidence contents. Report only counts of known public caches.
+    const cacheInventory=await p.evaluate(async()=>{const keys=await caches.keys(),result={shellCaches:0,shellEntries:0,atplEntries:0,ocrEntries:0};for(const key of keys){if(key.startsWith('avilog-shell-')){result.shellCaches++;result.shellEntries+=(await(await caches.open(key)).keys()).length;}else if(key==='avilog-atpl-v1')result.atplEntries=(await(await caches.open(key)).keys()).length;else if(key==='avilog-ocr-v1')result.ocrEntries=(await(await caches.open(key)).keys()).length;}return result;});
+    assert.equal(cacheInventory.shellCaches,1,'one active shell cache');assert(cacheInventory.shellEntries>0);
+    report.checks.push({browser:name,width,cacheInventory,welcomeMs,guestHomeMs,warmHomeMs,uniqueDocumentResources:unique.length,decodedBytesReported:unique.reduce((s,e)=>s+e.decoded,0),transferBytesReported:unique.reduce((s,e)=>s+e.transfer,0),transitions,lazyImports:true,offlineImports:true,stateUnchanged:true});
    }finally{unavailable=false;await browser.close();}
   }
  }}finally{server.closeAllConnections();await new Promise(r=>server.close(r));await fs.writeFile(path.join(out,'QA.json'),JSON.stringify(report,null,2));}
