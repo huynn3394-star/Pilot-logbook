@@ -87,3 +87,32 @@ test('same deterministic import on two real devices applies once and resumes lat
  const acks=await Promise.all([a.commit(first),b.commit(second)]);assert.equal(acks.flatMap(r=>r.results).filter(r=>r.status==='accepted').length,1);assert.equal((await a.pull()).records.length,1);
  const f=flightRecord({revision:0,data:{captainId:'p1'}}),tail=op([{kind:'flight',id:'f1',base:null,next:f}],'import-resume');tail.importPart={hash:'c'.repeat(64),index:1,total:2};await b.commit(tail);assert.equal((await a.pull()).records.length,2);assert.deepEqual(await a.commit(first),acks[0]);a.close();b.close();
 });
+
+
+test('three independent SDK clients retain remote FINAL against stale identity and evidence changes',async()=>{
+ const a=transport(aDB),b=transport(bDB),c=transport(env.authenticatedContext('alice',{firebase:{sign_in_provider:'google.com'}}).firestore());
+ try{
+  const seed=flightRecord({revision:0,data:{confirmed:false}});
+  assert.equal((await a.commit(op([{kind:'flight',id:'f1',base:null,next:seed}],'final-seed'))).results[0].status,'accepted');
+  const oldB=(await b.pull()).records[0],oldC=(await c.pull()).records[0];
+  const confirmed=clone(oldB);confirmed.data.confirmed=true;
+  assert.equal((await a.commit(op([{kind:'flight',id:'f1',base:oldB,next:confirmed}],'final-confirm'))).results[0].status,'accepted');
+  const identity=clone(oldB);identity.data.flightNo='VN0606';
+  const evidence=clone(oldC);evidence.evidence={sha256:'a'.repeat(64),mime:'image/png',bytes:50,cloudReady:false};
+  const [idAck,photoAck]=await Promise.all([
+   b.commit(op([{kind:'flight',id:'f1',base:oldB,next:identity}],'stale-identity')),
+   c.commit(op([{kind:'flight',id:'f1',base:oldC,next:evidence}],'stale-photo'))
+  ]);
+  for(const [ack,group] of [[idAck,'identity'],[photoAck,'evidence']]){
+   assert.equal(ack.results[0].status,'conflict');
+   assert.ok(ack.results[0].conflict.groups.includes(group));
+   assert.equal(ack.results[0].conflict.remote.data.confirmed,true);
+  }
+  const views=await Promise.all([a.pull(),b.pull(),c.pull()]);
+  assert.deepEqual(views[0],views[1]);assert.deepEqual(views[1],views[2]);
+  const current=views[0].records[0];assert.equal(current.data.confirmed,true);
+  assert.equal(current.data.flightNo,seed.data.flightNo);assert.equal(current.evidence,undefined);
+  assert.equal(idAck.results[0].conflict.local.data.flightNo,'VN0606');
+  assert.equal(photoAck.results[0].conflict.local.evidence.sha256,'a'.repeat(64));
+ }finally{a.close();b.close();c.close();}
+});
