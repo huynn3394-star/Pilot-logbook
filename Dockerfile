@@ -18,4 +18,4 @@ COPY server.js ./server.js
 ENV NODE_ENV=production
 USER node
 EXPOSE 3000
-CMD ["node", "server.js"]
+CMD ["node", "lib/qa-staging.mjs"]
