@@ -154,11 +154,11 @@ jobs:
             test-results/performance/
           retention-days: 7
 
-  admin-container:
+  staging-container:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: bash scripts/verify-admin-container.sh
+      - run: bash scripts/verify-staging-container.sh
