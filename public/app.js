@@ -34,7 +34,7 @@ import {
   normalizeEvents,
   isWaderCsvFlight,
 } from "./lib/domain.js";
-import { WADER_CSV_MAX_BYTES, newWaderCsvRecords, parseWaderCsv } from "./lib/wader-csv.js";
+// CSV parsing is only needed after the user chooses a CSV file.
 import {
   parseRoster,
   parseAircraft,
@@ -53,7 +53,9 @@ import { mountBackupUI } from './workspace/backup-ui.js';
 import { createWeatherCollector,createWeatherWatch } from './workspace/weather.js';
 import {mountWeatherWatch} from './workspace/weather-watch-ui.js';
 import { evaluateRules } from "./lib/rules.js";
-import { extractPDF, extractImage, asDataURL } from "./lib/importers.js";
+// Keep the large import path out of the startup module graph. The service
+// worker still precaches the same files for offline imports.
+import { extractPDF, extractImage, asDataURL, loadWaderCsv } from "./lib/lazy-imports.js";
 import { readA320Scan } from "./lib/a320-scan.js";
 const paths = {
   plane: "m22 2-7 20-4-9-9-4Z M22 2 11 13",
@@ -888,8 +890,10 @@ function importWaderCsv() {
     if (!file) return;
     formDirty = true;
     try {
-      if (file.size > WADER_CSV_MAX_BYTES) throw Error("CSV tối đa 10 MB.");
       progress.textContent = "Đang đọc Wader CSV…";
+      const {WADER_CSV_MAX_BYTES,parseWaderCsv,newWaderCsvRecords}=await loadWaderCsv();
+      if (!asyncCurrent(capture) || current !== generation) return;
+      if (file.size > WADER_CSV_MAX_BYTES) throw Error("CSV tối đa 10 MB.");
       const result = await parseWaderCsv(await file.text());
       if (!asyncCurrent(capture) || current !== generation) return;
       parsed = result;
@@ -912,6 +916,8 @@ function importWaderCsv() {
         throw Error("Tài khoản này chưa bật phân bổ giờ Logbook V14. CSV chưa được lưu.");
       save.disabled = fileInput.disabled = confirmImport.disabled = true;
       saving = true;
+      const {newWaderCsvRecords}=await loadWaderCsv();
+      assertAsync(capture);
       const { view: updated, records } = await workspaceSession.appendImport(view => newWaderCsvRecords(view, parsed), capture.token);
       if (!asyncCurrent(capture)) return;
       state = updated;
