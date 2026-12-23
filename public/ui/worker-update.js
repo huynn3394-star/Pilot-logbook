@@ -26,3 +26,11 @@ export function watchWorkerActivation(container,onReady){
  container.addEventListener('controllerchange',changed);
  return ()=>{disposed=true;detach();pending=null;container.removeEventListener('controllerchange',changed);};
 }
+
+// Recovery for an installed worker that did not advance after skipWaiting.
+// Never send the request on first installation or while the caller has a draft.
+export function requestWaitingWorkerActivation(reg,container,canActivate=()=>false){
+ const waiting=reg?.waiting;
+ if(!container?.controller||!waiting||waiting===container.controller||waiting.state!=='installed'||!canActivate())return false;
+ try{waiting.postMessage({type:'avilog-activate-waiting'});return true;}catch{return false;}
+}
