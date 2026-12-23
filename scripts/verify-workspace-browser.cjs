@@ -7,8 +7,13 @@ const {knownProviderAbort,knownProviderCancellation}=require('./qa-network.cjs')
 const root=path.resolve(__dirname,'..'),out=path.join(root,'test-results/avilog-workspace');fs.mkdirSync(out,{recursive:true});
 const {accountMenu}=require('./ui-controls.cjs');
 async function login(page,origin,email){
- await page.goto(origin);await page.locator('[data-workspace-account]').waitFor();
- await accountMenu(page);const event=page.waitForEvent('popup'),change=await page.getByRole('button',{name:'Đăng nhập tài khoản khác',exact:true}).count();await page.getByRole('button',{name:change?'Đăng nhập tài khoản khác':'Tiếp tục với Google',exact:true}).click();const popup=await event;await popup.waitForLoadState();
+ await page.goto(origin);
+ // The first-run welcome screen intentionally hides the workspace account menu.
+ // Exercise the actual Google button on either entry path, not a synthetic login.
+ await page.locator('[data-welcome-login]:visible, [data-workspace-account]:visible').first().waitFor({timeout:20000});
+ let button=page.locator('[data-welcome-login]:visible');
+ if(!await button.count()){await accountMenu(page);const change=await page.getByRole('button',{name:'Đăng nhập tài khoản khác',exact:true}).count();button=page.getByRole('button',{name:change?'Đăng nhập tài khoản khác':'Tiếp tục với Google',exact:true});}
+ const event=page.waitForEvent('popup');await button.click();const popup=await event;await popup.waitForLoadState();
  await popup.getByRole('button',{name:'Add new account'}).click();await popup.locator('#email-input').fill(email);await popup.locator('#display-name-input').fill('Synthetic pilot');await popup.getByRole('button',{name:'Sign in with Google.com',exact:true}).click();
  await page.locator('[data-workspace-account]').filter({hasText:email}).waitFor({timeout:20000});
  await page.waitForFunction(async()=>{const a=await(await import('/account/client.js')).getAccountClient();await a.ready;return a.currentUser()&&!(await import('/account/coordinator.js')).getCoordinator().getCachedSelection()?.loginPending;});
@@ -48,7 +53,7 @@ async function edit(page,field,value){await page.evaluate(async({field,value})=>
   for(const[id,context]of[['a',a],['a2',a2],['b',b],['guest',guest]]){await context.addCookies([{name:'qa-device',value:id,url:origin}]);for(const port of[9099,8080,9199])await context.route('http://127.0.0.1:'+port+'/**',route=>{if(providerOffline.has(id)){providerAborts.push({id,at:Date.now(),url:route.request().url()});return route.abort();}return route.continue();});}
   try{
    const uiRaces=await require('./workspace-ui-races.cjs')({browser,origin,name,login});if(process.env.WORKSPACE_QA_UI_RACES_ONLY==='1'){report.browsers[name]={phase:'ui-races-only',uiRaces};continue;}
-   const uid=await login(pa,origin,name+'-workspace-alice@example.test');assert.equal(await login(p2,origin,name+'-workspace-alice@example.test'),uid);const bob=await login(pb,origin,name+'-workspace-bob@example.test');assert.notEqual(bob,uid);await pg.goto(origin);const guestBefore=await pg.evaluate(async()=>JSON.stringify(await(await import('/lib/storage.js')).readState()));
+   const uid=await login(pa,origin,name+'-workspace-alice@example.test');assert.equal(await login(p2,origin,name+'-workspace-alice@example.test'),uid);const bob=await login(pb,origin,name+'-workspace-bob@example.test');assert.notEqual(bob,uid);await pg.goto(origin);await require('./ui-controls.cjs').enterWorkspace(pg);const guestBefore=await pg.evaluate(async()=>JSON.stringify(await(await import('/lib/storage.js')).readState()));
    await workspace(pa,origin);await workspace(p2,origin);await workspace(pb,origin);assert.equal((await snapshot(pb)).records.length,0);assert.equal((await sync(pa)).kind,'synced');
    await offline(a,pa,true,'a',name);
    const image=await pa.evaluate(async seed=>{
