@@ -75,3 +75,25 @@ test('weather text is its own group and never accepts image bytes or unrelated a
  assert.throws(()=>validateRecord(flightRecord({data:{weather:{...data,reports:[{...data.reports[0],metar:'data:image/png;base64,abcd'}]}}})));
  assert.throws(()=>validateRecord(flightRecord({data:{weather:{...data,reports:[{...data.reports[0],station:'VTBS'}]}}})),/sân bay/);
 });
+
+test('new remote FINAL prevents stale flight identity edits from silently merging',()=>{
+ const base=flightRecord({data:{confirmed:false}}),remote=flightRecord();
+ const local=clone(base);local.data.flightNo='VN0606';
+ const result=mergeRecord({base,local,remote});
+ assert.ok(result.conflict?.groups.includes('identity'));assert.equal(result.record,null);
+ const sameIdentity=clone(remote);sameIdentity.data.flightNo=local.data.flightNo;
+ assert.equal(mergeRecord({base,local,remote:sameIdentity}).conflict,null);
+});
+test('new remote FINAL prevents stale evidence add, replacement and removal; allows readiness-only updates',()=>{
+ const evidence=(digit,cloudReady=false)=>({sha256:digit.repeat(64),mime:'image/png',bytes:50,cloudReady});
+ for(const [before,after] of [[undefined,evidence('a')],[evidence('a'),evidence('b')],[evidence('a'),undefined]]){
+  const base=flightRecord({data:{confirmed:false}});if(before)base.evidence=before;
+  const remote=clone(base);remote.data.confirmed=true;
+  const local=clone(base);if(after)local.evidence=after;else delete local.evidence;
+  const result=mergeRecord({base,local,remote});assert.ok(result.conflict?.groups.includes('evidence'));assert.equal(result.record,null);
+ }
+ const base=flightRecord({data:{confirmed:false},evidence:evidence('a')});
+ const local=clone(base);local.evidence.cloudReady=true;
+ const remote=clone(base);remote.data.confirmed=true;
+ const result=mergeRecord({base,local,remote});assert.equal(result.conflict,null);assert.equal(result.record.evidence.cloudReady,true);assert.equal(result.record.data.confirmed,true);
+});
