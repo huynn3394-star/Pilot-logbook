@@ -178,3 +178,22 @@ test('Vietnam fallback is regional, dated, signed west, and never outranks manua
 import {airportFrequencyReferenceHTML,tropopauseStatusLabel,VIETNAM_EAIP_INDEX} from '../public/workspace/airport-review.js';
 test('missing frequencies explicitly identify community source gaps and link current official AIP index',()=>{const h=airportFrequencyReferenceHTML('VVDL',false,escape);assert.match(h,/OurAirports/);assert.match(h,/VVDL AD 2.18/);assert.match(h,/Currently Effective Issue/);assert.ok(h.includes(VIETNAM_EAIP_INDEX));assert.doesNotMatch(h,/\d+\.\d+ MHz/);assert.doesNotMatch(airportFrequencyReferenceHTML('VTBS',false,escape),/Vietnam eAIP/);assert.doesNotMatch(airportFrequencyReferenceHTML('VVTS',true,escape),/Chưa có dữ liệu tần số/);});
 test('tropopause unavailable reasons are bounded, do not imply a model height',()=>{assert.match(tropopauseStatusLabel('offline'),/Offline/);assert.match(tropopauseStatusLabel('busy'),/đang bận/);assert.match(tropopauseStatusLabel('invalid'),/giờ\/vị trí/);assert.match(tropopauseStatusLabel('unavailable'),/GFS/);assert.equal(tropopauseStatusLabel('<script>'),'Chưa có dữ liệu');});
+
+
+test('airport quick review hides extended runway ranges and VAR by default; critical indications stay outside',()=>{
+ const r={leIdent:'07L',heIdent:'25R',leHeadingTrue:69,heHeadingTrue:249,lengthFt:10007,widthFt:148,surface:'CON'};
+ const data={station:'VVTS',name:'Test',runways:[r],frequencies:[],fetchedAt:'2026-12-22T00:00:00Z'};
+ const wind={wind:parseAirportWind('VVTS 220700Z 23003G06KT 150V300'),issue:'07:00 UTC',saved:true};
+ const opts={enabled:true,value:{degrees:-.6,source:'Synthetic AIP',checkedDate:'2026-12-22'}};
+ const html=airportReviewHTML('VVTS',{data},escape,wind,null,opts);
+ const start=html.indexOf('<details class="airport-wind-details"');
+ assert(start>0);
+ const main=html.slice(0,start),detail=html.slice(start,html.indexOf('</details>',start));
+ assert.match(detail,/data-airport-wind-details><summary>/);
+ assert.match(detail,/More details/);assert.match(detail,/Hide details/);
+ for(const value of ['23003G06KT','150V300','BẢN LƯU / CŨ','TW 2.8 kt','HW 2.8 kt','XW 1.0 kt R','XW 1.0 kt L','Gust:','Range max'])assert.ok(main.includes(value),value);
+ for(const value of ['Magnetic variation','Dải hướng 150V300','True · nguồn runway','NOAA calculator']){assert.ok(detail.includes(value),value);assert.ok(!main.includes(value),value);}
+ assert.match(airportReviewHTML('VVTS',{data},escape,wind,null,opts,{detailsOpen:true}),/data-airport-wind-details open>/);
+ const estimated=airportReviewHTML('VVTS',{data:{...data,runways:[{...r,leHeadingTrue:null,heHeadingTrue:null}]}},escape,wind,null,opts);
+ assert.match(estimated.split('<details class="airport-wind-details"')[0],/Estimated bearing/);
+});
