@@ -1,0 +1,876 @@
+{
+  "schemaVersion": 1,
+  "scope": "AGK-211..250",
+  "status": "draft-not-integrated",
+  "source": "Oxford Powerplant 2014, physical PDF pages",
+  "questions": [
+    {
+      "uid": "AGK-211",
+      "type": "system",
+      "componentIds": [
+        "piston-cylinder"
+      ],
+      "explanationVi": "Trong phần giãn nở của power stroke, khí cháy sinh công và nhiệt độ giảm. Ngay đầu hành trình, quá trình cháy có thể còn tiếp diễn; đáp án mô tả xu hướng chính.",
+      "explanationEn": "Expanding combustion gas does work on the descending piston, so its temperature falls through most of the power stroke.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        24,
+        22
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": true
+    },
+    {
+      "uid": "AGK-212",
+      "type": "calculation",
+      "componentIds": [
+        "crankshaft",
+        "piston-cylinder"
+      ],
+      "explanationVi": "Bốn hành trình, mỗi hành trình quay trục khuỷu 180°, tổng 720° tức hai vòng mỗi chu kỳ.",
+      "explanationEn": "Four strokes each turn the crank 180°, giving 720°, or two complete revolutions per cycle.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        20,
+        22
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-213",
+      "type": "system",
+      "componentIds": [
+        "inlet-valve",
+        "camshaft"
+      ],
+      "explanationVi": "Mở van nạp sớm thiết lập dòng nhanh, nạp thêm hòa khí dù có quán tính dòng.",
+      "explanationEn": "Early inlet opening establishes flow promptly and admits more charge despite mixture inertia.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        23,
+        24
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-214",
+      "type": "system",
+      "componentIds": [
+        "piston-cylinder",
+        "inlet-valve",
+        "exhaust-valve"
+      ],
+      "explanationVi": "Chu kỳ lặp nạp, nén, sinh công, xả; bắt đầu từ nén cho thứ tự ở B.",
+      "explanationEn": "The cycle repeats induction, compression, power, exhaust; starting at compression gives the sequence in B.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        22
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-215",
+      "type": "system",
+      "componentIds": [
+        "inlet-valve",
+        "exhaust-valve",
+        "camshaft"
+      ],
+      "explanationVi": "Quán tính khí xả giảm áp xi lanh khi trùng điệp, giúp hòa khí mới vào và cải thiện nạp.",
+      "explanationEn": "Exhaust momentum lowers cylinder pressure during overlap, helping the fresh charge enter and improving filling.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        24
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-216",
+      "type": "system",
+      "componentIds": [
+        "spark-plug",
+        "piston-cylinder"
+      ],
+      "explanationVi": "Cháy giải phóng nhiệt vào hòa khí có thể tích gần không đổi, làm nhiệt độ và áp suất tăng nhanh.",
+      "explanationEn": "Combustion releases heat into the nearly fixed-volume charge, rapidly raising temperature and pressure.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        22
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-217",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Giữ key A, cảnh báo ambiguous. BSFC = lưu lượng khối lượng nhiên liệu / công suất có ích. OAT tăng thường làm giảm mật độ khí nạp, nhưng không đủ để suy ra BSFC luôn tăng nếu không biết mixture, tải, công suất và điều kiện so sánh. Oxford trang 28 định nghĩa SFC.",
+      "explanationEn": "Source key A is retained. Warmer intake air reduces charge density and useful power; the supplied SFC trend requires a defined operating comparison not fully given in this stem.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        28
+      ],
+      "assessment": "ambiguous",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": true
+    },
+    {
+      "uid": "AGK-218",
+      "type": "system",
+      "componentIds": [
+        "piston-cylinder"
+      ],
+      "explanationVi": "Sau khi van nạp đóng và trước khi đánh lửa, khối lượng môi chất bị giữ gần như không đổi nếu bỏ qua rò lọt. Thể tích giảm, áp suất và nhiệt độ tăng.",
+      "explanationEn": "Once both valves are closed, compression changes volume, pressure and temperature while the trapped charge mass remains constant.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        23,
+        22
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-219",
+      "type": "system",
+      "componentIds": [
+        "induction-system"
+      ],
+      "explanationVi": "Giữ key C theo đề. Bay hơi nhiên liệu có thể làm mát hòa khí; nhiệt độ thực tế trong hành trình nạp phụ thuộc thiết kế, trao đổi nhiệt và quá trình nạp. Không khẳng định luôn giảm.",
+      "explanationEn": "Flow acceleration through the intake restriction lowers static temperature; fuel evaporation also cools the inducted charge.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        110,
+        22
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": true
+    },
+    {
+      "uid": "AGK-220",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Khối lượng hòa khí nạp lớn cho phép đốt thêm nhiên liệu, tăng áp suất cháy và công suất.",
+      "explanationEn": "More induced mixture mass permits more fuel to burn and a greater combustion pressure rise, increasing power.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        28
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-221",
+      "type": "system",
+      "componentIds": [
+        "inlet-valve",
+        "exhaust-valve"
+      ],
+      "explanationVi": "Quán tính khí xả ra tạo giảm áp trong xi lanh, hút hòa khí kế tiếp khi hai van cùng mở.",
+      "explanationEn": "Outgoing exhaust momentum creates a cylinder depression that draws in the next charge during valve overlap.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        24
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-222",
+      "type": "system",
+      "componentIds": [
+        "camshaft",
+        "inlet-valve",
+        "exhaust-valve"
+      ],
+      "explanationVi": "Trùng điệp van là khoảng góc trục khuỷu mà van nạp và xả đồng thời mở.",
+      "explanationEn": "Valve overlap is the crank-angle interval with inlet and exhaust valves simultaneously open.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        24
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-223",
+      "type": "component",
+      "componentIds": [
+        "valve-spring"
+      ],
+      "explanationVi": "Lò xo giữ van đóng và đưa van về đế khi cam hết nâng.",
+      "explanationEn": "The spring holds the valve shut and returns it to its seat after the cam stops lifting it.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        34,
+        24
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-224",
+      "type": "component",
+      "componentIds": [
+        "propeller-reduction-gear",
+        "crankshaft"
+      ],
+      "explanationVi": "Reduction gear giảm tốc độ quay cánh quạt so với crankshaft trong động cơ piston có hộp giảm tốc. Không phải mọi piston đều có gearbox; khác hộp số của geared turbofan.",
+      "explanationEn": "Reduction gearing transmits crankshaft power to the propeller at a lower, more efficient propeller speed.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        37,
+        22
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": true
+    },
+    {
+      "uid": "AGK-225",
+      "type": "component",
+      "componentIds": [
+        "valve-spring"
+      ],
+      "explanationVi": "Hai lò xo đồng tâm có đặc tính dao động khác nhau, giảm valve bounce và bổ sung dự phòng; không phải mọi thiết kế đều dùng hai lò xo.",
+      "explanationEn": "Two nested springs improve closure control and reduce valve bounce, also providing redundancy.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        34,
+        24
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": true
+    },
+    {
+      "uid": "AGK-226",
+      "type": "component",
+      "componentIds": [
+        "rocker-arm",
+        "valve-clearance"
+      ],
+      "explanationVi": "Khe hở quá lớn làm cam phải đi thêm một đoạn mới truyền chuyển động tới valve, mở muộn và đóng sớm. Không suy ra thông số chỉnh khe hở cho động cơ cụ thể.",
+      "explanationEn": "Extra tappet clearance must be taken up before lift starts and is restored sooner, giving later opening and earlier closing.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        35,
+        24
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-227",
+      "type": "system",
+      "componentIds": [
+        "camshaft",
+        "inlet-valve",
+        "exhaust-valve"
+      ],
+      "explanationVi": "Mở sớm là mở trước điểm chết lý thuyết: nạp trước điểm chết trên, xả trước điểm chết dưới.",
+      "explanationEn": "Lead is opening before the theoretical dead-centre point: inlet before TDC and exhaust before BDC.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        24
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-228",
+      "type": "calculation",
+      "componentIds": [
+        "crankshaft",
+        "piston-cylinder"
+      ],
+      "explanationVi": "Piston đi tổng hai bán kính quay giữa hai điểm chết, nên hành trình gấp đôi bán kính khuỷu.",
+      "explanationEn": "The piston travels one crank-radius up and one down between dead centres, making stroke twice the crank throw.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        20,
+        22
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-229",
+      "type": "calculation",
+      "componentIds": [
+        "crankshaft"
+      ],
+      "explanationVi": "Nạp và nén gồm hai hành trình 180°, tổng một vòng bất kể số xi lanh.",
+      "explanationEn": "Induction plus compression occupy two 180° strokes, totalling one revolution regardless of cylinder count.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        20,
+        22
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-230",
+      "type": "component",
+      "componentIds": [
+        "crankcase-breather"
+      ],
+      "explanationVi": "Ống thông hơi xả khí lọt xuống cácte, ngăn tích áp trong cácte.",
+      "explanationEn": "The breather vents blow-by gases so pressure cannot build up in the crankcase.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        30
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-231",
+      "type": "component",
+      "componentIds": [
+        "piston-ring"
+      ],
+      "explanationVi": "Gang có graphite hỗ trợ đặc tính ma sát; vật liệu và lớp phủ piston rings thực tế tùy thiết kế, không phải mọi ring đều bằng gang.",
+      "explanationEn": "Cast iron's graphite provides useful self-lubricating properties for piston-ring contact.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        33,
+        30
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": true
+    },
+    {
+      "uid": "AGK-232",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Trong chu trình Otto lý tưởng, tăng compression ratio tăng hiệu suất nhiệt; động cơ thật bị giới hạn bởi detonation, nhiệt và độ bền.",
+      "explanationEn": "A higher compression ratio improves conversion of fuel heat into work, within detonation and mechanical limits.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        30,
+        28
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-233",
+      "type": "system",
+      "componentIds": [
+        "induction-system"
+      ],
+      "explanationVi": "Động cơ hút khí tự nhiên dựa vào chênh áp khí quyển–xi lanh, không có bộ tăng áp nạp.",
+      "explanationEn": "A normally aspirated engine relies on atmospheric-to-cylinder pressure difference and has no pressure-boosting supercharger.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        29,
+        28
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-234",
+      "type": "calculation",
+      "componentIds": [
+        "piston-cylinder"
+      ],
+      "explanationVi": "CR=(Vs+Vc)/Vc; Vs là swept volume và Vc là clearance volume, phải dùng ngoặc tử số.",
+      "explanationEn": "Compression ratio is total BDC volume divided by TDC clearance volume: (swept + clearance)/clearance.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        30,
+        28
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-235",
+      "type": "calculation",
+      "componentIds": [],
+      "explanationVi": "SFC theo đề là khối lượng nhiên liệu trên công suất có ích và thời gian (ví dụ lb/(hp·h)); phân biệt với thrust-specific fuel consumption của turbine.",
+      "explanationEn": "SFC compares fuel mass consumed per unit time with delivered power, rather than total fuel flow alone.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        28
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-236",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "BHP là công suất cơ hữu ích ở đầu ra động cơ, bằng indicated horsepower trừ tổn thất cơ học; không đồng nhất với thrust horsepower sau tổn thất cánh quạt.",
+      "explanationEn": "Brake horsepower is indicated power minus internal friction losses, available at the engine output to drive the propeller.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        27,
+        28
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": true
+    },
+    {
+      "uid": "AGK-237",
+      "type": "system",
+      "componentIds": [
+        "inlet-valve",
+        "exhaust-valve"
+      ],
+      "explanationVi": "Trùng điệp van dùng quán tính quét khí để tăng khối lượng hòa khí mới vào xi lanh.",
+      "explanationEn": "Valve overlap uses scavenging momentum to increase the mass of fresh charge entering the cylinder.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        24
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-238",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Chức năng chính của bôi trơn là giảm ma sát và mòn; làm mát, làm sạch, tác động thủy lực là phụ thêm.",
+      "explanationEn": "Lubrication's primary functions reduce friction and wear; cooling, cleaning and hydraulic action are additional functions.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        49
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-239",
+      "type": "system",
+      "componentIds": [
+        "dry-sump",
+        "oil-pressure-pump",
+        "oil-sensors"
+      ],
+      "explanationVi": "Vị trí đo trong sơ đồ dry sump mẫu: nhiệt độ tại đầu vào pressure pump và áp suất tại đầu ra. Không mặc định vị trí giống nhau cho mọi engine.",
+      "explanationEn": "Temperature is sensed before the pressure pump and pressure after it, measuring supply condition and delivered pressure.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        54,
+        49
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": true
+    },
+    {
+      "uid": "AGK-240",
+      "type": "component",
+      "componentIds": [
+        "scavenge-filter",
+        "scavenge-pump"
+      ],
+      "explanationVi": "Scavenge filter làm sạch dầu trên mạch hồi về thùng trong thiết kế mẫu. Vị trí cụ thể tùy hệ thống.",
+      "explanationEn": "Figure 3.1 places the scavenge filter in returning oil between the engine sump and scavenge pump, before oil returns to the tank.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        50,
+        49
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": true
+    },
+    {
+      "uid": "AGK-241",
+      "type": "system",
+      "componentIds": [
+        "oil-pressure-pump",
+        "oil-relief-valve"
+      ],
+      "explanationVi": "Van điều áp giới hạn áp suất khi bơm đủ lưu lượng; áp suất vẫn phụ thuộc tốc độ, độ nhớt, nhiệt độ và sức cản, nhất là ở idle.",
+      "explanationEn": "A regulating relief valve spills excess pump delivery, keeping oil pressure relatively steady as speed changes within the normal range.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        52,
+        49
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": true
+    },
+    {
+      "uid": "AGK-242",
+      "type": "component",
+      "componentIds": [
+        "crankcase-breather"
+      ],
+      "explanationVi": "Thông hơi cácte ngăn tích áp khí và rò dầu liên quan.",
+      "explanationEn": "The crankcase vent prevents accumulation of gas pressure and its associated oil leaks.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        30,
+        49
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-243",
+      "type": "component",
+      "componentIds": [
+        "oil-relief-valve"
+      ],
+      "explanationVi": "Van điều áp bị kẹt có thể luân phiên giữ rồi xả dầu dư, gây dao động áp nhỏ.",
+      "explanationEn": "A sticking regulating valve can alternately restrict and release excess oil, producing small pressure fluctuations.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        52,
+        49
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-244",
+      "type": "component",
+      "componentIds": [
+        "scavenge-pump",
+        "oil-pressure-pump"
+      ],
+      "explanationVi": "Bơm scavenge có dung tích lớn hơn bơm pressure để đưa dầu và khí lẫn trong dầu về tank, tránh tích tụ dầu ở sump.",
+      "explanationEn": "The scavenge pump needs greater capacity to remove accumulated oil and aerated return oil, keeping the sump dry.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        53,
+        49
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-245",
+      "type": "system",
+      "componentIds": [
+        "wet-sump"
+      ],
+      "explanationVi": "Hệ thống cácte ướt chứa dầu làm việc trong cácte động cơ thay vì thùng ngoài riêng.",
+      "explanationEn": "A wet-sump installation stores its working oil in the engine sump instead of a separate external tank.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        50,
+        49
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-246",
+      "type": "system",
+      "componentIds": [
+        "wet-sump",
+        "oil-dipstick"
+      ],
+      "explanationVi": "Key C theo ví dụ Oxford khoảng 15–20 phút; thời điểm kiểm tra dầu thực tế phải theo tài liệu engine/aircraft, không lấy thời gian chung áp dụng A321.",
+      "explanationEn": "Waiting at least about 15–20 minutes allows oil to drain into a wet sump before quantity is checked.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        56,
+        49
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": true
+    },
+    {
+      "uid": "AGK-247",
+      "type": "system",
+      "componentIds": [
+        "cooling-fin",
+        "liquid-cooling"
+      ],
+      "explanationVi": "Làm mát chất lỏng kiểm soát nhiệt tốt hơn, còn khí nhẹ và đơn giản giúp giảm chi phí lắp đặt, bảo dưỡng.",
+      "explanationEn": "Liquid cooling controls temperature better, while lighter and simpler air cooling reduces installation and maintenance burden.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        65
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-248",
+      "type": "component",
+      "componentIds": [
+        "thermocouple"
+      ],
+      "explanationVi": "Thermocouple tạo điện áp theo chênh nhiệt giữa mối đo và mối tham chiếu; ví dụ đo cylinder head temperature. Không phải mọi phép đo nhiệt đều dùng thermocouple.",
+      "explanationEn": "A thermocouple develops a temperature-related voltage, allowing cylinder-head temperature to be displayed.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        66,
+        65
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": true
+    },
+    {
+      "uid": "AGK-249",
+      "type": "component",
+      "componentIds": [
+        "magneto",
+        "contact-breaker",
+        "spark-plug"
+      ],
+      "explanationVi": "Trong magneto kiểu contact breaker, mở tiếp điểm làm từ thông sơ cấp sụp nhanh, cảm ứng điện áp cao thứ cấp để đánh lửa.",
+      "explanationEn": "Opening the breaker interrupts primary current, collapsing magnetic flux and inducing the high-voltage spark.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        73
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-250",
+      "type": "system",
+      "componentIds": [
+        "magneto",
+        "ignition-switch"
+      ],
+      "explanationVi": "Magneto cổ điển dùng công tắc nối đất mạch sơ cấp để vô hiệu đánh lửa, khác hệ thống ignition turbine A321.",
+      "explanationEn": "The ignition switch controls the low-voltage primary earth circuit rather than switching the plug's high voltage directly.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        74,
+        73
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 engine architecture",
+      "additionalCaveat": true
+    }
+  ],
+  "visualReferences": [
+    {
+      "pages": [
+        20,
+        22,
+        23,
+        24
+      ],
+      "componentIds": [
+        "piston-cylinder",
+        "crankshaft",
+        "inlet-valve",
+        "exhaust-valve"
+      ],
+      "status": "text reviewed, figure inspection pending"
+    },
+    {
+      "pages": [
+        31,
+        33,
+        34,
+        35
+      ],
+      "componentIds": [
+        "crankshaft",
+        "piston-ring",
+        "valve-spring",
+        "rocker-arm"
+      ],
+      "status": "text reviewed, figure inspection pending"
+    },
+    {
+      "pages": [
+        50,
+        52,
+        53
+      ],
+      "componentIds": [
+        "dry-sump",
+        "scavenge-pump",
+        "oil-pressure-pump",
+        "oil-relief-valve"
+      ],
+      "status": "text reviewed, figure inspection pending"
+    },
+    {
+      "pages": [
+        73,
+        74
+      ],
+      "componentIds": [
+        "magneto",
+        "contact-breaker",
+        "ignition-switch"
+      ],
+      "status": "text reviewed, figure inspection pending"
+    }
+  ],
+  "visualSearchQueue": [
+    {
+      "id": "piston-cylinder",
+      "query": "Lycoming horizontally opposed aircraft piston cylinder cutaway",
+      "status": "pending verification and license",
+      "model": "generic piston or verified example; not A321"
+    },
+    {
+      "id": "crankshaft",
+      "query": "Lycoming aircraft piston engine crankshaft connecting rods",
+      "status": "pending verification and license",
+      "model": "generic piston or verified example; not A321"
+    },
+    {
+      "id": "valve-spring",
+      "query": "Lycoming aircraft cylinder rocker arm valve springs",
+      "status": "pending verification and license",
+      "model": "generic piston or verified example; not A321"
+    },
+    {
+      "id": "piston-ring",
+      "query": "aircraft reciprocating engine piston compression oil control rings",
+      "status": "pending verification and license",
+      "model": "generic piston or verified example; not A321"
+    },
+    {
+      "id": "magneto",
+      "query": "Bendix Slick aviation magneto cutaway contact breaker",
+      "status": "pending verification and license",
+      "model": "generic piston or verified example; not A321"
+    },
+    {
+      "id": "dry-sump",
+      "query": "aircraft reciprocating engine dry sump lubrication diagram",
+      "status": "pending verification and license",
+      "model": "generic piston or verified example; not A321"
+    },
+    {
+      "id": "wet-sump",
+      "query": "Lycoming aircraft wet sump engine oil sump",
+      "status": "pending verification and license",
+      "model": "generic piston or verified example; not A321"
+    },
+    {
+      "id": "thermocouple",
+      "query": "aircraft piston engine cylinder head temperature thermocouple probe",
+      "status": "pending verification and license",
+      "model": "generic piston or verified example; not A321"
+    }
+  ]
+}
