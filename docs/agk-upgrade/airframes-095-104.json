@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "scope": "AGK-095..104",
+  "status": "draft-not-integrated",
+  "questions": [
+    {
+      "uid": "AGK-095",
+      "type": "component",
+      "componentIds": [
+        "pulley",
+        "control-cable"
+      ],
+      "explanationVi": "Puli đổi hướng dây cáp. Không phải thiết bị thiết lập độ căng.",
+      "explanationEn": "A pulley redirects the cable; it does not set cable tension.",
+      "applicability": "generic-mechanical",
+      "a321Note": "Manual elevator cable layout is not the A321 sidestick/elevator architecture.",
+      "sourcePages": [
+        157,
+        158
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-096",
+      "type": "component",
+      "componentIds": [
+        "primary-stop"
+      ],
+      "explanationVi": "Primary stop nằm ở giới hạn chuyển động của cánh lái trong hệ cơ khí minh họa.",
+      "explanationEn": "A primary stop limits control surface travel in the illustrated mechanical system.",
+      "applicability": "generic-mechanical",
+      "a321Note": "Do not equate the mechanical stop with an electronic flight control law limit.",
+      "sourcePages": [
+        160,
+        158
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-097",
+      "type": "component",
+      "componentIds": [
+        "secondary-stop"
+      ],
+      "explanationVi": "Secondary stop giới hạn hành trình điều khiển buồng lái. Khi primary stop chạm, secondary stop còn khe hở; là giới hạn dự phòng trong hệ minh họa.",
+      "explanationEn": "A secondary stop limits cockpit control movement; clearance remains when the primary stop engages.",
+      "applicability": "generic-mechanical",
+      "a321Note": "Not a verified A321 component identification.",
+      "sourcePages": [
+        160,
+        158
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-098",
+      "type": "component",
+      "componentIds": [
+        "fairlead",
+        "control-cable"
+      ],
+      "explanationVi": "Fairlead giữ cáp tránh cọ kết cấu ở đoạn đi thẳng; pulley dùng đổi hướng đáng kể.",
+      "explanationEn": "A fairlead guides a cable clear of structure; a pulley redirects it.",
+      "applicability": "generic-mechanical",
+      "a321Note": "Do not present a generic fairlead as an identified A321 part.",
+      "sourcePages": [
+        157,
+        158
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-099",
+      "type": "system",
+      "componentIds": [
+        "control-cable",
+        "turnbuckle",
+        "temperature-compensator"
+      ],
+      "explanationVi": "Độ căng phù hợp hạn chế độ rơ và giúp truyền lực. Turnbuckle chỉnh độ căng; bù nhiệt là yêu cầu riêng vì cáp và thân giãn nở khác nhau. Giữ key A, lưu ý mệnh đề 5 không phải tác dụng tự động của mọi cáp.",
+      "explanationEn": "Correct pretension reduces slack; a turnbuckle adjusts tension. Temperature compensation is a separate requirement, not an automatic effect of all cables.",
+      "applicability": "generic-mechanical",
+      "a321Note": "Manual cable system; not A321 sidestick linkage.",
+      "sourcePages": [
+        158,
+        159
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-100",
+      "type": "system",
+      "componentIds": [
+        "control-cable"
+      ],
+      "explanationVi": "Cáp chịu kéo, không đẩy. Hai cáp tạo chuyển động chủ động theo hai chiều.",
+      "explanationEn": "A cable pulls but does not push; paired cables provide positive action in both directions.",
+      "applicability": "generic-mechanical",
+      "a321Note": "Conventional cable control example.",
+      "sourcePages": [
+        157,
+        158
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-101",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Reversible control truyền lực khí động ngược tới tay lái; fully powered control không truyền tải trực tiếp như vậy. Giữ key C.",
+      "explanationEn": "Reversible controls feed aerodynamic loads back to the pilot; fully powered controls do not transmit those loads directly.",
+      "applicability": "contrast-A321",
+      "a321Note": "A321 powered controls contrast with the manually reversible system.",
+      "sourcePages": [
+        158
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract"
+    },
+    {
+      "uid": "AGK-102",
+      "type": "component",
+      "componentIds": [
+        "rudder",
+        "rudder-pedals"
+      ],
+      "explanationVi": "Theo mô hình thông thường, đạp phải làm mép sau rudder lệch phải, tạo lực đẩy đuôi trái và yaw mũi phải. A321 thường có liên kết cơ khí tới servo thủy lực; XLR dùng rudder điện. Đây là nguyên lý, không phải hướng dẫn thao tác bay.",
+      "explanationEn": "In the conventional model, right pedal deflects the rudder trailing edge right, moving the tail left and yawing the nose right. Non-XLR A321s use mechanical linkage to powered servocontrols; XLR uses electrical rudder.",
+      "applicability": "A321-variant-specific",
+      "a321Note": "Airbus Safety First: Use of Rudder",
+      "sourcePages": [
+        157,
+        158
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-103",
+      "type": "component",
+      "componentIds": [
+        "aileron",
+        "roll-spoiler",
+        "sidestick"
+      ],
+      "explanationVi": "Trong mô hình roll cơ bản: aileron phải lên, trái xuống tạo mômen lăn phải. A321 dùng sidestick, máy tính điều khiển và actuator; roll spoiler cũng tham gia. Không suy ra góc lệch cố định từ vị trí sidestick.",
+      "explanationEn": "In the basic roll model, right aileron up and left down produce right roll. A321 uses sidestick, flight-control computers and actuators, with roll spoilers also contributing. Do not infer a fixed deflection from stick position.",
+      "applicability": "A321-family",
+      "a321Note": "A321 illustration and configuration must be verified before asset acceptance.",
+      "sourcePages": [
+        157,
+        158
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-104",
+      "type": "abstract",
+      "componentIds": [
+        "control-cable"
+      ],
+      "explanationVi": "Giữ key D; lợi thế khối lượng và bố trí đường cáp hợp lý nhưng giáo trình đoạn đã đọc chưa xác nhận cả năm so sánh; cần đối chiếu thêm, không khẳng định tất cả luôn đúng.",
+      "explanationEn": "Retain original key D, but the reviewed passage does not establish all five comparative claims. Additional evidence is needed.",
+      "applicability": "generic-mechanical",
+      "a321Note": "Do not infer advantage over A321 fly-by-wire from the question.",
+      "sourcePages": [
+        157,
+        158
+      ],
+      "assessment": "ambiguous",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    }
+  ],
+  "visualReferences": [
+    {
+      "page": 157,
+      "figure": "7.2",
+      "componentIds": [
+        "pulley",
+        "control-cable",
+        "turnbuckle",
+        "fairlead",
+        "primary-stop",
+        "secondary-stop"
+      ],
+      "captionVi": "Hệ elevator cơ khí của máy bay nhẹ, không phải A321",
+      "source": "Oxford Airframes & Systems 2014",
+      "existingImageKey": "nx_AFS_pdf_157",
+      "visualInspection": "page inspected",
+      "assetStatus": "source-page reference only"
+    },
+    {
+      "page": 159,
+      "figure": "7.4, 7.5",
+      "componentIds": [
+        "temperature-compensator"
+      ],
+      "source": "Oxford Airframes & Systems 2014",
+      "visualInspection": "page inspected",
+      "assetStatus": "source-page reference only"
+    }
+  ],
+  "publicReferences": [
+    {
+      "url": "https://safetyfirst.airbus.com/use-of-rudder/",
+      "componentIds": [
+        "rudder",
+        "rudder-pedals"
+      ],
+      "note": "Airbus variant distinction; no rights assumed for repackaging imagery"
+    }
+  ]
+}
