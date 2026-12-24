@@ -1,0 +1,850 @@
+{
+  "schemaVersion": 1,
+  "scope": "AGK-331..370",
+  "status": "draft-not-integrated",
+  "source": "Oxford Powerplant 2014, physical PDF pages",
+  "questions": [
+    {
+      "uid": "AGK-331",
+      "type": "system",
+      "componentIds": [
+        "turbocharger"
+      ],
+      "explanationVi": "Altitude-boosted turbocharger bù mất mật độ theo độ cao nhằm duy trì mức áp nạp/công suất thiết kế đến critical altitude; không có nghĩa duy trì công suất mọi độ cao.",
+      "explanationEn": "An altitude-boosted installation maintains a sea-level pressure/power rating to altitude rather than boosting sea-level output alone.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        142
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-332",
+      "type": "system",
+      "componentIds": [
+        "internal-supercharger",
+        "throttle-valve"
+      ],
+      "explanationVi": "Trong ví dụ internal supercharger của Oxford, throttle partially open (choked) tại sea level để giới hạn manifold pressure. Choked ở đây nghĩa là bị tiết lưu, không đồng nghĩa dòng đạt Mach 1.",
+      "explanationEn": "Partial throttle at sea level restricts the internal supercharger's excess pressure and prevents excessive cylinder loading.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        151
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-333",
+      "type": "component",
+      "componentIds": [
+        "manifold-pressure-gauge"
+      ],
+      "explanationVi": "Static boost là chỉ số gauge khi engine stopped, gần ambient pressure. MAP tuyệt đối khác boost gauge có mốc tham chiếu ISA sea level.",
+      "explanationEn": "With the engine stopped, manifold pressure equals ambient; that pre-start indication is static boost.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        154,
+        143
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-334",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Boost tối đa cho phép giới hạn áp xi lanh và tải kích nổ/cơ khí, nên không được tăng áp thêm.",
+      "explanationEn": "Approved maximum boost limits cylinder pressure and detonation/mechanical loading, so further supercharging is not permissible.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        151
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-335",
+      "type": "system",
+      "componentIds": [
+        "turbocharger",
+        "wastegate"
+      ],
+      "explanationVi": "Engine rpm và wastegate position ảnh hưởng tốc độ turbo; năng lượng khí xả, tải và trạng thái dòng cũng ảnh hưởng.",
+      "explanationEn": "Engine rpm affects exhaust flow, while wastegate position determines how much drives the turbine; both influence turbo speed.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        144
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-336",
+      "type": "system",
+      "componentIds": [
+        "turbocharger",
+        "wastegate"
+      ],
+      "explanationVi": "Trong mô hình điều khiển duy trì MAP ở điều kiện đề bài, đến critical altitude khả năng bù đạt giới hạn; trên đó MAP giảm. Không áp dụng như quy luật mọi setting.",
+      "explanationEn": "The controller closes the wastegate during climb to maintain pressure; beyond fully closed critical altitude, pressure must fall.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        147,
+        144
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-337",
+      "type": "component",
+      "componentIds": [
+        "centrifugal-impeller",
+        "compressor-diffuser"
+      ],
+      "explanationVi": "Các bộ tăng áp mô tả dùng máy nén ly tâm vì gọn, bền và xử lý dòng khí ở tốc độ cao.",
+      "explanationEn": "The described superchargers use centrifugal compressors for compact, robust high-speed airflow handling.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        142
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-338",
+      "type": "system",
+      "componentIds": [
+        "internal-supercharger"
+      ],
+      "explanationVi": "Key A theo sơ đồ internal supercharger trong sách; thực tế có tổn thất áp suất trên đường dẫn.",
+      "explanationEn": "With the internal compressor after the throttle, its outlet supplies the manifold directly in the book's simplified arrangement.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        155,
+        142
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-339",
+      "type": "component",
+      "componentIds": [
+        "wastegate"
+      ],
+      "explanationVi": "Nhánh song song cho khí xả đường thay thế turbine; độ mở wastegate điều khiển đường đó.",
+      "explanationEn": "A parallel bypass offers exhaust an alternative to the turbine; wastegate opening controls that alternative route.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        144
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-340",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Rated power/MCP là công suất cho phép liên tục theo điều kiện được phê chuẩn, không có nghĩa bỏ qua các giới hạn vận hành khác.",
+      "explanationEn": "Rated power is the approved continuous BHP at the specified rpm and manifold pressure.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        151
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-341",
+      "type": "system",
+      "componentIds": [
+        "turbocharger",
+        "throttle-valve"
+      ],
+      "explanationVi": "Turbo compressor ở trước throttle trong mô hình sách; áp trước throttle cao hơn MAP khi có tiết lưu. Khi throttle mở rộng chênh áp có thể nhỏ.",
+      "explanationEn": "The turbocharger compressor is upstream of the throttle, so discharge pressure exceeds the downstream manifold pressure when throttled.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        155,
+        142
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-342",
+      "type": "system",
+      "componentIds": [
+        "turbocharger"
+      ],
+      "explanationVi": "Công nén làm tăng áp suất và thường tăng nhiệt độ nếu không được làm mát đồng thời.",
+      "explanationEn": "Compression work raises pressure and temperature; intercooling recovers some density lost to heating.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        143,
+        142
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-343",
+      "type": "component",
+      "componentIds": [
+        "centrifugal-impeller",
+        "compressor-diffuser"
+      ],
+      "explanationVi": "Bánh công tác quay tăng tốc dòng ra ngoài, bộ khuếch tán thu hồi áp suất, tạo nén ly tâm.",
+      "explanationEn": "A rotating impeller accelerates flow outward and a diffuser recovers pressure, giving centrifugal compression.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        142
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-344",
+      "type": "system",
+      "componentIds": [
+        "wastegate",
+        "turbocharger"
+      ],
+      "explanationVi": "Wastegate kẹt ở vị trí chưa đủ đóng sẽ hạn chế bù áp khi climb; kết quả phụ thuộc vị trí bị kẹt và điều kiện.",
+      "explanationEn": "A stuck gate prevents the required speed increase in climb, so compressor and manifold pressure decrease.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        146,
+        144
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-345",
+      "type": "system",
+      "componentIds": [
+        "internal-supercharger",
+        "throttle-valve"
+      ],
+      "explanationVi": "Trong internal supercharger dẫn động cơ khí, giảm rpm làm giảm tốc impeller; theo mô hình Oxford, tăng độ mở throttle để bù. Không dùng làm thao tác khai thác.",
+      "explanationEn": "Reducing engine rpm slows the geared compressor; opening the throttle compensates to retain selected boost.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        152,
+        151
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-346",
+      "type": "system",
+      "componentIds": [
+        "internal-supercharger"
+      ],
+      "explanationVi": "Với rated boost nhưng rpm thấp hơn, full throttle height thấp hơn theo ví dụ PDF 152.",
+      "explanationEn": "Lower rpm gives less compressor output, so full throttle is reached at a lower altitude for the same boost.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        152,
+        151
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-347",
+      "type": "component",
+      "componentIds": [
+        "automatic-boost-control",
+        "throttle-valve"
+      ],
+      "explanationVi": "ABC điều khiển throttle trong hệ internal supercharger mẫu; phân biệt APC điều khiển wastegate của turbocharger.",
+      "explanationEn": "ABC changes throttle butterfly position to maintain selected manifold boost as conditions change.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        152,
+        151
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-348",
+      "type": "component",
+      "componentIds": [
+        "manifold-pressure-gauge"
+      ],
+      "explanationVi": "Gauge hiển thị manifold pressure theo quy ước MAP tuyệt đối hoặc boost so với áp tham chiếu; không đồng nhất hai thang đo.",
+      "explanationEn": "A manifold pressure gauge displays induction pressure, either absolute MAP or boost relative to its reference.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        143
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-349",
+      "type": "system",
+      "componentIds": [
+        "supercharger",
+        "fuel-control-unit"
+      ],
+      "explanationVi": "Nếu khối lượng khí nạp tăng và tỷ lệ hòa khí được giữ, fuel flow tăng; tăng riêng pressure không đủ kết luận trong mọi điều kiện.",
+      "explanationEn": "Higher compressor delivery pressure supports a larger air mass and therefore greater fuel flow at unchanged mixture strength.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        141,
+        142
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-350",
+      "type": "system",
+      "componentIds": [
+        "supercharger"
+      ],
+      "explanationVi": "Tăng áp bù mật độ môi trường giảm vốn làm ít hòa khí nạp và giảm công suất khi bay cao.",
+      "explanationEn": "Supercharging compensates for lower ambient density that otherwise reduces inducted charge and power at altitude.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        142
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-351",
+      "type": "system",
+      "componentIds": [
+        "turbocharger",
+        "throttle-valve"
+      ],
+      "explanationVi": "Throttle điều tiết MAP trong hệ mẫu, còn APC điều khiển wastegate nhằm duy trì compressor delivery pressure.",
+      "explanationEn": "The throttle selects manifold pressure while the automatic controller positions the wastegate to supply the necessary compressor pressure.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        155,
+        142
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-352",
+      "type": "component",
+      "componentIds": [
+        "centrifugal-impeller"
+      ],
+      "explanationVi": "Trong centrifugal impeller, dòng đi từ eye ra periphery; môi chất có thể là khí hoặc hòa khí tùy thiết kế.",
+      "explanationEn": "Mixture enters at the central eye and leaves the rotating impeller at its outer periphery.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        142
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-353",
+      "type": "component",
+      "componentIds": [
+        "propeller-blade"
+      ],
+      "explanationVi": "Blade angle là góc giữa chord và plane of rotation. Angle of attack là góc chord với relative airflow.",
+      "explanationEn": "Blade angle is measured from blade chord to the rotation plane; angle of attack uses the relative airflow instead.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        171
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-354",
+      "type": "component",
+      "componentIds": [
+        "propeller-blade"
+      ],
+      "explanationVi": "Góc đặt cánh giảm từ root đến tip vì vận tốc tiếp tuyến tăng theo bán kính; đây là blade twist trong thiết kế mẫu.",
+      "explanationEn": "Tangential speed rises with radius, so twist reduces blade angle outward to preserve a useful angle of attack.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        172,
+        171
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-355",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Giữ key A. Geometric pitch là quãng tiến lý tưởng theo hình xoắn mỗi vòng nếu không có slip, tại tiết diện quy ước. PDF 171 mô tả helix nhưng chưa định nghĩa trực tiếp; cần nguồn bổ sung.",
+      "explanationEn": "Source key A is retained. Geometric pitch is ideal helix advance per revolution without slip; this passage establishes the helical path but does not explicitly define geometric pitch.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        171
+      ],
+      "assessment": "ambiguous",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "ambiguous-retained"
+    },
+    {
+      "uid": "AGK-356",
+      "type": "system",
+      "componentIds": [
+        "fixed-pitch-propeller"
+      ],
+      "explanationVi": "Fixed pitch tối ưu ở một tổ hợp TAS/rpm; propeller cruise được thiết kế ưu tiên cruise, không khẳng định mọi fixed pitch đạt tối ưu ở cruise.",
+      "explanationEn": "A fixed blade angle is optimal for one speed/rpm combination; low- and high-speed departures reduce efficiency.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        173,
+        171
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-357",
+      "type": "system",
+      "componentIds": [
+        "fixed-pitch-propeller"
+      ],
+      "explanationVi": "Key B theo ví dụ cruise propeller; fixed-pitch climb propeller có mục tiêu thiết kế khác.",
+      "explanationEn": "A fixed-pitch design normally compromises for cruise efficiency, since it cannot retain optimum blade incidence at all speeds.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        173,
+        171
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-358",
+      "type": "component",
+      "componentIds": [
+        "propeller-blade"
+      ],
+      "explanationVi": "Giữ A với cảnh báo: thrust hướng trước có thành phần gây uốn cánh theo hướng trước; PDF 172 nói bending force nhưng chưa xác nhận chiều rõ ràng. Không nhầm với centrifugal twisting moment.",
+      "explanationEn": "Source key A is retained. Forward thrust loads the blade forward and tends to bend its tip in that direction; the cited passage discusses bending but not its direction explicitly.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        172,
+        171
+      ],
+      "assessment": "ambiguous",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "ambiguous-retained"
+    },
+    {
+      "uid": "AGK-359",
+      "type": "system",
+      "componentIds": [
+        "propeller"
+      ],
+      "explanationVi": "Windmilling propeller nhận năng lượng từ dòng khí, tạo drag, có thể kéo động cơ quay nếu còn kết nối cơ khí. Feathering giảm drag; không suy ra bằng 0.",
+      "explanationEn": "The airflow drives the propeller and engine after power loss, absorbing aircraft energy and producing drag.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        182,
+        171
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-360",
+      "type": "system",
+      "componentIds": [
+        "variable-pitch-propeller",
+        "pitch-stop"
+      ],
+      "explanationVi": "Alpha range theo quy ước sách từ flight fine stop đến feather; giới hạn thiết kế có thể khác.",
+      "explanationEn": "Alpha is the flight pitch range from feather to flight fine; beta extends into ground and reverse pitch.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        174,
+        171
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-361",
+      "type": "component",
+      "componentIds": [
+        "propeller-governor",
+        "flyweight",
+        "speeder-spring"
+      ],
+      "explanationVi": "On-speed: lực flyweight cân bằng speeder spring, control valve trung tính trong sơ đồ CSU mẫu.",
+      "explanationEn": "On speed, centrifugal flyweight force balances speeder-spring force and the pitch oil ports are closed.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        178
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-362",
+      "type": "system",
+      "componentIds": [
+        "propeller-governor",
+        "variable-pitch-propeller"
+      ],
+      "explanationVi": "Khi torque tăng ở rpm chọn cố định, rpm có xu hướng tăng; governor ra lệnh coarse pitch để tăng tải và phục hồi rpm, trong dải điều khiển.",
+      "explanationEn": "More engine torque first causes overspeed; outward flyweights command coarser pitch until load rises and rpm returns to the selected value.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        179,
+        178
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-363",
+      "type": "system",
+      "componentIds": [
+        "propeller-governor",
+        "variable-pitch-propeller"
+      ],
+      "explanationVi": "Tăng rpm selection trong CSU mẫu tăng lực speeder spring, governor yêu cầu fine pitch. Không phải quy trình khai thác A321.",
+      "explanationEn": "Moving the rpm lever forward compresses the speeder spring, moving weights inward and commanding finer pitch to raise rpm.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        178
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-364",
+      "type": "component",
+      "componentIds": [
+        "propeller-governor",
+        "oil-pressure-pump"
+      ],
+      "explanationVi": "CSU booster pump tăng áp dầu để vận hành pitch-change mechanism trong sơ đồ Oxford.",
+      "explanationEn": "The CSU boost pump raises engine-oil pressure to the level needed by the pitch-change actuator.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        178
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-365",
+      "type": "component",
+      "componentIds": [
+        "propeller-blade"
+      ],
+      "explanationVi": "Blade twist điều chỉnh góc đặt dọc bán kính để các tiết diện đạt góc tấn phù hợp tại điểm thiết kế; không phải AoA tuyệt đối bằng nhau mọi trạng thái.",
+      "explanationEn": "Twist compensates for increasing rotational speed toward the tip so the sections retain a suitable common incidence.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        172,
+        171
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-366",
+      "type": "system",
+      "componentIds": [
+        "variable-pitch-propeller",
+        "pitch-stop"
+      ],
+      "explanationVi": "Beta range theo sách từ flight fine stop đến reverse stop; chỉ ở thiết kế có beta/reverse. A321 dùng thrust reverser, không dùng reverse pitch propeller.",
+      "explanationEn": "Beta spans flight-fine to reverse pitch and is associated with ground operation.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        174,
+        171
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating or propeller aircraft; not A321 propulsion architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-367",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Với dòng dưới âm trong ống hội tụ, vận tốc tăng và static pressure/static temperature giảm theo giả thiết dòng đoạn nhiệt; dòng siêu âm có quan hệ ngược. Giữ key B với điều kiện Mach.",
+      "explanationEn": "For subsonic flow, convergence accelerates the gas while static pressure and temperature fall.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        110,
+        225
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general gas turbine principle; A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-368",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Thứ tự hiệu suất đẩy theo mô hình giáo trình: turboprop, high-bypass turbofan, low-bypass turbofan, turbojet. Không coi là thứ tự đúng ở mọi tốc độ/thiết kế.",
+      "explanationEn": "Large mass flow with small velocity increase is best at lower speed; progressively faster aircraft favour less bypass and then pure jets.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        216,
+        206
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general gas turbine principle; A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-369",
+      "type": "system",
+      "componentIds": [
+        "axial-compressor",
+        "combustion-chamber"
+      ],
+      "explanationVi": "Theo PDF 253, static pressure cao nhất ở vùng sau compressor trước combustion chamber trong gas turbine điển hình; phân biệt static và total pressure.",
+      "explanationEn": "Compressor exit diffusion produces maximum static pressure before combustion incurs pressure losses.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        253
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general gas turbine principle; A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-370",
+      "type": "system",
+      "componentIds": [
+        "fan",
+        "low-pressure-turbine",
+        "spool"
+      ],
+      "explanationVi": "Fan nhận công từ turbine qua spool; CFM56/V2500/LEAP dùng direct drive, PW1100G dùng reduction gearbox giữa turbine spool và fan. Đây là liên hệ kiến trúc cần xác minh engine-specific trước nghiệm thu.",
+      "explanationEn": "The turbine extracts gas energy and mechanically drives the fan through its spool shaft.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        274,
+        206
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general gas turbine principle; A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    }
+  ],
+  "sourceDiagramCandidates": [
+    {
+      "pages": [
+        151,
+        152,
+        155
+      ],
+      "componentIds": [
+        "internal-supercharger",
+        "automatic-boost-control",
+        "turbocharger"
+      ],
+      "status": "text reviewed; figures pending"
+    },
+    {
+      "pages": [
+        171,
+        172,
+        174,
+        178,
+        179,
+        180,
+        181,
+        182
+      ],
+      "componentIds": [
+        "propeller-blade",
+        "variable-pitch-propeller",
+        "propeller-governor",
+        "flyweight",
+        "speeder-spring",
+        "pitch-stop"
+      ],
+      "status": "text reviewed; figures pending"
+    },
+    {
+      "pages": [
+        216,
+        253,
+        274
+      ],
+      "componentIds": [
+        "fan",
+        "axial-compressor",
+        "combustion-chamber",
+        "low-pressure-turbine",
+        "spool"
+      ],
+      "status": "source reference; model and figure review pending"
+    }
+  ],
+  "visualSearchQueue": [
+    {
+      "id": "automatic-boost-control",
+      "query": "aircraft piston engine automatic boost control throttle mechanism",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "propeller-blade",
+      "query": "Hartzell aircraft propeller blade twist root tip",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "propeller-governor",
+      "query": "aircraft constant speed propeller governor flyweights speeder spring cutaway",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "variable-pitch-propeller",
+      "query": "Hartzell variable pitch propeller hub cutaway",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "fan",
+      "query": "Airbus A321 CFM56-5B fan module cutaway",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "low-pressure-turbine",
+      "query": "Airbus A321 LEAP-1A low pressure turbine cutaway",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "spool",
+      "query": "Pratt Whitney PW1100G-JM geared turbofan cutaway",
+      "status": "pending model/photo/license verification"
+    }
+  ]
+}
