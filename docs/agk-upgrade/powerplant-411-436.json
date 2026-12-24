@@ -1,0 +1,574 @@
+{
+  "schemaVersion": 1,
+  "scope": "AGK-411..436",
+  "status": "draft-not-integrated",
+  "source": "Oxford Powerplant 2014, physical PDF pages",
+  "questions": [
+    {
+      "uid": "AGK-411",
+      "type": "system",
+      "componentIds": [
+        "axial-compressor"
+      ],
+      "explanationVi": "Stall có thể khu trú một hoặc nhiều tầng do flow separation; phân biệt surge là mất ổn định toàn hệ nén, có dao động lưu lượng/áp suất và đôi khi đảo dòng. Không cần toàn bộ tầng stall mới có surge.",
+      "explanationEn": "Stall may begin locally and affect one or several stages before developing into complete surge.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        236
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general gas turbine principle; A321-first subject to engine effectivity verification",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-412",
+      "type": "component",
+      "componentIds": [
+        "compressor-blade",
+        "compressor-annulus"
+      ],
+      "explanationVi": "Theo thiết kế axial compressor điển hình, mật độ tăng về HP section nên annulus nhỏ lại và chiều cao blade thường giảm; không phải mọi blade dimension giảm đơn điệu.",
+      "explanationEn": "Blades become shorter toward the HP end as compressed air occupies less volume; they are larger toward LP.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        235,
+        234
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general gas turbine principle; A321-first subject to engine effectivity verification",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-413",
+      "type": "component",
+      "componentIds": [
+        "compressor-bleed-valve"
+      ],
+      "explanationVi": "Compressor stability bleed lấy bớt khí ở tầng trung gian để cải thiện matching giữa các tầng. Không đồng nhất với van cấp bleed air cho cabin hoặc anti-ice.",
+      "explanationEn": "Bleeding intermediate stages relieves rear-stage choking and restores front-stage axial velocity.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        238
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general gas turbine principle; A321-first subject to engine effectivity verification",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-414",
+      "type": "system",
+      "componentIds": [
+        "compressor-bleed-valve"
+      ],
+      "explanationVi": "Trong mô hình Oxford, stability bleed mở ở low rpm hoặc một số chế độ chuyển tiếp. Lịch điều khiển cụ thể phụ thuộc động cơ và FADEC.",
+      "explanationEn": "At low rpm, bleed opens to relieve excess air volume and reduce stall tendency.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        238
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general gas turbine principle; A321-first subject to engine effectivity verification",
+      "additionalCaveat": true
+    },
+    {
+      "uid": "AGK-415",
+      "type": "system",
+      "componentIds": [
+        "compressor-bleed-valve",
+        "axial-compressor"
+      ],
+      "explanationVi": "Bleed tại intermediate stages giảm choking ở các tầng sau và tăng axial velocity ở phần trước; vị trí chính xác phụ thuộc thiết kế.",
+      "explanationEn": "Mid-stage bleeds remove excess volume before it chokes the rear compressor.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        238
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general gas turbine principle; A321-first subject to engine effectivity verification",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-416",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Theo Oxford, surge là breakdown toàn hệ dòng khí qua compressor; về kỹ thuật đây là mất ổn định động của hệ compressor, có thể kèm dao động và đảo dòng, không nhất thiết airflow bằng 0.",
+      "explanationEn": "A surge is the complete breakdown of stable compressor flow and may include momentary flow reversal.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        236
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general gas turbine principle; A321-first subject to engine effectivity verification",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-417",
+      "type": "system",
+      "componentIds": [
+        "compressor-bleed-valve"
+      ],
+      "explanationVi": "Stability bleed kẹt đóng ở low rpm có thể làm giảm stall margin. Đây là khả năng, không phải dấu hiệu đủ để chẩn đoán lỗi.",
+      "explanationEn": "A bleed stuck closed removes low-speed unloading, increasing the risk of compressor stall.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        238
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general gas turbine principle; A321-first subject to engine effectivity verification",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-418",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Trong nén đoạn nhiệt thực tế, shaft work làm tăng total temperature và total pressure.",
+      "explanationEn": "Compressor shaft work raises gas temperature as it raises pressure.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        210,
+        234
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general gas turbine principle; A321-first subject to engine effectivity verification",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-419",
+      "type": "system",
+      "componentIds": [
+        "engine-bleed",
+        "engine-anti-ice"
+      ],
+      "explanationVi": "Key A theo Oxford PDF 238–239, so sánh tại cùng throttle position trong mô hình sách. Engine anti-ice bleed có thể làm giảm thrust khả dụng và tăng SFC; EGT và thrust thực tế phụ thuộc FADEC, rating và điều kiện.",
+      "explanationEn": "Bleed removes useful core mass and cooling air, lowering thrust while increasing EGT and fuel per unit thrust.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        239,
+        238
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general gas turbine principle; A321-first subject to engine effectivity verification",
+      "additionalCaveat": true
+    },
+    {
+      "uid": "AGK-420",
+      "type": "component",
+      "componentIds": [
+        "variable-inlet-guide-vane"
+      ],
+      "explanationVi": "VIGV thay đổi hướng dòng vào rotor đầu để giữ incidence phù hợp. Không mặc định mọi engine A321 có VIGV riêng giống sơ đồ Oxford.",
+      "explanationEn": "VIGVs adjust swirl and hence relative blade incidence to match compressor speed.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        237,
+        238
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general gas turbine principle; A321-first subject to engine effectivity verification",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-421",
+      "type": "component",
+      "componentIds": [
+        "compressor-blade"
+      ],
+      "explanationVi": "Blade twist điều chỉnh góc đặt theo bán kính, bù vận tốc tiếp tuyến thay đổi để đạt incidence phù hợp ở điểm thiết kế.",
+      "explanationEn": "Tangential speed varies with blade radius, so twist is needed to keep the relative-flow incidence appropriate along the span.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        236
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general gas turbine principle; A321-first subject to engine effectivity verification",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-422",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Nén làm tăng áp suất và nhiệt độ toàn phần khi có công truyền vào khí; không áp dụng vô điều kiện cho quá trình có làm mát.",
+      "explanationEn": "Compression adds work to the air, increasing both pressure and temperature.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        210,
+        234
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general gas turbine principle; A321-first subject to engine effectivity verification",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-423",
+      "type": "system",
+      "componentIds": [
+        "low-pressure-turbine",
+        "low-pressure-compressor",
+        "spool"
+      ],
+      "explanationVi": "LP turbine dẫn LP compressor qua LP shaft. Trên geared turbofan, fan có bộ giảm tốc; không đồng nhất fan speed và LP spool speed.",
+      "explanationEn": "The aft LP turbine transmits power along the LP shaft to the front fan/LP compressor.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        274
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general gas turbine principle; A321-first subject to engine effectivity verification",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-424",
+      "type": "component",
+      "componentIds": [
+        "annular-combustor"
+      ],
+      "explanationVi": "Annular combustor có flame tube dạng vòng liên tục, không cần interconnector giữa các can riêng như multiple-can combustor. Không có nghĩa không thể gặp vấn đề flame propagation.",
+      "explanationEn": "A single annular flame tube avoids needing flame transfer between separate cans.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        259,
+        254
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general gas turbine principle; A321-first subject to engine effectivity verification",
+      "additionalCaveat": true
+    },
+    {
+      "uid": "AGK-425",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "20% là tỷ lệ primary air trong mô hình Oxford PDF 254; không phải tỷ lệ thiết kế chung của combustor LEAP, PW1100G, CFM56 hay V2500.",
+      "explanationEn": "The book's simplified split uses about 20% as primary air mixed with fuel and burned.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        254
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general gas turbine principle; A321-first subject to engine effectivity verification",
+      "additionalCaveat": true
+    },
+    {
+      "uid": "AGK-426",
+      "type": "component",
+      "componentIds": [
+        "combustor-swirl-vane"
+      ],
+      "explanationVi": "Swirl vanes tạo xoáy và vùng recirculation có vận tốc dọc trục thấp để ổn định ngọn lửa. Không khẳng định mọi thành phần vận tốc giảm.",
+      "explanationEn": "Swirl creates a low-speed recirculation zone that anchors the flame against the faster main stream.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        254
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general gas turbine principle; A321-first subject to engine effectivity verification",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-427",
+      "type": "system",
+      "componentIds": [
+        "combustion-chamber",
+        "combustor-liner"
+      ],
+      "explanationVi": "Phần khí không tham gia cháy sơ cấp hỗ trợ ổn định cháy, cooling và dilution; phân bổ cụ thể tùy combustor design.",
+      "explanationEn": "The remaining air provides dilution and wall cooling, keeping turbine-entry temperature within material limits.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        254
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general gas turbine principle; A321-first subject to engine effectivity verification",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-428",
+      "type": "system",
+      "componentIds": [
+        "turbine"
+      ],
+      "explanationVi": "Turbine lấy công từ dòng khí; total temperature và total pressure giảm qua toàn stage.",
+      "explanationEn": "The turbine extracts shaft work from expanding gas, reducing both its pressure and temperature.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        210,
+        271
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general gas turbine principle; A321-first subject to engine effectivity verification",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-429",
+      "type": "component",
+      "componentIds": [
+        "nozzle-guide-vane"
+      ],
+      "explanationVi": "NGV đứng trước rotor turbine, gia tốc và hướng dòng khí theo góc thiết kế; static pressure giảm. Phân biệt stator compressor có chức năng khuếch tán.",
+      "explanationEn": "Nozzle guide vanes convert static pressure into directed high gas velocity before the rotor.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        272,
+        271
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general gas turbine principle; A321-first subject to engine effectivity verification",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-430",
+      "type": "component",
+      "componentIds": [
+        "turbine-blade"
+      ],
+      "explanationVi": "Creep là biến dạng phụ thuộc thời gian dưới tải, được thúc đẩy bởi nhiệt độ và tensile stress; khác fatigue do tải lặp.",
+      "explanationEn": "Centrifugal tensile stress combined with high temperature produces permanent time-dependent blade elongation, or creep.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        271
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general gas turbine principle; A321-first subject to engine effectivity verification",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-431",
+      "type": "system",
+      "componentIds": [
+        "free-power-turbine"
+      ],
+      "explanationVi": "Free power turbine nối cơ khí với tải đầu ra nhưng không nối trục với compressor của gas generator. Đây là kiến trúc turboprop/turboshaft; không đánh đồng với LP turbine hoặc fan gearbox PW1100G.",
+      "explanationEn": "A free turbine is gas-coupled to the gas generator but mechanically connected only to its output load.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        274,
+        271
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic free power turbine; not A321 turbofan architecture",
+      "additionalCaveat": true
+    },
+    {
+      "uid": "AGK-432",
+      "type": "component",
+      "componentIds": [
+        "exhaust-cone"
+      ],
+      "explanationVi": "Exhaust cone trong sơ đồ sách giúp dẫn dòng và ngăn hot gas quét qua rear disc face; cấu tạo exhaust centerbody thực tế tùy engine.",
+      "explanationEn": "The exhaust cone shields the rear disc face from hot flow, reducing heating and turbulence.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        286
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general gas turbine principle; A321-first subject to engine effectivity verification",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-433",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Choked flow xảy ra khi Mach đạt 1 tại tiết diện giới hạn hiệu dụng; với điều kiện stagnation upstream cố định, giảm downstream pressure thêm không tăng mass flow qua throat.",
+      "explanationEn": "Choking occurs when the limiting nozzle section reaches local Mach 1.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        286
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general gas turbine principle; A321-first subject to engine effectivity verification",
+      "additionalCaveat": false
+    },
+    {
+      "uid": "AGK-434",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Giữ D trong ngữ cảnh convergent nozzle của Oxford PDF 286: tại throat choked, local velocity = local speed of sound, phụ thuộc static temperature. Không suy ra mọi nozzle cần gia nhiệt mới tăng vận tốc; divergent section có thể gia tốc dòng siêu âm.",
+      "explanationEn": "For the described choked convergent nozzle, exit speed is local sonic speed; higher gas temperature raises that speed of sound.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        286
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general gas turbine principle; A321-first subject to engine effectivity verification",
+      "additionalCaveat": true
+    },
+    {
+      "uid": "AGK-435",
+      "type": "component",
+      "componentIds": [
+        "propelling-nozzle"
+      ],
+      "explanationVi": "Convergent propelling nozzle tăng velocity của dòng subsonic và có thể đạt Mach 1 tại tiết diện giới hạn. Cấu hình core/bypass exhaust của turbofan phụ thuộc thiết kế.",
+      "explanationEn": "A convergent propelling nozzle accelerates subsonic exhaust up to choking at its exit.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        286
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general gas turbine principle; A321-first subject to engine effectivity verification",
+      "additionalCaveat": true
+    },
+    {
+      "uid": "AGK-436",
+      "type": "component",
+      "componentIds": [
+        "turbine-rear-support-strut"
+      ],
+      "explanationVi": "Rear support strut fairings có thể làm thẳng residual swirl và giảm tổn thất theo Oxford; đồng thời cấu kiện chịu tải theo thiết kế. Không mặc định mọi strut của A321 có cùng chức năng khí động.",
+      "explanationEn": "Streamlined support-strut fairings remove residual swirl before the gas enters the jet pipe.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        286
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general gas turbine principle; A321-first subject to engine effectivity verification",
+      "additionalCaveat": false
+    }
+  ],
+  "sourceDiagramCandidates": [
+    {
+      "pages": [
+        238,
+        239
+      ],
+      "figures": [
+        "15.4",
+        "15.5"
+      ],
+      "componentIds": [
+        "compressor-bleed-valve",
+        "variable-inlet-guide-vane"
+      ],
+      "status": "source text checked; figure inspection pending; 15.4 depicts VSV, not VIGV"
+    },
+    {
+      "pages": [
+        254,
+        259
+      ],
+      "figures": [
+        "16.1",
+        "16.5",
+        "16.6"
+      ],
+      "componentIds": [
+        "combustion-chamber",
+        "annular-combustor",
+        "combustor-swirl-vane",
+        "combustor-liner"
+      ],
+      "status": "source text checked; figure inspection pending"
+    },
+    {
+      "pages": [
+        272,
+        273,
+        274
+      ],
+      "figures": [
+        "17.1",
+        "17.2"
+      ],
+      "componentIds": [
+        "nozzle-guide-vane",
+        "turbine-blade",
+        "low-pressure-turbine"
+      ],
+      "status": "source text checked; figure inspection pending"
+    },
+    {
+      "pages": [
+        286
+      ],
+      "componentIds": [
+        "exhaust-cone",
+        "propelling-nozzle",
+        "turbine-rear-support-strut"
+      ],
+      "status": "source text checked; figure inspection pending"
+    }
+  ],
+  "visualSearchQueue": [
+    {
+      "id": "compressor-bleed-valve",
+      "query": "CFM56-5B variable bleed valve VBV actuator engine",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "annular-combustor",
+      "query": "CFM LEAP-1A TAPS annular combustor actual module",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "nozzle-guide-vane",
+      "query": "CFM56-5B high pressure turbine nozzle guide vane assembly",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "turbine-blade",
+      "query": "A321 engine high pressure turbine blade cooling holes",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "exhaust-cone",
+      "query": "V2500 A5 exhaust centerbody tail cone",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "free-power-turbine",
+      "query": "Pratt Whitney PT6A free power turbine cutaway not Airbus A321",
+      "status": "pending model/photo/license verification"
+    }
+  ]
+}
