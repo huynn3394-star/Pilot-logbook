@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "scope": "AGK-001..020",
+  "status": "draft-not-integrated",
+  "source": "Oxford Airframes and Systems 2014, physical PDF page numbers",
+  "questions": [
+    {
+      "uid": "AGK-001",
+      "type": "component",
+      "componentIds": [
+        "spar",
+        "wing-box"
+      ],
+      "explanationVi": "Dầm chính chạy dọc sải cánh; chịu uốn và cắt, phối hợp với vỏ và dầm còn lại để chống xoắn. Key A theo giáo trình; D cũng nêu hai tải thực tế của spar, không phủ nhận tải cắt.",
+      "sourcePages": "27–29",
+      "assessment": "caveat",
+      "acceptance": "pending"
+    },
+    {
+      "uid": "AGK-002",
+      "type": "component",
+      "componentIds": [
+        "rib",
+        "skin"
+      ],
+      "explanationVi": "Sườn cánh chạy theo dây cung, giữ hình dạng airfoil, đỡ vỏ và truyền tải tới dầm. B đầy đủ hơn D.",
+      "sourcePages": "29",
+      "assessment": "supported",
+      "acceptance": "pending"
+    },
+    {
+      "uid": "AGK-003",
+      "type": "component",
+      "componentIds": [
+        "stringer",
+        "skin"
+      ],
+      "explanationVi": "Stringer chạy dọc sải cánh hoặc thân, tăng cứng vỏ mỏng và chống buckling khi nén. Không phải giá đỡ chính của cánh lái.",
+      "sourcePages": "20,29",
+      "assessment": "supported",
+      "acceptance": "pending"
+    },
+    {
+      "uid": "AGK-004",
+      "type": "calculation",
+      "componentIds": [],
+      "explanationVi": "DUL = DLL × hệ số an toàn; giáo trình dùng tối thiểu 1,5. Không nhân DUL thêm 1,5 lần.",
+      "sourcePages": "11",
+      "assessment": "supported",
+      "acceptance": "pending"
+    },
+    {
+      "uid": "AGK-005",
+      "type": "component",
+      "componentIds": [
+        "frame",
+        "fuselage"
+      ],
+      "explanationVi": "Frame là khung ngang dạng vòng, giữ tiết diện thân và hỗ trợ chịu tải vòng do tăng áp; skin cũng tham gia chịu tải.",
+      "sourcePages": "17,21",
+      "assessment": "supported",
+      "acceptance": "pending"
+    },
+    {
+      "uid": "AGK-006",
+      "type": "system",
+      "componentIds": [
+        "wing-box",
+        "aileron"
+      ],
+      "explanationVi": "Lực nâng làm cánh uốn lên; trọng lượng nhiên liệu cánh tạo mômen ngược chiều. Up-float giảm tải nâng phía ngoài. Đây là nguyên lý, không phải quy trình sử dụng nhiên liệu cho mọi tàu bay.",
+      "sourcePages": "27–28",
+      "assessment": "supported",
+      "acceptance": "pending"
+    },
+    {
+      "uid": "AGK-007",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Safe life dựa trên giới hạn tuổi thọ dự đoán và thay thế/đại tu đúng hạn. Kiểm tra định kỳ có thể tồn tại nhưng không phải đặc trưng định nghĩa safe life; mệnh đề 3 chưa đủ căn cứ. Giữ C.",
+      "sourcePages": "11–12",
+      "assessment": "ambiguous",
+      "acceptance": "pending"
+    },
+    {
+      "uid": "AGK-008",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Fail-safe có đường truyền tải thay thế và kiểm tra định kỳ để phát hiện hỏng trước khi vượt khả năng chịu tải còn lại. Key B.",
+      "sourcePages": "12",
+      "assessment": "supported",
+      "acceptance": "pending"
+    },
+    {
+      "uid": "AGK-009",
+      "type": "component",
+      "componentIds": [
+        "skin",
+        "frame",
+        "stringer"
+      ],
+      "explanationVi": "Stressed skin là vỏ chịu lực, phối hợp frame và stringer để phân bố tải. Không chỉ có chức năng che chắn hoặc tạo hình.",
+      "sourcePages": "12,17–20",
+      "assessment": "supported",
+      "acceptance": "pending"
+    },
+    {
+      "uid": "AGK-010",
+      "type": "component",
+      "componentIds": [
+        "fuselage"
+      ],
+      "explanationVi": "Fuselage là thân chính chứa tổ lái và payload; cũng truyền tải giữa các cụm kết cấu. Key B.",
+      "sourcePages": "17",
+      "assessment": "supported",
+      "acceptance": "pending"
+    },
+    {
+      "uid": "AGK-011",
+      "type": "system",
+      "componentIds": [
+        "airframe-coordinates"
+      ],
+      "explanationVi": "Station và water line là hệ tọa độ kết cấu, không phải số ghế hoặc vạch sân bay. Cần minh họa trục tham chiếu, không suy ra mốc cụ thể từng loại máy bay.",
+      "sourcePages": "14",
+      "assessment": "pending-source-page",
+      "acceptance": "pending"
+    },
+    {
+      "uid": "AGK-012",
+      "type": "component",
+      "componentIds": [
+        "windscreen"
+      ],
+      "explanationVi": "Kính buồng lái nhiều lớp chịu tăng áp và va đập; vinyl có thể biến dạng để hấp thụ năng lượng. Kết cấu, vật liệu và gioăng cụ thể thay đổi theo loại máy bay; trang 24 chưa xác nhận vật liệu gioăng.",
+      "sourcePages": "24",
+      "assessment": "caveat",
+      "acceptance": "pending"
+    },
+    {
+      "uid": "AGK-013",
+      "type": "component",
+      "componentIds": [
+        "cantilever-wing"
+      ],
+      "explanationVi": "Cánh cantilever chịu tải từ gốc cánh, không có strut/dây giằng ngoài. Không phải đặc điểm cánh gập.",
+      "sourcePages": "27",
+      "assessment": "supported",
+      "acceptance": "pending"
+    },
+    {
+      "uid": "AGK-014",
+      "type": "component",
+      "componentIds": [
+        "wing-box",
+        "spar",
+        "rib",
+        "skin",
+        "stringer"
+      ],
+      "explanationVi": "Dầm trước/sau, vỏ, sườn và stringer hợp thành hộp kết cấu chịu uốn và xoắn; không chỉ là khoang chứa nhiên liệu.",
+      "sourcePages": "28–29",
+      "assessment": "supported",
+      "acceptance": "pending"
+    },
+    {
+      "uid": "AGK-015",
+      "type": "component",
+      "componentIds": [
+        "rib",
+        "lightening-hole"
+      ],
+      "explanationVi": "Lỗ giảm nhẹ bỏ bớt vật liệu. Mép lỗ có flange được thiết kế để tăng cứng cục bộ và bù suy yếu; bản thân việc khoét lỗ không tự làm kết cấu cứng hơn. Giữ D, kèm điều kiện.",
+      "sourcePages": "28–29; FAA AC 65-15A PDF 165",
+      "assessment": "qualified",
+      "acceptance": "pending"
+    },
+    {
+      "uid": "AGK-016",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Flutter là dao động tự kích do tương tác khí động, quán tính và đàn hồi; có nguy cơ phá hủy và phải được ngăn trong envelope.",
+      "sourcePages": "29",
+      "assessment": "supported",
+      "acceptance": "pending"
+    },
+    {
+      "uid": "AGK-017",
+      "type": "component",
+      "componentIds": [
+        "control-surface",
+        "mass-balance"
+      ],
+      "explanationVi": "Mass balance đưa trọng tâm cánh lái gần trục bản lề, thay đổi đặc tính quán tính và giảm nguy cơ flutter; không đồng nghĩa aerodynamic balance.",
+      "sourcePages": "29",
+      "assessment": "supported",
+      "acceptance": "pending"
+    },
+    {
+      "uid": "AGK-018",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Damage tolerance cho phép phát hiện hư hại trước khi đạt mức nguy hiểm, dựa trên khả năng chịu tải còn lại và kiểm tra. Không có nghĩa được bỏ qua sửa chữa.",
+      "sourcePages": "12",
+      "assessment": "supported",
+      "acceptance": "pending"
+    },
+    {
+      "uid": "AGK-019",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Hợp kim nhôm phổ biến trong kết cấu kim loại truyền thống; thép và titan cho vị trí yêu cầu tính chất phù hợp. Không áp dụng như tỷ lệ vật liệu của mọi máy bay composite hiện đại.",
+      "sourcePages": "31",
+      "assessment": "supported",
+      "acceptance": "pending"
+    },
+    {
+      "uid": "AGK-020",
+      "type": "calculation",
+      "componentIds": [],
+      "explanationVi": "MZFM là khối lượng tối đa không gồm usable fuel. Giới hạn giúp bảo vệ kết cấu trước mômen uốn gốc cánh khi ít nhiên liệu cánh.",
+      "sourcePages": "36",
+      "assessment": "supported",
+      "acceptance": "pending"
+    }
+  ],
+  "visualCandidates": [
+    {
+      "id": "wing-components",
+      "componentIds": [
+        "spar",
+        "rib",
+        "stringer",
+        "skin",
+        "wing-box"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Wing_Components.png",
+      "license": "US public domain per Commons; verify original file and suitability before packaging",
+      "status": "candidate"
+    },
+    {
+      "id": "spar-highlight",
+      "componentIds": [
+        "spar"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Wing_structure_-_spar.svg",
+      "license": "CC0 per Commons",
+      "status": "candidate"
+    },
+    {
+      "id": "rib-highlight",
+      "componentIds": [
+        "rib"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:Wing_structure_-_ribs.svg",
+      "license": "CC0 per Commons",
+      "status": "candidate"
+    },
+    {
+      "id": "piper-wing-photo",
+      "componentIds": [
+        "spar",
+        "rib"
+      ],
+      "source": "https://commons.wikimedia.org/wiki/File:WingPiperPA18partialuncovered.JPG",
+      "license": "check exact license and attribution before packaging",
+      "status": "candidate"
+    }
+  ],
+  "externalEvidence": [
+    {
+      "uid": "AGK-015",
+      "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_65-15A.pdf#page=165",
+      "note": "Historical handbook: flange compensates for removed material; no claim arbitrary hole increases overall stiffness."
+    }
+  ]
+}
