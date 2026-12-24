@@ -1,0 +1,498 @@
+{
+  "schemaVersion": 1,
+  "scope": "AGK-071..094",
+  "status": "draft-not-integrated",
+  "questions": [
+    {
+      "uid": "AGK-071",
+      "type": "component",
+      "componentIds": [
+        "oleo-strut"
+      ],
+      "explanationVi": "Khí nén trong oleo đóng vai trò lò xo chịu tải; dầu qua lỗ tiết lưu tạo giảm chấn khi nén và giãn. Key D.",
+      "explanationEn": "The gas supports the aircraft; restricted oil flow damps both compression and rebound.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        97
+      ],
+      "assessment": "supported",
+      "additionalCaveat": true,
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-072",
+      "type": "system",
+      "componentIds": [
+        "nose-gear",
+        "centring-mechanism"
+      ],
+      "explanationVi": "Định tâm đưa bánh thẳng với khoang chứa hẹp, tránh hỏng kết cấu khi thu càng.",
+      "explanationEn": "Centring aligns the wheel with the narrow stowage bay and prevents structural damage during retraction.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        102,
+        114
+      ],
+      "assessment": "supported",
+      "additionalCaveat": false,
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-073",
+      "type": "system",
+      "componentIds": [
+        "gear-actuator",
+        "restrictor-valve"
+      ],
+      "explanationVi": "Trọng lực hỗ trợ thả càng, nên tiết lưu dòng hồi giới hạn tốc độ và tải lên giá đỡ.",
+      "explanationEn": "Gravity assists lowering, so a return-flow restriction limits descent speed and mounting loads.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        110,
+        114
+      ],
+      "assessment": "supported",
+      "additionalCaveat": false,
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-074",
+      "type": "system",
+      "componentIds": [
+        "air-ground-logic",
+        "gear-selector-lock"
+      ],
+      "explanationVi": "Logic máy bay trên bánh giữ khóa cần chọn càng đến khi máy bay rời đất.",
+      "explanationEn": "Weight-on-wheels logic holds the gear selector lock engaged until the aircraft is airborne.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        114
+      ],
+      "assessment": "supported",
+      "additionalCaveat": false,
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-075",
+      "type": "system",
+      "componentIds": [
+        "tyre",
+        "wheel-rim",
+        "inflation-valve"
+      ],
+      "explanationVi": "Creep là lốp xoay tương đối với vành. Với lốp có săm, chuyển động quá mức có thể kéo rách chân van. Vạch đánh dấu giúp phát hiện chứ không ngăn creep.",
+      "explanationEn": "Tyre movement relative to the rim stretches the inner tube and can tear out its valve.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        129
+      ],
+      "assessment": "supported",
+      "additionalCaveat": true,
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-076",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Key B theo Oxford trang 131: khoảng 40 km/h (25 mph, khoảng 21.6 kt) là khuyến nghị giảm mòn trong sách, không phải giới hạn taxi chung hay của A321.",
+      "explanationEn": "The book gives about 40 km/h as the taxi-speed limit for minimizing tyre wear; this is not 40 knots.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        131,
+        129
+      ],
+      "assessment": "supported",
+      "additionalCaveat": true,
+      "acceptance": "pending",
+      "visualStatus": "na-abstract"
+    },
+    {
+      "uid": "AGK-077",
+      "type": "system",
+      "componentIds": [
+        "tyre",
+        "nose-wheel-steering"
+      ],
+      "explanationVi": "Vòng quay càng gắt càng tăng chà ngang lốp, nên tuân thủ bán kính quay tối thiểu.",
+      "explanationEn": "Tighter turns increase sideways tyre scrub, so obey the specified minimum turn radius.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        105,
+        129
+      ],
+      "assessment": "supported",
+      "additionalCaveat": false,
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-078",
+      "type": "system",
+      "componentIds": [
+        "wheel",
+        "brake-pack"
+      ],
+      "explanationVi": "Key B theo tài liệu ATPL 2014. Đây là kiến thức đề thi lịch sử, không phải hướng dẫn chữa cháy thực tế; tác nhân, phương pháp làm mát và tiếp cận phải theo quy trình cứu hỏa/loại máy bay hiện hành.",
+      "explanationEn": "The book specifies dry powder because liquid on very hot brake plates can cause violent thermal damage.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        135,
+        136
+      ],
+      "assessment": "supported",
+      "additionalCaveat": true,
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-079",
+      "type": "calculation",
+      "componentIds": [
+        "tyre"
+      ],
+      "explanationVi": "Sách dùng mức áp suất lốp lạnh không tải làm chuẩn; khi chịu trọng lượng máy bay, áp suất có thể tăng 4%. Không áp dụng con số này để tự chỉnh áp suất khai thác; dùng hướng dẫn lốp/tàu bay cụ thể.",
+      "explanationEn": "Aircraft weight distorts a cold tyre and raises its pressure; add 4% to the unloaded rated pressure.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        129
+      ],
+      "assessment": "supported",
+      "additionalCaveat": true,
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-080",
+      "type": "system",
+      "componentIds": [
+        "brake-pack"
+      ],
+      "explanationVi": "Phanh quá nóng giảm khả năng hấp thụ năng lượng và tạo lực hãm hiệu quả.",
+      "explanationEn": "Overheated brakes lose their ability to absorb energy and develop effective retarding force.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        136
+      ],
+      "assessment": "supported",
+      "additionalCaveat": false,
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-081",
+      "type": "system",
+      "componentIds": [
+        "brake-pack",
+        "hydraulic-brake-system"
+      ],
+      "explanationVi": "Máy bay lớn cần áp suất thủy lực chính; bàn đạp điều tiết áp suất thay vì tự tạo toàn bộ công suất phanh.",
+      "explanationEn": "A large aircraft needs main hydraulic pressure; pedals meter that pressure rather than generate all braking power.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        138
+      ],
+      "assessment": "supported",
+      "additionalCaveat": false,
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-082",
+      "type": "system",
+      "componentIds": [
+        "anti-skid",
+        "brake-pack",
+        "lift-dumper",
+        "thrust-reverser"
+      ],
+      "explanationVi": "Giữ key A. Năng lượng ban đầu thấp hơn, anti-skid, giảm lực nâng và reverse đều có thể giảm quãng dừng; không dùng tổ hợp đề thi làm chỉ dẫn thao tác thay SOP hoặc dữ liệu performance. Trang 139 xác nhận lợi ích anti-skid, chưa chứng minh toàn bộ tổ hợp trong cùng đoạn.",
+      "explanationEn": "Correct threshold energy plus prompt maximum anti-skid braking, reverse thrust and lift dumping minimize distance; manual cadence is unnecessary with anti-skid.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        139
+      ],
+      "assessment": "supported",
+      "additionalCaveat": true,
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-083",
+      "type": "calculation",
+      "componentIds": [
+        "tyre"
+      ],
+      "explanationVi": "Công thức kinh nghiệm cho dynamic aquaplaning của bánh đang quay, V≈9√P (kt; psi). Không phải tốc độ đảm bảo không bị trượt nước.",
+      "explanationEn": "Dynamic aquaplaning uses V=9√P with pressure in psi and speed in knots; changing units invalidates the coefficient.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        130
+      ],
+      "assessment": "supported",
+      "additionalCaveat": true,
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-084",
+      "type": "calculation",
+      "componentIds": [
+        "tyre"
+      ],
+      "explanationVi": "V≈9√225=135 kt theo mô hình kinh nghiệm của câu 083; điều kiện thực tế có thể khác.",
+      "explanationEn": "At 225 psi, √225=15, so aquaplaning speed is 9×15=135 knots.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        130
+      ],
+      "assessment": "supported",
+      "additionalCaveat": true,
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-085",
+      "type": "component",
+      "componentIds": [
+        "ground-lock-pin"
+      ],
+      "explanationVi": "Chốt khóa càng mặt đất thường có cờ cảnh báo, ngăn cơ cấu gập khi không có nguồn. Giáo trình yêu cầu tháo và cất trên máy bay trước chuyến bay; vị trí cất và kiểm tra theo SOP loại tàu bay.",
+      "explanationEn": "Visible stowage lets the crew confirm ground pins have been removed before flight.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        115,
+        114
+      ],
+      "assessment": "supported",
+      "additionalCaveat": true,
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-086",
+      "type": "component",
+      "componentIds": [
+        "brake-adjuster",
+        "brake-pack"
+      ],
+      "explanationVi": "Lò xo hồi hoặc bộ chỉnh lỗi khiến các đĩa tiếp tục cọ thay vì phục hồi khe hở làm việc.",
+      "explanationEn": "A faulty return spring or adjuster leaves the plates rubbing instead of restoring running clearance.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        137,
+        136
+      ],
+      "assessment": "supported",
+      "additionalCaveat": false,
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-087",
+      "type": "component",
+      "componentIds": [
+        "torque-link",
+        "shimmy-damper"
+      ],
+      "explanationVi": "Torque links (scissor links) hạn chế xoay tương đối giữa các phần strut. Mòn/hỏng tạo độ rơ làm tăng shimmy; shimmy cũng có thể liên quan ổ bi, áp suất lốp không đều.",
+      "explanationEn": "Torque-link wear allows steering oscillation, increasing the tendency for nose-wheel shimmy.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        104
+      ],
+      "assessment": "supported",
+      "additionalCaveat": true,
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-088",
+      "type": "component",
+      "componentIds": [
+        "tyre",
+        "wheel-rim",
+        "creep-mark"
+      ],
+      "explanationVi": "Vạch qua lốp và vành cho thấy trượt tương đối khi chúng lệch nhau.",
+      "explanationEn": "Marks across the tyre and rim reveal relative movement when the marks cease to align.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        130,
+        129
+      ],
+      "assessment": "supported",
+      "additionalCaveat": false,
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-089",
+      "type": "system",
+      "componentIds": [
+        "anti-skid"
+      ],
+      "explanationVi": "Anti-skid hữu ích khi phanh trong rejected takeoff và landing roll, không phải phanh thường xuyên trong takeoff roll.",
+      "explanationEn": "Anti-skid reduces braking distance in a rejected take-off as well as during landing.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        139
+      ],
+      "assessment": "supported",
+      "additionalCaveat": true,
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-090",
+      "type": "system",
+      "componentIds": [
+        "sequence-valve",
+        "uplock",
+        "downlock"
+      ],
+      "explanationVi": "Khóa càng dưới giữ càng đã thả, bổ sung cho khóa trên và các van trình tự cửa/càng.",
+      "explanationEn": "Downlocks secure the extended gear, complementing uplocks and the door/gear sequencing valves.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        110,
+        114
+      ],
+      "assessment": "supported",
+      "additionalCaveat": false,
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-091",
+      "type": "system",
+      "componentIds": [
+        "nose-wheel-steering"
+      ],
+      "explanationVi": "Theo ví dụ steering trong Oxford trang 103–104, khi control valve về neutral, dầu có thể lưu thông giữa steering jacks để bánh castor. Giới hạn góc và logic tùy loại tàu bay.",
+      "explanationEn": "Steering permits controlled movement about neutral; it is not a permanent lock against all castoring.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        103,
+        114,
+        104
+      ],
+      "assessment": "supported",
+      "additionalCaveat": true,
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-092",
+      "type": "system",
+      "componentIds": [
+        "anti-skid"
+      ],
+      "explanationVi": "Key A theo ví dụ Oxford ngắt anti-skid dưới khoảng 20 mph; không suy ra ngưỡng A320/A321. 10 mph nhỏ hơn ngưỡng ví dụ.",
+      "explanationEn": "The described system deactivates below about 20 mph to permit taxi manoeuvring; 10 mph is below that threshold.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        140,
+        139
+      ],
+      "assessment": "supported",
+      "additionalCaveat": true,
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-093",
+      "type": "system",
+      "componentIds": [
+        "tyre"
+      ],
+      "explanationVi": "Oxford trang 129 nói nhiệt có thể làm áp suất tăng thêm tới 10% trên áp suất lạnh có tải; đây không phải mức tăng cố định sau mọi lần taxi.",
+      "explanationEn": "Taxi and landing heating can add a further 10% pressure rise above the cold weight-on-wheels value.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        129
+      ],
+      "assessment": "supported",
+      "additionalCaveat": true,
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-094",
+      "type": "component",
+      "componentIds": [
+        "tyre"
+      ],
+      "explanationVi": "Ply rating là chỉ số sức bền/khả năng chịu tải, không đồng nhất với số lớp bố thực tế.",
+      "explanationEn": "Ply rating denotes load-strength capability and need not equal the physical number of plies.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        128,
+        129
+      ],
+      "assessment": "supported",
+      "additionalCaveat": true,
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    }
+  ],
+  "visualReferences": [
+    {
+      "page": 103,
+      "figure": "3.4",
+      "componentIds": [
+        "nose-wheel-steering",
+        "centring-mechanism"
+      ],
+      "captionVi": "Sơ đồ steering jack và centring ram",
+      "source": "Oxford Airframes & Systems 2014",
+      "existingImageKey": "nx_AFS_pdf_103",
+      "visualInspection": "page inspected",
+      "assetStatus": "source-page reference only; photo/crop and rights pending"
+    },
+    {
+      "page": 110,
+      "figure": "3.8",
+      "componentIds": [
+        "uplock",
+        "downlock",
+        "sequence-valve",
+        "gear-actuator",
+        "restrictor-valve"
+      ],
+      "captionVi": "Sơ đồ càng chính ở giai đoạn khóa xuống",
+      "source": "Oxford Airframes & Systems 2014",
+      "existingImageKey": "nx_AFS_pdf_110",
+      "visualInspection": "page inspected",
+      "assetStatus": "source-page reference only; photo/crop and rights pending"
+    },
+    {
+      "page": 136,
+      "figure": "6.1",
+      "componentIds": [
+        "brake-pack"
+      ],
+      "captionVi": "Mặt cắt bộ phanh nhiều đĩa: rotor, stator, pressure plate",
+      "source": "Oxford Airframes & Systems 2014",
+      "existingImageKey": "nx_AFS_pdf_136",
+      "visualInspection": "page inspected",
+      "assetStatus": "source-page reference only; photo/crop and rights pending"
+    },
+    {
+      "page": 137,
+      "figure": "6.2",
+      "componentIds": [
+        "brake-adjuster"
+      ],
+      "captionVi": "Bộ điều chỉnh khe hở phanh và lò xo hồi",
+      "source": "Oxford Airframes & Systems 2014",
+      "existingImageKey": "nx_AFS_pdf_137",
+      "visualInspection": "page inspected",
+      "assetStatus": "source-page reference only; photo/crop and rights pending"
+    }
+  ]
+}
