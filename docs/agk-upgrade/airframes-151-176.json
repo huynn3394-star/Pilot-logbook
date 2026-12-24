@@ -1,0 +1,577 @@
+{
+  "schemaVersion": 1,
+  "scope": "AGK-151..176",
+  "status": "draft-not-integrated",
+  "questions": [
+    {
+      "uid": "AGK-151",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "TUC là thời gian còn đủ khả năng thực hiện hành động hữu ích, không phải thời gian đến bất tỉnh. Oxford cho 1–2 phút tại 30.000 ft; thay đổi theo cá nhân, hoạt động và tốc độ giảm áp.",
+      "explanationEn": "The table gives only 1–2 minutes of useful consciousness at 30000 ft; this is useful action time, not time until unconsciousness.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        267
+      ],
+      "assessment": "supported",
+      "additionalEvidence": [],
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract"
+    },
+    {
+      "uid": "AGK-152",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Oxford cho 15–20 giây ở 40.000 ft, key A gần nhất. Không dùng TUC như thời gian chờ trong tình huống thực tế.",
+      "explanationEn": "At 40000 ft the table gives 15–20 seconds, making twenty seconds the closest offered value.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        267
+      ],
+      "assessment": "supported",
+      "additionalEvidence": [],
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract"
+    },
+    {
+      "uid": "AGK-153",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "10.000 ft là mốc gần đúng của giáo trình, không phải ngưỡng an toàn sinh lý cho tất cả mọi người hoặc quy định khai thác hiện hành.",
+      "explanationEn": "The text treats flight above 10000 ft as requiring preparation for hypoxia; the threshold is approximate and individual susceptibility varies.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        267
+      ],
+      "assessment": "supported",
+      "additionalEvidence": [],
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract"
+    },
+    {
+      "uid": "AGK-154",
+      "type": "component",
+      "componentIds": [
+        "crew-oxygen-mask",
+        "oxygen-regulator"
+      ],
+      "explanationVi": "Mỗi vị trí tổ lái có mask/regulator riêng; pressure demand khác với continuous flow. Đối chiếu FCOM DSC-35-20-10 về mask-mounted regulator.",
+      "explanationEn": "Individual crew mask/regulators deliver oxygen according to each user's demand rather than one shared breathing regulator.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        271,
+        269
+      ],
+      "assessment": "supported",
+      "additionalEvidence": [],
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition"
+    },
+    {
+      "uid": "AGK-155",
+      "type": "system",
+      "componentIds": [
+        "continuous-flow-mask"
+      ],
+      "explanationVi": "Key A áp dụng continuous-flow kiểu plug-in trong đề; loại passenger mask drop-down có cơ chế kích hoạt khác.",
+      "explanationEn": "The plug-in connection opens the continuous-flow supply to the connected mask; unoccupied sockets remain isolated.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        269
+      ],
+      "assessment": "supported",
+      "additionalEvidence": [],
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition"
+    },
+    {
+      "uid": "AGK-156",
+      "type": "component",
+      "componentIds": [
+        "crew-oxygen-mask",
+        "oxygen-regulator"
+      ],
+      "explanationVi": "Key D theo thiết kế EROS mô tả tại Oxford trang 272. Emergency cung cấp oxy tinh khiết áp dương; đặc tính dòng liên tục phụ thuộc regulator, không mặc định cho mọi A321.",
+      "explanationEn": "Emergency mode changes demand delivery to steady flow; positive-pressure 100% oxygen also helps exclude smoke.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        272,
+        269
+      ],
+      "assessment": "supported",
+      "additionalEvidence": [],
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition"
+    },
+    {
+      "uid": "AGK-157",
+      "type": "system",
+      "componentIds": [
+        "passenger-oxygen-mask",
+        "psu"
+      ],
+      "explanationVi": "Mặt nạ được thả tự động khi điều kiện cabin altitude đạt ngưỡng; việc thả mặt nạ và bắt đầu cấp oxy là hai sự kiện khác nhau. Ngưỡng tùy cấu hình.",
+      "explanationEn": "Automatic PSU-door release presents the masks half-hung; pulling a mask starts its oxygen supply.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        273,
+        269
+      ],
+      "assessment": "supported",
+      "additionalEvidence": [],
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition"
+    },
+    {
+      "uid": "AGK-158",
+      "type": "component",
+      "componentIds": [
+        "oxygen-cylinder"
+      ],
+      "explanationVi": "1800 psi là giá trị danh định trong giáo trình, không phải áp suất nạp bắt buộc mọi bình A321; nhiệt độ và loại bình ảnh hưởng giá trị.",
+      "explanationEn": "The described high-pressure gaseous storage system uses 1800 psi before pressure reduction for breathing.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        268,
+        274
+      ],
+      "assessment": "supported",
+      "additionalEvidence": [],
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition"
+    },
+    {
+      "uid": "AGK-159",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Lưu lượng oxy là thể tích theo thời gian, ở đây tính lít/phút, khác áp suất bình.",
+      "explanationEn": "Oxygen flow is volume per time, expressed here as litres per minute rather than cylinder pressure.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        274
+      ],
+      "assessment": "supported",
+      "additionalEvidence": [],
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract"
+    },
+    {
+      "uid": "AGK-160",
+      "type": "component",
+      "componentIds": [
+        "oxygen-cylinder"
+      ],
+      "explanationVi": "Màu xanh theo quy ước lịch sử trong giáo trình; không nhận diện khí hoặc bình oxy chỉ bằng màu, cần nhãn và phê duyệt.",
+      "explanationEn": "The textbook identification scheme uses green cylinders for American and European oxygen supplies.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        276
+      ],
+      "assessment": "supported",
+      "additionalEvidence": [],
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition"
+    },
+    {
+      "uid": "AGK-161",
+      "type": "component",
+      "componentIds": [
+        "bursting-disc",
+        "oxygen-cylinder"
+      ],
+      "explanationVi": "Bursting disc là cơ cấu xả bảo vệ quá áp kiểu dùng một lần; không suy ra mọi hệ thống oxy đều sử dụng một cơ cấu giống hệt.",
+      "explanationEn": "An overpressure ruptures the safety disc and vents the cylinder to atmosphere.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        268,
+        276
+      ],
+      "assessment": "supported",
+      "additionalEvidence": [],
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition"
+    },
+    {
+      "uid": "AGK-162",
+      "type": "system",
+      "componentIds": [
+        "oxygen-system"
+      ],
+      "explanationVi": "Giữ key C, thiếu căn cứ cho hỗn hợp cụ thể. Chỉ sử dụng dung dịch phát hiện rò tương thích oxy và quy trình AMM được phê chuẩn; không hướng dẫn pha dung dịch thử.",
+      "explanationEn": "Source key C is retained. Oxygen equipment must remain oil-free; the cited safety page does not specify the keyed soap-and-distilled-water leak-test mixture.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        276
+      ],
+      "assessment": "insufficient",
+      "additionalEvidence": [],
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition"
+    },
+    {
+      "uid": "AGK-163",
+      "type": "system",
+      "componentIds": [
+        "oxygen-system"
+      ],
+      "explanationVi": "Graphite là ví dụ trong Oxford; chỉ chất bôi trơn được phê chuẩn cho đúng cấu kiện oxy mới được dùng. Không coi đáp án D là cho phép tự bôi graphite.",
+      "explanationEn": "Graphite is the book's example of an approved lubricant; ordinary oil or grease can react dangerously with oxygen.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        276
+      ],
+      "assessment": "supported",
+      "additionalEvidence": [],
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition"
+    },
+    {
+      "uid": "AGK-164",
+      "type": "component",
+      "componentIds": [
+        "oxygen-flow-indicator"
+      ],
+      "explanationVi": "Chỉ báo dòng cho biết khí qua bộ điều áp, không tự chứng minh lượng đủ tại phổi người dùng.",
+      "explanationEn": "Flow indication demonstrates passage through the regulator, not automatically an adequate quantity at the user's lungs.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        269
+      ],
+      "assessment": "supported",
+      "additionalEvidence": [],
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition"
+    },
+    {
+      "uid": "AGK-165",
+      "type": "system",
+      "componentIds": [
+        "psu",
+        "passenger-oxygen-mask"
+      ],
+      "explanationVi": "Key D theo mốc danh định 14.000 ft của đề. FCOM DSC-35-30-10 có ngưỡng và cấu hình khác nhau; không coi 14.000 ft là giá trị tuyệt đối mọi tàu.",
+      "explanationEn": "At the described 14000 ft cabin trigger, PSU doors open and masks fall to the ready half-hung position.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        273,
+        269
+      ],
+      "assessment": "supported",
+      "additionalEvidence": [],
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition"
+    },
+    {
+      "uid": "AGK-166",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Nén không khí có thành phần cố định không đổi phân số mol oxy khoảng 21%; theo Dalton áp suất riêng phần tăng cùng tổng áp. HPL trang 48 phân biệt phần trăm và áp suất riêng phần; cần kiểm tra nguồn định luật riêng trước nghiệm thu.",
+      "explanationEn": "Source key C is retained. Pressure increases the partial pressures of the gases without enriching the oxygen fraction; the available cited passage does not directly derive the unchanged fraction.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        267,
+        268
+      ],
+      "assessment": "insufficient",
+      "additionalEvidence": [
+        {
+          "source": "Oxford Human Performance & Limitations 2014",
+          "pdfPages": [
+            48
+          ]
+        }
+      ],
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract"
+    },
+    {
+      "uid": "AGK-167",
+      "type": "component",
+      "componentIds": [
+        "chemical-oxygen-generator"
+      ],
+      "explanationVi": "Chemical oxygen generator tạo oxy bằng phản ứng hóa học sinh nhiệt; lọc khí trước khi cấp. Key A giữ theo giáo trình, nhưng cơ chế kích hoạt có thể khác nhau, kể cả cơ khí; không cung cấp công thức chế tạo hoặc quy trình can thiệp.",
+      "explanationEn": "Sodium chlorate and iron react to release oxygen; the firing system initiates the reaction and the filter cools and cleans the gas.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        273
+      ],
+      "assessment": "supported",
+      "additionalEvidence": [],
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition"
+    },
+    {
+      "uid": "AGK-168",
+      "type": "system",
+      "componentIds": [
+        "psu",
+        "passenger-oxygen-mask"
+      ],
+      "explanationVi": "Có thể thả mặt nạ tự động hoặc bằng lệnh của tổ lái; cách mở container tùy cấu hình. Không đồng nhất cách cấp oxy với cơ chế thả mask.",
+      "explanationEn": "Cabin altitude can trigger automatic presentation; the crew can also command release manually, with electrical or pneumatic actuation depending on system.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        273,
+        269
+      ],
+      "assessment": "supported",
+      "additionalEvidence": [],
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition"
+    },
+    {
+      "uid": "AGK-169",
+      "type": "component",
+      "componentIds": [
+        "portable-oxygen-cylinder"
+      ],
+      "explanationVi": "1800 psi là giá trị bình ví dụ trong Oxford; dung tích và áp suất danh định thực tế phụ thuộc loại bình.",
+      "explanationEn": "The portable bottle described stores 120 litres of usable oxygen at a nominal charging pressure of 1800 psi.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        274
+      ],
+      "assessment": "supported",
+      "additionalEvidence": [],
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition"
+    },
+    {
+      "uid": "AGK-170",
+      "type": "calculation",
+      "componentIds": [
+        "portable-oxygen-cylinder"
+      ],
+      "explanationVi": "Bài tính lý tưởng 120 L ÷ 4 L/phút = 30 phút; không dùng để tính thời gian còn lại của bình thực tế nếu chưa có dữ liệu áp suất, lưu lượng và hướng dẫn thiết bị.",
+      "explanationEn": "High flow is 4 L/min, so duration is 120 L ÷ 4 L/min = 30 minutes.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        274
+      ],
+      "assessment": "supported",
+      "additionalEvidence": [],
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition"
+    },
+    {
+      "uid": "AGK-171",
+      "type": "component",
+      "componentIds": [
+        "oxygen-regulator"
+      ],
+      "explanationVi": "Giữ D theo key. Oxford mô tả regulator điển hình cho 100% ở 32.000 ft, không phải 34.000 ft. HPL trang 48 cho khoảng 33.700 ft trong bài toán sinh lý khác (AGK-176); không dùng hai mốc thay thế nhau. FCOM không nêu một ngưỡng chung trong đoạn mô tả đã kiểm tra.",
+      "explanationEn": "Source key D is retained. The prose specifies 100% oxygen at 32000 ft, whereas the original answer selects 34000 ft; retain the key but flag the disagreement.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        269
+      ],
+      "assessment": "conflict",
+      "additionalEvidence": [
+        {
+          "source": "Oxford Human Performance & Limitations 2014",
+          "pdfPages": [
+            48
+          ]
+        }
+      ],
+      "reassessment": "conflict-retained",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition"
+    },
+    {
+      "uid": "AGK-172",
+      "type": "component",
+      "componentIds": [
+        "oxygen-flow-indicator"
+      ],
+      "explanationVi": "Chỉ báo xác nhận oxy qua bộ điều áp; không đo lượng hay bảo đảm oxy đủ.",
+      "explanationEn": "The indicator confirms oxygen flows through the regulator; it does not quantify flow or guarantee sufficient oxygen.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        269
+      ],
+      "assessment": "supported",
+      "additionalEvidence": [],
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition"
+    },
+    {
+      "uid": "AGK-173",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Oxford: 20.000 ft khoảng 30 phút khi nghỉ, 5 phút khi hoạt động vừa; 30.000 ft khoảng 1–2 phút. Key C theo điều kiện nghỉ.",
+      "explanationEn": "The table supports 30 minutes at 20000 ft at rest and 1–2 minutes at 30000 ft; the keyed 60–90 seconds is within the latter approximate interval.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        267
+      ],
+      "assessment": "supported",
+      "additionalEvidence": [],
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract"
+    },
+    {
+      "uid": "AGK-174",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Giảm áp nhanh có thể làm giảm nhiệt độ đột ngột do khí giãn nở; độ giảm phụ thuộc quá trình và điều kiện ban đầu. Giữ A, chưa định lượng được mức 'extreme'.",
+      "explanationEn": "Source key A is retained. Rapid decompression involves expansion cooling; the cited air-cycle passage supports cooling during expansion but does not quantify the cabin temperature drop.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        217,
+        215
+      ],
+      "assessment": "ambiguous",
+      "additionalEvidence": [],
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract"
+    },
+    {
+      "uid": "AGK-175",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Khói thuốc chứa CO, liên kết hemoglobin làm giảm khả năng chuyên chở oxy; HPL PDF 31–32 trực tiếp hỗ trợ key C.",
+      "explanationEn": "Source key C is retained. Smoking reduces effective oxygen carriage, but this oxygen-equipment chapter does not establish that physiological mechanism in the cited material.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        267
+      ],
+      "assessment": "insufficient",
+      "additionalEvidence": [
+        {
+          "source": "Oxford Human Performance & Limitations 2014",
+          "pdfPages": [
+            31,
+            32
+          ]
+        }
+      ],
+      "reassessment": "additional-source-supports-key",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract"
+    },
+    {
+      "uid": "AGK-176",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "HPL PDF 48 nêu khoảng 33.700 ft cần oxy 100% để giữ áp suất riêng phần oxy phế nang tương đương mực biển trong mô hình của sách; 34.000 ft là lựa chọn gần nhất. Khác ngưỡng chuyển chế độ của regulator ở AGK-171.",
+      "explanationEn": "Source key C is retained. The regulator passage addresses oxygen fraction but does not establish the precise 34000 ft alveolar sea-level-equivalence claim.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        269
+      ],
+      "assessment": "insufficient",
+      "additionalEvidence": [
+        {
+          "source": "Oxford Human Performance & Limitations 2014",
+          "pdfPages": [
+            48
+          ]
+        }
+      ],
+      "reassessment": "additional-source-supports-key",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract"
+    }
+  ],
+  "sourceDiagramCandidates": [
+    {
+      "pages": [
+        270,
+        271,
+        272
+      ],
+      "figures": [
+        "13.2",
+        "13.3",
+        "13.4",
+        "13.5"
+      ],
+      "componentIds": [
+        "crew-oxygen-mask",
+        "oxygen-regulator"
+      ],
+      "status": "text source checked; figure inspection pending"
+    },
+    {
+      "pages": [
+        273,
+        274
+      ],
+      "figures": [
+        "13.6",
+        "13.7"
+      ],
+      "componentIds": [
+        "chemical-oxygen-generator",
+        "psu"
+      ],
+      "status": "text source checked; figure inspection pending"
+    },
+    {
+      "pages": [
+        275
+      ],
+      "figures": [
+        "13.8",
+        "13.9"
+      ],
+      "componentIds": [
+        "portable-oxygen-cylinder"
+      ],
+      "status": "figure inspection pending"
+    }
+  ],
+  "a321VisualSearchQueue": [
+    {
+      "id": "crew-oxygen-mask",
+      "query": "Airbus A321 cockpit quick donning full face oxygen mask EROS",
+      "status": "pending model/effectivity/photo/license verification"
+    },
+    {
+      "id": "passenger-oxygen-mask",
+      "query": "Airbus A321 passenger oxygen masks deployed PSU",
+      "status": "pending model/effectivity/photo/license verification"
+    },
+    {
+      "id": "chemical-oxygen-generator",
+      "query": "Airbus A321 passenger oxygen generator container aircraft component",
+      "status": "pending model/effectivity/photo/license verification"
+    },
+    {
+      "id": "portable-oxygen-cylinder",
+      "query": "Airbus A321 cabin portable oxygen bottle",
+      "status": "pending model/effectivity/photo/license verification"
+    },
+    {
+      "id": "oxygen-cylinder",
+      "query": "Airbus A321 crew oxygen cylinder assembly",
+      "status": "pending model/effectivity/photo/license verification"
+    }
+  ],
+  "typeReference": "A320/A321 FCOM DSC-35-20-10 and DSC-35-30-10 checked for applicability; no restricted manual extracts or images included."
+}
