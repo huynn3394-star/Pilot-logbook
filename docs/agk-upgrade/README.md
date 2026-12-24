@@ -32,3 +32,10 @@ P0: 42 flagged UIDs (existing audit status in CSV). P1: Airframes & Systems 210.
 
 ## Definition of done
 782/782 audited against source and invariant checks, every required component image verified or marked blocked (blocked is not accepted), all displayed modes agree, every unresolved source conflict clearly disclosed, tests and staging evidence recorded, release approved. Educational use only; live flight operations require applicable current approved manuals.
+
+## A321-first visual policy (user approved 24 Dec 2026)
+- Default recognition example: real Airbus A321 component with verified variant, location and source; prefer actual A321ceo/A321neo photos and a labelled diagram where useful. A320-family shared component only when equivalence is established and labelled. Never label generic or A320-only photo as A321.
+- Distinguish ATPL general answer from A321 contextual explanation. If a component is not applicable (e.g. mechanically linked light-aircraft elevator control, piston engine), use the appropriate generic aircraft example and explicitly mark it non-A321. Where applicability is uncertain, mark pending, do not guess.
+- Separate CEO/NEO and XLR or engine/effectivity differences when relevant. For example A321 family excluding XLR uses mechanical rudder linkage to powered servocontrols; XLR has electrical rudder. Source: https://safetyfirst.airbus.com/use-of-rudder/ . Do not infer that all flight controls use identical architecture.
+- Each recognition asset needs verified model/variant, location, purpose, caption and alt text, URL, creator/licence, and review. Photos and diagrams must be suitable for redistribution before offline packaging. Project FCOM/FCTM are private reference only; do not upload their figures or text to repository without authorization.
+- Recheck AGK-001..094 against this policy; previous draft classification remains valid but visuals remain pending. No changes to original answers or scoring.
