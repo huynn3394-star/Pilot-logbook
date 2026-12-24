@@ -1,0 +1,649 @@
+{
+  "schemaVersion": 1,
+  "scope": "AGK-177..210",
+  "status": "draft-not-integrated",
+  "questions": [
+    {
+      "uid": "AGK-177",
+      "type": "component",
+      "componentIds": [
+        "fuel-baffle"
+      ],
+      "explanationVi": "Baffle làm giảm sloshing/surging trong thùng khi gia tốc hoặc đổi tư thế; không phải vách kín ngăn mọi dòng nhiên liệu.",
+      "explanationEn": "Baffles interrupt sloshing, reducing rapid fuel movement and associated loads during manoeuvres.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        323
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified"
+    },
+    {
+      "uid": "AGK-178",
+      "type": "system",
+      "componentIds": [
+        "fqis",
+        "capacitive-probe"
+      ],
+      "explanationVi": "Key D theo đồng hồ kim fail-safe Oxford trang 330. Không suy ra mất nguồn FQIS A321 sẽ hiển thị 0 kg: hệ thống điện tử có logic cờ lỗi riêng.",
+      "explanationEn": "Fail-safe gauging moves toward empty so a loss of electrical supply cannot falsely reassure the crew that extra fuel remains.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        330,
+        329
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified"
+    },
+    {
+      "uid": "AGK-179",
+      "type": "system",
+      "componentIds": [
+        "fuel-boost-pump",
+        "fuel-transfer",
+        "fuel-jettison"
+      ],
+      "explanationVi": "Bơm boost có thể được dùng cho transfer hoặc jettison nếu thiết kế có các đường tương ứng. A321 thông thường không trang bị fuel jettison; không dùng ảnh van jettison của máy bay khác gắn nhãn A321.",
+      "explanationEn": "The fuel-system schematic connects booster/transfer pumps to the transfer and jettison gallery as well as engine supply.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        328,
+        323
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "generic-jettison-not-A321"
+    },
+    {
+      "uid": "AGK-180",
+      "type": "system",
+      "componentIds": [
+        "fuel-jettison",
+        "low-level-sensor"
+      ],
+      "explanationVi": "Key D thuộc thiết kế jettison trong giáo trình. A321 thông thường không có hệ thống xả nhiên liệu trên không; không nhầm với defueling mặt đất.",
+      "explanationEn": "Low-level sensing stops jettison at the required residual fuel instead of emptying the tank.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        323
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "generic-jettison-not-A321"
+    },
+    {
+      "uid": "AGK-181",
+      "type": "component",
+      "componentIds": [
+        "refuelling-bowser"
+      ],
+      "explanationVi": "Quy ước nhãn thiết bị cấp nhiên liệu theo sách 2014; không dùng màu đơn độc để xác nhận nhiên liệu.",
+      "explanationEn": "The supplied key names white JET A1 text on black. The 2014 marking instructions directly document this colour convention.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        337,
+        318
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified"
+    },
+    {
+      "uid": "AGK-182",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Key A theo khác biệt mật độ danh định Jet A-1/Jet B. Trang 318 xác nhận SG khác nhau nhưng chưa xác nhận yêu cầu hiệu chỉnh cho mọi động cơ; nhiên liệu được phép và mọi điều chỉnh phải theo tài liệu được phê chuẩn.",
+      "explanationEn": "JET B has lower nominal density than JET A1; fuel-control calibration must account for the different mass per unit volume.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        318
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "A321-first where verified"
+    },
+    {
+      "uid": "AGK-183",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "AVGAS 100 xanh lá, 100LL xanh dương, nhưng cả hai có cùng chỉ số chống kích nổ 100/130 được nêu.",
+      "explanationEn": "AVGAS 100 is green and 100LL blue, but both have the same stated 100/130 anti-knock performance.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        317,
+        318
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "generic-piston-or-historical"
+    },
+    {
+      "uid": "AGK-184",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Theo nguồn lịch sử, lộ trình hành khách tránh vùng nạp nhiên liệu. Không suy ra quy trình hiện hành của từng hãng/sân bay từ đáp án.",
+      "explanationEn": "The historical refuelling safety scheme requires people to remain outside the refuelling hazard zone.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        333,
+        332
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "A321-first where verified"
+    },
+    {
+      "uid": "AGK-185",
+      "type": "system",
+      "componentIds": [
+        "fuel-tank",
+        "vent-surge-tank"
+      ],
+      "explanationVi": "Nhiên liệu nóng lên giãn nở, có thể tràn nếu không còn thể tích dự phòng. FCOM DSC-28-10-20 mô tả khoảng dự phòng giãn nở trên cấu hình được kiểm tra; không coi mọi thùng đầy sẽ tràn.",
+      "explanationEn": "Warmer fuel expands; a tank filled when cool can overflow through its vents as daytime temperature rises.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        319
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified"
+    },
+    {
+      "uid": "AGK-186",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "MOGAS dễ bay hơi hơn, tăng nguy cơ vapor lock và carburettor icing trong thiết kế động cơ piston phù hợp. Không áp dụng nhiên liệu này cho A321.",
+      "explanationEn": "MOGAS's higher volatility promotes vapour formation and evaporation cooling, increasing vapour-lock and carburettor-icing risk.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        317,
+        318
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "generic-piston-or-historical"
+    },
+    {
+      "uid": "AGK-187",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Giọt nước phân tán tán xạ ánh sáng làm mẫu đục; sách nêu nước là nguyên nhân thường gặp.",
+      "explanationEn": "Dispersed water droplets scatter light and make a sample hazy; the book calls water the usual cause.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        318
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "A321-first where verified"
+    },
+    {
+      "uid": "AGK-188",
+      "type": "system",
+      "componentIds": [
+        "fqis",
+        "capacitive-probe"
+      ],
+      "explanationVi": "Trong mô hình khối lượng không đổi, m=ρV; khi V tăng do nhiệt, ρ giảm tương ứng, FQIS có bù mật độ chỉ cùng khối lượng.",
+      "explanationEn": "Thermal expansion increases volume but lowers density; a compensated mass gauge still indicates the same kilograms.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        329
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified"
+    },
+    {
+      "uid": "AGK-189",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Key C phản ánh hướng dẫn lịch sử Oxford trang 332 với điều kiện nêu trong câu; không phải hướng dẫn khởi động APU hoặc refuel thực tế. Tuân theo FCOM/FOM/SOP và quy định sân bay.",
+      "explanationEn": "The source's historical procedure permits an already-running APU but restricts starting it during fuelling where exhaust enters the zone.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        332
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "A321-first where verified"
+    },
+    {
+      "uid": "AGK-190",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Giữ D; chất lượng nhiên liệu thu hồi phải được xác nhận trước khi tái sử dụng, nhưng trang 335 không trực tiếp nêu tiêu chuẩn chấp nhận. Cần nguồn fuel quality hiện hành trước nghiệm thu.",
+      "explanationEn": "Source key D is retained. Quality verification before reuse is the source-key requirement; the cited defuelling description does not establish a specific fuel-quality acceptance procedure.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        335,
+        319
+      ],
+      "assessment": "insufficient",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "A321-first where verified"
+    },
+    {
+      "uid": "AGK-191",
+      "type": "component",
+      "componentIds": [
+        "refuelling-bowser"
+      ],
+      "explanationVi": "Khóa nguồn ghép đen cho JET A1, đỏ cho AVGAS. Hướng dẫn nhận diện năm 2014 trực tiếp ghi quy ước màu này.",
+      "explanationEn": "The source key assigns black for JET A1 and red for AVGAS. The 2014 marking instructions directly document this colour convention.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        337,
+        318
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified"
+    },
+    {
+      "uid": "AGK-192",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "AVGAS 100 màu xanh lá, 100LL xanh dương theo bảng giáo trình; không khái quát tất cả nhiên liệu có chì/ít chì theo hai màu này.",
+      "explanationEn": "The book's compared grades are green high-lead AVGAS 100 and blue low-lead AVGAS 100LL.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        317,
+        318
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "generic-piston-or-historical"
+    },
+    {
+      "uid": "AGK-193",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Key A là tham chiếu lịch sử CAA Safety Sense leaflet 4a theo sách; chưa xác nhận tài liệu thay thế hiện hành.",
+      "explanationEn": "The 2014 book directs readers to CAA Safety Sense leaflet 4a for MOGAS use information.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        317,
+        318
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "generic-piston-or-historical"
+    },
+    {
+      "uid": "AGK-194",
+      "type": "component",
+      "componentIds": [
+        "crossfeed-valve"
+      ],
+      "explanationVi": "Crossfeed nối đường cấp hai phía, cho phép nguồn bơm phù hợp cấp một hoặc cả hai động cơ. Không phải van chuyển trực tiếp nhiên liệu giữa hai wing tank. FCOM DSC-28-10-30 xác nhận nguyên lý.",
+      "explanationEn": "Crossfeed connects supply routes so an available tank can feed another engine while faulty paths are isolated.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        323
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified"
+    },
+    {
+      "uid": "AGK-195",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Key B theo EU-OPS lịch sử trong Oxford; không sử dụng như tư vấn pháp lý/khai thác hiện hành.",
+      "explanationEn": "The cited historical passenger-refuelling procedure calls for disembarkation whenever AVGAS is involved.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        335,
+        332
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "generic-piston-or-historical"
+    },
+    {
+      "uid": "AGK-196",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Key B lấy từ mục bổ sung dành riêng cho wide-body trong sách; A321 là narrow-body. Quy trình door/slide thực tế phải theo SOP và quy định hiện hành.",
+      "explanationEn": "With a loading bridge, the historical wide-body procedure still requires a manned rear exit prepared for immediate slide evacuation.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        336,
+        332
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "historical-wide-body-not-A321"
+    },
+    {
+      "uid": "AGK-197",
+      "type": "system",
+      "componentIds": [
+        "tank-vent",
+        "vent-surge-tank"
+      ],
+      "explanationVi": "Ram-air vent giữ áp suất thùng gần môi trường, có thể tạo áp dương nhẹ. Không nhầm với hệ thống tăng áp cabin hay khí bleed; mức độ và cơ chế chống cavitation tùy thiết kế.",
+      "explanationEn": "Positive tank/boost pressure helps prevent fuel vapour formation at pump inlets at altitude; the exact ram-air arrangement is aircraft dependent.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        323
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified"
+    },
+    {
+      "uid": "AGK-198",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Wide-cut Jet B có flash point thấp hơn kerosene Jet A-1 theo giáo trình, do đó nguy cơ cháy hơi cao hơn; không coi Jet B mặc nhiên được phê chuẩn cho mọi A321.",
+      "explanationEn": "Wide-cut JET B includes gasoline and has a much lower flash point than kerosene JET A1.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        318
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "A321-first where verified"
+    },
+    {
+      "uid": "AGK-199",
+      "type": "component",
+      "componentIds": [
+        "fuel-baffle"
+      ],
+      "explanationVi": "Vách ngăn giảm sóng nhiên liệu ngang khi trượt cạnh, không loại bỏ mọi chuyển động nhiên liệu.",
+      "explanationEn": "Baffles damp lateral sloshing during sideslip rather than eliminate all fuel movement.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        323
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified"
+    },
+    {
+      "uid": "AGK-200",
+      "type": "component",
+      "componentIds": [
+        "fuel-heater",
+        "fuel-filter"
+      ],
+      "explanationVi": "Fuel heater/heat exchanger hạn chế nước đá làm tắc lọc; vị trí lọc và bộ trao đổi nhiệt phụ thuộc loại động cơ.",
+      "explanationEn": "Heating prevents water crystals from blocking the downstream low-pressure fuel filter.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        319
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified"
+    },
+    {
+      "uid": "AGK-201",
+      "type": "component",
+      "componentIds": [
+        "collector-tank",
+        "fuel-boost-pump"
+      ],
+      "explanationVi": "Collector tank/feeder box giữ vùng hút bơm có nhiên liệu để hạn chế uncovering và cavitation. Không gán cấu tạo cụ thể cho mọi A321 khi chưa kiểm tra effectivity.",
+      "explanationEn": "A collector box keeps booster inlets immersed despite attitude changes, preventing air ingestion and cavitation.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        323
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified"
+    },
+    {
+      "uid": "AGK-202",
+      "type": "component",
+      "componentIds": [
+        "fuel-boost-pump"
+      ],
+      "explanationVi": "Bơm tăng áp tạo lưu lượng lớn ở áp tương đối thấp, thường dùng bánh công tác ly tâm.",
+      "explanationEn": "Booster pumps provide high flow at relatively low pressure, typically using centrifugal impellers.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        323
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified"
+    },
+    {
+      "uid": "AGK-203",
+      "type": "system",
+      "componentIds": [
+        "fqis",
+        "capacitive-probe"
+      ],
+      "explanationVi": "Nhiều đầu dò lấy trung bình phân bố nhiên liệu, bù thay đổi mức cục bộ do tư thế.",
+      "explanationEn": "Multiple probes average fuel distribution, compensating for attitude-induced changes in local fuel level.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        329
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified"
+    },
+    {
+      "uid": "AGK-204",
+      "type": "system",
+      "componentIds": [
+        "engine-lp-fuel-pump",
+        "fuel-boost-pump"
+      ],
+      "explanationVi": "Trong thiết kế cho phép suction/gravity feed, engine fuel pump có thể nhận nhiên liệu khi mất boost pumps, trong giới hạn đã phê chuẩn. FCOM nêu gravity feed có ceiling; không đưa ra giới hạn vận hành chung.",
+      "explanationEn": "The engine-driven pump can draw fuel after booster loss, but altitude must be restricted to avoid vapour-related starvation.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        323
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified"
+    },
+    {
+      "uid": "AGK-205",
+      "type": "component",
+      "componentIds": [
+        "fuel-oil-heat-exchanger"
+      ],
+      "explanationVi": "FOHE truyền nhiệt từ dầu động cơ sang nhiên liệu, vừa làm mát dầu vừa làm ấm fuel. Thiết kế/vị trí khác nhau theo động cơ.",
+      "explanationEn": "Heat flows from hot oil to cooler fuel, simultaneously cooling oil and warming fuel.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        319
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified"
+    },
+    {
+      "uid": "AGK-206",
+      "type": "system",
+      "componentIds": [
+        "fqis",
+        "capacitive-probe"
+      ],
+      "explanationVi": "Nước có hằng số điện môi cao hơn nhiên liệu nên mô hình cảm biến đơn giản cho điện dung tăng. Không đảm bảo đồng hồ thực tế lên full scale; logic fault detection và bù phụ thuộc thiết kế. Giữ cảnh báo C.",
+      "explanationEn": "Source key C is retained. Water has a much larger dielectric effect than fuel and drives a capacitance gauge high; the cited text explains dielectric sensing but does not state the water end-stop explicitly.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        329
+      ],
+      "assessment": "ambiguous",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified"
+    },
+    {
+      "uid": "AGK-207",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Nhiên liệu turbine không nhuộm để nhận diện, màu tự nhiên từ trong không màu đến vàng rơm.",
+      "explanationEn": "Turbine fuel is not dyed for identification and naturally ranges from colourless to straw yellow.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        318
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "A321-first where verified"
+    },
+    {
+      "uid": "AGK-208",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Key D theo nguồn lịch sử; việc nạp Jet A-1 có khách chỉ được thực hiện nếu đáp ứng toàn bộ điều kiện được phê chuẩn.",
+      "explanationEn": "Among the listed fuels JET A1 avoids the historical source's specific AVGAS and wide-cut passenger restrictions, subject to its other precautions.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        335,
+        332
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "A321-first where verified"
+    },
+    {
+      "uid": "AGK-209",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Áp suất môi trường thấp làm nhiệt độ sôi của chất lỏng giảm; nhiên liệu là hỗn hợp có khoảng sôi, không phải một điểm sôi cố định. Cần nguồn vật lý độc lập trước nghiệm thu; không nhầm flash point với boiling point.",
+      "explanationEn": "Source key C is retained. Lower ambient pressure lowers fuel boiling temperature; the cited fuel-properties page does not directly derive this altitude relationship.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        318
+      ],
+      "assessment": "insufficient",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "A321-first where verified"
+    },
+    {
+      "uid": "AGK-210",
+      "type": "component",
+      "componentIds": [
+        "bonding-lead",
+        "refuelling-coupling"
+      ],
+      "explanationVi": "Bonding cân bằng điện thế để giảm tia lửa tĩnh điện. Oxford trang 332 phân biệt overwing nozzle bonding và underwing pressure coupling; không dùng đáp án làm hướng dẫn thao tác A321.",
+      "explanationEn": "Bonding the nozzle to the airframe equalizes electrical potential before opening the tank, reducing spark risk.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        332
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified"
+    }
+  ],
+  "sourceDiagramCandidates": [
+    {
+      "page": 328,
+      "figure": "16.5",
+      "componentIds": [
+        "crossfeed-valve",
+        "fuel-jettison",
+        "fuel-transfer",
+        "fuel-boost-pump"
+      ],
+      "status": "generic diagram, not A321; source text checked, visual review pending"
+    },
+    {
+      "page": 329,
+      "figure": "16.6",
+      "componentIds": [
+        "fqis",
+        "capacitive-probe"
+      ],
+      "status": "source text checked; visual review pending"
+    },
+    {
+      "page": 334,
+      "figure": "16.8",
+      "componentIds": [
+        "refuelling-coupling"
+      ],
+      "status": "source text checked; visual review pending"
+    }
+  ],
+  "a321VisualSearchQueue": [
+    {
+      "id": "fuel-boost-pump",
+      "query": "Airbus A321 wing tank fuel boost pump assembly",
+      "status": "pending model/effectivity/photo/license verification"
+    },
+    {
+      "id": "crossfeed-valve",
+      "query": "Airbus A321 fuel crossfeed valve component",
+      "status": "pending model/effectivity/photo/license verification"
+    },
+    {
+      "id": "capacitive-probe",
+      "query": "Airbus A321 fuel quantity capacitance probe",
+      "status": "pending model/effectivity/photo/license verification"
+    },
+    {
+      "id": "vent-surge-tank",
+      "query": "Airbus A321 wing vent surge tank NACA vent",
+      "status": "pending model/effectivity/photo/license verification"
+    },
+    {
+      "id": "fuel-oil-heat-exchanger",
+      "query": "A321 CFM56 V2500 LEAP PW1100G fuel oil heat exchanger engine specific",
+      "status": "pending model/effectivity/photo/license verification"
+    },
+    {
+      "id": "refuelling-coupling",
+      "query": "Airbus A321 underwing pressure refuelling coupling panel",
+      "status": "pending model/effectivity/photo/license verification"
+    },
+    {
+      "id": "fuel-baffle",
+      "query": "Airbus A321 wing fuel tank internal ribs baffle",
+      "status": "pending model/effectivity/photo/license verification"
+    }
+  ],
+  "typeReference": "A320/A321 FCOM DSC-28-10-20 and DSC-28-10-30 reviewed for tank/engine feed architecture; no restricted extracts or graphics included."
+}
