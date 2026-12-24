@@ -1,0 +1,783 @@
+uid,topic,chapter,baseline_audit_status,original_figure_count,source_page_image_count,component_classification,explanation_verified,visual_verified,mode_parity_test,acceptance
+AGK-001,AIRFRAMS AND SYSTEMS,CHAPTER 1,supported,0,2,pending,pending,pending,pending,pending
+AGK-002,AIRFRAMS AND SYSTEMS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-003,AIRFRAMS AND SYSTEMS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-004,AIRFRAMS AND SYSTEMS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-005,AIRFRAMS AND SYSTEMS,CHAPTER 1,supported,0,2,pending,pending,pending,pending,pending
+AGK-006,AIRFRAMS AND SYSTEMS,CHAPTER 1,supported,0,2,pending,pending,pending,pending,pending
+AGK-007,AIRFRAMS AND SYSTEMS,CHAPTER 1,ambiguous,0,2,pending,pending,pending,pending,pending
+AGK-008,AIRFRAMS AND SYSTEMS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-009,AIRFRAMS AND SYSTEMS,CHAPTER 1,supported,0,2,pending,pending,pending,pending,pending
+AGK-010,AIRFRAMS AND SYSTEMS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-011,AIRFRAMS AND SYSTEMS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-012,AIRFRAMS AND SYSTEMS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-013,AIRFRAMS AND SYSTEMS,CHAPTER 1,supported,0,2,pending,pending,pending,pending,pending
+AGK-014,AIRFRAMS AND SYSTEMS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-015,AIRFRAMS AND SYSTEMS,CHAPTER 1,insufficient,0,1,pending,pending,pending,pending,pending
+AGK-016,AIRFRAMS AND SYSTEMS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-017,AIRFRAMS AND SYSTEMS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-018,AIRFRAMS AND SYSTEMS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-019,AIRFRAMS AND SYSTEMS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-020,AIRFRAMS AND SYSTEMS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-021,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-022,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-023,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,2,pending,pending,pending,pending,pending
+AGK-024,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-025,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-026,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-027,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-028,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,2,pending,pending,pending,pending,pending
+AGK-029,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,2,pending,pending,pending,pending,pending
+AGK-030,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-031,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-032,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-033,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-034,AIRFRAMS AND SYSTEMS,CHAPTER 2,ambiguous,0,2,pending,pending,pending,pending,pending
+AGK-035,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-036,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-037,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,2,pending,pending,pending,pending,pending
+AGK-038,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-039,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,2,pending,pending,pending,pending,pending
+AGK-040,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-041,AIRFRAMS AND SYSTEMS,CHAPTER 2,ambiguous,0,1,pending,pending,pending,pending,pending
+AGK-042,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-043,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,2,pending,pending,pending,pending,pending
+AGK-044,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,2,pending,pending,pending,pending,pending
+AGK-045,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-046,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-047,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-048,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,2,pending,pending,pending,pending,pending
+AGK-049,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-050,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,2,pending,pending,pending,pending,pending
+AGK-051,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,2,pending,pending,pending,pending,pending
+AGK-052,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,2,pending,pending,pending,pending,pending
+AGK-053,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-054,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-055,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-056,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-057,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-058,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,2,pending,pending,pending,pending,pending
+AGK-059,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-060,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-061,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-062,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-063,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-064,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-065,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-066,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-067,AIRFRAMS AND SYSTEMS,CHAPTER 2,conflict,0,1,pending,pending,pending,pending,pending
+AGK-068,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-069,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-070,AIRFRAMS AND SYSTEMS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-071,AIRFRAMS AND SYSTEMS,CHAPTER 6,supported,0,1,pending,pending,pending,pending,pending
+AGK-072,AIRFRAMS AND SYSTEMS,CHAPTER 6,supported,0,2,pending,pending,pending,pending,pending
+AGK-073,AIRFRAMS AND SYSTEMS,CHAPTER 6,supported,0,2,pending,pending,pending,pending,pending
+AGK-074,AIRFRAMS AND SYSTEMS,CHAPTER 6,supported,0,1,pending,pending,pending,pending,pending
+AGK-075,AIRFRAMS AND SYSTEMS,CHAPTER 6,supported,0,1,pending,pending,pending,pending,pending
+AGK-076,AIRFRAMS AND SYSTEMS,CHAPTER 6,supported,0,2,pending,pending,pending,pending,pending
+AGK-077,AIRFRAMS AND SYSTEMS,CHAPTER 6,supported,0,2,pending,pending,pending,pending,pending
+AGK-078,AIRFRAMS AND SYSTEMS,CHAPTER 6,supported,0,2,pending,pending,pending,pending,pending
+AGK-079,AIRFRAMS AND SYSTEMS,CHAPTER 6,supported,0,1,pending,pending,pending,pending,pending
+AGK-080,AIRFRAMS AND SYSTEMS,CHAPTER 6,supported,0,1,pending,pending,pending,pending,pending
+AGK-081,AIRFRAMS AND SYSTEMS,CHAPTER 6,supported,0,1,pending,pending,pending,pending,pending
+AGK-082,AIRFRAMS AND SYSTEMS,CHAPTER 6,supported,0,1,pending,pending,pending,pending,pending
+AGK-083,AIRFRAMS AND SYSTEMS,CHAPTER 6,supported,0,1,pending,pending,pending,pending,pending
+AGK-084,AIRFRAMS AND SYSTEMS,CHAPTER 6,supported,0,1,pending,pending,pending,pending,pending
+AGK-085,AIRFRAMS AND SYSTEMS,CHAPTER 6,supported,0,2,pending,pending,pending,pending,pending
+AGK-086,AIRFRAMS AND SYSTEMS,CHAPTER 6,supported,0,2,pending,pending,pending,pending,pending
+AGK-087,AIRFRAMS AND SYSTEMS,CHAPTER 6,supported,0,1,pending,pending,pending,pending,pending
+AGK-088,AIRFRAMS AND SYSTEMS,CHAPTER 6,supported,0,2,pending,pending,pending,pending,pending
+AGK-089,AIRFRAMS AND SYSTEMS,CHAPTER 6,supported,0,1,pending,pending,pending,pending,pending
+AGK-090,AIRFRAMS AND SYSTEMS,CHAPTER 6,supported,0,2,pending,pending,pending,pending,pending
+AGK-091,AIRFRAMS AND SYSTEMS,CHAPTER 6,supported,0,2,pending,pending,pending,pending,pending
+AGK-092,AIRFRAMS AND SYSTEMS,CHAPTER 6,supported,0,2,pending,pending,pending,pending,pending
+AGK-093,AIRFRAMS AND SYSTEMS,CHAPTER 6,supported,0,1,pending,pending,pending,pending,pending
+AGK-094,AIRFRAMS AND SYSTEMS,CHAPTER 6,supported,0,2,pending,pending,pending,pending,pending
+AGK-095,AIRFRAMS AND SYSTEMS,CHAPTER 9,supported,0,2,pending,pending,pending,pending,pending
+AGK-096,AIRFRAMS AND SYSTEMS,CHAPTER 9,supported,0,2,pending,pending,pending,pending,pending
+AGK-097,AIRFRAMS AND SYSTEMS,CHAPTER 9,supported,0,2,pending,pending,pending,pending,pending
+AGK-098,AIRFRAMS AND SYSTEMS,CHAPTER 9,supported,0,2,pending,pending,pending,pending,pending
+AGK-099,AIRFRAMS AND SYSTEMS,CHAPTER 9,supported,0,1,pending,pending,pending,pending,pending
+AGK-100,AIRFRAMS AND SYSTEMS,CHAPTER 9,supported,0,2,pending,pending,pending,pending,pending
+AGK-101,AIRFRAMS AND SYSTEMS,CHAPTER 9,supported,0,1,pending,pending,pending,pending,pending
+AGK-102,AIRFRAMS AND SYSTEMS,CHAPTER 9,supported,0,2,pending,pending,pending,pending,pending
+AGK-103,AIRFRAMS AND SYSTEMS,CHAPTER 9,supported,0,2,pending,pending,pending,pending,pending
+AGK-104,AIRFRAMS AND SYSTEMS,CHAPTER 9,ambiguous,0,2,pending,pending,pending,pending,pending
+AGK-105,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,2,pending,pending,pending,pending,pending
+AGK-106,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-107,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-108,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,2,pending,pending,pending,pending,pending
+AGK-109,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-110,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,2,pending,pending,pending,pending,pending
+AGK-111,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-112,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-113,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-114,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,2,pending,pending,pending,pending,pending
+AGK-115,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-116,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,2,pending,pending,pending,pending,pending
+AGK-117,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-118,AIRFRAMS AND SYSTEMS,CHAPTER 11,ambiguous,0,2,pending,pending,pending,pending,pending
+AGK-119,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-120,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,2,pending,pending,pending,pending,pending
+AGK-121,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-122,AIRFRAMS AND SYSTEMS,CHAPTER 11,ambiguous,0,2,pending,pending,pending,pending,pending
+AGK-123,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,2,pending,pending,pending,pending,pending
+AGK-124,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-125,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-126,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-127,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,2,pending,pending,pending,pending,pending
+AGK-128,AIRFRAMS AND SYSTEMS,CHAPTER 11,ambiguous,0,1,pending,pending,pending,pending,pending
+AGK-129,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,2,pending,pending,pending,pending,pending
+AGK-130,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-131,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,2,pending,pending,pending,pending,pending
+AGK-132,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,2,pending,pending,pending,pending,pending
+AGK-133,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,2,pending,pending,pending,pending,pending
+AGK-134,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-135,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-136,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-137,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-138,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-139,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,2,pending,pending,pending,pending,pending
+AGK-140,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-141,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-142,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,2,pending,pending,pending,pending,pending
+AGK-143,AIRFRAMS AND SYSTEMS,CHAPTER 11,insufficient,0,2,pending,pending,pending,pending,pending
+AGK-144,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-145,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,2,pending,pending,pending,pending,pending
+AGK-146,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-147,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-148,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,2,pending,pending,pending,pending,pending
+AGK-149,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-150,AIRFRAMS AND SYSTEMS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-151,AIRFRAMS AND SYSTEMS,CHAPTER 13,supported,0,1,pending,pending,pending,pending,pending
+AGK-152,AIRFRAMS AND SYSTEMS,CHAPTER 13,supported,0,1,pending,pending,pending,pending,pending
+AGK-153,AIRFRAMS AND SYSTEMS,CHAPTER 13,supported,0,1,pending,pending,pending,pending,pending
+AGK-154,AIRFRAMS AND SYSTEMS,CHAPTER 13,supported,0,2,pending,pending,pending,pending,pending
+AGK-155,AIRFRAMS AND SYSTEMS,CHAPTER 13,supported,0,1,pending,pending,pending,pending,pending
+AGK-156,AIRFRAMS AND SYSTEMS,CHAPTER 13,supported,0,2,pending,pending,pending,pending,pending
+AGK-157,AIRFRAMS AND SYSTEMS,CHAPTER 13,supported,0,2,pending,pending,pending,pending,pending
+AGK-158,AIRFRAMS AND SYSTEMS,CHAPTER 13,supported,0,2,pending,pending,pending,pending,pending
+AGK-159,AIRFRAMS AND SYSTEMS,CHAPTER 13,supported,0,1,pending,pending,pending,pending,pending
+AGK-160,AIRFRAMS AND SYSTEMS,CHAPTER 13,supported,0,1,pending,pending,pending,pending,pending
+AGK-161,AIRFRAMS AND SYSTEMS,CHAPTER 13,supported,0,2,pending,pending,pending,pending,pending
+AGK-162,AIRFRAMS AND SYSTEMS,CHAPTER 13,insufficient,0,1,pending,pending,pending,pending,pending
+AGK-163,AIRFRAMS AND SYSTEMS,CHAPTER 13,supported,0,1,pending,pending,pending,pending,pending
+AGK-164,AIRFRAMS AND SYSTEMS,CHAPTER 13,supported,0,1,pending,pending,pending,pending,pending
+AGK-165,AIRFRAMS AND SYSTEMS,CHAPTER 13,supported,0,2,pending,pending,pending,pending,pending
+AGK-166,AIRFRAMS AND SYSTEMS,CHAPTER 13,insufficient,0,2,pending,pending,pending,pending,pending
+AGK-167,AIRFRAMS AND SYSTEMS,CHAPTER 13,supported,0,1,pending,pending,pending,pending,pending
+AGK-168,AIRFRAMS AND SYSTEMS,CHAPTER 13,supported,0,2,pending,pending,pending,pending,pending
+AGK-169,AIRFRAMS AND SYSTEMS,CHAPTER 13,supported,0,1,pending,pending,pending,pending,pending
+AGK-170,AIRFRAMS AND SYSTEMS,CHAPTER 13,supported,0,1,pending,pending,pending,pending,pending
+AGK-171,AIRFRAMS AND SYSTEMS,CHAPTER 13,conflict,0,1,pending,pending,pending,pending,pending
+AGK-172,AIRFRAMS AND SYSTEMS,CHAPTER 13,supported,0,1,pending,pending,pending,pending,pending
+AGK-173,AIRFRAMS AND SYSTEMS,CHAPTER 13,supported,0,1,pending,pending,pending,pending,pending
+AGK-174,AIRFRAMS AND SYSTEMS,CHAPTER 13,ambiguous,0,2,pending,pending,pending,pending,pending
+AGK-175,AIRFRAMS AND SYSTEMS,CHAPTER 13,insufficient,0,1,pending,pending,pending,pending,pending
+AGK-176,AIRFRAMS AND SYSTEMS,CHAPTER 13,insufficient,0,1,pending,pending,pending,pending,pending
+AGK-177,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,1,pending,pending,pending,pending,pending
+AGK-178,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,2,pending,pending,pending,pending,pending
+AGK-179,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,2,pending,pending,pending,pending,pending
+AGK-180,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,1,pending,pending,pending,pending,pending
+AGK-181,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,2,pending,pending,pending,pending,pending
+AGK-182,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,1,pending,pending,pending,pending,pending
+AGK-183,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,2,pending,pending,pending,pending,pending
+AGK-184,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,2,pending,pending,pending,pending,pending
+AGK-185,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,1,pending,pending,pending,pending,pending
+AGK-186,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,2,pending,pending,pending,pending,pending
+AGK-187,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,1,pending,pending,pending,pending,pending
+AGK-188,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,1,pending,pending,pending,pending,pending
+AGK-189,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,1,pending,pending,pending,pending,pending
+AGK-190,AIRFRAMS AND SYSTEMS,CHAPTER 16,insufficient,0,2,pending,pending,pending,pending,pending
+AGK-191,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,2,pending,pending,pending,pending,pending
+AGK-192,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,2,pending,pending,pending,pending,pending
+AGK-193,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,2,pending,pending,pending,pending,pending
+AGK-194,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,1,pending,pending,pending,pending,pending
+AGK-195,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,2,pending,pending,pending,pending,pending
+AGK-196,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,2,pending,pending,pending,pending,pending
+AGK-197,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,1,pending,pending,pending,pending,pending
+AGK-198,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,1,pending,pending,pending,pending,pending
+AGK-199,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,1,pending,pending,pending,pending,pending
+AGK-200,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,1,pending,pending,pending,pending,pending
+AGK-201,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,1,pending,pending,pending,pending,pending
+AGK-202,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,1,pending,pending,pending,pending,pending
+AGK-203,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,1,pending,pending,pending,pending,pending
+AGK-204,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,1,pending,pending,pending,pending,pending
+AGK-205,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,1,pending,pending,pending,pending,pending
+AGK-206,AIRFRAMS AND SYSTEMS,CHAPTER 16,ambiguous,0,1,pending,pending,pending,pending,pending
+AGK-207,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,1,pending,pending,pending,pending,pending
+AGK-208,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,2,pending,pending,pending,pending,pending
+AGK-209,AIRFRAMS AND SYSTEMS,CHAPTER 16,insufficient,0,1,pending,pending,pending,pending,pending
+AGK-210,AIRFRAMS AND SYSTEMS,CHAPTER 16,supported,0,1,pending,pending,pending,pending,pending
+AGK-211,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-212,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-213,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-214,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-215,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-216,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-217,POWERPLANT,,ambiguous,0,1,pending,pending,pending,pending,pending
+AGK-218,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-219,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-220,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-221,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-222,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-223,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-224,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-225,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-226,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-227,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-228,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-229,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-230,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-231,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-232,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-233,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-234,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-235,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-236,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-237,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-238,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-239,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-240,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-241,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-242,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-243,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-244,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-245,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-246,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-247,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-248,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-249,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-250,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-251,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-252,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-253,POWERPLANT,,ambiguous,0,2,pending,pending,pending,pending,pending
+AGK-254,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-255,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-256,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-257,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-258,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-259,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-260,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-261,POWERPLANT,,insufficient,0,1,pending,pending,pending,pending,pending
+AGK-262,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-263,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-264,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-265,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-266,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-267,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-268,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-269,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-270,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-271,POWERPLANT,,conflict,0,1,pending,pending,pending,pending,pending
+AGK-272,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-273,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-274,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-275,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-276,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-277,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-278,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-279,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-280,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-281,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-282,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-283,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-284,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-285,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-286,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-287,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-288,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-289,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-290,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-291,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-292,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-293,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-294,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-295,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-296,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-297,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-298,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-299,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-300,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-301,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-302,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-303,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-304,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-305,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-306,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-307,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-308,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-309,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-310,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-311,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-312,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-313,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-314,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-315,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-316,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-317,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-318,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-319,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-320,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-321,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-322,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-323,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-324,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-325,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-326,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-327,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-328,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-329,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-330,POWERPLANT,,ambiguous,0,1,pending,pending,pending,pending,pending
+AGK-331,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-332,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-333,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-334,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-335,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-336,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-337,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-338,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-339,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-340,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-341,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-342,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-343,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-344,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-345,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-346,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-347,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-348,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-349,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-350,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-351,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-352,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-353,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-354,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-355,POWERPLANT,,ambiguous,0,1,pending,pending,pending,pending,pending
+AGK-356,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-357,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-358,POWERPLANT,,ambiguous,0,2,pending,pending,pending,pending,pending
+AGK-359,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-360,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-361,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-362,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-363,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-364,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-365,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-366,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-367,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-368,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-369,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-370,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-371,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-372,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-373,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-374,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-375,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-376,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-377,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-378,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-379,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-380,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-381,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-382,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-383,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-384,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-385,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-386,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-387,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-388,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-389,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-390,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-391,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-392,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-393,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-394,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-395,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-396,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-397,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-398,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-399,POWERPLANT,,ambiguous,0,1,pending,pending,pending,pending,pending
+AGK-400,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-401,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-402,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-403,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-404,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-405,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-406,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-407,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-408,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-409,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-410,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-411,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-412,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-413,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-414,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-415,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-416,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-417,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-418,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-419,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-420,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-421,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-422,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-423,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-424,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-425,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-426,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-427,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-428,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-429,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-430,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-431,POWERPLANT,,supported,0,2,pending,pending,pending,pending,pending
+AGK-432,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-433,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-434,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-435,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-436,POWERPLANT,,supported,0,1,pending,pending,pending,pending,pending
+AGK-437,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-438,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-439,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-440,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-441,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-442,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-443,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-444,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-445,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,2,pending,pending,pending,pending,pending
+AGK-446,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-447,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,2,pending,pending,pending,pending,pending
+AGK-448,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-449,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,2,pending,pending,pending,pending,pending
+AGK-450,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,2,pending,pending,pending,pending,pending
+AGK-451,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,2,pending,pending,pending,pending,pending
+AGK-452,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,2,pending,pending,pending,pending,pending
+AGK-453,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,2,pending,pending,pending,pending,pending
+AGK-454,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-455,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,2,pending,pending,pending,pending,pending
+AGK-456,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-457,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,2,pending,pending,pending,pending,pending
+AGK-458,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-459,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-460,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-461,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,2,pending,pending,pending,pending,pending
+AGK-462,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,2,pending,pending,pending,pending,pending
+AGK-463,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,2,pending,pending,pending,pending,pending
+AGK-464,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-465,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,2,pending,pending,pending,pending,pending
+AGK-466,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,2,pending,pending,pending,pending,pending
+AGK-467,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-468,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-469,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,2,pending,pending,pending,pending,pending
+AGK-470,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,2,pending,pending,pending,pending,pending
+AGK-471,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,2,pending,pending,pending,pending,pending
+AGK-472,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,2,pending,pending,pending,pending,pending
+AGK-473,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-474,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-475,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-476,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,1,pending,pending,pending,pending,pending
+AGK-477,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,0,2,pending,pending,pending,pending,pending
+AGK-478,ELECTRICS AND ELECTRONICS,CHAPTER 1,supported,1,1,pending,pending,pending,pending,pending
+AGK-479,ELECTRICS AND ELECTRONICS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-480,ELECTRICS AND ELECTRONICS,CHAPTER 2,supported,0,2,pending,pending,pending,pending,pending
+AGK-481,ELECTRICS AND ELECTRONICS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-482,ELECTRICS AND ELECTRONICS,CHAPTER 2,supported,0,2,pending,pending,pending,pending,pending
+AGK-483,ELECTRICS AND ELECTRONICS,CHAPTER 2,supported,0,2,pending,pending,pending,pending,pending
+AGK-484,ELECTRICS AND ELECTRONICS,CHAPTER 2,supported,0,2,pending,pending,pending,pending,pending
+AGK-485,ELECTRICS AND ELECTRONICS,CHAPTER 2,supported,0,1,pending,pending,pending,pending,pending
+AGK-486,ELECTRICS AND ELECTRONICS,CHAPTER 2,conflict,0,1,pending,pending,pending,pending,pending
+AGK-487,ELECTRICS AND ELECTRONICS,CHAPTER 2,supported,0,2,pending,pending,pending,pending,pending
+AGK-488,ELECTRICS AND ELECTRONICS,CHAPTER 2,supported,0,2,pending,pending,pending,pending,pending
+AGK-489,ELECTRICS AND ELECTRONICS,CHAPTER 2,supported,0,2,pending,pending,pending,pending,pending
+AGK-490,ELECTRICS AND ELECTRONICS,CHAPTER 2,supported,0,2,pending,pending,pending,pending,pending
+AGK-491,ELECTRICS AND ELECTRONICS,CHAPTER 2,supported,0,2,pending,pending,pending,pending,pending
+AGK-492,ELECTRICS AND ELECTRONICS,CHAPTER 2,supported,0,2,pending,pending,pending,pending,pending
+AGK-493,ELECTRICS AND ELECTRONICS,CHAPTER 2,supported,0,2,pending,pending,pending,pending,pending
+AGK-494,ELECTRICS AND ELECTRONICS,CHAPTER 2,ambiguous,0,2,pending,pending,pending,pending,pending
+AGK-495,ELECTRICS AND ELECTRONICS,CHAPTER 2,supported,0,2,pending,pending,pending,pending,pending
+AGK-496,ELECTRICS AND ELECTRONICS,CHAPTER 2,supported,0,2,pending,pending,pending,pending,pending
+AGK-497,ELECTRICS AND ELECTRONICS,CHAPTER 2,supported,0,2,pending,pending,pending,pending,pending
+AGK-498,ELECTRICS AND ELECTRONICS,CHAPTER 2,supported,0,2,pending,pending,pending,pending,pending
+AGK-499,ELECTRICS AND ELECTRONICS,CHAPTER 4,supported,0,1,pending,pending,pending,pending,pending
+AGK-500,ELECTRICS AND ELECTRONICS,CHAPTER 4,supported,0,1,pending,pending,pending,pending,pending
+AGK-501,ELECTRICS AND ELECTRONICS,CHAPTER 4,supported,0,1,pending,pending,pending,pending,pending
+AGK-502,ELECTRICS AND ELECTRONICS,CHAPTER 4,supported,0,1,pending,pending,pending,pending,pending
+AGK-503,ELECTRICS AND ELECTRONICS,CHAPTER 4,supported,0,1,pending,pending,pending,pending,pending
+AGK-504,ELECTRICS AND ELECTRONICS,CHAPTER 4,supported,0,2,pending,pending,pending,pending,pending
+AGK-505,ELECTRICS AND ELECTRONICS,CHAPTER 4,supported,0,1,pending,pending,pending,pending,pending
+AGK-506,ELECTRICS AND ELECTRONICS,CHAPTER 4,supported,0,1,pending,pending,pending,pending,pending
+AGK-507,ELECTRICS AND ELECTRONICS,CHAPTER 4,supported,0,1,pending,pending,pending,pending,pending
+AGK-508,ELECTRICS AND ELECTRONICS,CHAPTER 4,supported,0,2,pending,pending,pending,pending,pending
+AGK-509,ELECTRICS AND ELECTRONICS,CHAPTER 4,supported,0,1,pending,pending,pending,pending,pending
+AGK-510,ELECTRICS AND ELECTRONICS,CHAPTER 4,supported,0,2,pending,pending,pending,pending,pending
+AGK-511,ELECTRICS AND ELECTRONICS,CHAPTER 4,supported,0,1,pending,pending,pending,pending,pending
+AGK-512,ELECTRICS AND ELECTRONICS,CHAPTER 4,supported,0,2,pending,pending,pending,pending,pending
+AGK-513,ELECTRICS AND ELECTRONICS,CHAPTER 4,supported,0,2,pending,pending,pending,pending,pending
+AGK-514,ELECTRICS AND ELECTRONICS,CHAPTER 4,supported,0,1,pending,pending,pending,pending,pending
+AGK-515,ELECTRICS AND ELECTRONICS,CHAPTER 4,supported,0,1,pending,pending,pending,pending,pending
+AGK-516,ELECTRICS AND ELECTRONICS,CHAPTER 4,supported,0,1,pending,pending,pending,pending,pending
+AGK-517,ELECTRICS AND ELECTRONICS,CHAPTER 4,supported,0,1,pending,pending,pending,pending,pending
+AGK-518,ELECTRICS AND ELECTRONICS,CHAPTER 4,supported,0,1,pending,pending,pending,pending,pending
+AGK-519,ELECTRICS AND ELECTRONICS,CHAPTER 4,supported,0,2,pending,pending,pending,pending,pending
+AGK-520,ELECTRICS AND ELECTRONICS,CHAPTER 4,supported,0,1,pending,pending,pending,pending,pending
+AGK-521,ELECTRICS AND ELECTRONICS,CHAPTER 4,supported,0,2,pending,pending,pending,pending,pending
+AGK-522,ELECTRICS AND ELECTRONICS,CHAPTER 4,supported,0,2,pending,pending,pending,pending,pending
+AGK-523,ELECTRICS AND ELECTRONICS,CHAPTER 4,supported,0,2,pending,pending,pending,pending,pending
+AGK-524,ELECTRICS AND ELECTRONICS,CHAPTER 4,ambiguous,0,2,pending,pending,pending,pending,pending
+AGK-525,ELECTRICS AND ELECTRONICS,CHAPTER 4,supported,0,1,pending,pending,pending,pending,pending
+AGK-526,ELECTRICS AND ELECTRONICS,CHAPTER 4,supported,0,2,pending,pending,pending,pending,pending
+AGK-527,ELECTRICS AND ELECTRONICS,CHAPTER 4,supported,0,1,pending,pending,pending,pending,pending
+AGK-528,ELECTRICS AND ELECTRONICS,CHAPTER 4,supported,0,1,pending,pending,pending,pending,pending
+AGK-529,ELECTRICS AND ELECTRONICS,CHAPTER 5,supported,0,1,pending,pending,pending,pending,pending
+AGK-530,ELECTRICS AND ELECTRONICS,CHAPTER 5,supported,0,2,pending,pending,pending,pending,pending
+AGK-531,ELECTRICS AND ELECTRONICS,CHAPTER 5,supported,0,2,pending,pending,pending,pending,pending
+AGK-532,ELECTRICS AND ELECTRONICS,CHAPTER 5,supported,0,1,pending,pending,pending,pending,pending
+AGK-533,ELECTRICS AND ELECTRONICS,CHAPTER 5,supported,0,1,pending,pending,pending,pending,pending
+AGK-534,ELECTRICS AND ELECTRONICS,CHAPTER 5,supported,0,2,pending,pending,pending,pending,pending
+AGK-535,ELECTRICS AND ELECTRONICS,CHAPTER 5,supported,0,2,pending,pending,pending,pending,pending
+AGK-536,ELECTRICS AND ELECTRONICS,CHAPTER 5,supported,0,1,pending,pending,pending,pending,pending
+AGK-537,ELECTRICS AND ELECTRONICS,CHAPTER 5,supported,0,2,pending,pending,pending,pending,pending
+AGK-538,ELECTRICS AND ELECTRONICS,CHAPTER 6,supported,0,1,pending,pending,pending,pending,pending
+AGK-539,ELECTRICS AND ELECTRONICS,CHAPTER 6,supported,0,2,pending,pending,pending,pending,pending
+AGK-540,ELECTRICS AND ELECTRONICS,CHAPTER 6,conflict,0,1,pending,pending,pending,pending,pending
+AGK-541,ELECTRICS AND ELECTRONICS,CHAPTER 6,supported,0,2,pending,pending,pending,pending,pending
+AGK-542,ELECTRICS AND ELECTRONICS,CHAPTER 6,supported,0,2,pending,pending,pending,pending,pending
+AGK-543,ELECTRICS AND ELECTRONICS,CHAPTER 6,supported,0,2,pending,pending,pending,pending,pending
+AGK-544,ELECTRICS AND ELECTRONICS,CHAPTER 6,supported,0,2,pending,pending,pending,pending,pending
+AGK-545,ELECTRICS AND ELECTRONICS,CHAPTER 6,supported,0,1,pending,pending,pending,pending,pending
+AGK-546,ELECTRICS AND ELECTRONICS,CHAPTER 6,supported,0,1,pending,pending,pending,pending,pending
+AGK-547,ELECTRICS AND ELECTRONICS,CHAPTER 6,supported,0,2,pending,pending,pending,pending,pending
+AGK-548,ELECTRICS AND ELECTRONICS,CHAPTER 6,supported,0,1,pending,pending,pending,pending,pending
+AGK-549,ELECTRICS AND ELECTRONICS,CHAPTER 6,supported,0,1,pending,pending,pending,pending,pending
+AGK-550,ELECTRICS AND ELECTRONICS,CHAPTER 6,supported,0,1,pending,pending,pending,pending,pending
+AGK-551,ELECTRICS AND ELECTRONICS,CHAPTER 6,supported,0,2,pending,pending,pending,pending,pending
+AGK-552,ELECTRICS AND ELECTRONICS,CHAPTER 6,supported,0,1,pending,pending,pending,pending,pending
+AGK-553,ELECTRICS AND ELECTRONICS,CHAPTER 6,supported,0,1,pending,pending,pending,pending,pending
+AGK-554,ELECTRICS AND ELECTRONICS,CHAPTER 6,supported,0,2,pending,pending,pending,pending,pending
+AGK-555,ELECTRICS AND ELECTRONICS,CHAPTER 6,supported,0,2,pending,pending,pending,pending,pending
+AGK-556,ELECTRICS AND ELECTRONICS,CHAPTER 6,supported,0,1,pending,pending,pending,pending,pending
+AGK-557,ELECTRICS AND ELECTRONICS,CHAPTER 6,supported,0,1,pending,pending,pending,pending,pending
+AGK-558,ELECTRICS AND ELECTRONICS,CHAPTER 7,supported,0,2,pending,pending,pending,pending,pending
+AGK-559,ELECTRICS AND ELECTRONICS,CHAPTER 7,supported,0,1,pending,pending,pending,pending,pending
+AGK-560,ELECTRICS AND ELECTRONICS,CHAPTER 7,supported,0,2,pending,pending,pending,pending,pending
+AGK-561,ELECTRICS AND ELECTRONICS,CHAPTER 7,supported,0,2,pending,pending,pending,pending,pending
+AGK-562,ELECTRICS AND ELECTRONICS,CHAPTER 7,supported,0,2,pending,pending,pending,pending,pending
+AGK-563,ELECTRICS AND ELECTRONICS,CHAPTER 7,supported,0,1,pending,pending,pending,pending,pending
+AGK-564,ELECTRICS AND ELECTRONICS,CHAPTER 7,supported,0,2,pending,pending,pending,pending,pending
+AGK-565,ELECTRICS AND ELECTRONICS,CHAPTER 7,supported,0,2,pending,pending,pending,pending,pending
+AGK-566,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,1,pending,pending,pending,pending,pending
+AGK-567,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,1,pending,pending,pending,pending,pending
+AGK-568,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,2,pending,pending,pending,pending,pending
+AGK-569,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,1,pending,pending,pending,pending,pending
+AGK-570,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,2,pending,pending,pending,pending,pending
+AGK-571,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,2,pending,pending,pending,pending,pending
+AGK-572,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,1,pending,pending,pending,pending,pending
+AGK-573,ELECTRICS AND ELECTRONICS,CHAPTER 8,ambiguous,0,1,pending,pending,pending,pending,pending
+AGK-574,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,1,pending,pending,pending,pending,pending
+AGK-575,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,2,pending,pending,pending,pending,pending
+AGK-576,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,1,pending,pending,pending,pending,pending
+AGK-577,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,2,pending,pending,pending,pending,pending
+AGK-578,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,2,pending,pending,pending,pending,pending
+AGK-579,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,2,pending,pending,pending,pending,pending
+AGK-580,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,2,pending,pending,pending,pending,pending
+AGK-581,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,2,pending,pending,pending,pending,pending
+AGK-582,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,1,pending,pending,pending,pending,pending
+AGK-583,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,1,pending,pending,pending,pending,pending
+AGK-584,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,2,pending,pending,pending,pending,pending
+AGK-585,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,1,pending,pending,pending,pending,pending
+AGK-586,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,1,pending,pending,pending,pending,pending
+AGK-587,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,2,pending,pending,pending,pending,pending
+AGK-588,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,2,pending,pending,pending,pending,pending
+AGK-589,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,2,pending,pending,pending,pending,pending
+AGK-590,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,2,pending,pending,pending,pending,pending
+AGK-591,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,2,pending,pending,pending,pending,pending
+AGK-592,ELECTRICS AND ELECTRONICS,CHAPTER 8,ambiguous,0,1,pending,pending,pending,pending,pending
+AGK-593,ELECTRICS AND ELECTRONICS,CHAPTER 8,ambiguous,0,1,pending,pending,pending,pending,pending
+AGK-594,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,2,pending,pending,pending,pending,pending
+AGK-595,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,1,pending,pending,pending,pending,pending
+AGK-596,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,2,pending,pending,pending,pending,pending
+AGK-597,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,2,pending,pending,pending,pending,pending
+AGK-598,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,2,pending,pending,pending,pending,pending
+AGK-599,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,2,pending,pending,pending,pending,pending
+AGK-600,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,2,pending,pending,pending,pending,pending
+AGK-601,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,1,pending,pending,pending,pending,pending
+AGK-602,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,2,pending,pending,pending,pending,pending
+AGK-603,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,2,pending,pending,pending,pending,pending
+AGK-604,ELECTRICS AND ELECTRONICS,CHAPTER 8,supported,0,1,pending,pending,pending,pending,pending
+AGK-605,ELECTRICS AND ELECTRONICS,CHAPTER 9,supported,0,1,pending,pending,pending,pending,pending
+AGK-606,ELECTRICS AND ELECTRONICS,CHAPTER 9,supported,0,1,pending,pending,pending,pending,pending
+AGK-607,ELECTRICS AND ELECTRONICS,CHAPTER 9,supported,0,1,pending,pending,pending,pending,pending
+AGK-608,ELECTRICS AND ELECTRONICS,CHAPTER 9,supported,0,1,pending,pending,pending,pending,pending
+AGK-609,ELECTRICS AND ELECTRONICS,CHAPTER 9,supported,0,1,pending,pending,pending,pending,pending
+AGK-610,ELECTRICS AND ELECTRONICS,CHAPTER 9,supported,0,1,pending,pending,pending,pending,pending
+AGK-611,ELECTRICS AND ELECTRONICS,CHAPTER 9,supported,0,1,pending,pending,pending,pending,pending
+AGK-612,ELECTRICS AND ELECTRONICS,CHAPTER 10,supported,0,1,pending,pending,pending,pending,pending
+AGK-613,ELECTRICS AND ELECTRONICS,CHAPTER 10,ambiguous,0,1,pending,pending,pending,pending,pending
+AGK-614,ELECTRICS AND ELECTRONICS,CHAPTER 10,supported,0,2,pending,pending,pending,pending,pending
+AGK-615,ELECTRICS AND ELECTRONICS,CHAPTER 10,supported,0,1,pending,pending,pending,pending,pending
+AGK-616,ELECTRICS AND ELECTRONICS,CHAPTER 10,supported,0,2,pending,pending,pending,pending,pending
+AGK-617,ELECTRICS AND ELECTRONICS,CHAPTER 10,supported,0,1,pending,pending,pending,pending,pending
+AGK-618,ELECTRICS AND ELECTRONICS,CHAPTER 10,supported,0,1,pending,pending,pending,pending,pending
+AGK-619,ELECTRICS AND ELECTRONICS,CHAPTER 10,supported,0,2,pending,pending,pending,pending,pending
+AGK-620,ELECTRICS AND ELECTRONICS,CHAPTER 10,supported,0,1,pending,pending,pending,pending,pending
+AGK-621,ELECTRICS AND ELECTRONICS,CHAPTER 10,supported,0,1,pending,pending,pending,pending,pending
+AGK-622,ELECTRICS AND ELECTRONICS,CHAPTER 10,supported,0,2,pending,pending,pending,pending,pending
+AGK-623,ELECTRICS AND ELECTRONICS,CHAPTER 10,supported,0,2,pending,pending,pending,pending,pending
+AGK-624,ELECTRICS AND ELECTRONICS,CHAPTER 10,supported,0,1,pending,pending,pending,pending,pending
+AGK-625,ELECTRICS AND ELECTRONICS,CHAPTER 10,supported,0,2,pending,pending,pending,pending,pending
+AGK-626,ELECTRICS AND ELECTRONICS,CHAPTER 10,supported,0,1,pending,pending,pending,pending,pending
+AGK-627,ELECTRICS AND ELECTRONICS,CHAPTER 10,supported,0,1,pending,pending,pending,pending,pending
+AGK-628,ELECTRICS AND ELECTRONICS,CHAPTER 10,supported,0,1,pending,pending,pending,pending,pending
+AGK-629,ELECTRICS AND ELECTRONICS,CHAPTER 10,supported,0,2,pending,pending,pending,pending,pending
+AGK-630,ELECTRICS AND ELECTRONICS,CHAPTER 10,supported,0,2,pending,pending,pending,pending,pending
+AGK-631,ELECTRICS AND ELECTRONICS,CHAPTER 10,supported,0,2,pending,pending,pending,pending,pending
+AGK-632,ELECTRICS AND ELECTRONICS,CHAPTER 10,supported,0,2,pending,pending,pending,pending,pending
+AGK-633,ELECTRICS AND ELECTRONICS,CHAPTER 10,supported,0,1,pending,pending,pending,pending,pending
+AGK-634,ELECTRICS AND ELECTRONICS,CHAPTER 10,supported,0,1,pending,pending,pending,pending,pending
+AGK-635,ELECTRICS AND ELECTRONICS,CHAPTER 10,ambiguous,0,2,pending,pending,pending,pending,pending
+AGK-636,ELECTRICS AND ELECTRONICS,CHAPTER 10,supported,0,1,pending,pending,pending,pending,pending
+AGK-637,ELECTRICS AND ELECTRONICS,CHAPTER 10,supported,0,1,pending,pending,pending,pending,pending
+AGK-638,ELECTRICS AND ELECTRONICS,CHAPTER 10,supported,0,2,pending,pending,pending,pending,pending
+AGK-639,ELECTRICS AND ELECTRONICS,CHAPTER 10,supported,0,1,pending,pending,pending,pending,pending
+AGK-640,ELECTRICS AND ELECTRONICS,CHAPTER 10,insufficient,0,1,pending,pending,pending,pending,pending
+AGK-641,ELECTRICS AND ELECTRONICS,CHAPTER 10,supported,0,1,pending,pending,pending,pending,pending
+AGK-642,ELECTRICS AND ELECTRONICS,CHAPTER 10,supported,0,1,pending,pending,pending,pending,pending
+AGK-643,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-644,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-645,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-646,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,2,pending,pending,pending,pending,pending
+AGK-647,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-648,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-649,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-650,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,2,pending,pending,pending,pending,pending
+AGK-651,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,2,pending,pending,pending,pending,pending
+AGK-652,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,2,pending,pending,pending,pending,pending
+AGK-653,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-654,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,2,pending,pending,pending,pending,pending
+AGK-655,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,2,pending,pending,pending,pending,pending
+AGK-656,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-657,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-658,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,2,pending,pending,pending,pending,pending
+AGK-659,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,2,pending,pending,pending,pending,pending
+AGK-660,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-661,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-662,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,2,pending,pending,pending,pending,pending
+AGK-663,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-664,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-665,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-666,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-667,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-668,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-669,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-670,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-671,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,2,pending,pending,pending,pending,pending
+AGK-672,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,2,pending,pending,pending,pending,pending
+AGK-673,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,1,pending,pending,pending,pending,pending
+AGK-674,ELECTRICS AND ELECTRONICS,CHAPTER 11,supported,0,2,pending,pending,pending,pending,pending
+AGK-675,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-676,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-677,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-678,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-679,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,2,pending,pending,pending,pending,pending
+AGK-680,ELECTRICS AND ELECTRONICS,CHAPTER 12,ambiguous,0,1,pending,pending,pending,pending,pending
+AGK-681,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-682,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,2,pending,pending,pending,pending,pending
+AGK-683,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,2,pending,pending,pending,pending,pending
+AGK-684,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,2,pending,pending,pending,pending,pending
+AGK-685,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,2,pending,pending,pending,pending,pending
+AGK-686,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,2,pending,pending,pending,pending,pending
+AGK-687,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,2,pending,pending,pending,pending,pending
+AGK-688,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,2,pending,pending,pending,pending,pending
+AGK-689,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-690,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,2,pending,pending,pending,pending,pending
+AGK-691,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-692,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-693,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-694,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-695,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,2,pending,pending,pending,pending,pending
+AGK-696,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,2,pending,pending,pending,pending,pending
+AGK-697,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,2,pending,pending,pending,pending,pending
+AGK-698,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-699,ELECTRICS AND ELECTRONICS,CHAPTER 12,ambiguous,0,1,pending,pending,pending,pending,pending
+AGK-700,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-701,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-702,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-703,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-704,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-705,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,2,pending,pending,pending,pending,pending
+AGK-706,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-707,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,2,pending,pending,pending,pending,pending
+AGK-708,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,2,pending,pending,pending,pending,pending
+AGK-709,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-710,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-711,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,2,pending,pending,pending,pending,pending
+AGK-712,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,2,pending,pending,pending,pending,pending
+AGK-713,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-714,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,2,pending,pending,pending,pending,pending
+AGK-715,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-716,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,2,pending,pending,pending,pending,pending
+AGK-717,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-718,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-719,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-720,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-721,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,2,pending,pending,pending,pending,pending
+AGK-722,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-723,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,2,pending,pending,pending,pending,pending
+AGK-724,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,2,pending,pending,pending,pending,pending
+AGK-725,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-726,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-727,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,2,pending,pending,pending,pending,pending
+AGK-728,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-729,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-730,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,2,pending,pending,pending,pending,pending
+AGK-731,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-732,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-733,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,2,pending,pending,pending,pending,pending
+AGK-734,ELECTRICS AND ELECTRONICS,CHAPTER 12,ambiguous,0,1,pending,pending,pending,pending,pending
+AGK-735,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,2,pending,pending,pending,pending,pending
+AGK-736,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,2,pending,pending,pending,pending,pending
+AGK-737,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-738,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-739,ELECTRICS AND ELECTRONICS,CHAPTER 12,supported,0,1,pending,pending,pending,pending,pending
+AGK-740,ELECTRICS AND ELECTRONICS,CHAPTER 13,supported,0,2,pending,pending,pending,pending,pending
+AGK-741,ELECTRICS AND ELECTRONICS,CHAPTER 13,supported,0,1,pending,pending,pending,pending,pending
+AGK-742,ELECTRICS AND ELECTRONICS,CHAPTER 13,supported,0,1,pending,pending,pending,pending,pending
+AGK-743,ELECTRICS AND ELECTRONICS,CHAPTER 13,supported,0,1,pending,pending,pending,pending,pending
+AGK-744,ELECTRICS AND ELECTRONICS,CHAPTER 13,supported,0,2,pending,pending,pending,pending,pending
+AGK-745,ELECTRICS AND ELECTRONICS,CHAPTER 13,supported,0,2,pending,pending,pending,pending,pending
+AGK-746,ELECTRICS AND ELECTRONICS,CHAPTER 13,supported,0,1,pending,pending,pending,pending,pending
+AGK-747,ELECTRICS AND ELECTRONICS,CHAPTER 13,supported,0,1,pending,pending,pending,pending,pending
+AGK-748,ELECTRICS AND ELECTRONICS,CHAPTER 13,supported,0,1,pending,pending,pending,pending,pending
+AGK-749,ELECTRICS AND ELECTRONICS,CHAPTER 13,supported,0,1,pending,pending,pending,pending,pending
+AGK-750,ELECTRICS AND ELECTRONICS,CHAPTER 13,supported,0,2,pending,pending,pending,pending,pending
+AGK-751,ELECTRICS AND ELECTRONICS,CHAPTER 14,supported,0,2,pending,pending,pending,pending,pending
+AGK-752,ELECTRICS AND ELECTRONICS,CHAPTER 14,supported,0,2,pending,pending,pending,pending,pending
+AGK-753,ELECTRICS AND ELECTRONICS,CHAPTER 14,supported,0,1,pending,pending,pending,pending,pending
+AGK-754,ELECTRICS AND ELECTRONICS,CHAPTER 14,supported,0,1,pending,pending,pending,pending,pending
+AGK-755,ELECTRICS AND ELECTRONICS,CHAPTER 14,supported,0,2,pending,pending,pending,pending,pending
+AGK-756,ELECTRICS AND ELECTRONICS,CHAPTER 14,supported,0,1,pending,pending,pending,pending,pending
+AGK-757,ELECTRICS AND ELECTRONICS,CHAPTER 14,supported,0,1,pending,pending,pending,pending,pending
+AGK-758,ELECTRICS AND ELECTRONICS,CHAPTER 15,supported,0,1,pending,pending,pending,pending,pending
+AGK-759,ELECTRICS AND ELECTRONICS,CHAPTER 15,supported,0,2,pending,pending,pending,pending,pending
+AGK-760,ELECTRICS AND ELECTRONICS,CHAPTER 15,supported,0,2,pending,pending,pending,pending,pending
+AGK-761,ELECTRICS AND ELECTRONICS,CHAPTER 15,ambiguous,0,2,pending,pending,pending,pending,pending
+AGK-762,ELECTRICS AND ELECTRONICS,CHAPTER 15,supported,0,1,pending,pending,pending,pending,pending
+AGK-763,ELECTRICS AND ELECTRONICS,CHAPTER 15,supported,0,2,pending,pending,pending,pending,pending
+AGK-764,ELECTRICS AND ELECTRONICS,CHAPTER 15,supported,0,1,pending,pending,pending,pending,pending
+AGK-765,ELECTRICS AND ELECTRONICS,CHAPTER 15,supported,0,2,pending,pending,pending,pending,pending
+AGK-766,ELECTRICS AND ELECTRONICS,CHAPTER 15,supported,0,2,pending,pending,pending,pending,pending
+AGK-767,ELECTRICS AND ELECTRONICS,CHAPTER 15,supported,0,2,pending,pending,pending,pending,pending
+AGK-768,ELECTRICS AND ELECTRONICS,CHAPTER 17,supported,1,2,pending,pending,pending,pending,pending
+AGK-769,ELECTRICS AND ELECTRONICS,CHAPTER 17,supported,1,2,pending,pending,pending,pending,pending
+AGK-770,ELECTRICS AND ELECTRONICS,CHAPTER 17,supported,5,2,pending,pending,pending,pending,pending
+AGK-771,ELECTRICS AND ELECTRONICS,CHAPTER 17,supported,1,2,pending,pending,pending,pending,pending
+AGK-772,ELECTRICS AND ELECTRONICS,CHAPTER 17,supported,0,2,pending,pending,pending,pending,pending
+AGK-773,ELECTRICS AND ELECTRONICS,CHAPTER 17,supported,1,2,pending,pending,pending,pending,pending
+AGK-774,ELECTRICS AND ELECTRONICS,CHAPTER 17,supported,1,2,pending,pending,pending,pending,pending
+AGK-775,ELECTRICS AND ELECTRONICS,CHAPTER 17,supported,0,2,pending,pending,pending,pending,pending
+AGK-776,ELECTRICS AND ELECTRONICS,CHAPTER 17,supported,0,1,pending,pending,pending,pending,pending
+AGK-777,ELECTRICS AND ELECTRONICS,CHAPTER 17,supported,0,2,pending,pending,pending,pending,pending
+AGK-778,ELECTRICS AND ELECTRONICS,CHAPTER 17,ambiguous,0,2,pending,pending,pending,pending,pending
+AGK-779,ELECTRICS AND ELECTRONICS,CHAPTER 17,supported,0,1,pending,pending,pending,pending,pending
+AGK-780,ELECTRICS AND ELECTRONICS,CHAPTER 17,supported,1,2,pending,pending,pending,pending,pending
+AGK-781,ELECTRICS AND ELECTRONICS,CHAPTER 17,supported,1,2,pending,pending,pending,pending,pending
+AGK-782,ELECTRICS AND ELECTRONICS,CHAPTER 17,supported,1,2,pending,pending,pending,pending,pending
