@@ -1,0 +1,822 @@
+{
+  "schemaVersion": 1,
+  "scope": "AGK-251..290",
+  "status": "draft-not-integrated",
+  "source": "Oxford Powerplant 2014, physical PDF pages",
+  "questions": [
+    {
+      "uid": "AGK-251",
+      "type": "system",
+      "componentIds": [
+        "magneto",
+        "ignition-switch"
+      ],
+      "explanationVi": "ON mở đường nối đất qua công tắc, cho phép contact breaker điều khiển mạch sơ cấp; OFF nối đất mạch sơ cấp. Không phải đóng nguồn điện chính.",
+      "explanationEn": "ON removes the earth short so the primary magnetic field can collapse normally at breaker opening.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        74,
+        73
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-252",
+      "type": "component",
+      "componentIds": [
+        "magneto",
+        "condenser",
+        "contact-breaker"
+      ],
+      "explanationVi": "Condenser mắc song song contact breaker, hạn chế hồ quang và giúp từ thông sơ cấp sụp nhanh để tạo cao áp thứ cấp.",
+      "explanationEn": "The condenser absorbs the opening transient, prevents contact arcing and speeds magnetic-field collapse.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        73
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-253",
+      "type": "system",
+      "componentIds": [
+        "magneto",
+        "ignition-switch"
+      ],
+      "explanationVi": "Oxford PDF 74 trực tiếp xác nhận dead cut check tại slow running; bổ sung bằng chứng đúng đoạn Magneto Checks. Đây là kiến thức đề thi, thao tác thực tế theo checklist của loại máy bay.",
+      "explanationEn": "Source key B is retained. A low-speed dead-cut check tests whether grounding disables ignition; this cited switch description does not specify the test speed itself.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        74,
+        73
+      ],
+      "assessment": "ambiguous",
+      "reassessment": "direct-source-supports-key",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-254",
+      "type": "component",
+      "componentIds": [
+        "magneto",
+        "distributor"
+      ],
+      "explanationVi": "Bộ chia đưa mỗi xung cao áp thứ cấp tới bugi của xi lanh đúng lúc đánh lửa.",
+      "explanationEn": "The distributor routes each high-tension secondary pulse to the plug in the cylinder ready to fire.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        73
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-255",
+      "type": "system",
+      "componentIds": [
+        "magneto",
+        "ignition-switch"
+      ],
+      "explanationVi": "Nối đất hoặc bỏ nối đất mạch sơ cấp điều khiển đánh lửa magneto.",
+      "explanationEn": "Grounding or ungrounding the primary circuit provides control over magneto ignition.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        74,
+        73
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-256",
+      "type": "system",
+      "componentIds": [
+        "ignition-timing"
+      ],
+      "explanationVi": "Một số thiết kế có ignition timing biến đổi để bù thời gian cháy theo tốc độ; nhiều magneto dùng timing cố định. Không khái quát mọi động cơ.",
+      "explanationEn": "Faster piston motion leaves less crank-angle time for combustion, so advance maintains peak pressure just after TDC.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        85,
+        73
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-257",
+      "type": "component",
+      "componentIds": [
+        "impulse-coupling",
+        "magneto"
+      ],
+      "explanationVi": "Impulse coupling tích năng cơ học bằng lò xo, tạo tốc độ quay magneto tức thời cao hơn khi khởi động và đánh lửa trễ theo thiết kế.",
+      "explanationEn": "An impulse coupling stores spring energy then snaps the magneto faster, producing a strong retarded starting spark.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        75,
+        73
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-258",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "AVGAS 100 là cấp nhiên liệu piston trong đề; chỉ nhiên liệu được phê chuẩn mới được dùng cho động cơ cụ thể.",
+      "explanationEn": "AVGAS 100 is an aviation gasoline grade for suitable spark-ignition piston engines.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        83
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-259",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Detonation là tự cháy nhanh của end gas sau khi tia lửa bình thường xuất hiện, gây sóng áp suất; khác pre-ignition.",
+      "explanationEn": "Excess pressure and temperature autoignite the remaining end gas after the normal spark, causing detonation.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        88
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-260",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Nhiệt trị đo nhiệt giải phóng khi đốt theo lượng nhiên liệu, không phải độ bay hơi hay chỉ số chống kích nổ.",
+      "explanationEn": "Calorific value measures heat released by combustion per quantity of fuel, not volatility or anti-knock rating.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        83
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-261",
+      "type": "system",
+      "componentIds": [
+        "fuel-tank",
+        "tank-vent"
+      ],
+      "explanationVi": "Thùng thông khí bị tắc có thể giảm áp khi nhiên liệu bị rút đi, gây cản cấp nhiên liệu. Giữ A, vẫn cần nguồn trực tiếp về lỗi tank vent.",
+      "explanationEn": "Source key A is retained. Fuel removed from an unvented tank leaves lower pressure behind; the cited system overview does not explicitly document this blocked-vent fault.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        116
+      ],
+      "assessment": "insufficient",
+      "reassessment": "insufficient-retained",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-262",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Ở công suất cao, hỗn hợp không đủ giàu và nhiệt độ đầu xi lanh cao có thể làm tăng xu hướng detonation; không khẳng định mọi trạng thái lean đều gây kích nổ.",
+      "explanationEn": "Weak mixture at high power removes the cooling protection of enrichment, while hot cylinders further promote end-gas detonation.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        88
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-263",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Pre-ignition là hỗn hợp bắt cháy trước tia lửa dự kiến do điểm nóng; detonation là tự cháy end gas sau khi quá trình đánh lửa bình thường bắt đầu.",
+      "explanationEn": "A hot spot ignites the charge before the scheduled spark; detonation instead occurs after ignition in the end gas.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        90,
+        88
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-264",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Tốc độ lan lửa là tốc độ cháy lan trong hòa khí, không phải tốc độ trục khuỷu hay piston.",
+      "explanationEn": "Flame rate is propagation speed of normal burning through the charge, not crankshaft or piston speed.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        85,
+        99
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-265",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "AVGAS 100LL được nhuộm xanh dương theo giáo trình; nhận diện nhiên liệu phải theo nhãn và quy trình xác nhận.",
+      "explanationEn": "The book identifies low-lead 100/130 AVGAS 100LL by its blue dye.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        83
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-266",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Hỗn hợp quá nghèo so với best-power mixture làm công suất giảm; mức giảm phụ thuộc điều kiện động cơ.",
+      "explanationEn": "Leaning beyond the useful mixture leaves oxygen unused and reduces heat release and engine power.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        99
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-267",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Key A theo mô hình economy cruise trong sách. Maximum endurance còn phụ thuộc tốc độ, công suất, cấu hình và giới hạn engine; không phải lệnh chỉnh mixture thực tế.",
+      "explanationEn": "A suitable weak cruise mixture lowers fuel consumption per horsepower, supporting endurance at moderate power.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        99
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-268",
+      "type": "calculation",
+      "componentIds": [],
+      "explanationVi": "A/F 9:1 theo khối lượng là giàu so với tỷ lệ hóa học khoảng 15:1 trong sách.",
+      "explanationEn": "Compared with about 15:1 chemically correct, 9:1 contains more fuel per unit air and is rich.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        99
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-269",
+      "type": "system",
+      "componentIds": [
+        "mixture-control",
+        "carburettor"
+      ],
+      "explanationVi": "Carburettor kiểu mẫu có xu hướng giàu khi lên cao do mật độ không khí giảm. Điều chỉnh mixture thực tế theo POH/AFM và loại hệ thống.",
+      "explanationEn": "Climbing lowers air density faster than carburettor fuel flow, so leaning compensates for the natural enrichment.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        114,
+        99
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-270",
+      "type": "calculation",
+      "componentIds": [],
+      "explanationVi": "15:1 là giá trị gần đúng theo Oxford; tỷ lệ stoichiometric thay đổi theo thành phần nhiên liệu.",
+      "explanationEn": "The textbook's gasoline stoichiometric approximation is 15 parts air to 1 part fuel by mass.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        99
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-271",
+      "type": "system",
+      "componentIds": [
+        "egt-sensor",
+        "cht-sensor",
+        "mixture-control"
+      ],
+      "explanationVi": "Giữ B theo key, đánh dấu conflict. PDF 99 mô tả hiệu suất tăng khi làm nghèo vừa phải; PDF 101 mô tả EGT giảm và CHT có thể tăng khi làm nghèo qua tỷ lệ hóa học, nhưng quá nghèo làm cả hai giảm. CHT/EGT thực tế phụ thuộc điều kiện. Không coi B là kết luận kỹ thuật đã xác nhận.",
+      "explanationEn": "Source key B is retained. The source supports lower EGT and potentially higher CHT on leaning, but states efficiency increases, contrary to the keyed decrease in efficiency.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        99,
+        101
+      ],
+      "assessment": "conflict",
+      "reassessment": "conflict-retained",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-272",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Giữ D theo mô hình lý thuyết của đề. PDF 99 nêu best power thực tế có thể ở hỗn hợp giàu hơn stoichiometric; rpm còn phụ thuộc tải và governor.",
+      "explanationEn": "In the book's theoretical model, approaching 15:1 maximizes combustion heat and fixed-pitch rpm; practical best-power mixture may be richer.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        101,
+        99
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-273",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Hỗn hợp tiết kiệm có thể phù hợp ở cruise được phê chuẩn; không suy ra mọi động cơ cần lean hoặc một tỷ lệ cố định.",
+      "explanationEn": "Moderate cruise power permits a lean economy mixture; take-off and climb need enrichment for cooling margin.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        101,
+        99
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-274",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Trong mô hình sách, hỗn hợp nghèo cháy chậm nên có thể cần advance, không retard; timing thực tế phụ thuộc thiết kế.",
+      "explanationEn": "Lean mixtures burn more slowly, requiring advance rather than retard to keep combustion correctly phased.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        99
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-275",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Mô hình lý tưởng: hỗn hợp giàu thiếu oxy để oxy hóa hoàn toàn toàn bộ nhiên liệu; thực tế có thể còn oxy và sản phẩm cháy không hoàn toàn.",
+      "explanationEn": "Rich mixture supplies excess fuel, so available oxygen is used up before all fuel can burn completely.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        99
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-276",
+      "type": "system",
+      "componentIds": [
+        "throttle-valve",
+        "induction-manifold"
+      ],
+      "explanationVi": "Mở throttle giảm tiết lưu đường nạp, manifold pressure có xu hướng tăng tại điều kiện so sánh phù hợp.",
+      "explanationEn": "Opening the throttle reduces the intake restriction and raises manifold pressure toward ambient.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        110
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-277",
+      "type": "component",
+      "componentIds": [
+        "accelerator-pump",
+        "carburettor"
+      ],
+      "explanationVi": "Bơm tăng tốc bù thêm nhiên liệu khi dòng khí đáp ứng nhanh hơn hệ định lượng sau mở ga nhanh.",
+      "explanationEn": "An accelerator pump supplies extra fuel while airflow responds faster than normal metering after rapid throttle opening.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        116,
+        110
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-278",
+      "type": "system",
+      "componentIds": [
+        "throttle-valve",
+        "mixture-control",
+        "carburettor"
+      ],
+      "explanationVi": "Bướm ga và rpm đặt nhu cầu khí; cài đặt hòa khí điều chỉnh nhiên liệu tương đối với khí đó.",
+      "explanationEn": "Throttle and rpm set airflow demand while mixture setting adjusts fuel relative to that air demand.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        110
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-279",
+      "type": "component",
+      "componentIds": [
+        "carburettor-diffuser"
+      ],
+      "explanationVi": "Bộ khuếch tán đưa khí vào ống phun để tăng lưu lượng khí không làm hòa khí ngày càng quá giàu.",
+      "explanationEn": "The diffuser bleeds air into the fuel discharge so rising airflow does not make the mixture progressively too rich.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        112,
+        110
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-280",
+      "type": "component",
+      "componentIds": [
+        "venturi",
+        "main-jet"
+      ],
+      "explanationVi": "Khí tăng tốc qua Venturi làm giảm áp họng, hút nhiên liệu từ buồng phao có áp cao hơn.",
+      "explanationEn": "Accelerating air through the Venturi lowers throat pressure and draws fuel from the higher-pressure float chamber.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        110
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-281",
+      "type": "component",
+      "componentIds": [
+        "primer-pump",
+        "induction-manifold"
+      ],
+      "explanationVi": "Mồi cấp nhiên liệu khởi động gần các van nạp trong ống góp nạp.",
+      "explanationEn": "Priming supplies starting fuel close to the inlet valves in the induction manifold.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        116,
+        110
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-282",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Key A có ý nghĩa với propeller bước cố định và điều kiện tải tương đương; constant-speed governor có thể duy trì rpm.",
+      "explanationEn": "Excessively weak mixture reduces combustion power, causing fixed-pitch engine rpm to fall.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        99
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-283",
+      "type": "component",
+      "componentIds": [
+        "engine-driven-fuel-pump",
+        "float-chamber"
+      ],
+      "explanationVi": "Bơm dẫn động động cơ cấp nhiên liệu có áp vào buồng phao, van phao điều chỉnh mức.",
+      "explanationEn": "An engine-driven pump delivers positive fuel supply to the float chamber, whose float valve regulates level.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        110
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-284",
+      "type": "system",
+      "componentIds": [
+        "accelerator-pump",
+        "carburettor"
+      ],
+      "explanationVi": "Bơm ga có thể đưa thêm nhiên liệu vào đường nạp qua accelerator pump, tăng nguy cơ cháy. Không dùng đáp án làm hướng dẫn khởi động.",
+      "explanationEn": "Repeated throttle pumping operates the accelerator pump and can collect fuel in the intake, raising fire risk.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        116,
+        110
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-285",
+      "type": "system",
+      "componentIds": [
+        "cht-sensor",
+        "mixture-control"
+      ],
+      "explanationVi": "Theo sách, vận hành quá nghèo trong một số vùng hỗn hợp có thể tăng CHT do thay đổi tốc độ cháy; quá nghèo cũng có thể làm CHT giảm (PDF 101). Không khái quát mọi lean operation.",
+      "explanationEn": "Prolonged excessively lean operation slows burning, transferring more heat to cylinder surfaces rather than useful expansion work.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        99,
+        101
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-286",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Hòa khí nghèo chứa khí dư so với lượng nhiên liệu cần để cháy đúng hóa học.",
+      "explanationEn": "A weak mixture contains excess air relative to the fuel needed for stoichiometric combustion.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        99
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-287",
+      "type": "component",
+      "componentIds": [
+        "mixture-control"
+      ],
+      "explanationVi": "Điều khiển hòa khí giảm cấp nhiên liệu khi lên cao làm mật độ khí giảm, bù xu hướng giàu không mong muốn.",
+      "explanationEn": "Mixture control reduces fuel delivery as climbing reduces air density, correcting unwanted enrichment.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        114,
+        99
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-288",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Với điều kiện hiệu suất và combustion phù hợp, khối lượng charge cháy được tăng có thể tăng công suất; không phải quan hệ vô điều kiện.",
+      "explanationEn": "More combustible charge mass allows more energy release per cycle and hence greater engine power.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        28,
+        99
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-289",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Enrichment ở công suất cao có thể giảm nhiệt charge và xu hướng detonation; setting thực tế theo tài liệu được phê chuẩn.",
+      "explanationEn": "Excess fuel absorbs heat during vaporization, reducing charge temperature and detonation tendency at high power.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        101,
+        99
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    },
+    {
+      "uid": "AGK-290",
+      "type": "component",
+      "componentIds": [
+        "fuel-strainer",
+        "main-jet"
+      ],
+      "explanationVi": "Lưới lọc loại cặn trước khi chúng làm tắc lỗ nhỏ của giclơ chính.",
+      "explanationEn": "The strainer removes debris before the small main-jet orifice can become blocked.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        114,
+        110
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture"
+    }
+  ],
+  "sourceDiagramCandidates": [
+    {
+      "pages": [
+        73,
+        74,
+        75
+      ],
+      "componentIds": [
+        "magneto",
+        "contact-breaker",
+        "condenser",
+        "distributor",
+        "impulse-coupling"
+      ],
+      "status": "text reviewed; visual verification pending"
+    },
+    {
+      "pages": [
+        101,
+        102
+      ],
+      "componentIds": [
+        "egt-sensor",
+        "cht-sensor",
+        "mixture-control"
+      ],
+      "status": "candidate; figure not inspected"
+    },
+    {
+      "pages": [
+        110,
+        112,
+        114,
+        116
+      ],
+      "componentIds": [
+        "carburettor",
+        "venturi",
+        "float-chamber",
+        "carburettor-diffuser",
+        "mixture-control",
+        "accelerator-pump",
+        "primer-pump"
+      ],
+      "status": "text reviewed; figure inspection pending"
+    }
+  ],
+  "visualSearchQueue": [
+    {
+      "id": "magneto",
+      "query": "Slick aircraft magneto contact breaker condenser distributor cutaway",
+      "model": "verified piston example, not A321",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "impulse-coupling",
+      "query": "Bendix aircraft magneto impulse coupling spring assembly",
+      "model": "verified piston example, not A321",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "carburettor",
+      "query": "Marvel Schebler aviation float carburettor cutaway venturi main jet",
+      "model": "verified piston example, not A321",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "float-chamber",
+      "query": "aircraft carburetor float needle valve cutaway",
+      "model": "verified piston example, not A321",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "accelerator-pump",
+      "query": "aircraft float carburettor accelerator pump cutaway",
+      "model": "verified piston example, not A321",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "mixture-control",
+      "query": "Cessna piston aircraft red mixture control cockpit",
+      "model": "verified piston example, not A321",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "egt-sensor",
+      "query": "aircraft piston engine EGT CHT thermocouple probes",
+      "model": "verified piston example, not A321",
+      "status": "pending model/photo/license verification"
+    }
+  ]
+}
