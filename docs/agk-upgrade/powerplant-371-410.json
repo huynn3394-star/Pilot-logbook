@@ -1,0 +1,850 @@
+{
+  "schemaVersion": 1,
+  "scope": "AGK-371..410",
+  "status": "draft-not-integrated",
+  "source": "Oxford Powerplant 2014, physical PDF pages",
+  "questions": [
+    {
+      "uid": "AGK-371",
+      "type": "system",
+      "componentIds": [
+        "fan",
+        "bypass-duct",
+        "axial-compressor"
+      ],
+      "explanationVi": "Trong high-bypass turbofan, fan air chia thành bypass stream và core stream. Chỉ core stream đi qua HPC và combustor.",
+      "explanationEn": "Bypass air avoids the core HP compressor and combustor; only the core stream passes through them.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        216,
+        206
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-372",
+      "type": "system",
+      "componentIds": [
+        "engine-module"
+      ],
+      "explanationVi": "Modular construction chia engine thành các cụm để bảo dưỡng/thay thế theo tài liệu shop manual. Không mặc định mọi module được thay tại cánh.",
+      "explanationEn": "Modules permit replacing a faulty section while retaining serviceable parts of the engine.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        218,
+        206
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-373",
+      "type": "calculation",
+      "componentIds": [
+        "fan",
+        "bypass-duct"
+      ],
+      "explanationVi": "BPR = mass flow bypass / mass flow core, không phải total inlet flow / core flow.",
+      "explanationEn": "Bypass ratio compares fan-duct mass flow with core mass flow, not with total inlet flow.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        215,
+        206
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-374",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Theo Newton III, engine tác dụng lực lên dòng khí về phía sau và dòng khí tác dụng lực ngược lại lên engine. Thrust thực tế còn có thành phần pressure thrust.",
+      "explanationEn": "Accelerating exhaust rearward produces the equal and opposite reaction that propels the engine forward.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        205,
+        206
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-375",
+      "type": "system",
+      "componentIds": [
+        "combustion-chamber"
+      ],
+      "explanationVi": "Brayton lý tưởng cấp nhiệt ở áp không đổi; combustor thật có tổn thất total pressure.",
+      "explanationEn": "Continuous heat addition increases gas temperature and volume at approximately constant pressure in the ideal Brayton model.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        210,
+        253
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-376",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Ống loe với dòng dưới âm làm vận tốc giảm, static pressure và static temperature tăng trong giả thiết đoạn nhiệt. Không khái quát dòng siêu âm.",
+      "explanationEn": "For subsonic flow, a divergent duct slows the stream and recovers static pressure and temperature.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        225
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-377",
+      "type": "system",
+      "componentIds": [
+        "spool",
+        "axial-compressor",
+        "low-pressure-turbine",
+        "high-pressure-turbine"
+      ],
+      "explanationVi": "Twin spool có các trục đồng tâm độc lập nối turbine với compressor tương ứng. Trên geared turbofan, fan có gearbox nên tốc độ fan khác LP spool.",
+      "explanationEn": "Each compressor section is driven by its matching turbine through its own shaft, permitting different spool speeds.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        239,
+        206
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-378",
+      "type": "calculation",
+      "componentIds": [
+        "fan",
+        "bypass-duct"
+      ],
+      "explanationVi": "BPR 5:1 nghĩa là 5 đơn vị khối lượng bypass cho 1 đơn vị core; bypass chiếm 5/6 tổng lưu lượng theo giả thiết này, không phải 5/6 lực đẩy.",
+      "explanationEn": "A 5:1 bypass ratio means five units of bypass mass for each one unit through the hot core.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        215,
+        206
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-379",
+      "type": "component",
+      "componentIds": [
+        "compressor-diffuser"
+      ],
+      "explanationVi": "Diffuser sau compressor giảm vận tốc khí trước primary combustion zone, hỗ trợ ổn định cháy.",
+      "explanationEn": "Post-compressor diffusion slows the flow so the much slower kerosene flame can remain stable.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        253
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-380",
+      "type": "system",
+      "componentIds": [
+        "fan",
+        "low-pressure-turbine",
+        "spool"
+      ],
+      "explanationVi": "LP turbine cung cấp công dẫn fan. PW1100G-JM truyền công qua bộ giảm tốc; không coi fan và LP turbine luôn cùng RPM.",
+      "explanationEn": "The aft LP turbine drives the front fan on the LP shaft.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        216,
+        206
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-381",
+      "type": "system",
+      "componentIds": [
+        "fan",
+        "bypass-duct"
+      ],
+      "explanationVi": "Với cùng thrust ở điều kiện phù hợp, tăng mass flow và giảm độ tăng vận tốc giúp giảm tổn thất động năng dòng phụt; BPR không tự quyết định toàn bộ hiệu suất.",
+      "explanationEn": "Bypass increases the mass receiving thrust with a smaller velocity increment, improving propulsive efficiency.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        216,
+        206
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-382",
+      "type": "system",
+      "componentIds": [
+        "fan",
+        "bypass-duct"
+      ],
+      "explanationVi": "Trong high-bypass turbofan phần lớn thrust thường do bypass stream; tỷ lệ thực tế phụ thuộc engine và chế độ.",
+      "explanationEn": "In the high-bypass model, most thrust comes from fan/bypass flow while core energy largely drives the machinery.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        216,
+        206
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-383",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Pure turbojet điển hình tạo thrust bằng tăng vận tốc lớn cho lượng khí tương đối nhỏ so với high-bypass turbofan.",
+      "explanationEn": "A pure jet obtains thrust by giving a comparatively small airflow a large velocity increase.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        206
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-384",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Trong turbine khí, nén, cháy và giãn nở diễn ra liên tục ở các vùng khác nhau; khác piston theo từng kỳ.",
+      "explanationEn": "Combustion is continuous in the gas turbine while successive locations perform compression, heating and expansion simultaneously.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        207,
+        253
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-385",
+      "type": "system",
+      "componentIds": [
+        "engine-inlet",
+        "axial-compressor"
+      ],
+      "explanationVi": "Băng có thể cản trở/méo dòng nạp, làm thay đổi incidence và tăng nguy cơ compressor stall; không suy ra mọi hiện tượng icing đều giống nhau.",
+      "explanationEn": "Intake icing reduces axial flow relative to blade speed, increasing incidence and possible compressor stall.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        236
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-386",
+      "type": "component",
+      "componentIds": [
+        "engine-inlet"
+      ],
+      "explanationVi": "Key D theo định nghĩa ram pressure recovery của Oxford PDF 225: inlet pressure trở lại ambient khi ram effect tăng. Không đồng nhất với tỷ số total-pressure recovery trong khí động hiện đại.",
+      "explanationEn": "As forward speed rises, ram effect first restores intake pressure to ambient; that crossing defines ram-pressure recovery.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        225
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-387",
+      "type": "calculation",
+      "componentIds": [
+        "axial-compressor"
+      ],
+      "explanationVi": "Pressure ratio = áp suất đầu ra / đầu vào tuyệt đối; khi so sánh compressor performance cần dùng total pressure theo quy ước kỹ thuật.",
+      "explanationEn": "Compressor pressure ratio is absolute outlet pressure divided by absolute inlet pressure.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        233,
+        234
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-388",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Key A theo mô hình uncompensated trong Oxford PDF 210; idle schedule của FADEC thực tế có bù điều kiện, không suy ra RPM A321 chỉ từ OAT.",
+      "explanationEn": "Warmer air reduces compressor work demand at the same fuel schedule, so uncompensated idle rpm rises.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        210
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-389",
+      "type": "component",
+      "componentIds": [
+        "compressor-rotor",
+        "compressor-stator"
+      ],
+      "explanationVi": "Một axial compressor stage thường gồm rotor row và stator row theo quy ước của đề.",
+      "explanationEn": "An axial stage pairs one rotating blade row with the following stationary diffuser row.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        234
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-390",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "1.1–1.2:1 là ví dụ stage pressure ratio trong Oxford PDF 234, không phải giới hạn chung của HPC hiện đại hay một số liệu A321 cụ thể.",
+      "explanationEn": "Each stage gives only a small pressure ratio, so many stages multiply to a large overall ratio.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        234
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-391",
+      "type": "component",
+      "componentIds": [
+        "variable-inlet-guide-vane"
+      ],
+      "explanationVi": "Guide vanes điều chỉnh hướng khí vào rotor đầu; có loại fixed hoặc variable. Key B theo lựa chọn của đề.",
+      "explanationEn": "VIGVs stand ahead of the first rotor and vary inlet swirl to keep blade incidence acceptable.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        237,
+        236
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-392",
+      "type": "system",
+      "componentIds": [
+        "compressor-rotor",
+        "compressor-stator"
+      ],
+      "explanationVi": "Rotor truyền công vào khí, stator khuếch tán và đổi hướng dòng. Trong stage điển hình static pressure tăng qua cả hai; total pressure có tổn thất qua stator.",
+      "explanationEn": "Rotors add work and raise pressure; stators recover velocity as additional pressure, so both contribute.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        234
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-393",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Giữ key B theo Oxford PDF 236; nội dung chỉ phản ánh giáo trình lịch sử, không phải checklist A321. Khi khai thác phải tuân theo ECAM/QRH và SOP được phê chuẩn, không chuyển đáp án thành chỉ dẫn thao tác.",
+      "explanationEn": "The book's surge response reduces fuel and loading by slowly closing the throttle to restore stable flow.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        236
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-394",
+      "type": "component",
+      "componentIds": [
+        "stator-shroud"
+      ],
+      "explanationVi": "Shroud liên kết vane tips nhằm hạn chế rung trong thiết kế được mô tả; khác mục tiêu giảm tip leakage của một số cấu trúc khác.",
+      "explanationEn": "Shrouding links long stator tips and reduces flow-induced vibration.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        241,
+        234
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-395",
+      "type": "system",
+      "componentIds": [
+        "compressor-annulus"
+      ],
+      "explanationVi": "Mass continuity m-dot=ρAV; khi mật độ tăng, giảm annulus area giúp giữ axial velocity trong dải thiết kế.",
+      "explanationEn": "As density increases the same mass occupies less volume; a smaller annulus maintains axial velocity.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        235,
+        234
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-396",
+      "type": "component",
+      "componentIds": [
+        "compressor-blade",
+        "compressor-disc"
+      ],
+      "explanationVi": "Một số blade có chân lắp cho phép chuyển động nhỏ, giảm tập trung ứng suất. Blisk hiện đại là kết cấu liền khối, không có blade root attachment rời tương tự.",
+      "explanationEn": "A non-rigid root fit accommodates operating loads and thermal effects; the blade seats firmly under centrifugal load.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        241,
+        234
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-397",
+      "type": "system",
+      "componentIds": [
+        "axial-compressor"
+      ],
+      "explanationVi": "Thiết kế compressor stage tăng áp suất và giữ axial velocity phù hợp; không đồng nhất axial velocity với mọi thành phần vận tốc.",
+      "explanationEn": "Compression requires increasing pressure while the changing annulus preserves useful axial velocity over the designed range.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        235,
+        234
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-398",
+      "type": "system",
+      "componentIds": [
+        "compressor-blade"
+      ],
+      "explanationVi": "Incidence trên blade phụ thuộc axial flow và vận tốc quay; nếu vượt vùng ổn định có thể xảy ra flow separation/stall.",
+      "explanationEn": "Blade incidence depends on axial velocity and rotational speed; disturbing their ratio can exceed the stall angle.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        236
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-399",
+      "type": "system",
+      "componentIds": [
+        "axial-compressor"
+      ],
+      "explanationVi": "Giữ key D và cảnh báo ambiguous: surge là mất ổn định hệ compressor và hệ dòng khí, có dao động áp/lưu lượng, đôi khi đảo dòng. Không cần chứng minh mọi stage đều stall mới gọi surge. Oxford PDF 236 mô tả quá trình tiến triển đơn giản hóa.",
+      "explanationEn": "Source key D is retained. Surge is a compressor-wide breakdown of stable flow; the phrase 'all stages stalled' is a simplified description rather than a precise onset criterion.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        236
+      ],
+      "assessment": "ambiguous",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "ambiguous-retained"
+    },
+    {
+      "uid": "AGK-400",
+      "type": "component",
+      "componentIds": [
+        "centrifugal-compressor",
+        "cascade-vane"
+      ],
+      "explanationVi": "Cascade vanes ở outlet elbow của centrifugal compressor theo cấu hình Oxford; không gán bộ phận này vào axial main compressor A321.",
+      "explanationEn": "Cascade vanes are fitted in outlet elbows where flow must turn without large losses.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        234
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic centrifugal compressor; not A321 main axial compressor",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-401",
+      "type": "component",
+      "componentIds": [
+        "compressor-diffuser",
+        "centrifugal-compressor"
+      ],
+      "explanationVi": "Diffuser giảm vận tốc để thu hồi static pressure; không tạo thêm total energy và có tổn thất.",
+      "explanationEn": "Divergent diffuser passages decelerate the impeller discharge and recover pressure.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        233,
+        234
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic centrifugal compressor; not A321 main axial compressor",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-402",
+      "type": "system",
+      "componentIds": [
+        "centrifugal-impeller",
+        "compressor-diffuser"
+      ],
+      "explanationVi": "Tỷ lệ chia khoảng 50/50 là ví dụ textbook PDF 233, không phải số liệu bắt buộc mọi centrifugal compressor.",
+      "explanationEn": "The textbook's centrifugal model attributes about half the pressure rise to the impeller and half to diffusion.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        233,
+        234
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic centrifugal compressor; not A321 main axial compressor",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-403",
+      "type": "system",
+      "componentIds": [
+        "centrifugal-compressor"
+      ],
+      "explanationVi": "Hai stage nối tiếp có thể tăng overall pressure ratio. Mốc 4:1 là ví dụ trong Oxford, không phải giới hạn công nghệ hiện đại.",
+      "explanationEn": "Serial stages multiply their pressure ratios, allowing a total above a single centrifugal stage's approximate 4:1.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        233,
+        234
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic centrifugal compressor; not A321 main axial compressor",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-404",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "So với axial compressor ở cùng giới hạn frontal area, centrifugal compressor thường bất lợi khi cần mass flow lớn. Không có nghĩa không thể xử lý lưu lượng lớn.",
+      "explanationEn": "For the same frontal area, an axial compressor passes more air; centrifugal size limits large-engine mass flow.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        233,
+        234
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "generic centrifugal compressor; not A321 main axial compressor",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-405",
+      "type": "component",
+      "componentIds": [
+        "cascade-vane"
+      ],
+      "explanationVi": "Cascade vanes dẫn hướng dòng qua outlet elbow và hoàn tất diffusion trong sơ đồ sách; góc đổi hướng phụ thuộc cấu hình.",
+      "explanationEn": "Cascade vanes guide the flow smoothly around the outlet bend while completing pressure recovery.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        234
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic centrifugal compressor; not A321 main axial compressor",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-406",
+      "type": "component",
+      "componentIds": [
+        "centrifugal-compressor"
+      ],
+      "explanationVi": "Centrifugal impeller nhận khí gần eye và đẩy ra radial direction.",
+      "explanationEn": "A centrifugal impeller turns axial entry into outward radial flow.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        233,
+        234
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic centrifugal compressor; not A321 main axial compressor",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-407",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Centrifugal compressor thường đơn giản, robust và dễ chế tạo hơn trong so sánh giáo trình; chi phí còn tùy thiết kế.",
+      "explanationEn": "Centrifugal construction is robust and relatively simple and inexpensive to manufacture.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        233,
+        234
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "generic centrifugal compressor; not A321 main axial compressor",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-408",
+      "type": "system",
+      "componentIds": [
+        "axial-compressor"
+      ],
+      "explanationVi": "Stall có thể đi kèm EGT và vibration tăng theo Oxford; không phải chỉ dấu duy nhất hay bắt buộc mọi sự kiện.",
+      "explanationEn": "Stall disrupts flow and reduces cooling air, increasing vibration and exhaust temperature.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        236
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-409",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Với dòng dưới âm đoạn nhiệt qua convergent duct, static pressure và static temperature giảm, velocity tăng; dòng siêu âm có quan hệ khác.",
+      "explanationEn": "Subsonic convergence raises velocity at the expense of static pressure and temperature.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        110,
+        236
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-410",
+      "type": "system",
+      "componentIds": [
+        "fuel-control-unit",
+        "fadec",
+        "axial-compressor"
+      ],
+      "explanationVi": "Fuel acceleration scheduling giới hạn tốc độ tăng fuel để duy trì compressor stability. FADEC thực hiện chức năng tương ứng theo engine-specific logic; không dùng để suy ra thao tác hay giới hạn cụ thể.",
+      "explanationEn": "Acceleration fuel limiting prevents excessive combustor back pressure from slowing compressor flow into stall.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        383,
+        238
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "A321-first subject to variant verification",
+      "reassessment": "pending-final"
+    }
+  ],
+  "externalReferences": [
+    {
+      "url": "https://www.cfmaeroengines.com/press-articles/cfm-delivers-first-production-leap-1a-engines-to-airbus",
+      "model": "LEAP-1A",
+      "verifiedClaims": [
+        "A321neo applicability",
+        "composite fan blades",
+        "TAPS combustor",
+        "HP turbine shrouds",
+        "LP turbine titanium aluminide blades"
+      ],
+      "assetStatus": "manufacturer reference only, image rights pending"
+    },
+    {
+      "url": "https://app.prattwhitney.com/2012-10-26-Pratt-Whitney-Completes-First-PurePower-R-PW1100G-JM-Engine-for-Airbus-A320neo-Family-of-Aircraft",
+      "model": "PW1100G-JM",
+      "verifiedClaims": [
+        "gear allows fan to rotate at different speed from LP compressor and turbine"
+      ],
+      "assetStatus": "manufacturer reference only, image rights pending"
+    }
+  ],
+  "sourceDiagramCandidates": [
+    {
+      "pages": [
+        215,
+        216,
+        218
+      ],
+      "componentIds": [
+        "fan",
+        "bypass-duct",
+        "engine-module",
+        "spool"
+      ],
+      "status": "text reviewed; figures pending"
+    },
+    {
+      "pages": [
+        233,
+        234,
+        235,
+        237,
+        238,
+        239,
+        240,
+        241
+      ],
+      "componentIds": [
+        "centrifugal-compressor",
+        "compressor-diffuser",
+        "compressor-rotor",
+        "compressor-stator",
+        "variable-inlet-guide-vane",
+        "stator-shroud",
+        "compressor-annulus"
+      ],
+      "status": "text reviewed; figure verification pending"
+    }
+  ],
+  "visualSearchQueue": [
+    {
+      "id": "fan",
+      "query": "CFM LEAP-1A actual fan blades module",
+      "status": "pending photo/effectivity/license verification"
+    },
+    {
+      "id": "compressor-rotor",
+      "query": "CFM56-5B axial compressor rotor disc blades",
+      "status": "pending photo/effectivity/license verification"
+    },
+    {
+      "id": "compressor-stator",
+      "query": "V2500-A5 high pressure compressor stator vanes",
+      "status": "pending photo/effectivity/license verification"
+    },
+    {
+      "id": "variable-inlet-guide-vane",
+      "query": "A321 engine compressor variable stator vane actuating ring",
+      "status": "pending photo/effectivity/license verification"
+    },
+    {
+      "id": "spool",
+      "query": "PW1100G-JM geared turbofan fan reduction gearbox cutaway",
+      "status": "pending photo/effectivity/license verification"
+    },
+    {
+      "id": "engine-module",
+      "query": "CFM LEAP-1A modular engine exploded cutaway",
+      "status": "pending photo/effectivity/license verification"
+    },
+    {
+      "id": "centrifugal-compressor",
+      "query": "aircraft gas turbine centrifugal compressor diffuser outlet elbow cutaway",
+      "status": "pending photo/effectivity/license verification"
+    }
+  ]
+}
