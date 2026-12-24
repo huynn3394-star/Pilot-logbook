@@ -1,0 +1,904 @@
+{
+  "schemaVersion": 1,
+  "scope": "AGK-021..070",
+  "status": "draft-not-integrated",
+  "questions": [
+    {
+      "uid": "AGK-021",
+      "type": "calculation",
+      "componentIds": [
+        "actuator"
+      ],
+      "explanationVi": "Dùng P=F/A: 100/0,02=5000 Pa và 100/0,04=2500 Pa; diện tích nhỏ cho áp suất lớn.",
+      "explanationEn": "Use P=F/A: 100/0.02=5000 Pa and 100/0.04=2500 Pa; smaller area gives higher pressure.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        54
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-022",
+      "type": "calculation",
+      "componentIds": [
+        "accumulator"
+      ],
+      "explanationVi": "Với giả thiết cân bằng tĩnh, khí bị nén đến áp suất dầu 1500 bar; không cộng 1000 với 1500. Các trị số là giả thiết của đề, không phải áp suất khai thác máy bay.",
+      "explanationEn": "After charging, gas compresses until its pressure equals hydraulic system pressure: 1500 bar, not the sum of pressures.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        69
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-023",
+      "type": "component",
+      "componentIds": [
+        "pressure-gauge"
+      ],
+      "explanationVi": "Chỉ báo áp suất hệ thống đo chất lỏng thủy lực; đồng hồ nạp trước bình tích áp đo đại lượng khác.",
+      "explanationEn": "The system pressure indication senses hydraulic liquid; the accumulator precharge gauge measures a different quantity.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        80,
+        54
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-024",
+      "type": "component",
+      "componentIds": [
+        "shuttle-valve"
+      ],
+      "explanationVi": "Van con thoi chọn nguồn áp suất chính hoặc dự phòng cho cùng cơ cấu, đồng thời cô lập nguồn kia.",
+      "explanationEn": "A shuttle selects normal or alternate pressure to the same actuator while isolating the other supply.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        75
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-025",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Sách nhận diện DEF STAN 91-48 là dầu khoáng màu đỏ; màu không thay cho kiểm tra tiêu chuẩn.",
+      "explanationEn": "The book identifies DEF STAN 91-48 as a red mineral-based fluid; colour does not replace specification checking.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        57
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract"
+    },
+    {
+      "uid": "AGK-026",
+      "type": "component",
+      "componentIds": [
+        "restrictor-valve"
+      ],
+      "explanationVi": "Van tiết lưu hạn chế lưu lượng nên hạn chế tốc độ cơ cấu, không trực tiếp định khoảng chạy.",
+      "explanationEn": "A restrictor limits flow rate and hence actuator speed; it does not directly set travel distance.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        73
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-027",
+      "type": "system",
+      "componentIds": [
+        "actuator",
+        "nrv"
+      ],
+      "explanationVi": "Chất lỏng không nén được bị giữ kín không thoát ra, nên cơ cấu không chuyển động dù có tải.",
+      "explanationEn": "Trapped incompressible fluid cannot escape, so the actuator cannot move even under load.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        71
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-028",
+      "type": "system",
+      "componentIds": [
+        "seal"
+      ],
+      "explanationVi": "Dầu không tương thích phá hỏng gioăng, vật liệu; rò rỉ, nhiễm bẩn và ăn mòn có thể làm hệ thống hỏng.",
+      "explanationEn": "Incompatible fluid attacks seals and materials; leakage, contamination and corrosion can then disable the system.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        58,
+        57
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-029",
+      "type": "component",
+      "componentIds": [
+        "accumulator",
+        "separator-piston"
+      ],
+      "explanationVi": "Piston phân cách tạo kín giữa khí nén được và chất lỏng thủy lực.",
+      "explanationEn": "The floating separator maintains a physical seal between compressible gas and hydraulic liquid.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        80,
+        69
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-030",
+      "type": "component",
+      "componentIds": [
+        "relief-valve"
+      ],
+      "explanationVi": "Van an toàn mở ở áp suất cài đặt để xả áp dư về thùng chứa.",
+      "explanationEn": "A relief valve opens at its setting to return excess pressure to the reservoir.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        71
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-031",
+      "type": "component",
+      "componentIds": [
+        "reservoir"
+      ],
+      "explanationVi": "Thùng chứa cấp dầu và bù rò rỉ, thể tích cơ cấu chấp hành, giãn nở nhiệt.",
+      "explanationEn": "The reservoir supplies fluid while accommodating leakage, actuator displacement and thermal expansion.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        62
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-032",
+      "type": "system",
+      "componentIds": [
+        "bleed-point"
+      ],
+      "explanationVi": "Khí nén được gây chuyển động bất thường; xả khí qua các điểm quy định loại bỏ khí đó.",
+      "explanationEn": "Air is compressible and causes erratic movement; bleeding removes it through designated bleed points.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        79
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-033",
+      "type": "component",
+      "componentIds": [
+        "pressure-filter",
+        "pump"
+      ],
+      "explanationVi": "Lọc đường áp suất nằm sau bơm, bảo vệ các bộ phận khỏi cặn bẩn từ bơm và nguồn cấp.",
+      "explanationEn": "A pressure-line filter lies after the pump, protecting components from pump and supply contamination.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        63
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-034",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Giữ key D. Giáo trình trang 53 cũng diễn đạt bằng từ force; chính xác về vật lý là độ tăng áp suất truyền đều trong chất lỏng kín (bỏ qua chênh cao và tổn thất), F=P×A nên lực phụ thuộc diện tích.",
+      "explanationEn": "Source key D is retained. Pascal's law transmits pressure equally, not equal force on unequal piston areas. The keyed wording says 'force', so its intended principle is clear but technically imprecise.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        53,
+        54
+      ],
+      "assessment": "ambiguous",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract"
+    },
+    {
+      "uid": "AGK-035",
+      "type": "component",
+      "componentIds": [
+        "variable-pump",
+        "control-piston"
+      ],
+      "explanationVi": "Piston điều khiển cảm nhận áp suất, thay đổi dung tích bơm để giữ áp suất đầu ra.",
+      "explanationEn": "A pressure-sensing control piston adjusts pump displacement to maintain delivery pressure.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        66
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-036",
+      "type": "system",
+      "componentIds": [
+        "pump",
+        "reservoir"
+      ],
+      "explanationVi": "Áp suất dương ở cửa hút ngăn hình thành bọt và xâm thực bơm.",
+      "explanationEn": "Positive inlet pressure prevents vapour or air bubbles and pump cavitation.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        62
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-037",
+      "type": "component",
+      "componentIds": [
+        "case-drain-filter",
+        "pump"
+      ],
+      "explanationVi": "Dầu thoát vỏ bơm bôi trơn bơm; cặn và nhiệt độ của dầu giúp đánh giá tình trạng bên trong.",
+      "explanationEn": "Case-drain oil lubricates the pump; collected debris and temperature help assess internal pump condition.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        66,
+        63
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-038",
+      "type": "component",
+      "componentIds": [
+        "accumulator"
+      ],
+      "explanationVi": "Khí nén tích năng lượng để cấp chất lỏng có áp khi cần.",
+      "explanationEn": "Compressed gas stores energy that can deliver hydraulic fluid under pressure when required.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        69
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-039",
+      "type": "component",
+      "componentIds": [
+        "nrv"
+      ],
+      "explanationVi": "Khi áp suất phía ra lớn hơn phía vào, van một chiều đóng để ngăn dòng ngược.",
+      "explanationEn": "If downstream pressure exceeds inlet pressure, the check valve closes and prevents reverse flow.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        80,
+        73
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-040",
+      "type": "system",
+      "componentIds": [
+        "restrictor-valve",
+        "actuator"
+      ],
+      "explanationVi": "Theo ví dụ Oxford, tiết lưu một chiều đặt trên đường UP để hạn chế tốc độ thả càng và thu flap; đây không phải quy tắc lắp đặt cho mọi loại máy bay.",
+      "explanationEn": "Restricting return flow in the gear-up line slows extension; restricting flap-up supply slows retraction.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        73
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-041",
+      "type": "system",
+      "componentIds": [
+        "acov",
+        "relief-valve"
+      ],
+      "explanationVi": "Giữ key A có cảnh báo. Trang 71 chỉ xác nhận van full-flow relief ở sau pump để bảo vệ khi ACOV hỏng, không khẳng định vị trí sau ACOV; sơ đồ 2.29 trang 80 cho thấy nhánh relief nối phía đường cấp. Không suy diễn vị trí phổ quát.",
+      "explanationEn": "Source key A is retained. The prose locates full-flow relief downstream of the pump; it does not unambiguously establish the question's position relative to the cut-out valve.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        71,
+        80
+      ],
+      "assessment": "ambiguous",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-042",
+      "type": "calculation",
+      "componentIds": [
+        "actuator"
+      ],
+      "explanationVi": "F=P×A cho 3000×0,02=60 N và 3000×0,04=120 N; kết quả lớn gấp mười là sai độ lớn.",
+      "explanationEn": "F=P×A gives 3000×0.02=60 N and 3000×0.04=120 N; the alternatives ten times larger use the wrong magnitude.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        54
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-043",
+      "type": "component",
+      "componentIds": [
+        "accumulator",
+        "separator-piston"
+      ],
+      "explanationVi": "Ngăn khí và dầu tách biệt tránh đưa khí vào mạch dầu mà vẫn truyền áp suất.",
+      "explanationEn": "Separating gas and fluid prevents gas from entering the liquid circuit while transmitting pressure.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        80,
+        69
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-044",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Mô hình chất lỏng kín lý tưởng truyền áp suất đều; đường ống có dòng chảy thực tế còn có tổn thất áp.",
+      "explanationEn": "The ideal confined-fluid model transmits equal pressure; real flowing lines may also have pressure losses.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        53,
+        54
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract"
+    },
+    {
+      "uid": "AGK-045",
+      "type": "system",
+      "componentIds": [
+        "reservoir",
+        "accumulator"
+      ],
+      "explanationVi": "Nạp bình tích áp đưa dầu ra khỏi thùng chứa, làm mức dầu chỉ báo giảm.",
+      "explanationEn": "Charging the accumulator transfers liquid out of the reservoir, lowering its indicated contents.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        69
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-046",
+      "type": "component",
+      "componentIds": [
+        "priority-valve"
+      ],
+      "explanationVi": "Van ưu tiên giữ áp suất cho dịch vụ thiết yếu trước khi cấp nhu cầu phụ.",
+      "explanationEn": "The priority valve preserves pressure for essential services before supplying secondary demands.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        71
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-047",
+      "type": "system",
+      "componentIds": [
+        "actuator",
+        "nrv"
+      ],
+      "explanationVi": "Chặn đường thoát giữ chất lỏng không nén được, khóa cơ cấu chấp hành.",
+      "explanationEn": "Blocking both escape paths traps incompressible fluid and locks the actuator.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        71
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-048",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Áp suất tác dụng trong toàn bộ chất lỏng kín thông nhau, kể cả hai đầu cùng một khoang.",
+      "explanationEn": "Pressure acts throughout the connected confined liquid, including both ends of the same chamber.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        53,
+        54
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract"
+    },
+    {
+      "uid": "AGK-049",
+      "type": "component",
+      "componentIds": [
+        "nrv"
+      ],
+      "explanationVi": "Van một chiều chặn dòng ngược khi mất áp suất đầu vào.",
+      "explanationEn": "A non-return valve blocks reverse flow when inlet pressure is removed.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        73
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-050",
+      "type": "system",
+      "componentIds": [
+        "accumulator",
+        "acov"
+      ],
+      "explanationVi": "Nạp khí thấp có thể làm giảm khả năng tích năng ở dải áp suất làm việc và tăng tần suất cut-in/cut-out; giáo trình trang 70 xác nhận nạp sai gây dao động nhanh, không phải mọi trường hợp dao động đều do nạp thấp.",
+      "explanationEn": "Insufficient gas charge reduces cushioning volume, causing frequent cut-in and cut-out and pressure hammering.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        70,
+        69
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-051",
+      "type": "system",
+      "componentIds": [
+        "accumulator"
+      ],
+      "explanationVi": "Tiếng gõ cho thấy dao động áp suất do giảm chấn không đủ, gây tải bất lợi lên linh kiện.",
+      "explanationEn": "Hammering indicates pressure fluctuations caused by inadequate damping and stresses hydraulic components.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        70,
+        69
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-052",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Phải xác nhận loại dầu bằng tiêu chuẩn vì các dầu khác nhau có thể cùng màu.",
+      "explanationEn": "Fluid identity must be confirmed from specification because different fluids may share colours.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        58,
+        57
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract"
+    },
+    {
+      "uid": "AGK-053",
+      "type": "component",
+      "componentIds": [
+        "acov",
+        "accumulator"
+      ],
+      "explanationVi": "Đạt áp suất hệ thống, ACOV cho dòng bơm hồi áp thấp trong khi bình tích áp giữ áp suất.",
+      "explanationEn": "When system pressure is reached, the ACOV returns pump output at low pressure while the accumulator maintains pressure.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        68
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-054",
+      "type": "component",
+      "componentIds": [
+        "hydraulic-fuse"
+      ],
+      "explanationVi": "Hydraulic fuse cô lập nhánh bị rò nghiêm trọng; có loại tác động theo chênh áp, có loại theo tổng thể tích dầu đi qua. Không đồng nhất hai nguyên lý.",
+      "explanationEn": "Excess flow through a ruptured branch closes the hydraulic fuse, conserving fluid for the remaining system.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        76
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-055",
+      "type": "component",
+      "componentIds": [
+        "shuttle-valve"
+      ],
+      "explanationVi": "Chênh áp dịch chuyển con thoi để nhận một nguồn và cô lập nguồn hỏng.",
+      "explanationEn": "A pressure differential moves the shuttle to admit one source and isolate the failed source.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        75
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-056",
+      "type": "component",
+      "componentIds": [
+        "reservoir"
+      ],
+      "explanationVi": "Khoảng trống thùng chứa bù thể tích cần piston và giãn nở; dầu dự trữ bù rò nhỏ.",
+      "explanationEn": "Reservoir free space accommodates ram displacement and expansion while stored liquid replaces minor leakage.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        62
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-057",
+      "type": "system",
+      "componentIds": [
+        "reservoir",
+        "accumulator"
+      ],
+      "explanationVi": "Khi giải phóng áp suất, dầu tích trữ có thể hồi về reservoir, làm mức tăng theo bố trí trong đề; vị trí actuator và nhiệt độ cũng ảnh hưởng mức.",
+      "explanationEn": "Depressurization lets stored fluid return to the reservoir, raising its level under the stated arrangement.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        62
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-058",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Áp suất tĩnh trong chất lỏng kín thông nhau không phụ thuộc đường kính ống; đường kính ảnh hưởng sức cản dòng chảy.",
+      "explanationEn": "Static pressure in connected confined liquid is independent of pipe diameter; diameter affects flow resistance instead.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        53,
+        54
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract"
+    },
+    {
+      "uid": "AGK-059",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Skydrol gốc phosphate ester chống cháy nhưng phải tránh tiếp xúc da, mắt và lớp sơn không tương thích.",
+      "explanationEn": "Phosphate-ester Skydrol resists fire but requires protection against contact with skin, eyes and incompatible finishes.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        57
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract"
+    },
+    {
+      "uid": "AGK-060",
+      "type": "component",
+      "componentIds": [
+        "seal"
+      ],
+      "explanationVi": "Key B theo cặp vật liệu trong giáo trình 2014; không hiểu là mọi sản phẩm Skydrol chỉ tương thích butyl. Tương thích thực tế phải dựa trên phê duyệt cụ thể của nhà sản xuất.",
+      "explanationEn": "Seal compatibility matters: the book pairs Skydrol with butyl seals, not mineral-fluid neoprene seals.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        57
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-061",
+      "type": "component",
+      "componentIds": [
+        "variable-pump",
+        "control-piston"
+      ],
+      "explanationVi": "Áp suất ban đầu thấp khiến cơ cấu dung tích ở hành trình lớn nhất đến khi áp suất tăng.",
+      "explanationEn": "Low startup pressure leaves the displacement mechanism at maximum stroke until pressure builds.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        66
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-062",
+      "type": "component",
+      "componentIds": [
+        "reservoir"
+      ],
+      "explanationVi": "Thùng chứa cung cấp thể tích làm việc, dầu bù rò, không gian giãn nở và theo dõi mức dầu.",
+      "explanationEn": "The reservoir provides working volume, leakage reserve, expansion space and a means of contents monitoring.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        62
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-063",
+      "type": "component",
+      "componentIds": [
+        "thermal-relief-valve"
+      ],
+      "explanationVi": "Thể tích dầu bị cô lập giãn nở khi nóng; van xả nhiệt ngăn đường ống kín bị quá áp.",
+      "explanationEn": "An isolated liquid volume expands when heated; thermal relief prevents trapped-line overpressure.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        71
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-064",
+      "type": "system",
+      "componentIds": [
+        "pump",
+        "reservoir"
+      ],
+      "explanationVi": "Nguồn hút có áp dương ngăn áp suất cục bộ giảm đến mức sinh bọt và hỏng bơm.",
+      "explanationEn": "Positive suction supply prevents the local pressure dropping enough to form bubbles and damage the pump.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        62
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-065",
+      "type": "calculation",
+      "componentIds": [
+        "actuator"
+      ],
+      "explanationVi": "Cùng áp suất, lực bằng áp suất nhân diện tích piston, nên diện tích khác cho lực khác.",
+      "explanationEn": "At equal pressure, force equals pressure times piston area, so unequal piston areas produce unequal forces.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        54
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-066",
+      "type": "calculation",
+      "componentIds": [
+        "actuator"
+      ],
+      "explanationVi": "P=1500/0,002=750000 Pa; lực ra 2250 N và công vào 1500×0,025=37,5 J.",
+      "explanationEn": "P=1500/0.002=750000 Pa; output force is 2250 N and input work is 1500×0.025=37.5 J.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        54
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-067",
+      "type": "component",
+      "componentIds": [
+        "accumulator",
+        "acov"
+      ],
+      "explanationVi": "Giữ key D nhưng ghi xung đột. Trang 69 và hình 2.29 trang 80 xác nhận 1,2,6,7,8,9; mệnh đề 3 có thể trùng ý 6 tùy cách hiểu. Đáp án D thiếu 8; không khẳng định D đúng hoàn toàn.",
+      "explanationEn": "Source key D is retained. The textbook explicitly includes initial fluid on selection, statement 8, but the supplied keyed combination omits it; none of the offered sets exactly matches the prose.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        69,
+        80
+      ],
+      "assessment": "conflict",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-068",
+      "type": "component",
+      "componentIds": [
+        "seal"
+      ],
+      "explanationVi": "Theo giáo trình: DEF STAN 91-48/neoprene và Skydrol/butyl. Đây là cặp quy ước của đề, không phải danh sách vật liệu tương thích đầy đủ cho bảo dưỡng.",
+      "explanationEn": "The two fluid families use different compatible seals: mineral fluid with neoprene, Skydrol with butyl.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        57
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-069",
+      "type": "system",
+      "componentIds": [
+        "reservoir",
+        "pump"
+      ],
+      "explanationVi": "Tăng áp thùng, tăng áp bằng thủy lực hoặc đặt thùng cao hơn bơm đều tạo áp dương tại cửa hút.",
+      "explanationEn": "Reservoir pressure, hydraulic bootstrapping or installation above the pump can all create positive inlet pressure.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        62
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    },
+    {
+      "uid": "AGK-070",
+      "type": "component",
+      "componentIds": [
+        "hand-pump"
+      ],
+      "explanationVi": "Bơm tay cấp dòng thủy lực để bảo dưỡng mặt đất khi không có nguồn bơm chính.",
+      "explanationEn": "A hand pump supplies hydraulic flow for ground servicing when the normal powered source is unavailable.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        64
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition"
+    }
+  ],
+  "visualReferences": [
+    {
+      "id": "accumulator",
+      "page": 69,
+      "figure": "2.16",
+      "componentIds": [
+        "accumulator",
+        "separator-piston"
+      ],
+      "captionVi": "Hai kiểu bình tích áp: piston nổi và diaphragm",
+      "existingImageKey": "nx_AFS_pdf_69",
+      "source": "Oxford Airframes & Systems 2014",
+      "visualInspection": "page inspected",
+      "assetStatus": "existing source-page reference; recognition crop/photo and rights not accepted"
+    },
+    {
+      "id": "pump",
+      "page": 65,
+      "figure": "2.11, 2.12",
+      "componentIds": [
+        "pump",
+        "variable-pump"
+      ],
+      "captionVi": "Bơm bánh răng và bơm piston biến thiên",
+      "existingImageKey": "nx_AFS_pdf_65",
+      "source": "Oxford Airframes & Systems 2014",
+      "visualInspection": "page inspected",
+      "assetStatus": "existing source-page reference; recognition crop/photo and rights not accepted"
+    },
+    {
+      "id": "check-restrictor",
+      "page": 73,
+      "figure": "2.20, 2.21",
+      "componentIds": [
+        "nrv",
+        "restrictor-valve"
+      ],
+      "captionVi": "Mặt cắt van một chiều và tiết lưu một chiều",
+      "existingImageKey": "nx_AFS_pdf_73",
+      "source": "Oxford Airframes & Systems 2014",
+      "visualInspection": "page inspected",
+      "assetStatus": "existing source-page reference; recognition crop/photo and rights not accepted"
+    },
+    {
+      "id": "shuttle",
+      "page": 75,
+      "figure": "2.24",
+      "componentIds": [
+        "shuttle-valve"
+      ],
+      "captionVi": "Hai cổng nguồn và một cổng cấp dịch vụ",
+      "existingImageKey": "nx_AFS_pdf_75",
+      "source": "Oxford Airframes & Systems 2014",
+      "visualInspection": "page inspected",
+      "assetStatus": "existing source-page reference; recognition crop/photo and rights not accepted"
+    },
+    {
+      "id": "system",
+      "page": 80,
+      "figure": "2.29",
+      "componentIds": [
+        "reservoir",
+        "pump",
+        "pressure-gauge",
+        "acov",
+        "relief-valve",
+        "pressure-filter",
+        "nrv",
+        "accumulator",
+        "separator-piston"
+      ],
+      "captionVi": "Sơ đồ bố trí hệ thống thủy lực tổng quát",
+      "existingImageKey": "nx_AFS_pdf_80",
+      "source": "Oxford Airframes & Systems 2014",
+      "visualInspection": "page inspected",
+      "assetStatus": "existing source-page reference; recognition crop/photo and rights not accepted"
+    }
+  ]
+}
