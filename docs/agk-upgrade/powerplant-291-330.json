@@ -1,0 +1,859 @@
+{
+  "schemaVersion": 1,
+  "scope": "AGK-291..330",
+  "status": "draft-not-integrated",
+  "source": "Oxford Powerplant 2014, physical PDF pages",
+  "questions": [
+    {
+      "uid": "AGK-291",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Trong động cơ piston chế hòa khí mẫu, idle cần hỗn hợp giàu để bù bay hơi kém và khí dư; không phải chỉ dẫn điều chỉnh mixture cho mọi engine.",
+      "explanationEn": "Poor vaporization and exhaust-gas dilution at low speed require enrichment to maintain reliable combustion.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        100,
+        99
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-292",
+      "type": "system",
+      "componentIds": [
+        "carburettor",
+        "accelerator-pump"
+      ],
+      "explanationVi": "Giữ C theo thiết kế carburettor có accelerator pump mà tài liệu mô tả; không phải hướng dẫn khởi động. Chỉ áp dụng quy trình POH/AFM phù hợp vì nhiên liệu có thể tích tụ gây cháy.",
+      "explanationEn": "On the installations described, throttle strokes operate the accelerator pump for priming; the text restricts this to appropriate aircraft because of fire risk.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        116,
+        110
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-293",
+      "type": "system",
+      "componentIds": [
+        "fuel-injection"
+      ],
+      "explanationVi": "Hệ indirect continuous injection được mô tả không cần mạch priming riêng; các loại phun khác có thể khác.",
+      "explanationEn": "Injection already delivers pressurized fuel to the intake, so its normal supply can perform starting enrichment without a separate primer.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        131
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-294",
+      "type": "component",
+      "componentIds": [
+        "mixture-control",
+        "fuel-control-unit"
+      ],
+      "explanationVi": "Hệ phun cơ khí trong đề có manual mixture control. Không áp dụng cho hệ FADEC tự điều chỉnh nhiên liệu.",
+      "explanationEn": "Injection metering still requires adjustment of fuel relative to air for altitude and operating conditions.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        131
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-295",
+      "type": "system",
+      "componentIds": [
+        "throttle-valve",
+        "induction-manifold"
+      ],
+      "explanationVi": "Giữ A theo thiết kế phun được Oxford mô tả. Một số fuel-injection servo dùng venturi hoặc đo chênh áp khí; không khẳng định mọi hệ phun không có venturi.",
+      "explanationEn": "A throttle controls air admission, but injection does not need a carburettor Venturi to draw fuel.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        133,
+        131
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-296",
+      "type": "component",
+      "componentIds": [
+        "fuel-injector"
+      ],
+      "explanationVi": "Vòi phun gián tiếp liên tục đặt gần inlet valve trong hệ mẫu. Phun trực tiếp hoặc timed injection khác nguyên lý cấp.",
+      "explanationEn": "The described indirect system sprays continuously into the inlet port near the valve, rather than timing injection to each stroke.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        131
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-297",
+      "type": "component",
+      "componentIds": [
+        "fuel-control-unit",
+        "mixture-control"
+      ],
+      "explanationVi": "Trong hệ mẫu, throttle/mixture điều chỉnh định lượng nhiên liệu theo cơ chế fuel-air control; không phải mọi FCU đều chỉ nhận hai vị trí cần điều khiển.",
+      "explanationEn": "The throttle-linked metering valve sets basic fuel flow; the mixture valve modifies it for the selected ratio.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        133,
+        131
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-298",
+      "type": "component",
+      "componentIds": [
+        "fuel-injector"
+      ],
+      "explanationVi": "Các nozzle của hệ mẫu được hiệu chuẩn thành bộ tương thích với engine. Không suy ra quy trình thay thế thực tế.",
+      "explanationEn": "Nozzles are fitted as a calibrated matched set, giving consistent distribution among that engine's cylinders.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        133,
+        131
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-299",
+      "type": "system",
+      "componentIds": [
+        "electric-fuel-pump",
+        "fuel-injector"
+      ],
+      "explanationVi": "Electric pump cung cấp áp suất cho hệ phun trong thiết kế mô tả; cách prime theo tài liệu được phê chuẩn, không suy diễn thao tác.",
+      "explanationEn": "The electric pump bypasses the stopped mechanical pump and pressurizes the manifold/nozzles for priming.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        133,
+        131
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-300",
+      "type": "component",
+      "componentIds": [
+        "fuel-manifold-valve"
+      ],
+      "explanationVi": "Manifold valve phân phối liên tục nhiên liệu tới từng xi lanh khi hệ mẫu có áp suất phù hợp; khác common rail phun điều khiển theo thời điểm.",
+      "explanationEn": "Once supply pressure rises, the manifold opens all outlet ports and distributes continuous flow to the cylinders.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        133,
+        131
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-301",
+      "type": "system",
+      "componentIds": [
+        "fuel-injection",
+        "induction-system"
+      ],
+      "explanationVi": "Key B nói về refrigeration icing do bay hơi nhiên liệu tại carburettor. Fuel injection không loại trừ impact ice hay các dạng băng đường nạp khác.",
+      "explanationEn": "Without carburettor Venturi fuel vaporization, classic refrigeration icing is avoided; impact icing can still occur elsewhere.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        126,
+        131
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-302",
+      "type": "component",
+      "componentIds": [
+        "common-rail"
+      ],
+      "explanationVi": "Common rail là ống tích trữ và phân phối nhiên liệu áp cao đến injector điện tử; không đồng nhất hệ fuel manifold turbine A321.",
+      "explanationEn": "The common rail stores high-pressure fuel locally and supplies electronically controlled injectors.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        134
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-303",
+      "type": "component",
+      "componentIds": [
+        "manifold-pressure-gauge"
+      ],
+      "explanationVi": "MAP đo áp suất tuyệt đối tại induction manifold, khác áp suất tương đối so với khí quyển.",
+      "explanationEn": "MAP is absolute intake-manifold pressure, unlike a boost gauge referenced to standard sea-level pressure.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        143
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-304",
+      "type": "system",
+      "componentIds": [
+        "turbocharger"
+      ],
+      "explanationVi": "Turbocharging tăng mật độ và khối lượng khí nạp; trong quy ước volumetric efficiency của giáo trình, có thể tăng lượng charge so với chuẩn hút tự nhiên.",
+      "explanationEn": "Turbocharging raises intake density and charge mass, improving volumetric filling compared with unboosted operation.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        142
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-305",
+      "type": "component",
+      "componentIds": [
+        "wastegate",
+        "turbocharger"
+      ],
+      "explanationVi": "Wastegate điều chỉnh phần khí xả đi vòng turbine; cùng các điều kiện khác, thay đổi năng lượng dẫn động và tốc độ turbo.",
+      "explanationEn": "The wastegate controls exhaust energy reaching the turbine, changing turbine and compressor speed together.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        144
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-306",
+      "type": "system",
+      "componentIds": [
+        "turbocharger",
+        "oil-system"
+      ],
+      "explanationVi": "Dầu bôi trơn động cơ vừa bôi trơn ổ turbo vừa mang nhiệt đi.",
+      "explanationEn": "Engine lubricating oil both lubricates the turbocharger bearings and carries heat away.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        146,
+        144
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-307",
+      "type": "component",
+      "componentIds": [
+        "intercooler"
+      ],
+      "explanationVi": "Intercooler làm mát khí sau nén, tăng mật độ và giảm xu hướng detonation trong động cơ đánh lửa bằng tia lửa.",
+      "explanationEn": "Cooling compressed charge restores density and reduces temperature-related detonation risk.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        143,
+        142
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-308",
+      "type": "component",
+      "componentIds": [
+        "compressor-diffuser"
+      ],
+      "explanationVi": "Diffuser giảm vận tốc và tăng áp suất tĩnh trong mô hình khuếch tán; có tổn thất áp suất toàn phần.",
+      "explanationEn": "The divergent diffuser slows the charge and recovers its kinetic energy as static pressure.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        143,
+        142
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-309",
+      "type": "component",
+      "componentIds": [
+        "centrifugal-impeller"
+      ],
+      "explanationVi": "Khí vào eye ở tâm impeller, đi ra chu vi; centrifugal compressor khác axial compressor chính của turbofan A321.",
+      "explanationEn": "Air enters near the impeller axis and is accelerated outward to the peripheral outlet.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        142
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-310",
+      "type": "system",
+      "componentIds": [
+        "turbocharger",
+        "exhaust-system"
+      ],
+      "explanationVi": "Dẫn động turbine khí xả tạo thêm áp suất ngược đường xả so với xả tự do.",
+      "explanationEn": "Driving the exhaust turbine creates additional exhaust back pressure compared with free exhaust.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        155,
+        144
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-311",
+      "type": "component",
+      "componentIds": [
+        "intercooler",
+        "supercharger"
+      ],
+      "explanationVi": "Intercooler nằm sau nén và trước vào xi lanh, làm mát hòa khí tới van nạp.",
+      "explanationEn": "The intercooler sits after compression and before cylinder entry, cooling the charge delivered to the inlet valve.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        143,
+        142
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-312",
+      "type": "system",
+      "componentIds": [
+        "supercharger",
+        "fuel-control-unit"
+      ],
+      "explanationVi": "Trong điều kiện tăng khối lượng khí nạp và giữ tỷ lệ hòa khí, cần tăng lưu lượng nhiên liệu. Chỉ tăng áp suất không đủ nếu điều kiện khác thay đổi.",
+      "explanationEn": "Greater discharge pressure increases available charge mass, requiring increased fuel to preserve the selected mixture ratio.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        141,
+        142
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-313",
+      "type": "component",
+      "componentIds": [
+        "wastegate",
+        "turbocharger"
+      ],
+      "explanationVi": "Thay đổi khí đi tắt làm đổi năng lượng dẫn động turbine, từ đó đổi tốc độ turbo.",
+      "explanationEn": "Changing exhaust bypass changes turbine driving energy and therefore turbocharger rotational speed.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        144
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-314",
+      "type": "system",
+      "componentIds": [
+        "wastegate",
+        "turbocharger"
+      ],
+      "explanationVi": "Gần mở hoàn toàn tại sea-level ISA/full throttle theo hệ APC ví dụ Oxford PDF 147; không phải vị trí wastegate phổ quát.",
+      "explanationEn": "At sea-level ISA take-off, nearly open wastegate bypasses surplus exhaust energy while preserving the required boost.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        147,
+        144,
+        145,
+        146
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-315",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "MCP không có giới hạn thời gian ngắn như take-off rating, nhưng vẫn chịu giới hạn nhiệt độ, tốc độ, áp suất và điều kiện engine.",
+      "explanationEn": "MCP is the permitted continuous rating without a short time limit; normal operating limits still apply.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        151
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-316",
+      "type": "system",
+      "componentIds": [
+        "supercharger"
+      ],
+      "explanationVi": "Bộ tăng áp ép khối lượng hòa khí lớn hơn vào xi lanh, không chỉ tăng vận tốc hòa khí.",
+      "explanationEn": "A supercharger forces a greater mass of charge into the cylinders rather than merely increasing mixture speed.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        141,
+        142
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-317",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "AVGAS cho piston spark ignition phù hợp; turbocharged diesel có thể dùng nhiên liệu khác được phê chuẩn. Không khái quát mọi turbocharged engine dùng AVGAS.",
+      "explanationEn": "A conventional turbocharged spark-ignition piston engine still uses approved AVGAS; turbocharging does not turn it into a turbine engine.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        83,
+        142
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-318",
+      "type": "system",
+      "componentIds": [
+        "wastegate",
+        "turbocharger"
+      ],
+      "explanationVi": "Đóng tại low power theo ví dụ APC PDF 145–147 sau khởi động; thiết kế khác có thể điều khiển khác.",
+      "explanationEn": "After start at low power, the described APC system closes the wastegate to direct limited exhaust energy through the turbine.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        147,
+        144,
+        145,
+        146
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-319",
+      "type": "component",
+      "componentIds": [
+        "compressor-diffuser"
+      ],
+      "explanationVi": "Diffuser chuyển một phần động năng thành áp suất tĩnh, không sinh thêm năng lượng toàn phần.",
+      "explanationEn": "The diffuser exchanges falling flow velocity for increasing static pressure, a kinetic-to-pressure conversion.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        143,
+        142
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-320",
+      "type": "component",
+      "componentIds": [
+        "turbocharger"
+      ],
+      "explanationVi": "Turbine và centrifugal compressor gắn trên trục chung trong turbocharger mẫu; turbofan A321 có kiến trúc spool khác.",
+      "explanationEn": "A shared shaft transmits turbine work directly to the compressor impeller.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        144
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-321",
+      "type": "component",
+      "componentIds": [
+        "wastegate"
+      ],
+      "explanationVi": "Wastegate mở nhánh xả song song, điều khiển phần khí không qua turbine.",
+      "explanationEn": "The wastegate opens a parallel exhaust bypass, controlling the fraction that avoids the turbine.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        144
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-322",
+      "type": "system",
+      "componentIds": [
+        "supercharger"
+      ],
+      "explanationVi": "Supercharger tăng khối lượng charge nạp được; volumetric efficiency phải hiểu theo quy ước tham chiếu của sách.",
+      "explanationEn": "Raising the pressure that pushes charge into the cylinder improves volumetric efficiency.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        29,
+        142
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-323",
+      "type": "system",
+      "componentIds": [
+        "turbocharger"
+      ],
+      "explanationVi": "Turbo lag do quán tính rotor và đáp ứng điều khiển; mức độ tùy thiết kế, không phải giới hạn chung của mọi engine.",
+      "explanationEn": "Turbocharger inertia and wastegate response delay the boost increase after rapid throttle movement.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        155,
+        144
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-324",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Key B theo ví dụ internal supercharger, constant MAP trong PDF 153; phụ thuộc nhiệt khí nạp, tổn thất cơ và exhaust backpressure.",
+      "explanationEn": "At fixed manifold pressure, colder intake air and reduced exhaust back pressure can raise internally supercharged engine power in the climb.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        153,
+        151
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-325",
+      "type": "component",
+      "componentIds": [
+        "internal-supercharger"
+      ],
+      "explanationVi": "Internal supercharger trong giáo trình nén hòa khí sau bộ chế hòa khí; máy nén dẫn động cơ khí khác có thể nén khí trước khi trộn nhiên liệu.",
+      "explanationEn": "The internally driven compressor is downstream of mixture formation and compresses fuel-air mixture.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        142
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-326",
+      "type": "system",
+      "componentIds": [
+        "wastegate",
+        "turbocharger"
+      ],
+      "explanationVi": "Nếu wastegate kẹt tại vị trí chưa đóng hết, khả năng bù giảm mật độ khí khi leo cao bị hạn chế; xu hướng công suất giảm theo điều kiện của đề.",
+      "explanationEn": "A seized wastegate cannot progressively close to compensate for falling ambient pressure, so manifold pressure and power fall.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        146,
+        144
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-327",
+      "type": "component",
+      "componentIds": [
+        "spring-drive-unit",
+        "internal-supercharger"
+      ],
+      "explanationVi": "Spring drive giảm tải xoắn quá độ lên bánh công tác trong thiết kế cơ khí mô tả; không mặc định tất cả supercharger có cơ cấu này.",
+      "explanationEn": "A resilient spring drive limits transient torque when engine speed changes rapidly.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        150,
+        151
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-328",
+      "type": "system",
+      "componentIds": [
+        "turbocharger",
+        "wastegate"
+      ],
+      "explanationVi": "Trong ví dụ APC ở thấp/full throttle, turbo còn dự trữ tốc độ để bù lên cao; không phải kết luận cho tất cả thiết kế.",
+      "explanationEn": "Low-altitude full throttle needs only part of the turbocharger's available speed range; reserve remains for altitude compensation.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        147,
+        144
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-329",
+      "type": "system",
+      "componentIds": [
+        "wastegate",
+        "turbocharger"
+      ],
+      "explanationVi": "Trong mô hình APC, wastegate đóng dần khi leo cao để tăng tỷ phần khí xả qua turbine, đến giới hạn thiết kế.",
+      "explanationEn": "Closing the wastegate sends more exhaust through the turbine to offset reduced inlet pressure during climb.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        146,
+        144,
+        145,
+        147
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "pending-final"
+    },
+    {
+      "uid": "AGK-330",
+      "type": "component",
+      "componentIds": [
+        "manifold-pressure-gauge",
+        "overboost-protection"
+      ],
+      "explanationVi": "Giữ key B, cảnh báo ambiguous. Manifold pressure gauge cung cấp chỉ báo cho người lái; không tự giới hạn áp. PDF 145–146 mô tả automatic controllers và overboost relief valve ở một số hệ. Không nhầm đồng hồ với bảo vệ tự động.",
+      "explanationEn": "Source key B is retained. The gauge lets the pilot detect excessive manifold pressure and limit throttle; it does not itself provide automatic overboost protection.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        143,
+        145,
+        146,
+        147
+      ],
+      "assessment": "ambiguous",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "ATPL reciprocating engine; not A321 turbofan architecture",
+      "reassessment": "ambiguous-retained"
+    }
+  ],
+  "sourceDiagramCandidates": [
+    {
+      "pages": [
+        132,
+        133,
+        134
+      ],
+      "componentIds": [
+        "fuel-injection",
+        "fuel-injector",
+        "fuel-manifold-valve",
+        "common-rail"
+      ],
+      "status": "source text checked; figure inspection pending"
+    },
+    {
+      "pages": [
+        142,
+        143,
+        144,
+        145,
+        147,
+        150
+      ],
+      "componentIds": [
+        "centrifugal-impeller",
+        "compressor-diffuser",
+        "turbocharger",
+        "wastegate",
+        "intercooler",
+        "spring-drive-unit"
+      ],
+      "status": "source text checked; figure inspection pending"
+    }
+  ],
+  "visualSearchQueue": [
+    {
+      "id": "fuel-injector",
+      "query": "Lycoming aircraft continuous flow fuel injector nozzle",
+      "model": "verified piston example, not A321",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "fuel-manifold-valve",
+      "query": "Bendix RSA aircraft fuel injection flow divider spider valve",
+      "model": "verified piston example, not A321",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "common-rail",
+      "query": "Continental CD diesel aircraft engine common rail fuel injection",
+      "model": "verified piston example, not A321",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "turbocharger",
+      "query": "Continental TSIO aircraft piston engine turbocharger turbine compressor cutaway",
+      "model": "verified piston example, not A321",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "wastegate",
+      "query": "aircraft piston engine turbocharger exhaust bypass wastegate valve",
+      "model": "verified piston example, not A321",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "intercooler",
+      "query": "turbocharged aircraft piston engine intercooler",
+      "model": "verified piston example, not A321",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "centrifugal-impeller",
+      "query": "aircraft piston turbocharger centrifugal compressor impeller diffuser",
+      "model": "verified piston example, not A321",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "manifold-pressure-gauge",
+      "query": "aircraft piston engine manifold absolute pressure instrument inches mercury",
+      "model": "verified piston example, not A321",
+      "status": "pending model/photo/license verification"
+    }
+  ]
+}
