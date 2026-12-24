@@ -1,0 +1,865 @@
+{
+  "schemaVersion": 1,
+  "scope": "AGK-105..150",
+  "status": "draft-not-integrated",
+  "questions": [
+    {
+      "uid": "AGK-105",
+      "type": "system",
+      "componentIds": [
+        "pressure-shell",
+        "gear-bay"
+      ],
+      "explanationVi": "Vỏ tăng áp không bao gồm khoang càng, nên các khoang này giữ áp suất môi trường.",
+      "explanationEn": "The pressure vessel excludes the undercarriage bays, so they remain at ambient pressure.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        225,
+        226
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-106",
+      "type": "system",
+      "componentIds": [
+        "safety-valve"
+      ],
+      "explanationVi": "Chênh áp ΔP = P cabin − P ambient. Khi ΔP âm, môi trường có áp cao hơn cabin. Van bảo vệ giới hạn độ lớn chênh áp âm.",
+      "explanationEn": "Negative differential means outside pressure exceeds cabin pressure; inward relief limits its permitted magnitude.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        226
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-107",
+      "type": "system",
+      "componentIds": [
+        "safety-valve"
+      ],
+      "explanationVi": "Nếu áp suất môi trường tăng nhanh hơn áp cabin trong descent, ΔP có thể chuyển âm; van bảo vệ hạn chế quá giới hạn. Không phải mọi descent nhanh đều làm vượt giới hạn.",
+      "explanationEn": "A descent faster than cabin pressure recovery can make outside pressure exceed inside pressure.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        226
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-108",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Độ cao máy bay cố định giữ áp ngoài không đổi; tăng độ cao cabin làm giảm áp cabin và chênh áp.",
+      "explanationEn": "At fixed aircraft altitude outside pressure is constant; raising cabin altitude lowers cabin pressure and differential.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        230,
+        226
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-109",
+      "type": "component",
+      "componentIds": [
+        "outflow-valve"
+      ],
+      "explanationVi": "Ở trạng thái ổn định, khối lượng khí vào bằng khí ra. Outflow valve thường mở một phần; không nhất thiết chuyển động liên tục nếu điều kiện không đổi.",
+      "explanationEn": "A partly open outflow valve balances the constant inflow to maintain steady cabin pressure in cruise.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        226
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-110",
+      "type": "system",
+      "componentIds": [
+        "pack",
+        "heat-exchanger",
+        "ram-air-duct"
+      ],
+      "explanationVi": "Ram air làm mát qua vách heat exchanger, không trộn trực tiếp với charge air. Khi tốc độ thấp hoặc trên mặt đất có thể dùng fan để duy trì dòng làm mát.",
+      "explanationEn": "Ram air cools the heat exchangers; charge air is the separate air being conditioned.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        217,
+        215
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-111",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Oxford mô tả tốc độ cabin descent thấp hơn cabin climb nhằm giảm khó chịu khi cân bằng áp tai. Không dùng các trị số trong sách như giới hạn A321.",
+      "explanationEn": "The book schedules a lower cabin descent rate than climb rate to reduce ear discomfort as pressure increases.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        230
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-112",
+      "type": "component",
+      "componentIds": [
+        "humidifier"
+      ],
+      "explanationVi": "Humidifier bổ sung hơi ẩm trên một số thiết kế; không mặc định trang bị tiêu chuẩn A321.",
+      "explanationEn": "High-altitude ambient air contains little moisture, so humidification improves cabin comfort.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        218
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "generic-design-not-assumed-on-A321"
+    },
+    {
+      "uid": "AGK-113",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Mỗi chu kỳ tăng/xả áp tạo rồi bỏ ứng suất vòng thân, tích lũy hư hại mỏi.",
+      "explanationEn": "Each pressurization cycle applies and removes fuselage hoop stress, accumulating fatigue damage.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        225
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-114",
+      "type": "system",
+      "componentIds": [
+        "engine-compressor",
+        "bleed-system"
+      ],
+      "explanationVi": "Khí trích máy nén cấp cho cabin; dầu rò vào dòng đó có thể làm bẩn khí cấp.",
+      "explanationEn": "Compressor bleed becomes a cabin-air source; oil leakage into that airstream can contaminate the supply.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        211,
+        226
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-115",
+      "type": "component",
+      "componentIds": [
+        "cabin-pressure-indication"
+      ],
+      "explanationVi": "Tốc độ lên xuống cabin có đồng hồ riêng vì tốc độ đứng máy bay không thể hiện thay đổi áp suất cabin.",
+      "explanationEn": "Cabin vertical speed has a dedicated indicator because aircraft vertical speed does not show cabin pressure change.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        230
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-116",
+      "type": "component",
+      "componentIds": [
+        "pneumatic-pressure-controller"
+      ],
+      "explanationVi": "Câu hỏi chỉ hệ điều khiển khí nén truyền thống; không đánh đồng với outflow valve điều khiển điện của A321.",
+      "explanationEn": "Pneumatic control compares cabin pressure with external static pressure to regulate discharge.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        228,
+        226
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "generic-design-not-assumed-on-A321"
+    },
+    {
+      "uid": "AGK-117",
+      "type": "component",
+      "componentIds": [
+        "duct-relief-valve"
+      ],
+      "explanationVi": "Van xả ống bảo vệ đường khí cấp khỏi quá áp khi van điều khiển trục trặc.",
+      "explanationEn": "Duct relief protects supply ducting from overpressure caused by control-valve malfunction.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        215
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-118",
+      "type": "system",
+      "componentIds": [
+        "water-separator",
+        "humidifier"
+      ],
+      "explanationVi": "Key B được giữ. Water separator tách nước ngưng, humidifier thêm hơi ẩm; cả hai không đại diện cho toàn bộ hệ thống điều khiển nhiệt độ/air conditioning. Câu hỏi quá rộng.",
+      "explanationEn": "Source key B is retained. A separator removes condensed moisture and a humidifier adds moisture; these regulate humidity, whereas the broad phrase 'control the air conditioning' is underspecified.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        217,
+        215
+      ],
+      "assessment": "ambiguous",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-119",
+      "type": "system",
+      "componentIds": [
+        "acm"
+      ],
+      "explanationVi": "Khí giãn nở qua turbine, sinh công trục để dẫn động compressor; nhiệt độ giảm. Heat exchanger loại nhiệt trước khi giãn nở.",
+      "explanationEn": "Expansion across the turbine converts air enthalpy to shaft work, cooling the air while driving the compressor.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        215
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-120",
+      "type": "component",
+      "componentIds": [
+        "outflow-valve"
+      ],
+      "explanationVi": "Key A: van xả có thể mở để duy trì chênh áp tối đa khi còn dòng khí cấp; mức mở tùy cân bằng lưu lượng. Không đồng nghĩa mở hoàn toàn.",
+      "explanationEn": "The outflow remains available to discharge air and hold the maximum differential instead of sealing the cabin.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        229,
+        226
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-121",
+      "type": "component",
+      "componentIds": [
+        "safety-valve"
+      ],
+      "explanationVi": "Van xả vào cho khí ngoài vào khi áp ngoài vượt áp cabin, chống chênh áp âm quá mức.",
+      "explanationEn": "Inward relief admits outside air when outside pressure exceeds cabin pressure, protecting against negative differential.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        226
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-122",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Giảm áp nhanh làm khí nguội; sương có thể xuất hiện nếu đạt bão hòa. Không nhất thiết xảy ra khi độ ẩm ban đầu thấp; giữ cảnh báo key B.",
+      "explanationEn": "Source key B is retained. Rapid expansion cools cabin air and may condense its moisture into visible fog; the cited cooling principle does not specify every ground-test condition.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        217,
+        215
+      ],
+      "assessment": "ambiguous",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-123",
+      "type": "component",
+      "componentIds": [
+        "heat-exchanger"
+      ],
+      "explanationVi": "Khí charge nóng và khí ram lạnh truyền nhiệt qua vách trao đổi, không trộn lẫn.",
+      "explanationEn": "Separated hot charge air and cooler ram air transfer heat through exchanger walls without mixing.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        217,
+        215
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-124",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Chênh áp tối đa là hiệu áp suất cabin với môi trường cho phép, không phải áp suất tuyệt đối cabin.",
+      "explanationEn": "Maximum differential is the allowed cabin-to-ambient pressure difference, not an absolute cabin pressure.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        226
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-125",
+      "type": "component",
+      "componentIds": [
+        "humidifier"
+      ],
+      "explanationVi": "Humidifier tăng hàm lượng hơi nước trong các thiết kế có trang bị, không phải mặc định của A321.",
+      "explanationEn": "The humidifier adds water vapour to compensate for very dry high-altitude supply air.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        218
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "generic-design-not-assumed-on-A321"
+    },
+    {
+      "uid": "AGK-126",
+      "type": "system",
+      "componentIds": [
+        "outflow-valve",
+        "safety-valve"
+      ],
+      "explanationVi": "Van xả kẹt đóng trong khi khí vẫn vào khiến van an toàn dương mở trước khi vượt giới hạn kết cấu.",
+      "explanationEn": "With failed-closed outflow and continuing inflow, positive relief opens before structural differential is exceeded.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        226
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-127",
+      "type": "system",
+      "componentIds": [
+        "engine-compressor",
+        "bleed-system"
+      ],
+      "explanationVi": "Khí tăng áp lấy từ khí trích máy nén động cơ hoặc quạt/máy nén cabin riêng.",
+      "explanationEn": "Pressurization air is supplied by engine compressor bleed or a separate cabin blower/compressor.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        211,
+        226
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-128",
+      "type": "component",
+      "componentIds": [
+        "safety-valve"
+      ],
+      "explanationVi": "Key A mơ hồ. Van bảo vệ âm cho khí vào; van bảo vệ dương cho khí ra. Cần phân biệt hướng dòng khi mở với hướng thiên lệch của cơ cấu.",
+      "explanationEn": "Source key A is retained. The source distinguishes outward positive relief from inward negative relief; saying all 'safety valves' are inward-biased is ambiguous.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        226
+      ],
+      "assessment": "ambiguous",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-129",
+      "type": "system",
+      "componentIds": [
+        "cabin-compressor"
+      ],
+      "explanationVi": "Máy nén cabin riêng là một kiến trúc tổng quát; không suy ra A321 có cabin compressor độc lập. Muốn giữ mass flow, hệ điều khiển bù thay đổi mật độ và nguồn khí.",
+      "explanationEn": "Maintaining mass flow as density and driving conditions change requires adjusting volumetric delivery or spilling excess flow.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        218,
+        226
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "generic-design-not-assumed-on-A321"
+    },
+    {
+      "uid": "AGK-130",
+      "type": "system",
+      "componentIds": [
+        "outflow-valve",
+        "safety-valve"
+      ],
+      "explanationVi": "Van xả điều tiết áp suất bình thường; van an toàn chỉ làm việc khi vượt giới hạn điều khiển thường lệ.",
+      "explanationEn": "Outflow valves regulate pressure normally; safety valves act only beyond normal control limits.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        226
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-131",
+      "type": "calculation",
+      "componentIds": [],
+      "explanationVi": "Giữ độ cao máy bay, tăng độ cao cabin từ 4000 lên 6000 ft làm giảm áp cabin và chênh áp.",
+      "explanationEn": "At unchanged aircraft altitude, moving cabin altitude from 4000 to 6000 ft lowers cabin pressure and differential.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        230,
+        226
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-132",
+      "type": "calculation",
+      "componentIds": [],
+      "explanationVi": "Máy bay mất 16000/1000=16 phút; cabin mất 8000/500=16 phút, nên hoàn tất đồng thời.",
+      "explanationEn": "Aircraft time is 16000/1000=16 min; cabin time is 8000/500=16 min, so both finish together.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        229,
+        230
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-133",
+      "type": "system",
+      "componentIds": [
+        "air-ground-logic",
+        "outflow-valve"
+      ],
+      "explanationVi": "Logic mặt đất hỗ trợ cân bằng áp suất sau hạ cánh, nhưng có thiết kế pre-pressurization trước cất cánh; không khẳng định máy bay không thể tăng áp nhẹ trên mặt đất.",
+      "explanationEn": "Ground logic drives the outflow valves open to equalize cabin and ambient pressures after landing.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        229,
+        226
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-134",
+      "type": "component",
+      "componentIds": [
+        "safety-valve"
+      ],
+      "explanationVi": "Van xả vào bảo vệ thân khi áp môi trường trở nên lớn hơn áp cabin.",
+      "explanationEn": "An inward relief valve protects the fuselage when ambient pressure becomes greater than cabin pressure.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        226
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-135",
+      "type": "component",
+      "componentIds": [
+        "pack-flow-control-valve"
+      ],
+      "explanationVi": "Bộ điều khiển lưu lượng khối lượng bù thay đổi áp cấp, tốc độ động cơ để giữ dòng thông gió.",
+      "explanationEn": "A mass-flow controller compensates for supply pressure and engine-speed variations to preserve ventilation flow.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        218
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-136",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Một chu kỳ đặt tải lên vỏ bằng tăng áp rồi bỏ tải bằng xả áp.",
+      "explanationEn": "A cycle loads the pressure vessel by pressurizing it and then unloads it by depressurizing.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        225
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-137",
+      "type": "component",
+      "componentIds": [
+        "safety-valve"
+      ],
+      "explanationVi": "Van xả vào mở tự động khi chênh áp âm đạt ngưỡng thiết kế, không phải ngay khi ΔP vừa nhỏ hơn 0.",
+      "explanationEn": "Inward relief is mechanically automatic when negative differential reaches its opening threshold.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        226
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-138",
+      "type": "component",
+      "componentIds": [
+        "safety-valve"
+      ],
+      "explanationVi": "Van an toàn dương hoạt động ở ngưỡng cao hơn mức điều khiển bình thường; không sử dụng trị số chung thay giới hạn theo loại tàu bay.",
+      "explanationEn": "Positive safety relief is set above the normal maximum differential, preserving a margin for normal regulation.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        226
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-139",
+      "type": "system",
+      "componentIds": [
+        "ditching-control",
+        "outflow-valve"
+      ],
+      "explanationVi": "Ditching control đóng các đường thông khí thích hợp nhằm hạn chế nước vào. Phạm vi cụ thể phụ thuộc thiết kế và quy trình được phê chuẩn.",
+      "explanationEn": "The ditching command closes discharge valves to reduce water entering the cabin after a water landing.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        228,
+        226
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-140",
+      "type": "component",
+      "componentIds": [
+        "duct-relief-valve"
+      ],
+      "explanationVi": "Van xả ống phản ứng với áp suất ống cấp quá lớn, không phải cài đặt độ cao cabin.",
+      "explanationEn": "Duct relief responds to excessive supply-duct pressure, not to the cabin altitude setting.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        215
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-141",
+      "type": "component",
+      "componentIds": [
+        "outflow-valve"
+      ],
+      "explanationVi": "Áp suất ổn định đòi hỏi dòng xả cân bằng dòng cấp, nên van xả thường mở một phần.",
+      "explanationEn": "At steady pressure, discharge balances supply, so the outflow valve normally remains partly open.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        226
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-142",
+      "type": "component",
+      "componentIds": [
+        "dump-valve"
+      ],
+      "explanationVi": "Dump valve là cấu kiện mô tả trong thiết kế ATPL truyền thống; không mặc định có van dump riêng trên A321.",
+      "explanationEn": "The dump valve gives the crew manual emergency depressurization by opening an air discharge path.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        227,
+        226
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "generic-design-not-assumed-on-A321"
+    },
+    {
+      "uid": "AGK-143",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Nén không khí khô với thành phần không đổi không làm thay đổi phân số mol O2 (~21%); theo Dalton pO2=xO2×P, áp suất riêng phần tăng. Giữ C; cần bổ sung nguồn vật lý độc lập trước nghiệm thu.",
+      "explanationEn": "Source key C is retained. Compressing ordinary air raises oxygen partial pressure without changing its approximately 21% fraction; this page discusses oxygen availability but not the mixing-ratio derivation.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        267,
+        226
+      ],
+      "assessment": "insufficient",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-144",
+      "type": "system",
+      "componentIds": [
+        "cabin-pressure-indication",
+        "outflow-valve"
+      ],
+      "explanationVi": "Điều khiển van bằng tay đòi hỏi theo dõi tốc độ đứng cabin để tránh tốc độ đổi áp quá lớn.",
+      "explanationEn": "Manual valve positioning requires monitoring cabin vertical speed to prevent excessive pressure-change rates.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        230
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-145",
+      "type": "system",
+      "componentIds": [
+        "air-ground-logic",
+        "outflow-valve"
+      ],
+      "explanationVi": "Logic air/ground liên quan đến điều khiển outflow; một số tàu bay có pre-pressurization, không diễn giải thành cấm mọi chênh áp dương trên mặt đất.",
+      "explanationEn": "Weight-on-wheels switches provide ground logic that opens the outflow and prevents sustained ground differential.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        229,
+        226
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-146",
+      "type": "component",
+      "componentIds": [
+        "acm"
+      ],
+      "explanationVi": "Nén làm nhiệt độ khí tăng; secondary heat exchanger lấy nhiệt sau compressor. Turbine tiếp theo làm khí lạnh hơn.",
+      "explanationEn": "Compression adds energy and raises charge-air temperature before the secondary heat exchanger removes heat.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        215
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-147",
+      "type": "system",
+      "componentIds": [
+        "cabin-pressure-indication"
+      ],
+      "explanationVi": "Áp suất cabin tăng tương ứng độ cao áp suất giảm, nên VSI cabin chỉ hạ.",
+      "explanationEn": "Increasing cabin pressure corresponds to decreasing pressure altitude, so the cabin VSI indicates descent.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        230
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-148",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Cabin tăng áp giữ áp trong lớn hơn môi trường để người bên trong chịu độ cao tương đương thấp hơn.",
+      "explanationEn": "A pressure cabin maintains internal pressure above ambient so occupants experience a lower equivalent altitude.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        225,
+        226
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-149",
+      "type": "system",
+      "componentIds": [
+        "pack-flow-control-valve",
+        "outflow-valve"
+      ],
+      "explanationVi": "Lưu lượng cấp gần ổn định trong mô hình đơn giản, outflow điều tiết cân bằng khối lượng; trên máy bay thật lưu lượng cấp có thể được điều chỉnh.",
+      "explanationEn": "The supply mass flow remains essentially constant; varying discharge sets cabin pressure.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        226
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-a321-recognition",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    },
+    {
+      "uid": "AGK-150",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Công nén tăng enthalpy và thường làm tăng nhiệt độ khí nếu không được làm mát đồng thời.",
+      "explanationEn": "Work done compressing the air increases its temperature, requiring subsequent cooling before cabin delivery.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        215
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "A321-first where verified; otherwise general ATPL"
+    }
+  ],
+  "visualReferences": [
+    {
+      "page": 216,
+      "figure": "10.6, 10.7",
+      "componentIds": [
+        "pack",
+        "acm",
+        "heat-exchanger",
+        "ram-air-duct"
+      ],
+      "captionVi": "Sơ đồ bootstrap tổng quát và thay đổi nhiệt độ/áp suất",
+      "existingImageKey": "nx_AFS_pdf_216",
+      "visualInspection": "page inspected",
+      "assetStatus": "reference only"
+    },
+    {
+      "page": 217,
+      "figure": "10.8",
+      "componentIds": [
+        "water-separator"
+      ],
+      "captionVi": "Bộ tách nước kiểu tổng quát",
+      "existingImageKey": "nx_AFS_pdf_217",
+      "visualInspection": "page inspected",
+      "assetStatus": "reference only"
+    },
+    {
+      "page": 218,
+      "figure": "10.9",
+      "componentIds": [
+        "humidifier"
+      ],
+      "captionVi": "Humidifier kiểu Venturi tổng quát",
+      "existingImageKey": "nx_AFS_pdf_218",
+      "visualInspection": "page inspected",
+      "assetStatus": "reference only"
+    }
+  ],
+  "a321VisualSearchQueue": [
+    {
+      "id": "outflow-valve",
+      "query": "Airbus A321 aft fuselage outflow valve actual aircraft photo",
+      "status": "pending model/effectivity/photo/license verification"
+    },
+    {
+      "id": "safety-valve",
+      "query": "Airbus A321 cabin pressure safety valve actual component",
+      "status": "pending model/effectivity/photo/license verification"
+    },
+    {
+      "id": "pack",
+      "query": "Airbus A321 air conditioning pack bay actual pack assembly",
+      "status": "pending model/effectivity/photo/license verification"
+    },
+    {
+      "id": "acm",
+      "query": "Airbus A321 air cycle machine part actual supplier",
+      "status": "pending model/effectivity/photo/license verification"
+    },
+    {
+      "id": "heat-exchanger",
+      "query": "Airbus A321 pack primary secondary heat exchanger part",
+      "status": "pending model/effectivity/photo/license verification"
+    }
+  ],
+  "source": "Oxford Airframes & Systems 2014; physical PDF pages. A321 type comparison is for internal validation only; no restricted manual extracts or graphics added."
+}
