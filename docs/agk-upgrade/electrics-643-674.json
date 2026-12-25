@@ -1,0 +1,620 @@
+{
+  "schemaVersion": 1,
+  "scope": "AGK-643..674",
+  "status": "draft-not-integrated",
+  "source": "Oxford Electrics and Electronics 2014, physical PDF pages per question; this pass directly rechecked 170,174–178,183,194–197; other prior evidence retained",
+  "questions": [
+    {
+      "uid": "AGK-643",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Impedance Z là độ cản tổng đối với dòng AC, gồm resistance R và reactance X. Với mạch RLC nối tiếp hình sin, Z=R+j(XL−XC), độ lớn |Z|=√(R²+(XL−XC)²). Không đồng nhất impedance với resistance thuần.",
+      "explanationEn": "Impedance is the total AC opposition including resistance and reactance; calling it 'resistance' is the source's simplified wording.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        178
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-644",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Power factor PF=P/S, với P công suất tác dụng (kW), S biểu kiến (kVA). Với điện áp và dòng hình sin, PF=cosφ; khi có hài, PF tổng không nhất thiết bằng cosφ.",
+      "explanationEn": "Power factor is real power divided by apparent power, equivalently cos φ for a sinusoidal linear load.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        183
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-645",
+      "type": "system",
+      "componentIds": [
+        "ac-generator",
+        "rotor"
+      ],
+      "explanationVi": "f=np/120, n là tốc độ rotor rpm, p tổng số cực từ. Ví dụ 8 cực và 6000 rpm cho 400 Hz; đây là ví dụ Oxford, không phải số cực hoặc rpm IDG A321 được xác nhận.",
+      "explanationEn": "Generator frequency is f=N×p/120, set by rotational rpm and total magnetic pole count.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        170
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-646",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Key C theo so sánh công suất/khối lượng trong giáo trình. Không phải định luật tuyệt đối cho mọi loại máy phát, vì thiết kế, tần số và làm mát ảnh hưởng khối lượng.",
+      "explanationEn": "AC generation avoids heavy high-current commutation and offers greater power output per machine mass.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        167,
+        195,
+        196
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-647",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "1 Hz = 1 chu kỳ/giây. Chữ cycles trong đề hiểu là cycles per second.",
+      "explanationEn": "Frequency counts complete cycles each second and is measured in hertz.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        170
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-648",
+      "type": "component",
+      "componentIds": [
+        "transformer"
+      ],
+      "explanationVi": "Transformer dùng cảm ứng điện từ để thay đổi AC voltage. Hiệu suất có thể cao nhưng không tuyệt đối 100%; tổn hao lõi và dây quấn vẫn tồn tại.",
+      "explanationEn": "Transformers change AC voltage efficiently through magnetic induction without a rotating converter.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        237
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-649",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Trong mô hình alternator sinusoidal, điện áp đảo cực theo chu kỳ, đi qua zero giữa hai đỉnh trái dấu.",
+      "explanationEn": "Alternating voltage passes from positive maximum through zero to negative maximum and repeats.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        195
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-650",
+      "type": "system",
+      "componentIds": [
+        "inductor"
+      ],
+      "explanationVi": "XL=2πfL. Với nguồn điện áp RMS không đổi, tải chủ yếu cảm và L không đổi, giảm f làm giảm XL, dòng có thể tăng; không suy ra mọi mạng AC phức hợp.",
+      "explanationEn": "Inductive reactance XL=2πfL decreases as frequency falls, so current rises at unchanged voltage.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        174,
+        178,
+        175
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-651",
+      "type": "system",
+      "componentIds": [
+        "capacitor"
+      ],
+      "explanationVi": "XC=1/(2πfC); với tụ lý tưởng, C và điện áp RMS không đổi, tăng f làm XC giảm và dòng tăng.",
+      "explanationEn": "Capacitive reactance XC=1/(2πfC) falls as frequency rises, allowing more current.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        177,
+        178
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-652",
+      "type": "system",
+      "componentIds": [
+        "three-phase-generator"
+      ],
+      "explanationVi": "Mạng ba pha star cân bằng: V_line=√3 V_phase. 115×√3≈199.19 V, danh định 200 V. FCOM A321 xác nhận nguồn 115/200 V ba pha 400 Hz; không suy ra các IDG hoạt động song song.",
+      "explanationEn": "The typical star-connected aircraft supply has 115 V phase-to-neutral and about 200 V line-to-line.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        197,
+        195
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-653",
+      "type": "calculation",
+      "componentIds": [],
+      "explanationVi": "400 Hz = 400 chu kỳ/giây; T=1/400=0.0025 s=2.5 ms.",
+      "explanationEn": "A frequency of 400 Hz means 400 complete alternating cycles per second.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        170
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-654",
+      "type": "system",
+      "componentIds": [
+        "inductor"
+      ],
+      "explanationVi": "Tải có net inductive reactance trong mạch sinusoidal làm dòng trễ áp; cuộn cảm lý tưởng trễ 90°, mạch có R thường trễ ít hơn.",
+      "explanationEn": "An inductor opposes changing current, so current lags the applied voltage.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        174,
+        178
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-655",
+      "type": "calculation",
+      "componentIds": [
+        "inductor"
+      ],
+      "explanationVi": "Với L cố định, XL=2πfL tăng tỷ lệ thuận f.",
+      "explanationEn": "With fixed inductance, XL=2πfL grows in direct proportion to frequency.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        174,
+        178
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-656",
+      "type": "calculation",
+      "componentIds": [],
+      "explanationVi": "Với sóng sin, RMS=peak/√2≈0.707 peak. Đây là căn bậc hai của trung bình bình phương trên chu kỳ, không phải trung bình số học hay giá trị bất kỳ tại 45°.",
+      "explanationEn": "For a sine wave, RMS is peak divided by √2, about 0.707 times peak; this factor is waveform-specific.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        170
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-657",
+      "type": "system",
+      "componentIds": [
+        "stator",
+        "three-phase-generator"
+      ],
+      "explanationVi": "Số nhóm winding pha được bố trí và đấu nối phù hợp quyết định số pha đầu ra; một pha có thể có nhiều cuộn riêng. Không đếm đơn giản từng coil vật lý.",
+      "explanationEn": "Separate spatially phased stator windings generate the distinct electrical phases.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        195
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-658",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Reactive power Q đo bằng var/kvar, liên quan năng lượng trao đổi qua lại trong mạch AC; công suất tác dụng P đo W/kW.",
+      "explanationEn": "kVAR expresses reactive power exchanged with inductive or capacitive loads, distinct from useful real kW.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        209,
+        183
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-659",
+      "type": "system",
+      "componentIds": [
+        "ac-generator"
+      ],
+      "explanationVi": "Alternator rated apparent power S (kVA) do giới hạn điện áp và dòng/nhiệt. kVA không đồng nghĩa kW khi PF khác 1.",
+      "explanationEn": "An alternator is rated in apparent power kVA because heating depends on voltage and current irrespective of power factor.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        194,
+        178
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-660",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Đồng hồ AC thường hiển thị RMS. Đồng hồ không true-RMS có thể chỉ chính xác với dạng sóng thiết kế.",
+      "explanationEn": "AC meters normally indicate RMS, the heating-equivalent value, rather than instantaneous peak.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        170
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-661",
+      "type": "calculation",
+      "componentIds": [],
+      "explanationVi": "Trong mạch RLC nối tiếp sinusoidal, impedance là tổng phức R+j(XL−XC); độ lớn là vector magnitude, không cộng số học R và X.",
+      "explanationEn": "Resistance and net reactance combine vectorially because their voltage/current effects are 90° apart.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        178
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-662",
+      "type": "system",
+      "componentIds": [
+        "inductor",
+        "ac-generator"
+      ],
+      "explanationVi": "Tần số giảm khi điện áp giữ không đổi có thể làm tăng dòng tải cảm, tăng tổn hao và nhiệt; thiết bị lõi từ còn có nguy cơ bão hòa do V/f tăng. Không dùng như chẩn đoán A321.",
+      "explanationEn": "Lower frequency reduces inductive reactance, raising current and winding heating at the same voltage.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        175,
+        178
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-663",
+      "type": "calculation",
+      "componentIds": [],
+      "explanationVi": "PF=P/S=kW/kVA, không đơn vị.",
+      "explanationEn": "Power factor equals real kW divided by apparent kVA.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        183
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-664",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Key D nếu net reactance khác 0 trong mạch tuyến tính sinusoidal. XL và XC có thể triệt tiêu tại cộng hưởng, khi đó PF có thể bằng 1 dù từng phần tử có reactance.",
+      "explanationEn": "Nonzero net reactance makes current and voltage out of phase and power factor below one; equal opposing reactances can cancel at resonance.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        183
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-665",
+      "type": "system",
+      "componentIds": [
+        "ac-generator",
+        "rotor"
+      ],
+      "explanationVi": "Với tổng số cực không đổi, f tỷ lệ với tốc độ quay từ trường. Tốc độ engine và tốc độ rotor generator có thể khác qua integrated drive.",
+      "explanationEn": "At fixed pole count, f=Np/120 falls directly with field rotational speed.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        170
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-666",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "RMS current tạo cùng công suất nhiệt trung bình trên điện trở như DC current có giá trị tương ứng.",
+      "explanationEn": "RMS AC is defined by producing the same resistive heating as the corresponding steady DC value.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        170
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-667",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Net reactance khác 0 khiến dòng và áp lệch pha trong mạch tuyến tính sinusoidal; dấu lệch phụ thuộc cảm hay dung.",
+      "explanationEn": "Uncancelled reactance shifts current relative to voltage; inductive lag and capacitive lead have opposite signs.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        178
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-668",
+      "type": "component",
+      "componentIds": [
+        "capacitor"
+      ],
+      "explanationVi": "Capacitor có hai điện cực dẫn điện ngăn bởi dielectric; waxed paper và mica là ví dụ cũ, vật liệu hiện đại đa dạng.",
+      "explanationEn": "A capacitor has conducting plates separated by an insulating dielectric, such as mica or waxed paper.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        175
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-669",
+      "type": "system",
+      "componentIds": [
+        "inductor"
+      ],
+      "explanationVi": "Inductor chống sự thay đổi dòng (v=L di/dt). Trong DC steady state lý tưởng, điện áp trên inductance bằng 0; winding resistance thực tế vẫn tồn tại.",
+      "explanationEn": "Inductance produces back EMF during current changes at switch-on/off; ideal steady DC has no inductive reactance.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        174
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-670",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Henry (H) là đơn vị inductance; 1 H tạo 1 V khi dòng thay đổi 1 A/s trong mô hình tuyến tính.",
+      "explanationEn": "Inductance is measured in henries, relating induced voltage to current-change rate.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        174
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-671",
+      "type": "system",
+      "componentIds": [
+        "inductor"
+      ],
+      "explanationVi": "Với net inductive load sinusoidal, current lags voltage; lý tưởng 90°, tải R-L thường ít hơn 90°.",
+      "explanationEn": "Inductive back EMF delays current change, making current lag voltage.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        174,
+        178
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-672",
+      "type": "system",
+      "componentIds": [
+        "capacitor"
+      ],
+      "explanationVi": "Với C và V RMS cố định, XC giảm khi f tăng nên dòng tụ lý tưởng tăng.",
+      "explanationEn": "Increasing frequency reduces capacitive reactance and raises current at fixed supply voltage.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        177,
+        178
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-673",
+      "type": "calculation",
+      "componentIds": [],
+      "explanationVi": "PF=real power/apparent power=P/S. Dùng cùng đơn vị tiền tố và điều kiện đo.",
+      "explanationEn": "Real power divided by apparent power is the dimensionless power factor.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        183
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    },
+    {
+      "uid": "AGK-674",
+      "type": "system",
+      "componentIds": [
+        "transformer"
+      ],
+      "explanationVi": "Electromagnetic induction là hiện tượng EMF do biến thiên từ thông hoặc chuyển động phù hợp. Transformer truyền năng lượng giữa windings nhờ mutual induction; không phải mọi cách truyền điện năng đều dùng cơ chế này.",
+      "explanationEn": "Changing magnetic flux induces voltage, transferring energy electromagnetically between coupled circuits.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        91,
+        174
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general AC principles; A321 115/200 V 400 Hz reference separately verified"
+    }
+  ],
+  "sourceDiagramCandidates": [
+    {
+      "pages": [
+        174,
+        177,
+        178
+      ],
+      "figures": [
+        "11.9",
+        "11.12",
+        "11.13"
+      ],
+      "componentIds": [
+        "inductor",
+        "capacitor"
+      ],
+      "status": "text checked; figure inspection pending"
+    },
+    {
+      "pages": [
+        196,
+        197
+      ],
+      "figures": [
+        "12.3",
+        "12.4",
+        "12.5"
+      ],
+      "componentIds": [
+        "three-phase-generator",
+        "stator"
+      ],
+      "status": "text checked; figure inspection pending"
+    }
+  ],
+  "a321TypeReference": {
+    "source": "HVN A320/A321 FCOM DSC-24-10-20 P1/4, 18 FEB 26",
+    "pdfPages": [
+      1857
+    ],
+    "verifiedThisPass": true,
+    "summaryVi": "Each engine-driven GEN: up to 90 kVA, three-phase 115/200 V 400 Hz. GCU controls frequency and voltage and generator line contactor. Emergency generator 5 kVA three-phase; static inverter 1 kVA single-phase 115 V 400 Hz. Values from supplied FCOM configuration; no assumption of parallel IDGs.",
+    "usage": "Internal validation; no restricted manual extracts or images republished."
+  },
+  "visualSearchQueue": [
+    {
+      "id": "inductor",
+      "query": "aircraft avionics inductors choke coil component",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "capacitor",
+      "query": "aircraft avionics capacitor dielectric cutaway",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "transformer",
+      "query": "aircraft 400 Hz transformer component",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "three-phase-generator",
+      "query": "aircraft AC generator three phase stator rotor cutaway",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "ac-generator",
+      "query": "Airbus A321 integrated drive generator component verified",
+      "status": "pending model/photo/license verification"
+    }
+  ],
+  "canonicalFormulas": [
+    "f=n*p/120",
+    "T=1/f",
+    "Vrms=Vpeak/sqrt(2) for sine",
+    "XL=2*pi*f*L",
+    "XC=1/(2*pi*f*C)",
+    "Z=R+j*(XL-XC) series RLC",
+    "PF=P/S",
+    "Vline=sqrt(3)*Vphase balanced star"
+  ],
+  "learningDesign": "Use shared formula explanations across quick and detailed review. Diagram only when helpful; abstract questions not forced to have photos."
+}
