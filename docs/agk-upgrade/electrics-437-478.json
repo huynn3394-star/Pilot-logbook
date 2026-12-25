@@ -1,0 +1,778 @@
+{
+  "schemaVersion": 1,
+  "scope": "AGK-437..478",
+  "status": "draft-not-integrated",
+  "source": "Oxford Electrics and Electronics 2014, physical PDF pages 9–17,59",
+  "questions": [
+    {
+      "uid": "AGK-437",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Key D theo mô hình nhập môn Oxford: electron là hạt mang điện âm, chuyển động có hướng của electron tạo dòng trong vật dẫn kim loại. Không khẳng định electron là hạt tải duy nhất trong mọi môi trường.",
+      "explanationEn": "Electrical current arises from directed electron motion; the electron is the relevant mobile charged particle.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        9
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-438",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Hạt nhân thông thường chứa proton mang điện dương và neutron trung hòa; điện tích hạt nhân dương.",
+      "explanationEn": "The nucleus contains positively charged protons; orbiting electrons carry the opposing negative charge.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        9
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-439",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Nguyên tử trung hòa khi tổng điện tích dương proton bằng độ lớn tổng điện tích âm electron.",
+      "explanationEn": "Equal positive proton and negative electron charges cancel, leaving zero net charge.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        9
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-440",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Electron mang điện âm; proton mang điện dương.",
+      "explanationEn": "An electron carries negative charge; a proton carries positive charge.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        9
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-441",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Mất electron âm để lại điện tích dương hạt nhân dư.",
+      "explanationEn": "Losing negative electrons leaves an excess of positive nuclear charge.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        9
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-442",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Thêm electron âm làm điện tích tổng âm mà không đổi hạt nhân.",
+      "explanationEn": "Adding negative electrons makes net charge negative without changing the nucleus.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        9
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-443",
+      "type": "component",
+      "componentIds": [
+        "thermocouple"
+      ],
+      "explanationVi": "Thermocouple dựa trên hiệu ứng Seebeck: hai vật liệu dẫn khác nhau có chênh lệch nhiệt độ giữa mối đo và mối tham chiếu tạo suất điện động. Không chỉ phụ thuộc nhiệt độ tuyệt đối của một mối nối.",
+      "explanationEn": "A heated junction of dissimilar metals generates thermoelectric EMF, the thermocouple principle.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        10
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-444",
+      "type": "component",
+      "componentIds": [
+        "static-discharger"
+      ],
+      "explanationVi": "Ma sát/tiếp xúc và tách hai vật liệu có thể phân bố lại điện tích, gây tĩnh điện. Static discharger của máy bay là liên hệ ứng dụng, không phải bộ phận tạo tĩnh điện.",
+      "explanationEn": "Friction transfers charge between materials, leaving electrostatic charge separation.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        10
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-445",
+      "type": "component",
+      "componentIds": [
+        "primary-cell"
+      ],
+      "explanationVi": "Primary cell chuyển hóa hóa năng thành điện năng bằng phản ứng điện hóa; theo Oxford, không thiết kế để nạp lại. Secondary cell cũng dùng nguyên lý điện hóa.",
+      "explanationEn": "A primary cell uses chemical electron transfer between electrodes to create voltage.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        59,
+        10
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-446",
+      "type": "component",
+      "componentIds": [
+        "photoelectric-cell"
+      ],
+      "explanationVi": "Photoelectric cell tạo đáp ứng điện khi nhận ánh sáng; tùy loại có thể sinh điện áp/dòng hoặc thay đổi tính dẫn.",
+      "explanationEn": "Light incident on a photoelectric cell produces its electrical response.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        10
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-447",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Hiệu điện thế đo bằng volt; 1 V = 1 J/C.",
+      "explanationEn": "Potential difference is energy per charge and is measured in volts, not current or power units.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        10,
+        13
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-448",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Công suất điện là tốc độ truyền năng lượng, đo bằng watt.",
+      "explanationEn": "Electrical power is the rate of energy transfer, measured in watts.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        13
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-449",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Một ohm cho dòng một ampere khi đặt một volt.",
+      "explanationEn": "One ohm allows one ampere when one volt is applied.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        12,
+        13
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-450",
+      "type": "component",
+      "componentIds": [
+        "ammeter"
+      ],
+      "explanationVi": "Ammeter đo dòng điện. Trong mạch mẫu giáo trình, ammeter mắc nối tiếp; hệ thống đo dòng máy bay có thể sử dụng shunt hoặc cảm biến khác.",
+      "explanationEn": "An ammeter is inserted into the current path and measures amperes passing through it.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        11,
+        13
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-451",
+      "type": "component",
+      "componentIds": [
+        "electrical-conductor"
+      ],
+      "explanationVi": "Vật dẫn kim loại có electron có khả năng dịch chuyển; các môi trường dẫn điện khác có thể có hạt tải khác.",
+      "explanationEn": "Mobile free electrons allow charge to move through a conductor under an applied voltage.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        9,
+        13
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-452",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "EMF có đơn vị volt, biểu thị năng lượng nguồn cung cấp trên một đơn vị điện tích; không nhất thiết bằng điện áp terminal khi có tải.",
+      "explanationEn": "EMF is a voltage and therefore uses volts rather than ohms, amperes or watts.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        10,
+        13
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-453",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Cặp đại lượng–đơn vị đúng là điện trở với ohm; các cặp còn lại sai đơn vị.",
+      "explanationEn": "The valid quantity-unit pairing is resistance with ohm; the other offered pairs mismatch their units.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        12,
+        13
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-454",
+      "type": "calculation",
+      "componentIds": [
+        "resistor"
+      ],
+      "explanationVi": "Ba điện trở 60 Ω mắc song song: 1/Rt = 3/60 = 1/20; Rt = 20 Ω. Giả thiết điện trở lý tưởng.",
+      "explanationEn": "Three equal 60 Ω branches give 1/R=3/60, so total resistance is 20 Ω.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        15
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-455",
+      "type": "component",
+      "componentIds": [
+        "voltmeter"
+      ],
+      "explanationVi": "Voltmeter đo hiệu điện thế giữa hai điểm, mắc song song trong mạch đo mẫu. Giữ key A theo lựa chọn, phân biệt EMF của nguồn với terminal voltage khi có tải.",
+      "explanationEn": "A voltmeter measures potential difference across two points, including a source's EMF when appropriately connected.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        11,
+        13
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-456",
+      "type": "calculation",
+      "componentIds": [],
+      "explanationVi": "Trong mạch DC, P=VI; với AC sinusoidal, công suất tác dụng còn phụ thuộc power factor (P=Vrms×Irms×cosφ trong mô hình một pha).",
+      "explanationEn": "For the stated DC model, electrical power equals voltage multiplied by current: P=VI.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        13
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-457",
+      "type": "calculation",
+      "componentIds": [
+        "resistor"
+      ],
+      "explanationVi": "Điện trở nối tiếp: Rt=ΣRi; cùng dòng qua các phần tử.",
+      "explanationEn": "Series resistors carry the same current and their individual voltage drops add, so their resistances add.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        14,
+        13
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-458",
+      "type": "calculation",
+      "componentIds": [
+        "resistor"
+      ],
+      "explanationVi": "Điện trở song song: 1/Rt=Σ(1/Ri); điện áp giữa hai đầu mỗi nhánh bằng nhau.",
+      "explanationEn": "Each parallel branch has the same voltage; adding branch currents gives 1/Rtotal=Σ(1/Rbranch).",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        15
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-459",
+      "type": "calculation",
+      "componentIds": [],
+      "explanationVi": "I=V/R cho phần tử tuân định luật Ohm, dùng hiệu điện thế thực tế hai đầu phần tử. Giữ nguyên ba lựa chọn của đề.",
+      "explanationEn": "Rearranging V=IR gives I=V/R; the original three-option item correctly uses EMF over resistance in C.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        13
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-460",
+      "type": "calculation",
+      "componentIds": [],
+      "explanationVi": "P=VI ⇒ V=P/I=80/8=10 V trong mạch DC.",
+      "explanationEn": "Using P=VI, supply voltage is V=P/I=80/8=10 V.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        13
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-461",
+      "type": "calculation",
+      "componentIds": [
+        "resistor"
+      ],
+      "explanationVi": "Theo Kirchhoff current law, tổng dòng vào nút bằng tổng dòng ra; I_total=ΣI_branch.",
+      "explanationEn": "Kirchhoff's junction law makes the supply current equal the sum of parallel branch currents.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        17,
+        15
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-462",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Sách dùng V hoặc E cho điện áp/suất điện động; I là dòng và R là điện trở.",
+      "explanationEn": "The book uses V or E for voltage/EMF; I denotes current and R resistance.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        10,
+        13
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-463",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Hiệu điện thế được biểu diễn bằng volt.",
+      "explanationEn": "Electrical potential difference is expressed in volts.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        10,
+        13
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-464",
+      "type": "calculation",
+      "componentIds": [
+        "resistor"
+      ],
+      "explanationVi": "Điện dẫn của các nhánh song song cộng nhau. Rt nhỏ hơn điện trở nhánh nhỏ nhất với các điện trở dương hữu hạn.",
+      "explanationEn": "Conductances add in parallel, so reciprocal total resistance equals the sum of individual reciprocals.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        15
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-465",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Dòng điện đo tốc độ chuyển điện tích, biểu diễn bằng ampere.",
+      "explanationEn": "Current measures charge flow rate and is expressed in amperes.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        11,
+        13
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-466",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Suất điện động có đơn vị volt, cùng đơn vị với hiệu điện thế.",
+      "explanationEn": "Electromotive force has the unit volt, the same unit as potential difference.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        10,
+        13
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-467",
+      "type": "calculation",
+      "componentIds": [],
+      "explanationVi": "Ohm: V=IR ⇒ I=V/R với R không đổi.",
+      "explanationEn": "Ohm's law may be written V=IR or equivalently I=V/R.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        13
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-468",
+      "type": "calculation",
+      "componentIds": [],
+      "explanationVi": "Khi R không đổi, I tỉ lệ thuận V; khi V không đổi, I tỉ lệ nghịch R.",
+      "explanationEn": "For an ohmic resistor, I=V/R increases with voltage and decreases with resistance.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        13
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-469",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Đơn vị EMF là volt (V); giữ nguyên lựa chọn nguồn viết 'vol', ghi chú lỗi chính tả, không thay khóa.",
+      "explanationEn": "The correct unit is volt; the source option spells it 'vol', retained exactly as supplied.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        10,
+        13
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-470",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Hiệu điện thế chính là điện áp, nên đơn vị là volt.",
+      "explanationEn": "Potential difference is voltage, so its unit is the volt.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        10,
+        13
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-471",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Ampere là đơn vị dòng điện, không đo điện trở hay năng lượng.",
+      "explanationEn": "An ampere is the current unit; it does not measure resistance or energy.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        11,
+        13
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-472",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Điện trở đo bằng ohm, xác định bởi tỷ số điện áp trên dòng điện.",
+      "explanationEn": "Resistance is measured in ohms, defined by the voltage-to-current ratio.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        12,
+        13
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-473",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Công suất là năng lượng truyền trên đơn vị thời gian, đơn vị điện là watt.",
+      "explanationEn": "Power is energy transferred per unit time and its electrical unit is watt.",
+      "enRevisionNeeded": false,
+      "sourcePages": [
+        13
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-474",
+      "type": "calculation",
+      "componentIds": [],
+      "explanationVi": "1250 Ω ÷ 1000 = 1,25 kΩ.",
+      "explanationEn": "Kilo means 1000, so 1250 Ω divided by 1000 is 1.25 kΩ.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        12
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-475",
+      "type": "calculation",
+      "componentIds": [],
+      "explanationVi": "1,5 MΩ × 1000 = 1500 kΩ.",
+      "explanationEn": "One megaohm equals 1000 kilohms, so 1.5 MΩ equals 1500 kΩ.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        12
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-476",
+      "type": "calculation",
+      "componentIds": [],
+      "explanationVi": "550 kΩ ÷ 1000 = 0,55 MΩ.",
+      "explanationEn": "Divide kilohms by 1000 to obtain megaohms: 550 kΩ=0.55 MΩ.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        12
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-477",
+      "type": "calculation",
+      "componentIds": [
+        "resistor"
+      ],
+      "explanationVi": "Với R cố định, I=V/R và P=V²/R tăng khi V tăng; công suất tăng theo bình phương điện áp.",
+      "explanationEn": "With constant resistance, I=V/R and P=V²/R both increase when applied voltage rises.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        14,
+        13
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified"
+    },
+    {
+      "uid": "AGK-478",
+      "type": "calculation",
+      "componentIds": [
+        "resistor"
+      ],
+      "explanationVi": "Đã mở và kiểm tra hình gốc câu hỏi: ba điện trở nối tiếp 10 kΩ, 1 kΩ, 500 Ω. Đổi 500 Ω=0,5 kΩ; Rt=10+1+0,5=11,5 kΩ. Key C.",
+      "explanationEn": "The inspected diagram has series values 10 kΩ, 1 kΩ and 500 Ω: 10+1+0.5=11.5 kΩ.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        14
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical principles; A321 examples only where separately verified",
+      "originalFigure": {
+        "imageKey": "nx_native_1cc203f8ada639a7b9fd",
+        "role": "stem",
+        "verifiedThisPass": true,
+        "valuesOhms": [
+          10000,
+          1000,
+          500
+        ],
+        "topology": "series",
+        "resultOhms": 11500,
+        "preserveOriginal": true
+      }
+    }
+  ],
+  "sourceDiagramCandidates": [
+    {
+      "pages": [
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "figures": [
+        "1.4",
+        "1.5",
+        "1.6",
+        "1.7",
+        "1.8",
+        "1.9"
+      ],
+      "componentIds": [
+        "resistor"
+      ],
+      "status": "source text checked; figures not visually inspected"
+    },
+    {
+      "pages": [
+        59
+      ],
+      "componentIds": [
+        "primary-cell"
+      ],
+      "status": "source text checked; figure inspection pending"
+    }
+  ],
+  "visualSearchQueue": [
+    {
+      "id": "thermocouple",
+      "query": "A321 engine EGT thermocouple probe actual engine-specific component",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "static-discharger",
+      "query": "Airbus A321 wing trailing edge static discharge wick close up",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "ammeter",
+      "query": "aircraft electrical current sensor shunt component",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "voltmeter",
+      "query": "aircraft electrical voltmeter component generic",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "resistor",
+      "query": "aircraft electrical resistor component and circuit symbol",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "primary-cell",
+      "query": "primary dry cell cross section generic",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "photoelectric-cell",
+      "query": "photoelectric cell generic",
+      "status": "pending model/photo/license verification"
+    }
+  ],
+  "learningDesign": {
+    "dcCircuit": "Use original stem circuit unchanged; solution diagrams only after reveal. Shared calculation and answer across quick and detailed modes. Distinguish generic DC circuit examples from actual A321 bus architecture.",
+    "canonicalFormulas": [
+      "V=IR",
+      "P=VI",
+      "P=I²R",
+      "P=V²/R",
+      "Rseries=ΣRi",
+      "1/Rparallel=Σ(1/Ri)"
+    ]
+  }
+}
