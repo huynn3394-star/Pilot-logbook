@@ -1,0 +1,625 @@
+{
+  "schemaVersion": 1,
+  "scope": "AGK-558..585",
+  "status": "draft-not-integrated",
+  "source": "Oxford Electrics and Electronics 2014, physical PDF pages 89,101,118–121,127–133,138",
+  "questions": [
+    {
+      "uid": "AGK-558",
+      "type": "component",
+      "componentIds": [
+        "rotary-actuator",
+        "fuel-valve"
+      ],
+      "explanationVi": "Rotary actuator dùng reversible motor và gearbox để quay output shaft, ví dụ van nhiên liệu/dầu trong Oxford. Không mặc định mọi valve A321 dùng motor điện trực tiếp; phân biệt thiết kế electric, hydraulic hoặc pneumatic.",
+      "explanationEn": "Rotary actuators turn valve shafts, making them suitable for remote fuel-cock operation.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        120,
+        118
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic DC motor/generation principles; A321 examples only with verified architecture"
+    },
+    {
+      "uid": "AGK-559",
+      "type": "component",
+      "componentIds": [
+        "limit-microswitch",
+        "actuator"
+      ],
+      "explanationVi": "Limit microswitches giới hạn hành trình bằng cách đổi trạng thái mạch khi tới vị trí cuối. Các actuator hiện đại có thể dùng cảm biến vị trí/logic khác.",
+      "explanationEn": "End-position microswitches interrupt drive at the permitted travel limits.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        118
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic DC motor/generation principles; A321 examples only with verified architecture"
+    },
+    {
+      "uid": "AGK-560",
+      "type": "system",
+      "componentIds": [
+        "dc-generator",
+        "equalizing-circuit"
+      ],
+      "explanationVi": "Trong mô hình DC generators song song của Oxford, equalizing circuit điều chỉnh kích từ để giảm sai lệch điện áp và chia dòng tải. Không đồng nhất với A321 có hai AC generators và logic contactor riêng.",
+      "explanationEn": "Equalizing feedback finely adjusts each generator's field current to match voltages and share load.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        101,
+        118
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic DC motor/generation principles; A321 examples only with verified architecture"
+    },
+    {
+      "uid": "AGK-561",
+      "type": "system",
+      "componentIds": [
+        "rotary-actuator",
+        "position-indicator"
+      ],
+      "explanationVi": "Oxford mô tả lights hoặc doll's eye/prism indicator báo vị trí OPEN/SHUT hoặc trạng thái không xác định. Không gán loại chỉ báo cơ điện cũ cho ECAM A321.",
+      "explanationEn": "Lamps or electromagnetic doll's-eye indicators report remotely operated valve position.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        121,
+        118
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic DC motor/generation principles; A321 examples only with verified architecture"
+    },
+    {
+      "uid": "AGK-562",
+      "type": "component",
+      "componentIds": [
+        "press-to-test-light"
+      ],
+      "explanationVi": "Press-to-test kiểm tra khả năng sáng của filament và mạch thử theo PDF 120; không chứng minh toàn bộ actuator circuit hoặc vị trí valve đúng. Giữ A với giới hạn này.",
+      "explanationEn": "A successful lamp test confirms its test supply and lamp path; it is not alone proof that the commanded mechanism moved.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        120,
+        118
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic DC motor/generation principles; A321 examples only with verified architecture"
+    },
+    {
+      "uid": "AGK-563",
+      "type": "component",
+      "componentIds": [
+        "rectifier"
+      ],
+      "explanationVi": "Rectifier chỉnh lưu AC thành DC; TR kết hợp biến áp và chỉnh lưu. A321 dùng TR1/TR2/ESS TR trong hệ DC.",
+      "explanationEn": "A rectifier passes current preferentially in one direction to obtain DC from AC.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        130
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic DC motor/generation principles; A321 examples only with verified architecture"
+    },
+    {
+      "uid": "AGK-564",
+      "type": "system",
+      "componentIds": [
+        "linear-actuator",
+        "inching-control"
+      ],
+      "explanationVi": "Inching control trong sơ đồ linear actuator cho phép chuyển động từng đoạn và dừng ở vị trí trung gian; không phải tất cả linear actuator đều dùng kiểu điều khiển này.",
+      "explanationEn": "Inching control stops a linear actuator at intermediate positions rather than requiring full end-to-end travel.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        119,
+        118
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic DC motor/generation principles; A321 examples only with verified architecture"
+    },
+    {
+      "uid": "AGK-565",
+      "type": "component",
+      "componentIds": [
+        "friction-clutch",
+        "actuator"
+      ],
+      "explanationVi": "Friction clutch giới hạn torque truyền khi quá tải cơ khí, bằng trượt theo thiết kế. Không nhầm với limit switch ngắt khi hết hành trình.",
+      "explanationEn": "A slipping friction clutch limits transmitted torque when the driven mechanism jams or overloads.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        120,
+        118
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic DC motor/generation principles; A321 examples only with verified architecture"
+    },
+    {
+      "uid": "AGK-566",
+      "type": "system",
+      "componentIds": [
+        "reverse-current-relay",
+        "dc-generator"
+      ],
+      "explanationVi": "Khi điện áp DC generator thấp hơn battery và reverse current đạt ngưỡng relay, cut-out mở. Chênh lệch áp đơn thuần không xác định chính xác ngưỡng trip.",
+      "explanationEn": "Once generator voltage falls below battery voltage, reverse current causes the cut-out to open.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        129
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic DC motor/generation principles; A321 examples only with verified architecture"
+    },
+    {
+      "uid": "AGK-567",
+      "type": "component",
+      "componentIds": [
+        "reverse-current-relay"
+      ],
+      "explanationVi": "Reverse-current cut-out cách ly DC generator khi có dòng ngược, tránh battery cấp dòng trở lại generator.",
+      "explanationEn": "The cut-out prevents the battery driving current backward into a stopped or weak generator.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        129
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic DC motor/generation principles; A321 examples only with verified architecture"
+    },
+    {
+      "uid": "AGK-568",
+      "type": "system",
+      "componentIds": [
+        "reverse-current-relay"
+      ],
+      "explanationVi": "Trong hệ DC mẫu, điện áp generator thấp hơn battery có thể làm đảo dòng và mở cut-out theo ngưỡng của relay.",
+      "explanationEn": "Lower generator voltage reverses current through the relay coil, releasing its contacts.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        130,
+        129
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic DC motor/generation principles; A321 examples only with verified architecture"
+    },
+    {
+      "uid": "AGK-569",
+      "type": "component",
+      "componentIds": [
+        "reverse-current-relay"
+      ],
+      "explanationVi": "Generator cut-out bảo vệ khỏi dòng battery ngược vào generator windings; khác A321 GCU điều khiển generator line contactor trong mạng AC.",
+      "explanationEn": "Isolation prevents generator windings from becoming an unwanted battery load.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        129
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic DC motor/generation principles; A321 examples only with verified architecture"
+    },
+    {
+      "uid": "AGK-570",
+      "type": "system",
+      "componentIds": [
+        "reverse-current-relay",
+        "dc-generator"
+      ],
+      "explanationVi": "Nếu cut-out kẹt đóng lúc generator dừng, battery có thể cấp dòng vào winding, gây quá nhiệt và làm hỏng generator. Đây là cơ chế lỗi giả định, không phải chẩn đoán duy nhất.",
+      "explanationEn": "Stuck-closed contacts allow heavy battery current through the stopped generator, causing overheating and possible burnout.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        101,
+        129
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic DC motor/generation principles; A321 examples only with verified architecture"
+    },
+    {
+      "uid": "AGK-571",
+      "type": "component",
+      "componentIds": [
+        "differential-cut-out"
+      ],
+      "explanationVi": "Differential cut-out trong ví dụ DC song song kiểm tra chênh áp trước khi nối nguồn mới, giúp tránh circulating current. Không áp dụng ngưỡng của sơ đồ này cho AC A321.",
+      "explanationEn": "A differential cut-out connects a new generator only when its voltage satisfies the required relation to the live bus.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        130,
+        129
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic DC motor/generation principles; A321 examples only with verified architecture"
+    },
+    {
+      "uid": "AGK-572",
+      "type": "system",
+      "componentIds": [
+        "reverse-current-relay"
+      ],
+      "explanationVi": "Tiếp điểm công suất của generator cut-out mắc nối tiếp đường cấp generator đến bus, khác cuộn cảm nhận điều khiển relay.",
+      "explanationEn": "Output contacts sit in series between generator and bus, allowing the relay to disconnect generator current.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        129
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic DC motor/generation principles; A321 examples only with verified architecture"
+    },
+    {
+      "uid": "AGK-573",
+      "type": "system",
+      "componentIds": [
+        "reverse-current-relay"
+      ],
+      "explanationVi": "Giữ key D (26 V), cảnh báo ambiguous: Oxford PDF 129 chỉ nêu preset voltage và generator cao hơn battery; chưa đủ dữ kiện xác nhận ngưỡng 26 V. Không suy ra trị số cho A321.",
+      "explanationEn": "Source key D is retained. The relay closes after generator voltage exceeds battery voltage; about 26 V is plausible for a 24 V battery but the prose does not specify that exact threshold.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        129
+      ],
+      "assessment": "ambiguous",
+      "reassessment": "ambiguous-retained-threshold-unverified",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic DC motor/generation principles; A321 examples only with verified architecture"
+    },
+    {
+      "uid": "AGK-574",
+      "type": "component",
+      "componentIds": [
+        "reverse-current-relay"
+      ],
+      "explanationVi": "Trong giáo trình, generator cut-out còn được gọi reverse-current relay; chức năng liên quan bảo vệ DC generator khỏi dòng ngược.",
+      "explanationEn": "Generator cut-out and reverse-current relay name the same protective function in this DC system.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        129
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic DC motor/generation principles; A321 examples only with verified architecture"
+    },
+    {
+      "uid": "AGK-575",
+      "type": "system",
+      "componentIds": [
+        "battery",
+        "dc-bus"
+      ],
+      "explanationVi": "Trong mạch DC đơn giản, nếu generator bị tách và battery còn nối bus, battery cấp các tải song song. Không suy ra mọi tải A321 vẫn được cấp khi một GEN mất.",
+      "explanationEn": "With generator output disconnected, battery voltage remains across the parallel connected loads.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        101,
+        129
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic DC motor/generation principles; A321 examples only with verified architecture"
+    },
+    {
+      "uid": "AGK-576",
+      "type": "system",
+      "componentIds": [
+        "ammeter",
+        "voltmeter"
+      ],
+      "explanationVi": "Key A mô tả một thiết kế đồng hồ DC truyền thống: mỗi nguồn có load meter và một voltmeter chọn kênh. Không phải bố trí ECAM A321.",
+      "explanationEn": "Each source has an ammeter for load sharing, while one selectable voltmeter can compare generator and battery voltages.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        132
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic DC motor/generation principles; A321 examples only with verified architecture"
+    },
+    {
+      "uid": "AGK-577",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Generator chuyển cơ năng thành điện năng bằng electromagnetic induction; không bắt buộc winding phải quay nếu từ thông biến thiên.",
+      "explanationEn": "A rotating conductor cuts magnetic flux, inducing voltage and converting mechanical power to electrical power.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        89,
+        129
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "generic DC motor/generation principles; A321 examples only with verified architecture"
+    },
+    {
+      "uid": "AGK-578",
+      "type": "component",
+      "componentIds": [
+        "voltmeter"
+      ],
+      "explanationVi": "Voltmeter đo potential difference giữa hai điểm đã chọn, cả khi cut-out mở hay đóng. Key C không có nghĩa tự động đo tất cả phía của relay.",
+      "explanationEn": "A voltmeter indicates electrical pressure at its selected points whether or not generator cut-out contacts are closed.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        133,
+        132
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic DC motor/generation principles; A321 examples only with verified architecture"
+    },
+    {
+      "uid": "AGK-579",
+      "type": "system",
+      "componentIds": [
+        "generator-warning-light",
+        "dc-generator"
+      ],
+      "explanationVi": "Key B theo mạch cảnh báo DC trong Oxford. Generator warning cho thấy nguồn không cấp bus như dự kiến trong thiết kế đó; ý nghĩa và logic ECAM A321 phải theo FCOM.",
+      "explanationEn": "The warning indicates the generator is no longer providing the expected bus supply; the cut-out normally isolates it.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        130,
+        129
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic DC motor/generation principles; A321 examples only with verified architecture"
+    },
+    {
+      "uid": "AGK-580",
+      "type": "system",
+      "componentIds": [
+        "ammeter",
+        "generator-warning-light"
+      ],
+      "explanationVi": "Theo Oxford, warning light cùng load meter giảm/zero hoặc battery ammeter báo discharge có thể chỉ mất generator. Cần phân biệt loại đồng hồ; không dùng dấu hiệu đơn lẻ để xác định lỗi A321.",
+      "explanationEn": "Loss of generator output gives a zero load-meter reading or battery discharge indication and illuminates its warning.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        138,
+        132
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic DC motor/generation principles; A321 examples only with verified architecture"
+    },
+    {
+      "uid": "AGK-581",
+      "type": "system",
+      "componentIds": [
+        "generator-warning-light",
+        "reverse-current-relay"
+      ],
+      "explanationVi": "Trong sơ đồ DC được mô tả, warning light liên hệ cut-out/reverse-current detector. Không khái quát mọi warning circuit.",
+      "explanationEn": "Below-battery generator voltage opens the cut-out and operates the generator warning circuit.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        130,
+        129
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic DC motor/generation principles; A321 examples only with verified architecture"
+    },
+    {
+      "uid": "AGK-582",
+      "type": "component",
+      "componentIds": [
+        "ammeter"
+      ],
+      "explanationVi": "Nếu generator mất đầu ra, ammeter riêng của generator giảm; battery ammeter có thể báo discharge. Các nguồn khác có thể tăng tải.",
+      "explanationEn": "A failed generator contributes little or no current, so its ammeter reading falls toward zero.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        132
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic DC motor/generation principles; A321 examples only with verified architecture"
+    },
+    {
+      "uid": "AGK-583",
+      "type": "system",
+      "componentIds": [
+        "dc-generator"
+      ],
+      "explanationVi": "Key D phản ánh đáp án textbook cho hệ DC tổng quát, không phải quy trình xử lý trên A321. Áp dụng ECAM/QRH/SOP theo tình huống và loại tàu bay, không chuyển lựa chọn đề thành lệnh thao tác.",
+      "explanationEn": "The source's general failure response isolates the failed generator and sheds unnecessary loads to conserve remaining power.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        138
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic DC motor/generation principles; A321 examples only with verified architecture"
+    },
+    {
+      "uid": "AGK-584",
+      "type": "system",
+      "componentIds": [
+        "dc-generator",
+        "dc-bus"
+      ],
+      "explanationVi": "On line nghĩa là generator được nối vào mạng và có thể cấp tải; song song với generator khác chỉ là kiến trúc cụ thể của đề, không phải định nghĩa bắt buộc. A321 không được mô tả như mạng DC song song này.",
+      "explanationEn": "On line means connected to the electrical system and actually supplying power in parallel with other sources.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        127,
+        129
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic DC motor/generation principles; A321 examples only with verified architecture"
+    },
+    {
+      "uid": "AGK-585",
+      "type": "system",
+      "componentIds": [
+        "dc-generator"
+      ],
+      "explanationVi": "Key A theo kiến thức bảo vệ mạng DC; cách cô lập và load shedding thực tế phụ thuộc thiết kế, ECAM/QRH/SOP và logic tự động.",
+      "explanationEn": "Isolation prevents a failed generator from loading or destabilizing the remaining live supply.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        138
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic DC motor/generation principles; A321 examples only with verified architecture"
+    }
+  ],
+  "sourceDiagramCandidates": [
+    {
+      "pages": [
+        118,
+        119,
+        121
+      ],
+      "figures": [
+        "7.9",
+        "7.10",
+        "7.11"
+      ],
+      "componentIds": [
+        "rotary-actuator",
+        "linear-actuator",
+        "position-indicator"
+      ],
+      "status": "source text checked; figure inspection pending"
+    },
+    {
+      "pages": [
+        129,
+        132,
+        133
+      ],
+      "figures": [
+        "8.3",
+        "8.5",
+        "8.6"
+      ],
+      "componentIds": [
+        "reverse-current-relay",
+        "ammeter",
+        "voltmeter"
+      ],
+      "status": "source text checked; figure inspection pending"
+    }
+  ],
+  "a321TypeReference": {
+    "source": "HVN A320/A321 FCOM DSC-24-10-20 P1/4–2/4, 18 FEB 26",
+    "pdfPages": [
+      1857,
+      1858
+    ],
+    "verifiedThisPass": true,
+    "summaryVi": "GCU điều khiển điện áp/tần số GEN và bảo vệ mạng qua generator line contactor. TR1/TR2 chuyển AC thành DC; ESS TR cấp mạch DC essential theo cấu hình. Không áp dụng trực tiếp reverse-current cut-out hoặc differential cut-out của DC generator trong Oxford cho A321.",
+    "usage": "Internal validation; no restricted manual image or excerpt republished."
+  },
+  "visualSearchQueue": [
+    {
+      "id": "rotary-actuator",
+      "query": "Airbus A321 electrically actuated fuel valve motor actuator verified part",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "linear-actuator",
+      "query": "aircraft linear electromechanical screw jack actuator cutaway",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "limit-microswitch",
+      "query": "aircraft actuator limit microswitch",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "friction-clutch",
+      "query": "aircraft electromechanical actuator torque limiting friction clutch",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "reverse-current-relay",
+      "query": "aircraft DC generator reverse current cut out relay schematic generic",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "rectifier",
+      "query": "Airbus A321 transformer rectifier unit TRU actual component",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "generator-line-contactor",
+      "query": "Airbus A321 electrical generator line contactor verified part",
+      "status": "pending model/photo/license verification"
+    }
+  ]
+}
