@@ -18,7 +18,7 @@ Canonical question record keyed by UID. Add reviewed explanation in VI/EN and re
 ## Checklist and acceptance
 - [x] Inventory AGK UID, topic, source-audit status, image references; generate 782-row tracker.
 - [x] Identify existing shared study/review renderer and baseline bank hash.
-- [ ] Classify each UID as component, system diagram, calculation or abstract; identify all relevant component IDs.
+- [x] Draft classification and component ID assignment for all 782 UIDs (not final acceptance).
 - [ ] Resolve or explicitly document 42 flagged questions: 5 conflict, 10 insufficient, 27 ambiguous. Never claim resolution without adequate evidence.
 - [ ] Review every explanation: concise answer, why, mechanism, common distractor as appropriate, source reference; VI/EN consistent.
 - [ ] Collect real photos and useful diagrams, verify correct part/aircraft variant, annotate location; archive only assets with permission. Verify every required image.
@@ -39,3 +39,9 @@ P0: 42 flagged UIDs (existing audit status in CSV). P1: Airframes & Systems 210.
 - Separate CEO/NEO and XLR or engine/effectivity differences when relevant. For example A321 family excluding XLR uses mechanical rudder linkage to powered servocontrols; XLR has electrical rudder. Source: https://safetyfirst.airbus.com/use-of-rudder/ . Do not infer that all flight controls use identical architecture.
 - Each recognition asset needs verified model/variant, location, purpose, caption and alt text, URL, creator/licence, and review. Photos and diagrams must be suitable for redistribution before offline packaging. Project FCOM/FCTM are private reference only; do not upload their figures or text to repository without authorization.
 - Recheck AGK-001..094 against this policy; previous draft classification remains valid but visuals remain pending. No changes to original answers or scoring.
+
+## Registry inventory milestone
+- Verified 26 draft batches cover all 782 unique bank UIDs. 336 distinct draft IDs (physical parts, systems and abstract concepts; not 336 verified parts), 934 question-to-ID links across 599 questions. 183 without IDs are abstract/calculation; no component/system classification is missing an ID.
+- Registry: component-registry.inventory.json; question index: question-component-map.json. Four registry-input files preserve the extraction inputs for review. The original bank content is byte-for-byte equal to main as returned by the connector; forward and reverse references checked for every mapping.
+- 104 IDs have search candidates; 1 unlinked candidate (gcu), older Airframes visualReferences/visualCandidates still need normalization. No asset accepted. AGK-001..020 lack draft EN fields (baseline EN is present); AGK-011 has pending source-page review. All 42 inherited flags reviewed provisionally, not resolved.
+- Next acceptance step: separate component/system/concept taxonomy; review aliases (never collapse distinct parts), select canonical IDs and verified applicability, fill bilingual metadata and source/license fields. Reuse only approved assets. Current registry is inventory only and must not be published as accepted content. No runtime or main branch changes.
