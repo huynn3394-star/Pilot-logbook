@@ -1,0 +1,619 @@
+{
+  "schemaVersion": 1,
+  "scope": "AGK-499..528",
+  "status": "draft-not-integrated",
+  "source": "Oxford Electrics and Electronics 2014, physical PDF pages 60–66,101",
+  "questions": [
+    {
+      "uid": "AGK-499",
+      "type": "system",
+      "componentIds": [
+        "battery",
+        "voltmeter"
+      ],
+      "explanationVi": "On-load voltage check đánh giá khả năng duy trì điện áp dưới tải quy định. Điện áp hở mạch không đủ để xác nhận dung lượng; không thực hiện thử tải tự phát.",
+      "explanationEn": "A battery's unloaded voltage can look normal; the rated-load test shows whether voltage is maintained while supplying current.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        65
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general battery principle; A321-specific logic separately verified"
+    },
+    {
+      "uid": "AGK-500",
+      "type": "calculation",
+      "componentIds": [
+        "battery"
+      ],
+      "explanationVi": "Hai battery giống nhau mắc nối tiếp lý tưởng: 12+12=24 V, 40 Ah. Năng lượng danh định 960 Wh.",
+      "explanationEn": "Series connection adds 12+12=24 V while the same current passes both, leaving 40 Ah capacity.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        60
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general battery principle; A321-specific logic separately verified"
+    },
+    {
+      "uid": "AGK-501",
+      "type": "calculation",
+      "componentIds": [
+        "battery"
+      ],
+      "explanationVi": "Hai battery giống nhau mắc song song lý tưởng: 12 V, 40+40=80 Ah. Năng lượng danh định 960 Wh. Không phải hướng dẫn ghép battery thực tế.",
+      "explanationEn": "Parallel connection keeps 12 V and adds capacities: 40+40=80 Ah.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        60
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general battery principle; A321-specific logic separately verified"
+    },
+    {
+      "uid": "AGK-502",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Key C: PDF 65 nêu thử dung lượng mỗi 3 tháng theo giáo trình 2014. Không phải chu kỳ bảo dưỡng bắt buộc hiện hành cho A321; theo chương trình được phê chuẩn.",
+      "explanationEn": "The cited 2014 maintenance scheme specifies a three-month capacity test; it is the source's interval rather than a universal present-day schedule.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        65
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general battery principle; A321-specific logic separately verified"
+    },
+    {
+      "uid": "AGK-503",
+      "type": "calculation",
+      "componentIds": [
+        "battery"
+      ],
+      "explanationVi": "Ba battery 12 V 40 Ah giống nhau nối tiếp: 36 V, 40 Ah.",
+      "explanationEn": "Three 12 V units add to 36 V in series, while capacity remains 40 Ah.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        60
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general battery principle; A321-specific logic separately verified"
+    },
+    {
+      "uid": "AGK-504",
+      "type": "calculation",
+      "componentIds": [
+        "battery"
+      ],
+      "explanationVi": "Theo giả thiết đề, I=40 Ah/10 h=4 A. Dung lượng thực tế phụ thuộc tốc độ xả, nhiệt độ, tình trạng và ngưỡng điện áp.",
+      "explanationEn": "At the assumed 10-hour rate, I=40 Ah/10 h=4 A.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        65,
+        60
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general battery principle; A321-specific logic separately verified"
+    },
+    {
+      "uid": "AGK-505",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Key C theo tiêu chí 80% rated capacity trong PDF 65. Không coi đây là tiêu chuẩn release-to-service chung cho mọi battery; không suy ra thời gian cấp điện khẩn cấp A321 từ tỷ lệ này.",
+      "explanationEn": "The source's serviceability criterion requires measured capacity of at least 80% of rated capacity.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        65
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general battery principle; A321-specific logic separately verified"
+    },
+    {
+      "uid": "AGK-506",
+      "type": "system",
+      "componentIds": [
+        "lead-acid-battery",
+        "voltmeter"
+      ],
+      "explanationVi": "Trong bài học lead-acid, dùng điện áp dưới tải quy định. Các phép thử thực tế theo approved manual.",
+      "explanationEn": "Applying the rated load tests useful terminal voltage under operating demand rather than open-circuit voltage alone.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        65
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general battery principle; A321-specific logic separately verified"
+    },
+    {
+      "uid": "AGK-507",
+      "type": "component",
+      "componentIds": [
+        "hydrometer",
+        "lead-acid-battery"
+      ],
+      "explanationVi": "Hydrometer đo specific gravity của điện dịch lead-acid dạng có thể đo; là chỉ báo state of charge, không tự xác nhận toàn bộ serviceability. Không dùng cách này cho Ni-Cd.",
+      "explanationEn": "For a lead-acid battery, electrolyte specific gravity tracks state of charge; this does not apply to NiCad.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        61
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic lead-acid; not assumed on A321"
+    },
+    {
+      "uid": "AGK-508",
+      "type": "system",
+      "componentIds": [
+        "battery",
+        "static-inverter"
+      ],
+      "explanationVi": "Battery cấp DC, không trực tiếp cấp tải AC. Static inverter biến đổi DC thành AC; A321 có inverter theo FCOM DSC-24-10-20.",
+      "explanationEn": "A battery supplies DC; feeding an AC bus requires conversion such as an inverter rather than direct connection.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        59,
+        101
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general battery principle; A321-specific logic separately verified"
+    },
+    {
+      "uid": "AGK-509",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "SG khoảng 1.270 khi đầy theo Oxford, phụ thuộc nhiệt độ và loại electrolyte. Không dùng như giới hạn bảo dưỡng chung.",
+      "explanationEn": "The book gives lead-acid electrolyte specific gravity of about 1.27 at full charge.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        61
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "generic lead-acid; not assumed on A321"
+    },
+    {
+      "uid": "AGK-510",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Lead-acid cell danh định 2 V theo sách; terminal voltage thay đổi theo SOC và tải.",
+      "explanationEn": "A lead-acid cell has approximately 2.0 V nominal on-load voltage, distinct from its 2.2 V off-load value.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        62,
+        60
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "generic lead-acid; not assumed on A321"
+    },
+    {
+      "uid": "AGK-511",
+      "type": "system",
+      "componentIds": [
+        "lead-acid-battery",
+        "voltmeter"
+      ],
+      "explanationVi": "Điện áp on-load giúp đánh giá sụt áp dưới tải; không thay thế phép thử dung lượng được quy định.",
+      "explanationEn": "Voltage under rated load reveals battery performance that an open-circuit reading may conceal.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        65
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic lead-acid; not assumed on A321"
+    },
+    {
+      "uid": "AGK-512",
+      "type": "calculation",
+      "componentIds": [
+        "lead-acid-battery"
+      ],
+      "explanationVi": "Key C: với lead-acid, 24 V danh định =12 cell ×2 V. Oxford dùng 2.2 V/cell khi off-load, xấp xỉ 26.4 V, gần lựa chọn 26 V. Không áp dụng cho Ni-Cd A321.",
+      "explanationEn": "A nominal 24 V lead-acid battery has 12 cells; at about 2.2 V off load each gives 26.4 V, nearest 26 V.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        62,
+        65
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic lead-acid; not assumed on A321"
+    },
+    {
+      "uid": "AGK-513",
+      "type": "system",
+      "componentIds": [
+        "battery-charger"
+      ],
+      "explanationVi": "Constant-voltage charging là mô hình lead-acid phổ biến trong Oxford. Ni-Cd có thể sử dụng phương thức điều khiển khác; A321 dùng BCL để giám sát nạp và điều khiển contactor, không suy ra một chế độ nạp duy nhất.",
+      "explanationEn": "Constant-voltage charging supplies diminishing current as the battery approaches the charging voltage.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        66,
+        60
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general battery principle; A321-specific logic separately verified"
+    },
+    {
+      "uid": "AGK-514",
+      "type": "calculation",
+      "componentIds": [
+        "battery"
+      ],
+      "explanationVi": "Hai battery giống nhau nối tiếp: voltage gấp đôi, Ah không đổi trong mô hình lý tưởng.",
+      "explanationEn": "Series batteries add voltage while retaining the same ampere-hour capacity.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        60
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general battery principle; A321-specific logic separately verified"
+    },
+    {
+      "uid": "AGK-515",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Ni-Cd cell danh định khoảng 1.2 V. 'Alkaline' trong câu theo ngữ cảnh Ni-Cd của sách, không phải mọi alkaline cell.",
+      "explanationEn": "The described alkaline NiCad cell has nominal on-load voltage of approximately 1.2 V.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        64
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general battery principle; A321-specific logic separately verified"
+    },
+    {
+      "uid": "AGK-516",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "SG 1.24–1.30 theo Oxford PDF 64 cho Ni-Cd electrolyte, không biến đổi đáng kể theo mức nạp; không dùng SG làm SOC gauge.",
+      "explanationEn": "The book gives alkaline electrolyte SG around 1.24–1.30 and warns that it does not track state of charge.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        64
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general battery principle; A321-specific logic separately verified"
+    },
+    {
+      "uid": "AGK-517",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Lead-acid electrolyte là dung dịch sulfuric acid trong nước; kiến thức nhận dạng hóa học, không phải hướng dẫn pha hoặc bảo dưỡng.",
+      "explanationEn": "Lead-acid electrolyte is sulphuric acid diluted with water.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        61
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "generic lead-acid; not assumed on A321"
+    },
+    {
+      "uid": "AGK-518",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Ni-Cd electrolyte là dung dịch potassium hydroxide; không đồng nhất với lead-acid.",
+      "explanationEn": "The NiCad alkaline electrolyte is potassium hydroxide solution, not sulphuric acid.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        64
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general battery principle; A321-specific logic separately verified"
+    },
+    {
+      "uid": "AGK-519",
+      "type": "calculation",
+      "componentIds": [
+        "lead-acid-battery"
+      ],
+      "explanationVi": "12 V / 2 V danh định mỗi lead-acid cell = 6 cell nối tiếp.",
+      "explanationEn": "Six nominal 2 V lead-acid cells in series produce 12 V.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        62,
+        60
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic lead-acid; not assumed on A321"
+    },
+    {
+      "uid": "AGK-520",
+      "type": "system",
+      "componentIds": [
+        "battery",
+        "voltmeter"
+      ],
+      "explanationVi": "Khi dòng tải gần 0, terminal voltage gần open-circuit EMF. Giá trị còn phụ thuộc trạng thái điện hóa và thời gian ổn định.",
+      "explanationEn": "With no load, there is no internal current drop, so terminal voltage indicates the battery's open-circuit EMF.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        65
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general battery principle; A321-specific logic separately verified"
+    },
+    {
+      "uid": "AGK-521",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Điện áp cell phụ thuộc hóa học vật liệu hoạt tính và electrolyte; kích thước/diện tích ảnh hưởng dung lượng chứ không đặt trực tiếp điện áp danh định.",
+      "explanationEn": "Cell chemistry and electrode materials set cell EMF; plate area primarily sets capacity.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        61,
+        60
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general battery principle; A321-specific logic separately verified"
+    },
+    {
+      "uid": "AGK-522",
+      "type": "component",
+      "componentIds": [
+        "lead-acid-battery"
+      ],
+      "explanationVi": "Theo PDF 62, mức điện dịch của lead-acid free-liquid được duy trì phủ bản cực. Chỉ là mô tả cấu tạo; không áp dụng cho sealed battery.",
+      "explanationEn": "Electrolyte must cover the active plates to maintain chemical contact and avoid exposed-plate damage.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        62,
+        61
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic lead-acid; not assumed on A321"
+    },
+    {
+      "uid": "AGK-523",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Key B theo lead-acid có thể bảo dưỡng trong Oxford. Không phải hướng dẫn thêm chất lỏng cho battery A321 hay loại sealed; mọi servicing theo AMM/CMM.",
+      "explanationEn": "Normal water loss is replenished with distilled water; adding acid would incorrectly alter electrolyte concentration.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        62,
+        61
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "generic lead-acid; not assumed on A321"
+    },
+    {
+      "uid": "AGK-524",
+      "type": "component",
+      "componentIds": [
+        "battery-vent"
+      ],
+      "explanationVi": "Giữ key A và cảnh báo ambiguous. Oxford PDF 62–63 mô tả thiết kế absorbed-liquid ít tràn nhưng chưa xác nhận trực tiếp cấu tạo non-spill vent; cần tài liệu bộ phận riêng.",
+      "explanationEn": "Source key A is retained. Non-spill arrangements retain corrosive electrolyte during manoeuvres; the cited text addresses spill prevention but not that vent's detailed design.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        62,
+        61
+      ],
+      "assessment": "ambiguous",
+      "reassessment": "ambiguous-retained",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general battery principle; A321-specific logic separately verified"
+    },
+    {
+      "uid": "AGK-525",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Trong mô hình sách, diện tích bản cực ảnh hưởng dung lượng; thực tế còn phụ thuộc lượng active material, cấu tạo, nhiệt độ và chế độ xả.",
+      "explanationEn": "More active plate area increases the charge that can be stored and delivered, raising Ah capacity.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        60
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "generic lead-acid; not assumed on A321"
+    },
+    {
+      "uid": "AGK-526",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Key D theo Oxford cho acid electrolyte; nhận biết chất trung hòa trong giáo trình, không phải quy trình xử lý tràn thực tế. Điện dịch ăn mòn; xử lý theo AMM/SDS và nhân sự được đào tạo.",
+      "explanationEn": "The book identifies sodium bicarbonate solution as the neutralizing agent for acid electrolyte spills.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        62,
+        61
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "generic lead-acid; not assumed on A321"
+    },
+    {
+      "uid": "AGK-527",
+      "type": "system",
+      "componentIds": [
+        "battery-contactor",
+        "battery-bus",
+        "hot-bus"
+      ],
+      "explanationVi": "Key C cho sơ đồ DC tổng quát. FCOM A321 xác nhận mỗi main battery kết nối thường trực với hot bus tương ứng; BCL điều khiển battery contactor. Không suy ra BAT OFF cách ly mọi mạch hoặc hot bus.",
+      "explanationEn": "Opening the battery master removes the battery's connection to the distribution bus; the live generator can continue supplying that bus.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        101
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general battery principle; A321-specific logic separately verified"
+    },
+    {
+      "uid": "AGK-528",
+      "type": "system",
+      "componentIds": [
+        "battery",
+        "dc-bus",
+        "battery-contactor"
+      ],
+      "explanationVi": "Key A cho sơ đồ generator/battery/load DC song song của Oxford PDF 101. A321 dùng AC generators, TRs và battery contactors/BCL; không đồng nhất với mạch DC đơn giản.",
+      "explanationEn": "The battery connects across the same DC bus as the loads and generator, permitting charging and emergency supply.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        101
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general battery principle; A321-specific logic separately verified"
+    }
+  ],
+  "visualReferences": [
+    {
+      "page": 63,
+      "figures": [
+        "4.6",
+        "4.7"
+      ],
+      "componentIds": [
+        "lead-acid-battery"
+      ],
+      "visualInspection": "page inspected",
+      "assetStatus": "source reference only; not A321 battery identification"
+    },
+    {
+      "page": 65,
+      "figures": [
+        "4.8"
+      ],
+      "componentIds": [
+        "battery"
+      ],
+      "visualInspection": "page inspected",
+      "assetStatus": "source reference only; qualitative cell discharge graph",
+      "existingImageKey": "nx_ELEC_pdf_65"
+    }
+  ],
+  "a321TypeReference": {
+    "source": "HVN A320/A321 FCOM DSC-24-10-20 P2/4, 18 FEB 26",
+    "pdfPages": [
+      1858
+    ],
+    "verifiedThisPass": true,
+    "summaryVi": "Hai main battery, mỗi bình dung lượng danh định 23 Ah, kết nối thường trực với hai hot bus tương ứng; mỗi bình có BCL giám sát charging và điều khiển battery contactor. Static inverter cấp AC từ battery theo điều kiện hệ thống. Không suy ra 46 Ah sử dụng được hoặc thời gian emergency supply từ phép cộng danh định.",
+    "usage": "Internal validation; no restricted manual excerpts or images republished."
+  },
+  "visualSearchQueue": [
+    {
+      "id": "battery",
+      "query": "Airbus A321 aircraft main battery Saft 23 Ah verified part",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "battery-contactor",
+      "query": "Airbus A320 A321 battery contactor aircraft electrical component",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "battery-charger",
+      "query": "Airbus A321 battery charge limiter BCL electrical unit",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "static-inverter",
+      "query": "Airbus A320 A321 static inverter unit",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "lead-acid-battery",
+      "query": "aircraft lead acid battery cutaway generic not A321",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "hydrometer",
+      "query": "lead acid battery hydrometer generic",
+      "status": "pending model/photo/license verification"
+    }
+  ],
+  "canonicalFormulas": [
+    "C_Ah=I×t",
+    "Vseries=ΣVi",
+    "Cparallel=ΣCi (matched batteries)",
+    "nominal energy Wh=V×Ah"
+  ],
+  "learningDesign": "Shared answer and calculation record for both review modes; distinguish theoretical battery arithmetic and approved A321 system data."
+}
