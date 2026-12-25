@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "status": "draft-not-integrated",
+  "batch": "visual-002",
+  "policy": "Photo candidates never render as approved without pixel/model/rights verification. Original educational SVGs are not photos, not copied manual drawings, and require rendering and technical review before app use. Offline manifest not changed.",
+  "blocker": "Image endpoints not accessible via web click; container DNS resolution failed for upload.wikimedia.org.",
+  "candidates": [
+    {
+      "id": "a321-aeroflot-refuelling",
+      "source": "https://commons.wikimedia.org/wiki/File:Aeroflot_A321_refueling_at_Tomsk_airport.jpg",
+      "revision": "https://commons.wikimedia.org/w/index.php?title=File:Aeroflot_A321_refueling_at_Tomsk_airport.jpg&oldid=1207033085",
+      "author": "Ilya Plekhanov",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "model": "Airbus A321 (subvariant not established from description)",
+      "date": "2015-08-04",
+      "scope": "A321 context only",
+      "ids": [
+        "refuelling-bowser",
+        "refuelling-coupling",
+        "bonding-lead"
+      ],
+      "note": "Refuelling scene confirmed by source description. Visibility of individual parts not confirmed.",
+      "metadataStatus": "source-page-checked",
+      "status": "candidate-not-approved",
+      "pixelInspection": "not-available",
+      "localAsset": null,
+      "sha256": null,
+      "relatedQuestionUids": [
+        "AGK-181",
+        "AGK-191",
+        "AGK-210"
+      ]
+    },
+    {
+      "id": "b738-pressure-valves",
+      "source": "https://commons.wikimedia.org/wiki/File:Outflow_Valve_and_Pressure_Relief_Valve_on_a_Boeing_737-800.jpg",
+      "author": "wsombeck",
+      "license": "Public domain dedication",
+      "licenseUrl": null,
+      "model": "Boeing 737-800",
+      "date": "2006-01-08 (source description; file history 2007)",
+      "scope": "generic comparison only; not A321",
+      "ids": [
+        "outflow-valve",
+        "safety-valve"
+      ],
+      "note": "Source identifies outflow and relief valves. Do not use as A321 recognition asset.",
+      "metadataStatus": "source-page-checked",
+      "status": "candidate-not-approved",
+      "pixelInspection": "not-available",
+      "localAsset": null,
+      "sha256": null,
+      "relatedQuestionUids": [
+        "AGK-106",
+        "AGK-107",
+        "AGK-109",
+        "AGK-120",
+        "AGK-121",
+        "AGK-126",
+        "AGK-128",
+        "AGK-130",
+        "AGK-133",
+        "AGK-134",
+        "AGK-137",
+        "AGK-138",
+        "AGK-139",
+        "AGK-141",
+        "AGK-144",
+        "AGK-145",
+        "AGK-149"
+      ]
+    },
+    {
+      "id": "a318-gear-brake-fan",
+      "source": "https://commons.wikimedia.org/wiki/File:Airbus_A318_Landing_Gear_(8604009277).jpg",
+      "author": "Joao Carlos Medau",
+      "license": "CC-BY-2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "model": "Airbus A318",
+      "date": "2013-03-26",
+      "scope": "A318 example only; A321 equivalence unverified",
+      "ids": [
+        "wheel",
+        "brake-pack",
+        "tyre"
+      ],
+      "note": "Source describes landing gear with brake fan; internal brake pack visibility not established.",
+      "metadataStatus": "source-page-checked",
+      "status": "candidate-not-approved",
+      "pixelInspection": "not-available",
+      "localAsset": null,
+      "sha256": null,
+      "relatedQuestionUids": [
+        "AGK-075",
+        "AGK-077",
+        "AGK-078",
+        "AGK-079",
+        "AGK-080",
+        "AGK-081",
+        "AGK-082",
+        "AGK-083",
+        "AGK-084",
+        "AGK-086",
+        "AGK-088",
+        "AGK-093",
+        "AGK-094"
+      ]
+    }
+  ],
+  "originalSchematics": [
+    {
+      "id": "principle-cabin-pressure",
+      "ids": [
+        "outflow-valve",
+        "safety-valve"
+      ],
+      "source": "FCOM DSC-21-20-20; physical PDF p309; internal function reference",
+      "alt": "Conceptual cabin enclosure, conditioned air inflow, controlled air outflow and independent pressure protection.",
+      "repoPath": "docs/agk-upgrade/visual-assets/principle-cabin-pressure.svg",
+      "commit": "3ab7fbcbe90597b742ea886b4583a0eed573e803",
+      "status": "original-schematic-draft-render-test-pending",
+      "relatedQuestionUids": [
+        "AGK-106",
+        "AGK-107",
+        "AGK-109",
+        "AGK-120",
+        "AGK-121",
+        "AGK-126",
+        "AGK-128",
+        "AGK-130",
+        "AGK-133",
+        "AGK-134",
+        "AGK-137",
+        "AGK-138",
+        "AGK-139",
+        "AGK-141",
+        "AGK-144",
+        "AGK-145",
+        "AGK-149"
+      ],
+      "bytesAsciiOnly": false
+    },
+    {
+      "id": "principle-hydraulic-accumulator",
+      "ids": [
+        "accumulator",
+        "separator-piston"
+      ],
+      "source": "FCOM DSC-29-10-20 p2176 (function); generic piston-type accumulator principle",
+      "alt": "Generic piston accumulator cross section, gas chamber separated from hydraulic fluid by movable piston.",
+      "repoPath": "docs/agk-upgrade/visual-assets/principle-hydraulic-accumulator.svg",
+      "commit": "3ef324bef0ca04c4db3c63801eeb9134e0c3b2fa",
+      "status": "original-schematic-draft-render-test-pending",
+      "relatedQuestionUids": [
+        "AGK-022",
+        "AGK-029",
+        "AGK-038",
+        "AGK-043",
+        "AGK-045",
+        "AGK-050",
+        "AGK-051",
+        "AGK-053",
+        "AGK-057",
+        "AGK-067"
+      ],
+      "bytesAsciiOnly": false
+    }
+  ],
+  "stats": {
+    "newPhotoCandidates": 3,
+    "cumulativePhotoCandidates": 7,
+    "newSourcePagesChecked": 3,
+    "cumulativeSourcePagesChecked": 6,
+    "originalSchematicsSaved": 2,
+    "schematicLinkedQuestions": 27,
+    "potentialPhotoQuestionCoverage": 49,
+    "acceptedPhotos": 0,
+    "acceptedSchematics": 0
+  }
+}
