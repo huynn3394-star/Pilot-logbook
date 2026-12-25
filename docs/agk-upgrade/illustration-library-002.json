@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "status": "original-illustration-draft-not-integrated",
+  "batch": "illustration-002",
+  "standard": "TECHNICAL-ILLUSTRATION-STANDARD.md",
+  "items": [
+    {
+      "id": "cutaway-non-return-valve",
+      "componentIds": [
+        "nrv"
+      ],
+      "visualType": "cutaway",
+      "modelScope": "Generic spring-loaded ball check valve; not A321-specific geometry",
+      "sources": [
+        {
+          "document": "Oxford Airframes and Systems",
+          "pdfPages": [
+            71,
+            73
+          ],
+          "scope": "one-way flow and hydraulic lock; ball-type example"
+        }
+      ],
+      "captionVi": "Van một chiều: áp suất đầu vào đủ lớn đẩy bi khỏi đế van; dòng ngược ép bi vào đế.",
+      "captionEn": "Forward differential pressure unseats the ball; reverse differential pressure seats it.",
+      "altVi": "Hai mặt cắt van bi có lò xo, trạng thái mở và đóng.",
+      "altEn": "Two ball check valve sections, open and seated.",
+      "limits": "Illustrative spring-loaded design; no actual cracking pressure or A321 part identity.",
+      "repoPath": "docs/agk-upgrade/visual-assets/cutaway-non-return-valve.svg",
+      "commit": "ea4e771dc69079c0aaf6584f2853d800a94b400f",
+      "status": "draft-source-checked-render-pending",
+      "creator": "AviLog original educational illustration",
+      "rightsStatus": "original drawing; redistribution review pending",
+      "relatedQuestionUids": [
+        "AGK-027",
+        "AGK-039",
+        "AGK-047",
+        "AGK-049"
+      ],
+      "review": {
+        "source": "checked scope",
+        "geometry": "not approved as actual part",
+        "technical": "draft",
+        "svgStaticSafety": "basic deny-list passed",
+        "render": "pending",
+        "offline": "pending",
+        "parity": "pending"
+      }
+    },
+    {
+      "id": "principle-hydraulic-relief",
+      "componentIds": [
+        "relief-valve",
+        "reservoir",
+        "pump"
+      ],
+      "visualType": "principle",
+      "modelScope": "Generic pump and pressure-relief circuit; FCOM reservoir function only",
+      "sources": [
+        {
+          "document": "Oxford Airframes and Systems",
+          "pdfPages": [
+            56,
+            71
+          ],
+          "scope": "pump flow and overpressure relief to reservoir"
+        },
+        {
+          "document": "HVN A320/A321 FCOM",
+          "section": "DSC-29-10-20",
+          "pdfPages": [
+            2177
+          ],
+          "scope": "reservoir pressurization; no claim of this exact circuit"
+        }
+      ],
+      "captionVi": "Van xả quá áp tạo đường hồi về thùng chứa khi đạt điều kiện mở. Bơm tạo dòng, áp suất phụ thuộc tải và trở lực.",
+      "captionEn": "A relief valve opens a return path to reservoir at its set condition; pump delivers flow and pressure depends on load.",
+      "altVi": "Bơm hút dầu từ thùng, cấp tải, nhánh van xả song song trở về thùng.",
+      "altEn": "Pump feeds a load; a parallel relief branch returns fluid to reservoir.",
+      "limits": "Generic simplified circuit; no A321 setting or protection architecture.",
+      "repoPath": "docs/agk-upgrade/visual-assets/principle-hydraulic-relief.svg",
+      "commit": "963936d7bab0a92b17638a0f1b1a7aba81bfb6db",
+      "status": "draft-source-checked-render-pending",
+      "creator": "AviLog original educational illustration",
+      "rightsStatus": "original drawing; redistribution review pending",
+      "relatedQuestionUids": [
+        "AGK-030",
+        "AGK-031",
+        "AGK-033",
+        "AGK-036",
+        "AGK-037",
+        "AGK-041",
+        "AGK-045",
+        "AGK-056",
+        "AGK-057",
+        "AGK-062",
+        "AGK-064",
+        "AGK-069"
+      ],
+      "review": {
+        "source": "checked scope",
+        "geometry": "not approved as actual part",
+        "technical": "draft",
+        "svgStaticSafety": "basic deny-list passed",
+        "render": "pending",
+        "offline": "pending",
+        "parity": "pending"
+      }
+    },
+    {
+      "id": "cutaway-oleo-torque-link",
+      "componentIds": [
+        "oleo-strut",
+        "torque-link"
+      ],
+      "visualType": "cutaway",
+      "modelScope": "Generic oleo-pneumatic strut and external torque links; not actual A321 drawing",
+      "sources": [
+        {
+          "document": "Oxford Airframes and Systems",
+          "pdfPages": [
+            96,
+            97,
+            104
+          ],
+          "scope": "gas spring, fluid damping, torque links and shimmy"
+        }
+      ],
+      "captionVi": "Khí nén tạo lực đàn hồi, dầu qua tiết lưu giảm chấn; torque links hạn chế xoay tương đối nhưng cho phép càng co giãn.",
+      "captionEn": "Compressed gas provides spring force; restricted oil flow damps movement. Torque links restrain relative rotation while permitting stroke.",
+      "altVi": "Càng giảm chấn dạng ống lồng, buồng khí và dầu, cặp thanh kéo dạng kéo.",
+      "altEn": "Telescoping shock strut with gas and oil regions and hinged scissor links.",
+      "limits": "Generic cutaway; gas/oil region and metering shown conceptually, not exact seal/orifice arrangement or A321 geometry.",
+      "repoPath": "docs/agk-upgrade/visual-assets/cutaway-oleo-torque-link.svg",
+      "commit": "ad192deab75faef5a98cb5085bdd16b6dd899c42",
+      "status": "draft-source-checked-render-pending",
+      "creator": "AviLog original educational illustration",
+      "rightsStatus": "original drawing; redistribution review pending",
+      "relatedQuestionUids": [
+        "AGK-071",
+        "AGK-087"
+      ],
+      "review": {
+        "source": "checked scope",
+        "geometry": "not approved as actual part",
+        "technical": "draft",
+        "svgStaticSafety": "basic deny-list passed",
+        "render": "pending",
+        "offline": "pending",
+        "parity": "pending"
+      }
+    },
+    {
+      "id": "cutaway-multidisc-brake",
+      "componentIds": [
+        "brake-pack"
+      ],
+      "visualType": "cutaway",
+      "modelScope": "Generic multidisc stack; A321 carbon multidisc principle confirmed; no actual stack count",
+      "sources": [
+        {
+          "document": "Oxford Airframes and Systems",
+          "pdfPages": [
+            135,
+            136,
+            138
+          ],
+          "scope": "rotors, stators, hydraulic pistons and friction"
+        },
+        {
+          "document": "HVN A320/A321 FCOM",
+          "section": "DSC-32-30-10",
+          "pdfPages": [
+            2489
+          ],
+          "scope": "carbon multidisc brakes"
+        }
+      ],
+      "captionVi": "Piston thủy lực ép cụm đĩa quay và đĩa tĩnh; ma sát chuyển động năng thành nhiệt. A321 sử dụng phanh carbon nhiều đĩa.",
+      "captionEn": "Hydraulic pistons compress alternating rotating and stationary discs; friction converts kinetic energy to heat. A321 uses carbon multidisc brakes.",
+      "altVi": "Mặt cắt giản lược cụm phanh, piston, pressure plate, các đĩa rotor và stator xen kẽ.",
+      "altEn": "Simplified brake stack with hydraulic piston, pressure plate and alternating rotor and stator discs.",
+      "limits": "Illustrative stack count, no vendor-specific brake construction, wear limits or maintenance advice.",
+      "repoPath": "docs/agk-upgrade/visual-assets/cutaway-multidisc-brake.svg",
+      "commit": "b42a27c2fc01a03e8c3be7dee0abbbfa58628cd5",
+      "status": "draft-source-checked-render-pending",
+      "creator": "AviLog original educational illustration",
+      "rightsStatus": "original drawing; redistribution review pending",
+      "relatedQuestionUids": [
+        "AGK-078",
+        "AGK-080",
+        "AGK-081",
+        "AGK-082",
+        "AGK-086"
+      ],
+      "review": {
+        "source": "checked scope",
+        "geometry": "not approved as actual part",
+        "technical": "draft",
+        "svgStaticSafety": "basic deny-list passed",
+        "render": "pending",
+        "offline": "pending",
+        "parity": "pending"
+      }
+    },
+    {
+      "id": "principle-anti-skid-a321",
+      "componentIds": [
+        "anti-skid",
+        "hydraulic-brake-system"
+      ],
+      "visualType": "principle",
+      "modelScope": "A320/A321 normal braking anti-skid functional relationship; supplied FCOM",
+      "sources": [
+        {
+          "document": "HVN A320/A321 FCOM",
+          "section": "DSC-32-30-10 P1/8–2/8",
+          "pdfPages": [
+            2489,
+            2490
+          ],
+          "scope": "BSCU, wheel tachometer, reference speed, release command; below 20 kt GS deactivation"
+        },
+        {
+          "document": "Oxford Airframes and Systems",
+          "pdfPages": [
+            139,
+            140
+          ],
+          "scope": "general electronic anti-skid; example cutoff approximately 20 mph, distinct from A321"
+        }
+      ],
+      "captionVi": "BSCU so sánh tốc độ bánh với tốc độ tham chiếu và ra lệnh giảm áp suất phanh khi bánh sắp trượt. FCOM A321: anti-skid ngắt dưới 20 kt GS; không dùng ngưỡng 20 mph của ví dụ Oxford.",
+      "captionEn": "BSCU compares wheel speed with reference speed and commands brake pressure release at impending skid. A321 FCOM: deactivated below 20 kt GS, distinct from the Oxford 20 mph example.",
+      "altVi": "Sơ đồ vòng điều khiển tốc độ bánh, tốc độ tham chiếu, BSCU, servo valve và phanh.",
+      "altEn": "Closed-loop functional diagram: wheel speed, reference speed, BSCU, servo valve and brake.",
+      "limits": "Normal braking conceptual diagram; not alternate brake logic, exact control law, procedures or full wiring.",
+      "repoPath": "docs/agk-upgrade/visual-assets/principle-anti-skid-a321.svg",
+      "commit": "6e0366babfdf4cfcf0bb803b7b172326b739ebca",
+      "status": "draft-source-checked-render-pending",
+      "creator": "AviLog original educational illustration",
+      "rightsStatus": "original drawing; redistribution review pending",
+      "relatedQuestionUids": [
+        "AGK-081",
+        "AGK-082",
+        "AGK-089",
+        "AGK-092"
+      ],
+      "review": {
+        "source": "checked scope",
+        "geometry": "not approved as actual part",
+        "technical": "draft",
+        "svgStaticSafety": "basic deny-list passed",
+        "render": "pending",
+        "offline": "pending",
+        "parity": "pending"
+      }
+    }
+  ],
+  "stats": {
+    "newOriginalAssets": 5,
+    "linkedQuestions": 25,
+    "verifiedRecognitionAssets": 0,
+    "acceptedAssets": 0
+  }
+}
