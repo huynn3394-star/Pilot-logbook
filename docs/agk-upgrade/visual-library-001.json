@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "status": "source-candidate-batch-not-integrated",
+  "batch": "visual-001",
+  "checkedOn": "2026-12-25",
+  "policy": "No candidate can render as verified until image pixels, aircraft/part scope, credit, license, local bytes and hash are checked. Context links are not proof of recognition. No external hotlinks in offline bundle.",
+  "stats": {
+    "candidates": 4,
+    "sourcePagesChecked": 3,
+    "distinctCandidateIds": 11,
+    "potentialQuestionCoverage": 26,
+    "inspectedImages": 0,
+    "packagedImages": 0,
+    "acceptedRecognitionAssets": 0
+  },
+  "candidates": [
+    {
+      "id": "a321-ohlza-main-gear-left",
+      "title": "Port side main landing gear of Finnair Airbus A321 OH-LZA.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Port_side_main_landing_gear_of_Finnair_Airbus_A321_OH-LZA.jpg",
+      "revisionSource": "https://commons.wikimedia.org/w/index.php?title=File:Port_side_main_landing_gear_of_Finnair_Airbus_A321_OH-LZA.jpg&oldid=631409917",
+      "author": "Markus Säynevirta",
+      "license": {
+        "id": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditRequired": true,
+        "markChanges": true,
+        "shareAlikeForAdaptations": true
+      },
+      "model": "A321-211",
+      "registration": "OH-LZA",
+      "date": "2017-02-22",
+      "metadataStatus": "source-page-checked",
+      "captionVi": "Càng chính bên trái A321-211 Finnair.",
+      "altVi": "Ảnh càng chính bên trái theo mô tả nguồn.",
+      "candidateLinks": [
+        {
+          "id": "oleo-strut",
+          "role": "context",
+          "note": "Inspect visible strut before identifying."
+        },
+        {
+          "id": "wheel",
+          "role": "context",
+          "note": "Inspect wheel visibility."
+        },
+        {
+          "id": "tyre",
+          "role": "context",
+          "note": "Inspect tyre visibility."
+        },
+        {
+          "id": "torque-link",
+          "role": "context",
+          "note": "Do not claim visible torque link before inspection."
+        }
+      ],
+      "sourceSubject": "Main landing gear; no dedicated main-gear ID in original bank registry.",
+      "status": "candidate-not-approved",
+      "pixelInspection": "blocked-download",
+      "localAsset": null,
+      "sha256": null,
+      "changes": null,
+      "relatedQuestionUids": [
+        "AGK-071",
+        "AGK-075",
+        "AGK-077",
+        "AGK-078",
+        "AGK-079",
+        "AGK-083",
+        "AGK-084",
+        "AGK-087",
+        "AGK-088",
+        "AGK-093",
+        "AGK-094"
+      ]
+    },
+    {
+      "id": "a321-ohlza-spoilers-flaps",
+      "title": "Starboard wing of Finnair Airbus A321 OH-LZA, spoilers and flaps open.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Starboard_wing_of_Finnair_Airbus_A321_OH-LZA,_spoilers_and_flaps_open.jpg",
+      "author": "Markus Säynevirta",
+      "license": {
+        "id": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditRequired": true,
+        "markChanges": true,
+        "shareAlikeForAdaptations": true
+      },
+      "model": "A321-211",
+      "registration": "OH-LZA",
+      "date": "2017-02-22",
+      "metadataStatus": "source-page-checked",
+      "captionVi": "Cánh phải với spoiler và flap mở sau hạ cánh theo mô tả nguồn.",
+      "altVi": "Cánh phải A321 với các tấm spoiler nâng và flap mở.",
+      "candidateLinks": [
+        {
+          "id": "lift-dumper",
+          "role": "context",
+          "note": "Ground spoiler context only."
+        },
+        {
+          "id": "roll-spoiler",
+          "role": "context",
+          "note": "Do not claim roll mode or identify specific panel numbers."
+        },
+        {
+          "id": "control-surface",
+          "role": "context",
+          "note": "General exterior surface context."
+        },
+        {
+          "id": "aileron",
+          "role": "context",
+          "note": "Source structured data mentions aileron; inspect before labeling."
+        }
+      ],
+      "status": "candidate-not-approved",
+      "pixelInspection": "blocked-download",
+      "localAsset": null,
+      "sha256": null,
+      "changes": null,
+      "relatedQuestionUids": [
+        "AGK-006",
+        "AGK-017",
+        "AGK-082",
+        "AGK-103"
+      ]
+    },
+    {
+      "id": "a321-tap-static-wicks",
+      "title": "Airbus 321-Winglets (Sharklets)-01ASD.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Airbus_321-Winglets_(Sharklets)-01ASD.jpg",
+      "author": "Asurnipal",
+      "license": {
+        "id": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditRequired": true,
+        "markChanges": true,
+        "shareAlikeForAdaptations": true
+      },
+      "model": "A321 (variant not identified by source)",
+      "registration": null,
+      "date": "2024-12-04",
+      "metadataStatus": "source-page-checked",
+      "captionVi": "Sharklet và các que phóng tĩnh điện của A321 Air Portugal theo mô tả nguồn.",
+      "altVi": "Cánh A321 và que phóng tĩnh điện ở đầu cánh.",
+      "candidateLinks": [
+        {
+          "id": "static-discharger",
+          "role": "recognition-candidate",
+          "note": "Source identifies static dischargers; verify actual pixels and placement."
+        }
+      ],
+      "status": "candidate-not-approved",
+      "pixelInspection": "blocked-download",
+      "localAsset": null,
+      "sha256": null,
+      "changes": null,
+      "relatedQuestionUids": [
+        "AGK-444",
+        "AGK-605"
+      ]
+    },
+    {
+      "id": "a321-rpc9928-v2500",
+      "title": "RP-C9928 engine MNL 2025-06-04.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:RP-C9928_engine_MNL_2025-06-04.jpg",
+      "author": null,
+      "reportedUploader": "LMP 2001",
+      "license": {
+        "id": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditRequired": true,
+        "markChanges": true,
+        "shareAlikeForAdaptations": true
+      },
+      "model": "A321-231, IAE V2500 (source search metadata)",
+      "registration": "RP-C9928",
+      "date": "2025-06-04",
+      "metadataStatus": "search-metadata-only-page-unavailable",
+      "captionVi": "Động cơ V2500 trên A321-231 theo thông tin tìm kiếm.",
+      "altVi": "Ảnh ngoại thất động cơ V2500, cần kiểm tra trực tiếp.",
+      "candidateLinks": [
+        {
+          "id": "engine-inlet",
+          "role": "context",
+          "note": "Check angle and inlet visibility."
+        },
+        {
+          "id": "fan",
+          "role": "context",
+          "note": "Do not label internal fan unless visible and verified."
+        }
+      ],
+      "status": "candidate-not-approved",
+      "pixelInspection": "blocked-download",
+      "localAsset": null,
+      "sha256": null,
+      "changes": null,
+      "relatedQuestionUids": [
+        "AGK-370",
+        "AGK-371",
+        "AGK-373",
+        "AGK-378",
+        "AGK-380",
+        "AGK-381",
+        "AGK-382",
+        "AGK-385",
+        "AGK-386"
+      ]
+    }
+  ]
+}
