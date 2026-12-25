@@ -1,0 +1,742 @@
+{
+  "schemaVersion": 1,
+  "scope": "AGK-675..709",
+  "status": "draft-not-integrated",
+  "source": "Oxford Electrics and Electronics 2014, physical PDF pages 194–204,207–211",
+  "questions": [
+    {
+      "uid": "AGK-675",
+      "type": "component",
+      "componentIds": [
+        "ac-generator"
+      ],
+      "explanationVi": "Alternator là máy phát AC; bộ chỉnh lưu nếu có nằm ở khâu chuyển đổi đầu ra, không thay đổi nguyên lý phát AC.",
+      "explanationEn": "An alternator generates alternating electrical output before any optional rectification.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        194
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-676",
+      "type": "system",
+      "componentIds": [
+        "ac-generator",
+        "synchronization"
+      ],
+      "explanationVi": "Trước khi ghép song song các AC generator đồng bộ, cần khớp điện áp, tần số, góc pha và thứ tự pha. Sau ghép còn cần điều khiển chia tải. Đây là nguyên lý hệ song song, không phải mô tả hoạt động hai IDG A321.",
+      "explanationEn": "Parallel AC sources must match voltage, frequency, phase and phase sequence before connection to avoid destructive circulating current.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        204
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-677",
+      "type": "component",
+      "componentIds": [
+        "stator"
+      ],
+      "explanationVi": "Trong rotating-field alternator phổ biến của Oxford, output lấy từ stationary armature/stator winding. Không khái quát cho mọi cấu hình máy phát.",
+      "explanationEn": "In the normal rotating-field arrangement, high load current is taken directly from stationary stator windings.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        194
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-678",
+      "type": "component",
+      "componentIds": [
+        "rotor"
+      ],
+      "explanationVi": "Rotor là phần quay; trong rotating-field alternator mẫu nó mang hệ tạo từ trường.",
+      "explanationEn": "The rotor is the moving member and carries the rotating magnetic field in this arrangement.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        194
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-679",
+      "type": "system",
+      "componentIds": [
+        "frequency-wild-generator"
+      ],
+      "explanationVi": "Theo mô hình frequency-wild của Oxford, không ghép song song trực tiếp hai nguồn có tần số biến thiên độc lập. Các hệ có bộ chuyển đổi công suất hoặc cơ chế đồng bộ riêng là trường hợp khác.",
+      "explanationEn": "Uncontrolled varying frequencies cannot remain synchronized, so raw frequency-wild outputs are not paralleled.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        200,
+        204
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-680",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Giữ key C, ambiguous: star connection có Vline=√3 Vphase; delta có Vline=Vphase. Phải biết cách đấu winding.",
+      "explanationEn": "Source key C is retained. Phase voltage is lower than line voltage for a star supply; in delta they are equal, so the question needs that connection assumption.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        197
+      ],
+      "assessment": "ambiguous",
+      "reassessment": "ambiguous-retained",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-681",
+      "type": "system",
+      "componentIds": [
+        "frequency-wild-generator",
+        "electric-heater"
+      ],
+      "explanationVi": "Oxford nêu frequency-wild alternator có thể cấp tải điện trở sưởi de-icing ít nhạy tần số. Không đồng nhất với engine bleed anti-ice của A321.",
+      "explanationEn": "Resistive de-icing heater power is relatively insensitive to frequency, making frequency-wild AC suitable.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        201
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-682",
+      "type": "system",
+      "componentIds": [
+        "field-coil",
+        "voltage-regulator"
+      ],
+      "explanationVi": "Trong máy phát kích từ điều chỉnh được, tăng field current có thể tăng output voltage ở cùng tốc độ và tải, trong giới hạn thiết kế/bão hòa.",
+      "explanationEn": "Greater field current raises flux and induced output voltage at unchanged generator speed.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        199,
+        194
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-683",
+      "type": "system",
+      "componentIds": [
+        "rectifier",
+        "static-inverter"
+      ],
+      "explanationVi": "Theo Oxford: AC biến tần được chỉnh lưu thành DC rồi qua inverter để tạo AC tần số cố định. Không gán chuỗi VSCF này cho IDG A321.",
+      "explanationEn": "Rectification first makes DC; a static inverter then generates the required constant-frequency AC.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        201,
+        204
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-684",
+      "type": "component",
+      "componentIds": [
+        "three-phase-generator"
+      ],
+      "explanationVi": "Three-phase alternator là cấu hình phổ biến trong phân phối AC hàng không. FCOM A321 xác nhận nguồn chính ba pha 115/200 V 400 Hz.",
+      "explanationEn": "Three-phase distribution is the book's standard aircraft AC arrangement because of its favourable power-to-weight ratio.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        195,
+        203
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-685",
+      "type": "component",
+      "componentIds": [
+        "permanent-magnet-generator"
+      ],
+      "explanationVi": "Trong thiết kế brushless có PMG, nam châm vĩnh cửu cung cấp nguồn ban đầu cho exciter; không mặc định mọi alternator đều có PMG riêng.",
+      "explanationEn": "The permanent-magnet generator establishes excitation independently before the main generator output is available.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        202,
+        194
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-686",
+      "type": "system",
+      "componentIds": [
+        "voltage-regulator",
+        "field-coil"
+      ],
+      "explanationVi": "Voltage regulator điều chỉnh excitation của rotating field để giữ điện áp đầu ra trong giới hạn.",
+      "explanationEn": "The regulator varies DC rotor excitation to control output voltage as speed or load changes.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        199,
+        194
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-687",
+      "type": "system",
+      "componentIds": [
+        "frequency-wild-generator"
+      ],
+      "explanationVi": "Khi số cực không đổi, f=np/120; tốc độ rotor biến thiên tạo frequency-wild output nếu không có cơ cấu ổn định hoặc bộ chuyển đổi.",
+      "explanationEn": "Direct engine drive lets generator rpm and output frequency vary with engine speed.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        200,
+        204
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-688",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Star: mỗi line conductor nối tiếp phase winding tương ứng, Iline=Iphase. Công thức điện áp khác với công thức dòng.",
+      "explanationEn": "A star line conductor is in series with its corresponding phase winding, so both carry the same current.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        198,
+        197
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-689",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Line voltage đo giữa hai line conductors (hai pha). Phase voltage của star đo giữa line và neutral.",
+      "explanationEn": "Line voltage is measured between two phase line terminals, not between one phase and neutral.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        197
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-690",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Theo Oxford, ba pha có lợi thế công suất/khối lượng và phân phối dây dẫn trong điều kiện so sánh tương đương; không phải mọi thiết kế đều có cùng mức tiết kiệm.",
+      "explanationEn": "Three-phase generation delivers more power for machine and conductor mass than an equivalent single-phase arrangement.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        196,
+        207
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-691",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Phase voltage danh định 115 V trong hệ AC máy bay nối sao 115/200 V được mô tả. FCOM A321 xác nhận 115/200 V 400 Hz.",
+      "explanationEn": "The typical system is 115 V phase-to-neutral and 200 V between phases.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        197
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-692",
+      "type": "component",
+      "componentIds": [
+        "rotor",
+        "stator"
+      ],
+      "explanationVi": "Rotating-field alternator dùng armature winding đứng yên để lấy output, còn rotor tạo từ trường quay.",
+      "explanationEn": "Keeping the output armature stationary leaves the excitation field on the rotor, avoiding high-current rotating contacts.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        194
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-693",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Trong star connection, phase voltage đo giữa line và neutral.",
+      "explanationEn": "Phase voltage is measured across one winding between its line terminal and common neutral.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        197
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-694",
+      "type": "system",
+      "componentIds": [
+        "three-phase-generator",
+        "neutral"
+      ],
+      "explanationVi": "Trong star có neutral nối đất như Oxford mô tả, lỗi phase-to-earth có thể tạo dòng fault lớn qua đường neutral/ground return, tùy trở kháng và bảo vệ. Không áp dụng chung cho nguồn cách ly đất.",
+      "explanationEn": "The grounded neutral carries unbalanced fault current when a phase shorts to earth.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        197
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-695",
+      "type": "system",
+      "componentIds": [
+        "ac-generator",
+        "exciter-generator"
+      ],
+      "explanationVi": "Key C theo kiến trúc self-excited được mô tả trong Oxford; nguồn kích ban đầu và cách duy trì excitation phụ thuộc thiết kế cụ thể.",
+      "explanationEn": "The described self-excited main generator starts from permanent/residual magnetism in its exciter system.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        203,
+        194
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-696",
+      "type": "system",
+      "componentIds": [
+        "voltage-regulator",
+        "field-coil"
+      ],
+      "explanationVi": "Voltage regulator điều chỉnh rotating field strength thông qua excitation current trong máy phát kích từ.",
+      "explanationEn": "Varying excitation changes rotating magnetic field strength and therefore the induced stator voltage.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        199,
+        194
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-697",
+      "type": "system",
+      "componentIds": [
+        "ac-generator",
+        "load-sharing"
+      ],
+      "explanationVi": "Hệ AC song song phải phối hợp real power và reactive power sharing. Oxford phân biệt hai vòng điều khiển; không áp dụng nguyên xi vào split-bus A321.",
+      "explanationEn": "Real load and reactive load require separate controls because drive torque and field excitation affect different components.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        204,
+        203
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-698",
+      "type": "system",
+      "componentIds": [
+        "field-coil",
+        "load-sharing"
+      ],
+      "explanationVi": "Trong các synchronous generators ghép song song, thay đổi kích từ giúp phân phối reactive power (kvar) theo cơ chế điều khiển điện áp.",
+      "explanationEn": "Changing field excitation adjusts voltage and the reactive current shared by paralleled machines.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        203
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-699",
+      "type": "system",
+      "componentIds": [
+        "constant-speed-drive",
+        "load-sharing"
+      ],
+      "explanationVi": "Giữ key A, ambiguous: Oxford PDF 203 nói điều chỉnh torque từ CSDU để chia real load. Sau khi đồng bộ ổn định, máy phát cùng frequency; điều chỉnh governor/drive làm thay đổi torque và power angle, không duy trì tốc độ khác nhau.",
+      "explanationEn": "Source key A is retained. The governor changes drive torque to alter real load; connected synchronous generators remain at a common steady speed, so 'vary speed' is shorthand for governor action.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        203
+      ],
+      "assessment": "ambiguous",
+      "reassessment": "ambiguous-retained",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-700",
+      "type": "system",
+      "componentIds": [
+        "ac-generator",
+        "synchronization"
+      ],
+      "explanationVi": "Các synchronous generators ghép song song cần quan hệ pha đồng bộ, cùng tần số ổn định. Góc tải bên trong có thể khác.",
+      "explanationEn": "Paralleled alternators lock into synchronism and must retain the same frequency and corresponding phase relation.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        204
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-701",
+      "type": "component",
+      "componentIds": [
+        "constant-speed-drive"
+      ],
+      "explanationVi": "Trong kiến trúc constant-speed parallel generator truyền thống, mỗi nguồn dẫn động biến tốc có CSD riêng. IDG tích hợp drive và generator thành cụm; không khái quát cho VSCF.",
+      "explanationEn": "Each engine-driven alternator needs its own drive-speed control despite engine-speed variation.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        201
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-702",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Key B: Oxford PDF 201 mô tả phần lớn CSDU duy trì 400 Hz ±5% (380–420 Hz). Đây không phải giới hạn dispatch/ECAM hoặc ngưỡng protection cụ thể của A321.",
+      "explanationEn": "The book gives CSD frequency control within ±5% of 400 Hz: 380–420 Hz.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        201
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-703",
+      "type": "component",
+      "componentIds": [
+        "ground-power-unit"
+      ],
+      "explanationVi": "Nguồn ngoài AC điển hình theo Oxford: 115/200 V, ba pha, 400 Hz; FCOM A321 xác nhận ground power connector và contactor control. Điều kiện chấp nhận thực tế tùy thiết kế và quy trình.",
+      "explanationEn": "The source's standard external supply matches aircraft buses: 115/200 V, three phase, 400 Hz.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        211
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-704",
+      "type": "system",
+      "componentIds": [
+        "constant-speed-drive",
+        "oil-system"
+      ],
+      "explanationVi": "Oxford mô tả CSDU có reservoir dầu riêng với engine oil để truyền động, bôi trơn và làm mát. Không suy ra quy cách dầu hoặc bảo dưỡng cho mọi IDG.",
+      "explanationEn": "CSD working oil is stored in its own reservoir and also provides drive lubrication and cooling.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        201
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-705",
+      "type": "system",
+      "componentIds": [
+        "constant-speed-drive",
+        "drive-disconnect"
+      ],
+      "explanationVi": "Key C theo cơ chế drive disconnect của Oxford, không phải chỉ dẫn thao tác. FCOM A321 có điều kiện và cảnh báo cụ thể cho IDG disconnect; chỉ thực hiện theo ECAM/QRH/SOP được phê chuẩn, không áp dụng câu 'at any time' vô điều kiện.",
+      "explanationEn": "The drive disconnect mechanically separates a faulty CSD/alternator from the engine while it is running.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        202,
+        201
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-706",
+      "type": "system",
+      "componentIds": [
+        "ac-generator",
+        "synchronization",
+        "load-sharing"
+      ],
+      "explanationVi": "Ghép song song các AC generator đồng bộ cần khớp voltage, frequency, phase angle và phase sequence, cùng chức năng chia real/reactive load. Đây là kiến trúc song song tổng quát.",
+      "explanationEn": "Match frequency, voltage, phase and sequence before closing; once connected, real and reactive load-sharing loops must operate.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        204
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-707",
+      "type": "component",
+      "componentIds": [
+        "generator-control-relay"
+      ],
+      "explanationVi": "GCR/exciter control relay trong Oxford nằm ở excitation circuit, điều khiển nguồn kích từ; phân biệt GLC/GCB ở đường công suất.",
+      "explanationEn": "The GCR is the exciter-control relay; opening it removes field supply and collapses output toward residual voltage.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        210,
+        194
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-708",
+      "type": "system",
+      "componentIds": [
+        "exciter-generator",
+        "rotating-rectifier"
+      ],
+      "explanationVi": "Trong brushless alternator mẫu, AC từ exciter armature được rotating rectifier chuyển thành DC cấp main rotor field. Thiết kế chi tiết theo từng máy phát.",
+      "explanationEn": "The exciter produces AC on the shared shaft; rotating rectifiers provide DC for the main rotor field.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        200,
+        194
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    },
+    {
+      "uid": "AGK-709",
+      "type": "calculation",
+      "componentIds": [
+        "three-phase-generator"
+      ],
+      "explanationVi": "Star cân bằng: Vline=√3×115≈199.2 V, danh định 200 V AC. Không cộng đại số 115+115.",
+      "explanationEn": "For a star system, Vline=√3×115≈199.2 V, conventionally called 200 V.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        197
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic AC alternator principles; A321 type details separately verified"
+    }
+  ],
+  "sourceDiagramCandidates": [
+    {
+      "pages": [
+        196,
+        197,
+        198
+      ],
+      "figures": [
+        "12.3",
+        "12.4",
+        "12.5"
+      ],
+      "componentIds": [
+        "three-phase-generator",
+        "stator"
+      ],
+      "status": "text checked; figure inspection pending"
+    },
+    {
+      "pages": [
+        200,
+        201,
+        202
+      ],
+      "figures": [
+        "12.9"
+      ],
+      "componentIds": [
+        "exciter-generator",
+        "rotating-rectifier",
+        "constant-speed-drive",
+        "drive-disconnect"
+      ],
+      "status": "text checked; figure inspection pending"
+    }
+  ],
+  "a321TypeReference": {
+    "source": "HVN A320/A321 FCOM DSC-24-10-20 P1/4, 18 FEB 26; DSC-24-20 IDG guarded switch description",
+    "pdfPages": [
+      1857,
+      1881,
+      1887
+    ],
+    "verifiedThisPass": true,
+    "summaryVi": "GEN 1/2 integrated drive, each up to 90 kVA three-phase 115/200 V 400 Hz. GCU controls voltage/frequency and generator line contactor. IDG disconnect has specific limitations; historical textbook wording is not an A321 operating procedure.",
+    "usage": "Internal study reference; no restricted manual excerpt or image republished."
+  },
+  "visualSearchQueue": [
+    {
+      "id": "rotor",
+      "query": "aircraft brushless AC generator rotor winding",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "stator",
+      "query": "aircraft three phase generator stator windings",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "permanent-magnet-generator",
+      "query": "aircraft brushless generator PMG exciter main generator cross section",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "rotating-rectifier",
+      "query": "aircraft brushless alternator rotating diode rectifier assembly",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "constant-speed-drive",
+      "query": "aircraft constant speed drive hydraulic transmission cutaway generic",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "idg",
+      "query": "Airbus A321 integrated drive generator verified part",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "ground-power-unit",
+      "query": "Airbus A321 airport 400 Hz ground power GPU connector",
+      "status": "pending model/photo/license verification"
+    }
+  ],
+  "learningDesign": "Separate star/delta and phase/line formulas; contrast generic parallel architecture with A321 source control; preserve original keys and ambiguity flags."
+}
