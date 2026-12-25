@@ -1,0 +1,3477 @@
+{
+  "schemaVersion": 1,
+  "status": "taxonomy-draft-not-integrated",
+  "scope": "airframes-linked IDs (including cross-topic IDs)",
+  "notes": "No ID merge. Names and categories drafted for review. Generic-only flag is a conservative policy, not proof of absence on all A321 variants. FCOM confirms system/function only as scoped; not photo, exact part number or installation unless explicitly supported. Source page text consulted internally; no manual images or verbatim extracts republished.",
+  "counts": {
+    "records": 119,
+    "fcomFunctionConfirmed": 9,
+    "verifiedRecognitionAssets": 0
+  },
+  "components": [
+    {
+      "id": "accumulator",
+      "group": "hydraulics",
+      "displayNameEn": "Hydraulic accumulator",
+      "displayNameVi": "Bình tích áp thủy lực",
+      "kind": "part",
+      "questionUids": [
+        "AGK-022",
+        "AGK-029",
+        "AGK-038",
+        "AGK-043",
+        "AGK-045",
+        "AGK-050",
+        "AGK-051",
+        "AGK-053",
+        "AGK-057",
+        "AGK-067"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "section": "DSC-29-10-20",
+          "pdfPages": [
+            2176
+          ],
+          "effectivity": "ALL in supplied FCOM"
+        }
+      },
+      "locationVi": "Trong từng hệ thủy lực; vị trí lắp cụ thể chưa xác minh.",
+      "functionVi": "Bù nhu cầu lưu lượng tức thời, giúp ổn định áp suất.",
+      "principleVi": "Tích năng lượng thủy lực bằng khí nén; cấu tạo cụ thể cần xác nhận tài liệu bộ phận.",
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Airbus A320 A321 hydraulic system accumulator verified installation",
+          "status": "unverified-search-candidate"
+        }
+      ],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "acm",
+      "group": "pneumatics-pressurization",
+      "displayNameEn": "Air cycle machine (ACM)",
+      "displayNameVi": "Máy chu trình khí",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-119",
+        "AGK-146"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [
+        "ACM"
+      ],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "acov",
+      "group": "hydraulics",
+      "displayNameEn": "Automatic cut-out valve (ACOV)",
+      "displayNameVi": "Van tự động ngắt tải bơm",
+      "kind": "part",
+      "questionUids": [
+        "AGK-041",
+        "AGK-050",
+        "AGK-053",
+        "AGK-067"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "generic-only-until-equivalence-proven",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "actuator",
+      "group": "hydraulics",
+      "displayNameEn": "Actuator",
+      "displayNameVi": "Cơ cấu chấp hành",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-021",
+        "AGK-027",
+        "AGK-040",
+        "AGK-042",
+        "AGK-047",
+        "AGK-065",
+        "AGK-066",
+        "AGK-559",
+        "AGK-565"
+      ],
+      "topics": [
+        "airframes",
+        "electrics"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "aileron",
+      "group": "flight-controls",
+      "displayNameEn": "Aileron",
+      "displayNameVi": "Cánh liệng",
+      "kind": "part",
+      "questionUids": [
+        "AGK-006",
+        "AGK-103"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "air-ground-logic",
+      "group": "landing-gear",
+      "displayNameEn": "Air/ground logic",
+      "displayNameVi": "Logic trên không/mặt đất",
+      "kind": "concept",
+      "questionUids": [
+        "AGK-074",
+        "AGK-133",
+        "AGK-145"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "airframe-coordinates",
+      "group": "structure",
+      "displayNameEn": "Airframe coordinates",
+      "displayNameVi": "Hệ tọa độ thân máy bay",
+      "kind": "concept",
+      "questionUids": [
+        "AGK-011"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "anti-skid",
+      "group": "landing-gear",
+      "displayNameEn": "Anti-skid system",
+      "displayNameVi": "Hệ thống chống trượt bánh",
+      "kind": "system",
+      "questionUids": [
+        "AGK-082",
+        "AGK-089",
+        "AGK-092"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "bleed-point",
+      "group": "hydraulics",
+      "displayNameEn": "Hydraulic bleed point",
+      "displayNameVi": "Điểm xả khí thủy lực",
+      "kind": "feature",
+      "questionUids": [
+        "AGK-032"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "bleed-system",
+      "group": "pneumatics-pressurization",
+      "displayNameEn": "Bleed air system",
+      "displayNameVi": "Hệ thống khí trích",
+      "kind": "system",
+      "questionUids": [
+        "AGK-114",
+        "AGK-127"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "bonding-lead",
+      "group": "fuel",
+      "displayNameEn": "Bonding lead",
+      "displayNameVi": "Dây liên kết đẳng thế",
+      "kind": "part",
+      "questionUids": [
+        "AGK-210"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "brake-adjuster",
+      "group": "landing-gear",
+      "displayNameEn": "Brake adjuster",
+      "displayNameVi": "Cơ cấu điều chỉnh khe hở phanh",
+      "kind": "part",
+      "questionUids": [
+        "AGK-086"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "brake-pack",
+      "group": "landing-gear",
+      "displayNameEn": "Brake pack",
+      "displayNameVi": "Cụm đĩa phanh",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-078",
+        "AGK-080",
+        "AGK-081",
+        "AGK-082",
+        "AGK-086"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "bursting-disc",
+      "group": "oxygen",
+      "displayNameEn": "Bursting disc",
+      "displayNameVi": "Đĩa vỡ bảo vệ quá áp",
+      "kind": "part",
+      "questionUids": [
+        "AGK-161"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "cabin-compressor",
+      "group": "pneumatics-pressurization",
+      "displayNameEn": "Cabin air compressor",
+      "displayNameVi": "Máy nén khí cabin",
+      "kind": "part",
+      "questionUids": [
+        "AGK-129"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "generic-only-until-equivalence-proven",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "cabin-pressure-indication",
+      "group": "pneumatics-pressurization",
+      "displayNameEn": "Cabin pressure indication",
+      "displayNameVi": "Chỉ báo áp suất cabin",
+      "kind": "indication",
+      "questionUids": [
+        "AGK-115",
+        "AGK-144",
+        "AGK-147"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "cantilever-wing",
+      "group": "structure",
+      "displayNameEn": "Cantilever wing",
+      "displayNameVi": "Cánh công xôn",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-013"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "capacitive-probe",
+      "group": "fuel",
+      "displayNameEn": "Capacitive fuel probe",
+      "displayNameVi": "Đầu dò điện dung nhiên liệu",
+      "kind": "part",
+      "questionUids": [
+        "AGK-178",
+        "AGK-188",
+        "AGK-203",
+        "AGK-206"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "case-drain-filter",
+      "group": "hydraulics",
+      "displayNameEn": "Case drain filter",
+      "displayNameVi": "Bộ lọc đường dầu rò vỏ bơm",
+      "kind": "part",
+      "questionUids": [
+        "AGK-037"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "section": "DSC-29-10-20",
+          "pdfPages": [
+            2176
+          ],
+          "effectivity": "ALL in supplied FCOM"
+        }
+      },
+      "locationVi": "Đường case drain của bơm động cơ và bơm điện Blue.",
+      "functionVi": "Lọc dầu đường rò, hỗ trợ đánh giá mài mòn bơm.",
+      "principleVi": "Giữ hạt bẩn để kiểm tra theo quy trình bảo dưỡng.",
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Airbus A320 A321 hydraulic pump case drain filter component",
+          "status": "unverified-search-candidate"
+        }
+      ],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "centring-mechanism",
+      "group": "landing-gear",
+      "displayNameEn": "Centring mechanism",
+      "displayNameVi": "Cơ cấu tự định tâm",
+      "kind": "part",
+      "questionUids": [
+        "AGK-072"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "chemical-oxygen-generator",
+      "group": "oxygen",
+      "displayNameEn": "Chemical oxygen generator",
+      "displayNameVi": "Bộ tạo oxy hóa học",
+      "kind": "part",
+      "questionUids": [
+        "AGK-167"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "collector-tank",
+      "group": "fuel",
+      "displayNameEn": "Collector tank",
+      "displayNameVi": "Thùng gom nhiên liệu",
+      "kind": "part",
+      "questionUids": [
+        "AGK-201"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "continuous-flow-mask",
+      "group": "oxygen",
+      "displayNameEn": "Continuous-flow oxygen mask",
+      "displayNameVi": "Mặt nạ oxy dòng liên tục",
+      "kind": "part",
+      "questionUids": [
+        "AGK-155"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "control-cable",
+      "group": "flight-controls",
+      "displayNameEn": "Control cable",
+      "displayNameVi": "Cáp điều khiển",
+      "kind": "part",
+      "questionUids": [
+        "AGK-095",
+        "AGK-098",
+        "AGK-099",
+        "AGK-100",
+        "AGK-104"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "generic-only-until-equivalence-proven",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "control-piston",
+      "group": "hydraulics",
+      "displayNameEn": "Control piston",
+      "displayNameVi": "Piston điều khiển",
+      "kind": "part",
+      "questionUids": [
+        "AGK-035",
+        "AGK-061"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "control-surface",
+      "group": "flight-controls",
+      "displayNameEn": "Control surface",
+      "displayNameVi": "Bề mặt điều khiển",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-017"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "creep-mark",
+      "group": "landing-gear",
+      "displayNameEn": "Tyre creep mark",
+      "displayNameVi": "Vạch kiểm tra trượt lốp trên vành",
+      "kind": "feature",
+      "questionUids": [
+        "AGK-088"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "crew-oxygen-mask",
+      "group": "oxygen",
+      "displayNameEn": "Crew oxygen mask",
+      "displayNameVi": "Mặt nạ oxy tổ lái",
+      "kind": "part",
+      "questionUids": [
+        "AGK-154",
+        "AGK-156"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "crossfeed-valve",
+      "group": "fuel",
+      "displayNameEn": "Crossfeed valve",
+      "displayNameVi": "Van cấp chéo nhiên liệu",
+      "kind": "part",
+      "questionUids": [
+        "AGK-194"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "section": "DSC-28-10-30",
+          "pdfPages": [
+            2109
+          ],
+          "effectivity": "Listed aircraft in DSC-28-10-30-00001109.0003001, not universal extrapolation"
+        }
+      },
+      "locationVi": "Đường liên kết cấp nhiên liệu hai phía; vị trí vật lý chưa xác minh.",
+      "functionVi": "Cho phép nguồn bơm nhiên liệu cấp chéo sang động cơ phía khác.",
+      "principleVi": "Van đóng/mở đường liên kết cấp nhiên liệu; không mặc định chuyển nhiên liệu giữa các thùng.",
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Airbus A321 fuel crossfeed valve motor operated verified component",
+          "status": "unverified-search-candidate"
+        }
+      ],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "ditching-control",
+      "group": "pneumatics-pressurization",
+      "displayNameEn": "Ditching control",
+      "displayNameVi": "Điều khiển cấu hình hạ cánh trên nước",
+      "kind": "control",
+      "questionUids": [
+        "AGK-139"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "downlock",
+      "group": "landing-gear",
+      "displayNameEn": "Downlock",
+      "displayNameVi": "Cơ cấu khóa càng ở vị trí mở",
+      "kind": "part",
+      "questionUids": [
+        "AGK-090"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "duct-relief-valve",
+      "group": "pneumatics-pressurization",
+      "displayNameEn": "Duct relief valve",
+      "displayNameVi": "Van xả quá áp đường ống khí",
+      "kind": "part",
+      "questionUids": [
+        "AGK-117",
+        "AGK-140"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "dump-valve",
+      "group": "pneumatics-pressurization",
+      "displayNameEn": "Cabin dump valve",
+      "displayNameVi": "Van xả nhanh áp suất cabin",
+      "kind": "part",
+      "questionUids": [
+        "AGK-142"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "generic-only-until-equivalence-proven",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "engine-compressor",
+      "group": "pneumatics-pressurization",
+      "displayNameEn": "Engine compressor",
+      "displayNameVi": "Máy nén động cơ",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-114",
+        "AGK-127"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "engine-lp-fuel-pump",
+      "group": "fuel",
+      "displayNameEn": "Engine low-pressure fuel pump",
+      "displayNameVi": "Bơm nhiên liệu thấp áp động cơ",
+      "kind": "part",
+      "questionUids": [
+        "AGK-204"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "fairlead",
+      "group": "flight-controls",
+      "displayNameEn": "Fairlead",
+      "displayNameVi": "Bộ dẫn hướng cáp",
+      "kind": "part",
+      "questionUids": [
+        "AGK-098"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "generic-only-until-equivalence-proven",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "fqis",
+      "group": "fuel",
+      "displayNameEn": "Fuel quantity indicating system (FQIS)",
+      "displayNameVi": "Hệ thống chỉ báo lượng nhiên liệu",
+      "kind": "system",
+      "questionUids": [
+        "AGK-178",
+        "AGK-188",
+        "AGK-203",
+        "AGK-206"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [
+        "FQIS"
+      ],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "frame",
+      "group": "structure",
+      "displayNameEn": "Fuselage frame",
+      "displayNameVi": "Khung sườn thân",
+      "kind": "part",
+      "questionUids": [
+        "AGK-005",
+        "AGK-009"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "fuel-baffle",
+      "group": "fuel",
+      "displayNameEn": "Fuel tank baffle",
+      "displayNameVi": "Vách chống sóng nhiên liệu",
+      "kind": "part",
+      "questionUids": [
+        "AGK-177",
+        "AGK-199"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "fuel-boost-pump",
+      "group": "fuel",
+      "displayNameEn": "Fuel boost pump",
+      "displayNameVi": "Bơm tăng áp nhiên liệu",
+      "kind": "part",
+      "questionUids": [
+        "AGK-179",
+        "AGK-201",
+        "AGK-202",
+        "AGK-204"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "section": "DSC-28-10-30",
+          "pdfPages": [
+            2109
+          ],
+          "effectivity": "Listed aircraft in DSC-28-10-30-A-00001110.0001001"
+        }
+      },
+      "locationVi": "Bơm trong thùng cánh theo cấu hình được liệt kê.",
+      "functionVi": "Cung cấp nhiên liệu có áp suất cho động cơ.",
+      "principleVi": "Bơm thùng cấp đường engine feed; câu liên quan xả nhiên liệu là ATPL tổng quát, không gán jettison cho A321.",
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Airbus A321 wing tank fuel pump verified part photo",
+          "status": "unverified-search-candidate"
+        }
+      ],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "fuel-filter",
+      "group": "fuel",
+      "displayNameEn": "Fuel filter",
+      "displayNameVi": "Bộ lọc nhiên liệu",
+      "kind": "part",
+      "questionUids": [
+        "AGK-200"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "fuel-heater",
+      "group": "fuel",
+      "displayNameEn": "Fuel heater",
+      "displayNameVi": "Bộ gia nhiệt nhiên liệu",
+      "kind": "part",
+      "questionUids": [
+        "AGK-200"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "fuel-jettison",
+      "group": "fuel",
+      "displayNameEn": "Fuel jettison system",
+      "displayNameVi": "Hệ thống xả nhiên liệu khi bay",
+      "kind": "system",
+      "questionUids": [
+        "AGK-179",
+        "AGK-180"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "generic-only-until-equivalence-proven",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "fuel-oil-heat-exchanger",
+      "group": "fuel",
+      "displayNameEn": "Fuel-oil heat exchanger (FOHE)",
+      "displayNameVi": "Bộ trao đổi nhiệt nhiên liệu-dầu",
+      "kind": "part",
+      "questionUids": [
+        "AGK-205"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "fuel-tank",
+      "group": "fuel",
+      "displayNameEn": "Fuel tank",
+      "displayNameVi": "Thùng nhiên liệu",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-185",
+        "AGK-261"
+      ],
+      "topics": [
+        "airframes",
+        "powerplant"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "fuel-transfer",
+      "group": "fuel",
+      "displayNameEn": "Fuel transfer",
+      "displayNameVi": "Chuyển nhiên liệu giữa thùng",
+      "kind": "function",
+      "questionUids": [
+        "AGK-179"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "fuselage",
+      "group": "structure",
+      "displayNameEn": "Fuselage",
+      "displayNameVi": "Thân máy bay",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-005",
+        "AGK-010"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "gear-actuator",
+      "group": "landing-gear",
+      "displayNameEn": "Landing gear actuator",
+      "displayNameVi": "Cơ cấu chấp hành càng",
+      "kind": "part",
+      "questionUids": [
+        "AGK-073"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "gear-bay",
+      "group": "landing-gear",
+      "displayNameEn": "Landing gear bay",
+      "displayNameVi": "Khoang càng",
+      "kind": "location",
+      "questionUids": [
+        "AGK-105"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "location-photo-or-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "gear-selector-lock",
+      "group": "landing-gear",
+      "displayNameEn": "Gear selector lock",
+      "displayNameVi": "Khóa cần chọn càng",
+      "kind": "part",
+      "questionUids": [
+        "AGK-074"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "ground-lock-pin",
+      "group": "landing-gear",
+      "displayNameEn": "Ground lock pin",
+      "displayNameVi": "Chốt khóa càng mặt đất",
+      "kind": "part",
+      "questionUids": [
+        "AGK-085"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "hand-pump",
+      "group": "hydraulics",
+      "displayNameEn": "Hand pump",
+      "displayNameVi": "Bơm tay",
+      "kind": "part",
+      "questionUids": [
+        "AGK-070"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "heat-exchanger",
+      "group": "pneumatics-pressurization",
+      "displayNameEn": "Heat exchanger",
+      "displayNameVi": "Bộ trao đổi nhiệt",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-110",
+        "AGK-123"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "humidifier",
+      "group": "pneumatics-pressurization",
+      "displayNameEn": "Humidifier",
+      "displayNameVi": "Bộ tạo ẩm",
+      "kind": "part",
+      "questionUids": [
+        "AGK-112",
+        "AGK-118",
+        "AGK-125"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "generic-only-until-equivalence-proven",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "hydraulic-brake-system",
+      "group": "landing-gear",
+      "displayNameEn": "Hydraulic brake system",
+      "displayNameVi": "Hệ thống phanh thủy lực",
+      "kind": "system",
+      "questionUids": [
+        "AGK-081"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "hydraulic-fuse",
+      "group": "hydraulics",
+      "displayNameEn": "Hydraulic fuse",
+      "displayNameVi": "Van bảo vệ lưu lượng thủy lực",
+      "kind": "part",
+      "questionUids": [
+        "AGK-054"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "inflation-valve",
+      "group": "landing-gear",
+      "displayNameEn": "Tyre inflation valve",
+      "displayNameVi": "Van bơm lốp",
+      "kind": "part",
+      "questionUids": [
+        "AGK-075"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "lift-dumper",
+      "group": "flight-controls",
+      "displayNameEn": "Lift dumper",
+      "displayNameVi": "Bề mặt triệt lực nâng",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-082"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "lightening-hole",
+      "group": "structure",
+      "displayNameEn": "Lightening hole",
+      "displayNameVi": "Lỗ giảm khối lượng",
+      "kind": "feature",
+      "questionUids": [
+        "AGK-015"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "low-level-sensor",
+      "group": "fuel",
+      "displayNameEn": "Low-level fuel sensor",
+      "displayNameVi": "Cảm biến mức nhiên liệu thấp",
+      "kind": "part",
+      "questionUids": [
+        "AGK-180"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "mass-balance",
+      "group": "flight-controls",
+      "displayNameEn": "Control surface mass balance",
+      "displayNameVi": "Đối trọng cân bằng khối lượng",
+      "kind": "part",
+      "questionUids": [
+        "AGK-017"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "nose-gear",
+      "group": "landing-gear",
+      "displayNameEn": "Nose landing gear",
+      "displayNameVi": "Càng mũi",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-072"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "nose-wheel-steering",
+      "group": "landing-gear",
+      "displayNameEn": "Nose wheel steering",
+      "displayNameVi": "Hệ thống lái bánh mũi",
+      "kind": "system",
+      "questionUids": [
+        "AGK-077",
+        "AGK-091"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "nrv",
+      "group": "hydraulics",
+      "displayNameEn": "Non-return valve (NRV)",
+      "displayNameVi": "Van một chiều",
+      "kind": "part",
+      "questionUids": [
+        "AGK-027",
+        "AGK-039",
+        "AGK-047",
+        "AGK-049"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [
+        "non-return valve",
+        "check valve"
+      ],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "oleo-strut",
+      "group": "landing-gear",
+      "displayNameEn": "Oleo-pneumatic strut",
+      "displayNameVi": "Giảm chấn dầu-khí",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-071"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "outflow-valve",
+      "group": "pneumatics-pressurization",
+      "displayNameEn": "Outflow valve (OFV)",
+      "displayNameVi": "Van điều tiết khí thoát cabin",
+      "kind": "part",
+      "questionUids": [
+        "AGK-109",
+        "AGK-120",
+        "AGK-126",
+        "AGK-130",
+        "AGK-133",
+        "AGK-139",
+        "AGK-141",
+        "AGK-144",
+        "AGK-145",
+        "AGK-149"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [
+        "OFV"
+      ],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "section": "DSC-21-20-20",
+          "pdfPages": [
+            309
+          ],
+          "effectivity": "ALL in supplied FCOM"
+        }
+      },
+      "locationVi": "Mạn phải thân, sau khoang hàng sau, dưới đường nổi.",
+      "functionVi": "Điều chỉnh lưu lượng khí thoát để kiểm soát áp suất cabin.",
+      "principleVi": "Cụm cánh van được dẫn động bằng motor điện tự động hoặc motor điều khiển tay.",
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Airbus A321 right aft fuselage outflow valve exterior flap photograph",
+          "status": "unverified-search-candidate"
+        }
+      ],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "oxygen-cylinder",
+      "group": "oxygen",
+      "displayNameEn": "Oxygen cylinder",
+      "displayNameVi": "Bình oxy",
+      "kind": "part",
+      "questionUids": [
+        "AGK-158",
+        "AGK-160",
+        "AGK-161"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "oxygen-flow-indicator",
+      "group": "oxygen",
+      "displayNameEn": "Oxygen flow indicator",
+      "displayNameVi": "Chỉ báo dòng oxy",
+      "kind": "indication",
+      "questionUids": [
+        "AGK-164",
+        "AGK-172"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "oxygen-regulator",
+      "group": "oxygen",
+      "displayNameEn": "Oxygen regulator",
+      "displayNameVi": "Bộ điều áp oxy",
+      "kind": "part",
+      "questionUids": [
+        "AGK-154",
+        "AGK-156",
+        "AGK-171"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "oxygen-system",
+      "group": "oxygen",
+      "displayNameEn": "Oxygen system",
+      "displayNameVi": "Hệ thống oxy",
+      "kind": "system",
+      "questionUids": [
+        "AGK-162",
+        "AGK-163"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "pack",
+      "group": "pneumatics-pressurization",
+      "displayNameEn": "Air conditioning pack",
+      "displayNameVi": "Cụm điều hòa không khí",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-110"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "pack-flow-control-valve",
+      "group": "pneumatics-pressurization",
+      "displayNameEn": "Pack flow control valve",
+      "displayNameVi": "Van điều tiết lưu lượng pack",
+      "kind": "part",
+      "questionUids": [
+        "AGK-135",
+        "AGK-149"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "passenger-oxygen-mask",
+      "group": "oxygen",
+      "displayNameEn": "Passenger oxygen mask",
+      "displayNameVi": "Mặt nạ oxy hành khách",
+      "kind": "part",
+      "questionUids": [
+        "AGK-157",
+        "AGK-165",
+        "AGK-168"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "pneumatic-pressure-controller",
+      "group": "pneumatics-pressurization",
+      "displayNameEn": "Pneumatic pressure controller",
+      "displayNameVi": "Bộ điều khiển áp suất khí nén",
+      "kind": "part",
+      "questionUids": [
+        "AGK-116"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "generic-only-until-equivalence-proven",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "portable-oxygen-cylinder",
+      "group": "oxygen",
+      "displayNameEn": "Portable oxygen cylinder",
+      "displayNameVi": "Bình oxy di động",
+      "kind": "part",
+      "questionUids": [
+        "AGK-169",
+        "AGK-170"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "pressure-filter",
+      "group": "hydraulics",
+      "displayNameEn": "Pressure line filter",
+      "displayNameVi": "Bộ lọc đường áp suất",
+      "kind": "part",
+      "questionUids": [
+        "AGK-033"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "section": "DSC-29-10-20",
+          "pdfPages": [
+            2176
+          ],
+          "effectivity": "ALL in supplied FCOM"
+        }
+      },
+      "locationVi": "Các đường HP của hệ thủy lực, đường nạp thùng và phanh thường.",
+      "functionVi": "Lọc dầu thủy lực trên đường áp suất cao.",
+      "principleVi": "Phần tử lọc giữ chất bẩn; không suy ra thông số lọc cụ thể.",
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Airbus A320 A321 hydraulic high pressure filter component",
+          "status": "unverified-search-candidate"
+        }
+      ],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "pressure-gauge",
+      "group": "hydraulics",
+      "displayNameEn": "Pressure gauge",
+      "displayNameVi": "Đồng hồ áp suất",
+      "kind": "part",
+      "questionUids": [
+        "AGK-023"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "pressure-shell",
+      "group": "structure",
+      "displayNameEn": "Pressure shell",
+      "displayNameVi": "Vỏ kết cấu chịu áp",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-105"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "primary-stop",
+      "group": "flight-controls",
+      "displayNameEn": "Primary control stop",
+      "displayNameVi": "Cữ chặn chính",
+      "kind": "part",
+      "questionUids": [
+        "AGK-096"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "generic-only-until-equivalence-proven",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "priority-valve",
+      "group": "hydraulics",
+      "displayNameEn": "Priority valve",
+      "displayNameVi": "Van ưu tiên",
+      "kind": "part",
+      "questionUids": [
+        "AGK-046"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "section": "DSC-29-10-20",
+          "pdfPages": [
+            2176
+          ],
+          "effectivity": "ALL in supplied FCOM"
+        }
+      },
+      "locationVi": "Trong đường cấp thủy lực; vị trí cụ thể chưa xác minh.",
+      "functionVi": "Ưu tiên nguồn thủy lực khi áp suất hệ thống thấp.",
+      "principleVi": "Ngắt cấp cho tải lớn khi áp suất giảm theo logic van.",
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Airbus A320 A321 hydraulic priority valve verified component",
+          "status": "unverified-search-candidate"
+        }
+      ],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "psu",
+      "group": "oxygen",
+      "displayNameEn": "Passenger service unit (PSU)",
+      "displayNameVi": "Cụm phục vụ hành khách",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-157",
+        "AGK-165",
+        "AGK-168"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "pulley",
+      "group": "flight-controls",
+      "displayNameEn": "Cable pulley",
+      "displayNameVi": "Ròng rọc cáp",
+      "kind": "part",
+      "questionUids": [
+        "AGK-095"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "generic-only-until-equivalence-proven",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "pump",
+      "group": "hydraulics",
+      "displayNameEn": "Hydraulic pump",
+      "displayNameVi": "Bơm thủy lực",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-033",
+        "AGK-036",
+        "AGK-037",
+        "AGK-064",
+        "AGK-069"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "ram-air-duct",
+      "group": "pneumatics-pressurization",
+      "displayNameEn": "Ram air duct",
+      "displayNameVi": "Đường ống khí ram",
+      "kind": "part",
+      "questionUids": [
+        "AGK-110"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "refuelling-bowser",
+      "group": "fuel",
+      "displayNameEn": "Refuelling bowser",
+      "displayNameVi": "Xe tiếp nhiên liệu",
+      "kind": "ground-equipment",
+      "questionUids": [
+        "AGK-181",
+        "AGK-191"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "refuelling-coupling",
+      "group": "fuel",
+      "displayNameEn": "Refuelling coupling",
+      "displayNameVi": "Khớp nối tiếp nhiên liệu",
+      "kind": "part",
+      "questionUids": [
+        "AGK-210"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "relief-valve",
+      "group": "hydraulics",
+      "displayNameEn": "Pressure relief valve",
+      "displayNameVi": "Van xả quá áp",
+      "kind": "part",
+      "questionUids": [
+        "AGK-030",
+        "AGK-041"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "reservoir",
+      "group": "hydraulics",
+      "displayNameEn": "Hydraulic reservoir",
+      "displayNameVi": "Thùng chứa dầu thủy lực",
+      "kind": "part",
+      "questionUids": [
+        "AGK-031",
+        "AGK-036",
+        "AGK-045",
+        "AGK-056",
+        "AGK-057",
+        "AGK-062",
+        "AGK-064",
+        "AGK-069"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "section": "DSC-29-10-20",
+          "pdfPages": [
+            2177
+          ],
+          "effectivity": "ALL in supplied FCOM"
+        }
+      },
+      "locationVi": "Trong từng hệ thủy lực; vị trí bay chưa xác minh.",
+      "functionVi": "Chứa và cấp dầu cho bơm, duy trì áp suất đầu vào để hạn chế cavitation.",
+      "principleVi": "Khí trích được sử dụng để tạo áp thùng theo logic hệ thống.",
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Airbus A321 hydraulic reservoir green yellow blue component photo",
+          "status": "unverified-search-candidate"
+        }
+      ],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "restrictor-valve",
+      "group": "hydraulics",
+      "displayNameEn": "Restrictor valve",
+      "displayNameVi": "Van tiết lưu",
+      "kind": "part",
+      "questionUids": [
+        "AGK-026",
+        "AGK-040",
+        "AGK-073"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "rib",
+      "group": "structure",
+      "displayNameEn": "Wing rib",
+      "displayNameVi": "Sườn cánh",
+      "kind": "part",
+      "questionUids": [
+        "AGK-002",
+        "AGK-014",
+        "AGK-015"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "roll-spoiler",
+      "group": "flight-controls",
+      "displayNameEn": "Roll spoiler",
+      "displayNameVi": "Spoiler điều khiển lăn",
+      "kind": "part",
+      "questionUids": [
+        "AGK-103"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "rudder",
+      "group": "flight-controls",
+      "displayNameEn": "Rudder",
+      "displayNameVi": "Bánh lái hướng",
+      "kind": "part",
+      "questionUids": [
+        "AGK-102"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "rudder-pedals",
+      "group": "flight-controls",
+      "displayNameEn": "Rudder pedals",
+      "displayNameVi": "Bàn đạp lái hướng",
+      "kind": "part",
+      "questionUids": [
+        "AGK-102"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "safety-valve",
+      "group": "pneumatics-pressurization",
+      "displayNameEn": "Cabin safety valve",
+      "displayNameVi": "Van an toàn áp suất cabin",
+      "kind": "part",
+      "questionUids": [
+        "AGK-106",
+        "AGK-107",
+        "AGK-121",
+        "AGK-126",
+        "AGK-128",
+        "AGK-130",
+        "AGK-134",
+        "AGK-137",
+        "AGK-138"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "section": "DSC-21-20-20",
+          "pdfPages": [
+            309
+          ],
+          "effectivity": "ALL in supplied FCOM"
+        }
+      },
+      "locationVi": "Vách chịu áp phía sau, trên đường nổi.",
+      "functionVi": "Giới hạn chênh áp dương hoặc âm giữa cabin và môi trường.",
+      "principleVi": "Hai van khí nén độc lập tác động theo chênh áp.",
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Airbus A321 rear pressure bulkhead cabin pressure safety valve actual component",
+          "status": "unverified-search-candidate"
+        }
+      ],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "seal",
+      "group": "hydraulics",
+      "displayNameEn": "Seal",
+      "displayNameVi": "Phớt làm kín",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-028",
+        "AGK-060",
+        "AGK-068"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "secondary-stop",
+      "group": "flight-controls",
+      "displayNameEn": "Secondary control stop",
+      "displayNameVi": "Cữ chặn dự phòng",
+      "kind": "part",
+      "questionUids": [
+        "AGK-097"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "generic-only-until-equivalence-proven",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "separator-piston",
+      "group": "hydraulics",
+      "displayNameEn": "Accumulator separator piston",
+      "displayNameVi": "Piston phân cách khí và dầu",
+      "kind": "part",
+      "questionUids": [
+        "AGK-029",
+        "AGK-043"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "sequence-valve",
+      "group": "landing-gear",
+      "displayNameEn": "Sequence valve",
+      "displayNameVi": "Van trình tự",
+      "kind": "part",
+      "questionUids": [
+        "AGK-090"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "shimmy-damper",
+      "group": "landing-gear",
+      "displayNameEn": "Shimmy damper",
+      "displayNameVi": "Bộ giảm dao động bánh",
+      "kind": "part",
+      "questionUids": [
+        "AGK-087"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "shuttle-valve",
+      "group": "hydraulics",
+      "displayNameEn": "Shuttle valve",
+      "displayNameVi": "Van con thoi",
+      "kind": "part",
+      "questionUids": [
+        "AGK-024",
+        "AGK-055"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "sidestick",
+      "group": "flight-controls",
+      "displayNameEn": "Sidestick",
+      "displayNameVi": "Cần điều khiển bên",
+      "kind": "part",
+      "questionUids": [
+        "AGK-103"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "skin",
+      "group": "structure",
+      "displayNameEn": "Aircraft skin",
+      "displayNameVi": "Vỏ bọc kết cấu",
+      "kind": "part",
+      "questionUids": [
+        "AGK-002",
+        "AGK-003",
+        "AGK-009",
+        "AGK-014"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "spar",
+      "group": "structure",
+      "displayNameEn": "Wing spar",
+      "displayNameVi": "Dầm cánh",
+      "kind": "part",
+      "questionUids": [
+        "AGK-001",
+        "AGK-014"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "stringer",
+      "group": "structure",
+      "displayNameEn": "Stringer",
+      "displayNameVi": "Thanh gia cường dọc",
+      "kind": "part",
+      "questionUids": [
+        "AGK-003",
+        "AGK-009",
+        "AGK-014"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "tank-vent",
+      "group": "fuel",
+      "displayNameEn": "Fuel tank vent",
+      "displayNameVi": "Đường thông hơi thùng nhiên liệu",
+      "kind": "part",
+      "questionUids": [
+        "AGK-197",
+        "AGK-261"
+      ],
+      "topics": [
+        "airframes",
+        "powerplant"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "temperature-compensator",
+      "group": "flight-controls",
+      "displayNameEn": "Cable temperature compensator",
+      "displayNameVi": "Cơ cấu bù nhiệt cáp",
+      "kind": "part",
+      "questionUids": [
+        "AGK-099"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "generic-only-until-equivalence-proven",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "thermal-relief-valve",
+      "group": "hydraulics",
+      "displayNameEn": "Thermal relief valve",
+      "displayNameVi": "Van xả áp do giãn nở nhiệt",
+      "kind": "part",
+      "questionUids": [
+        "AGK-063"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "thrust-reverser",
+      "group": "propulsion",
+      "displayNameEn": "Thrust reverser",
+      "displayNameVi": "Cơ cấu đảo lực đẩy",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-082"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "torque-link",
+      "group": "landing-gear",
+      "displayNameEn": "Torque link",
+      "displayNameVi": "Thanh liên kết chống xoay",
+      "kind": "part",
+      "questionUids": [
+        "AGK-087"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "turnbuckle",
+      "group": "flight-controls",
+      "displayNameEn": "Turnbuckle",
+      "displayNameVi": "Tăng đơ cáp",
+      "kind": "part",
+      "questionUids": [
+        "AGK-099"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "generic-only-until-equivalence-proven",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "tyre",
+      "group": "landing-gear",
+      "displayNameEn": "Aircraft tyre",
+      "displayNameVi": "Lốp máy bay",
+      "kind": "part",
+      "questionUids": [
+        "AGK-075",
+        "AGK-077",
+        "AGK-079",
+        "AGK-083",
+        "AGK-084",
+        "AGK-088",
+        "AGK-093",
+        "AGK-094"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "uplock",
+      "group": "landing-gear",
+      "displayNameEn": "Uplock",
+      "displayNameVi": "Cơ cấu khóa càng ở vị trí thu",
+      "kind": "part",
+      "questionUids": [
+        "AGK-090"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "variable-pump",
+      "group": "hydraulics",
+      "displayNameEn": "Variable-displacement pump",
+      "displayNameVi": "Bơm có dung tích làm việc thay đổi",
+      "kind": "part",
+      "questionUids": [
+        "AGK-035",
+        "AGK-061"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "vent-surge-tank",
+      "group": "fuel",
+      "displayNameEn": "Vent surge tank",
+      "displayNameVi": "Thùng gom nhiên liệu hệ thông hơi",
+      "kind": "part",
+      "questionUids": [
+        "AGK-185",
+        "AGK-197"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "water-separator",
+      "group": "pneumatics-pressurization",
+      "displayNameEn": "Water separator",
+      "displayNameVi": "Bộ tách nước",
+      "kind": "part",
+      "questionUids": [
+        "AGK-118"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "wheel",
+      "group": "landing-gear",
+      "displayNameEn": "Aircraft wheel",
+      "displayNameVi": "Bánh máy bay",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-078"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "wheel-rim",
+      "group": "landing-gear",
+      "displayNameEn": "Wheel rim",
+      "displayNameVi": "Vành bánh",
+      "kind": "part",
+      "questionUids": [
+        "AGK-075",
+        "AGK-088"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "windscreen",
+      "group": "structure",
+      "displayNameEn": "Windscreen",
+      "displayNameVi": "Kính chắn gió",
+      "kind": "part",
+      "questionUids": [
+        "AGK-012"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "wing-box",
+      "group": "structure",
+      "displayNameEn": "Wing box",
+      "displayNameVi": "Hộp kết cấu cánh",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-001",
+        "AGK-006",
+        "AGK-014"
+      ],
+      "topics": [
+        "airframes"
+      ],
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "principleVi": null,
+      "functionEn": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    }
+  ]
+}
