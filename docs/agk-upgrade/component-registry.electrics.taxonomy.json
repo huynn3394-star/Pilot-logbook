@@ -1,0 +1,4150 @@
+{
+  "schemaVersion": 1,
+  "status": "taxonomy-draft-not-integrated",
+  "scope": "Electrics-linked IDs including cross-topic IDs",
+  "notes": "Exact existing IDs preserved. Supplements are contextual nodes and are not counted in 336 bank IDs; relatedIds are not new question mappings. No inferred part identity, no private manual images, no operational instructions.",
+  "counts": {
+    "records": 115,
+    "shared": 3,
+    "newUnique": 112,
+    "uniqueTaxonomyAll": 336,
+    "fcomFunctionConfirmed": 17,
+    "contextOnlySupplements": 3,
+    "verifiedRecognitionAssets": 0
+  },
+  "components": [
+    {
+      "id": "ac-essential-bus",
+      "group": "distribution",
+      "displayNameEn": "AC essential bus",
+      "displayNameVi": "Thanh cái AC thiết yếu",
+      "kind": "system-node",
+      "questionUids": [
+        "AGK-743",
+        "AGK-746"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "section": "DSC-24-10-20 / DSC-24-20",
+          "pdfPages": [
+            1857,
+            1882
+          ],
+          "effectivity": "Supplied FCOM configuration; optional equipment distinctions retained"
+        }
+      },
+      "locationVi": null,
+      "functionVi": "AC ESS thường lấy AC BUS 1, nguồn thay thế AC BUS 2; tự động chuyển tùy trang bị. Inverter cấp một phần tải trong cấu hình thích hợp.",
+      "functionEn": "Normally fed by AC BUS 1, alternatively AC BUS 2; automatic transfer is effectivity-dependent.",
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "ac-generator",
+      "group": "generation",
+      "displayNameEn": "AC generator",
+      "displayNameVi": "Máy phát điện xoay chiều",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-645",
+        "AGK-659",
+        "AGK-662",
+        "AGK-665",
+        "AGK-675",
+        "AGK-676",
+        "AGK-695",
+        "AGK-697",
+        "AGK-700",
+        "AGK-706",
+        "AGK-712",
+        "AGK-713",
+        "AGK-723",
+        "AGK-727",
+        "AGK-730",
+        "AGK-747",
+        "AGK-749"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "section": "DSC-24-10-20",
+          "pdfPages": [
+            1857
+          ],
+          "effectivity": "Supplied FCOM configuration; optional equipment distinctions retained"
+        }
+      },
+      "locationVi": null,
+      "functionVi": "Hai máy phát dẫn động động cơ, mỗi nguồn 90 kVA, 115/200 V, 400 Hz theo FCOM.",
+      "functionEn": "Engine-driven generators rated up to 90 kVA, three-phase 115/200 V, 400 Hz.",
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Airbus A321 integrated drive generator component verified",
+          "batch": "electrics-643-674.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "actuator",
+      "group": "shared-cross-topic",
+      "displayNameEn": "Actuator",
+      "displayNameVi": "Cơ cấu chấp hành",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-021",
+        "AGK-027",
+        "AGK-040",
+        "AGK-042",
+        "AGK-047",
+        "AGK-065",
+        "AGK-066",
+        "AGK-559",
+        "AGK-565"
+      ],
+      "topics": [
+        "airframes",
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": true,
+      "aliases": [],
+      "applicability": {
+        "status": "inherit-earlier-metadata",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "ammeter",
+      "group": "measurement",
+      "displayNameEn": "Ammeter",
+      "displayNameVi": "Đồng hồ đo dòng điện",
+      "kind": "instrument",
+      "questionUids": [
+        "AGK-450",
+        "AGK-576",
+        "AGK-580",
+        "AGK-582",
+        "AGK-587",
+        "AGK-592",
+        "AGK-593",
+        "AGK-595",
+        "AGK-598",
+        "AGK-618",
+        "AGK-631"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft electrical current sensor shunt component",
+          "batch": "electrics-437-478.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "apu-generator",
+      "group": "generation",
+      "displayNameEn": "APU generator",
+      "displayNameVi": "Máy phát điện APU",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-714"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "section": "DSC-24-10-20 / DSC-24-20",
+          "pdfPages": [
+            1857,
+            1882
+          ],
+          "effectivity": "Supplied FCOM configuration; optional equipment distinctions retained"
+        }
+      },
+      "locationVi": null,
+      "functionVi": "Nguồn APU có cùng định mức đầu ra với từng máy phát chính, có thể thay thế nguồn theo logic mạng.",
+      "functionEn": "APU generator can substitute for main generation according to network logic.",
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Airbus A321 APU generator verified component",
+          "batch": "electrics-710-739.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "armature",
+      "group": "generation",
+      "displayNameEn": "Armature",
+      "displayNameVi": "Phần ứng",
+      "kind": "part",
+      "questionUids": [
+        "AGK-541",
+        "AGK-544"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "DC generator armature winding generic",
+          "batch": "electrics-529-557.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "autotransformer",
+      "group": "conversion",
+      "displayNameEn": "Autotransformer",
+      "displayNameVi": "Biến áp tự ngẫu",
+      "kind": "part",
+      "questionUids": [
+        "AGK-752"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft instrument autotransformer tapped winding",
+          "batch": "electrics-740-757.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "battery",
+      "group": "battery",
+      "displayNameEn": "Battery",
+      "displayNameVi": "Ắc quy",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-499",
+        "AGK-500",
+        "AGK-501",
+        "AGK-503",
+        "AGK-504",
+        "AGK-508",
+        "AGK-514",
+        "AGK-520",
+        "AGK-528",
+        "AGK-551",
+        "AGK-554",
+        "AGK-555",
+        "AGK-575",
+        "AGK-593",
+        "AGK-624",
+        "AGK-625",
+        "AGK-626"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "section": "DSC-24-10-20",
+          "pdfPages": [
+            1858
+          ],
+          "effectivity": "Supplied FCOM configuration; optional equipment distinctions retained"
+        }
+      },
+      "locationVi": null,
+      "functionVi": "Hai battery chính có dung lượng danh định mỗi bình 23 Ah theo FCOM; không suy ra thời gian dự phòng.",
+      "functionEn": "Two main batteries, each nominally 23 Ah in the supplied FCOM; no endurance inference.",
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Airbus A321 aircraft main battery Saft 23 Ah verified part",
+          "batch": "electrics-499-528.json",
+          "modelHint": null
+        },
+        {
+          "query": "aircraft nickel cadmium battery generic verified model",
+          "batch": "electrics-612-642.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "battery-bus",
+      "group": "battery",
+      "displayNameEn": "Battery bus",
+      "displayNameVi": "Thanh cái ắc quy",
+      "kind": "system-node",
+      "questionUids": [
+        "AGK-527"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "battery-charger",
+      "group": "battery",
+      "displayNameEn": "Battery charger",
+      "displayNameVi": "Bộ nạp ắc quy",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-513",
+        "AGK-626"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Airbus A321 battery charge limiter BCL electrical unit",
+          "batch": "electrics-499-528.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "battery-contactor",
+      "group": "battery",
+      "displayNameEn": "Battery contactor",
+      "displayNameVi": "Contactor ắc quy",
+      "kind": "part",
+      "questionUids": [
+        "AGK-527",
+        "AGK-528",
+        "AGK-590"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "section": "DSC-24-10-20 / DSC-24-20",
+          "pdfPages": [
+            1858,
+            1881
+          ],
+          "effectivity": "Supplied FCOM configuration; optional equipment distinctions retained"
+        }
+      },
+      "locationVi": null,
+      "functionVi": "BCL giám sát nạp và điều khiển contactor của battery.",
+      "functionEn": "Battery contactor is controlled by the BCL.",
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Airbus A320 A321 battery contactor aircraft electrical component",
+          "batch": "electrics-499-528.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "battery-vent",
+      "group": "battery",
+      "displayNameEn": "Battery vent",
+      "displayNameVi": "Đường thông hơi ắc quy",
+      "kind": "part",
+      "questionUids": [
+        "AGK-524"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "bimetallic-element",
+      "group": "protection",
+      "displayNameEn": "Bimetallic element",
+      "displayNameVi": "Phần tử lưỡng kim",
+      "kind": "part",
+      "questionUids": [
+        "AGK-487"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft thermal circuit breaker bimetal mechanism schematic",
+          "batch": "electrics-479-498.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "bipolar-transistor",
+      "group": "electronics",
+      "displayNameEn": "Bipolar junction transistor (BJT)",
+      "displayNameVi": "Transistor lưỡng cực",
+      "kind": "part",
+      "questionUids": [
+        "AGK-776"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "bonding-strap",
+      "group": "protection",
+      "displayNameEn": "Bonding strap",
+      "displayNameVi": "Dây liên kết đẳng thế",
+      "kind": "part",
+      "questionUids": [
+        "AGK-606",
+        "AGK-608",
+        "AGK-610",
+        "AGK-611",
+        "AGK-641"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Airbus A321 aircraft control surface bonding jumper braided strap verified part",
+          "batch": "electrics-605-611.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "bus-bar",
+      "group": "distribution",
+      "displayNameEn": "Busbar",
+      "displayNameVi": "Thanh cái điện",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-589",
+        "AGK-617",
+        "AGK-639",
+        "AGK-714"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft electrical distribution copper busbar insulated assembly",
+          "batch": "electrics-586-604.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "bus-tie-contactor",
+      "group": "distribution",
+      "displayNameEn": "Bus tie contactor (BTC)",
+      "displayNameVi": "Contactor liên kết thanh cái",
+      "kind": "part",
+      "questionUids": [
+        "AGK-723",
+        "AGK-739",
+        "AGK-740",
+        "AGK-747",
+        "AGK-750"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "section": "DSC-24-20",
+          "pdfPages": [
+            1882
+          ],
+          "effectivity": "Supplied FCOM configuration; optional equipment distinctions retained"
+        }
+      },
+      "locationVi": null,
+      "functionVi": "Các BTC tự động thay đổi đường cấp để duy trì hai AC BUS theo cấu hình nguồn; không đồng nghĩa ghép song song GEN.",
+      "functionEn": "BTCs reconfigure supply paths to maintain both AC buses; not generator paralleling.",
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Airbus A321 electrical bus tie contactor verified part",
+          "batch": "electrics-710-739.json",
+          "modelHint": null
+        },
+        {
+          "query": "Airbus A321 bus tie contactor verified part",
+          "batch": "electrics-740-757.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "capacitor",
+      "group": "electronics",
+      "displayNameEn": "Capacitor",
+      "displayNameVi": "Tụ điện",
+      "kind": "part",
+      "questionUids": [
+        "AGK-651",
+        "AGK-668",
+        "AGK-672"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft avionics capacitor dielectric cutaway",
+          "batch": "electrics-643-674.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "changeover-relay",
+      "group": "distribution",
+      "displayNameEn": "Changeover relay",
+      "displayNameVi": "Rơle chuyển mạch",
+      "kind": "part",
+      "questionUids": [
+        "AGK-743"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "circuit-breaker",
+      "group": "protection",
+      "displayNameEn": "Circuit breaker (CB)",
+      "displayNameVi": "Bộ ngắt mạch",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-479",
+        "AGK-480",
+        "AGK-481",
+        "AGK-484",
+        "AGK-488",
+        "AGK-635",
+        "AGK-741"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "section": "DSC-24-10-20",
+          "pdfPages": [
+            1858
+          ],
+          "effectivity": "Supplied FCOM configuration; optional equipment distinctions retained"
+        }
+      },
+      "locationVi": null,
+      "functionVi": "FCOM phân biệt CB xanh lá được giám sát và CB đen không giám sát; WTB CB có nắp đỏ.",
+      "functionEn": "Monitored green and unmonitored black CBs; WTB CBs have red caps.",
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Airbus A321 cockpit rear panel green black circuit breakers actual photo",
+          "batch": "electrics-479-498.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "circuit-protection",
+      "group": "protection",
+      "displayNameEn": "Circuit protection",
+      "displayNameVi": "Bảo vệ mạch điện",
+      "kind": "function",
+      "questionUids": [
+        "AGK-597",
+        "AGK-634"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "commutator",
+      "group": "generation",
+      "displayNameEn": "Commutator",
+      "displayNameVi": "Cổ góp",
+      "kind": "part",
+      "questionUids": [
+        "AGK-543"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-assumed-a321",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "DC aircraft starter generator commutator carbon brushes cutaway generic",
+          "batch": "electrics-529-557.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "constant-speed-drive",
+      "group": "generation",
+      "displayNameEn": "Constant speed drive (CSD)",
+      "displayNameVi": "Bộ truyền động tốc độ không đổi",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-699",
+        "AGK-701",
+        "AGK-704",
+        "AGK-705",
+        "AGK-711",
+        "AGK-716",
+        "AGK-719",
+        "AGK-720",
+        "AGK-727",
+        "AGK-738"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft constant speed drive hydraulic transmission cutaway generic",
+          "batch": "electrics-675-709.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "current-limiter",
+      "group": "protection",
+      "displayNameEn": "Current limiter",
+      "displayNameVi": "Thiết bị bảo vệ giới hạn dòng",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-498"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft Airfuse current limiter ceramic inspection window",
+          "batch": "electrics-479-498.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "current-shunt",
+      "group": "measurement",
+      "displayNameEn": "Current shunt",
+      "displayNameVi": "Điện trở shunt đo dòng",
+      "kind": "part",
+      "questionUids": [
+        "AGK-598"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft DC current shunt calibrated resistor component",
+          "batch": "electrics-586-604.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "current-transformer",
+      "group": "measurement",
+      "displayNameEn": "Current transformer (CT)",
+      "displayNameVi": "Biến dòng",
+      "kind": "part",
+      "questionUids": [
+        "AGK-710",
+        "AGK-715"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft AC generator differential current transformer toroidal aerospace component",
+          "batch": "electrics-710-739.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "dc-bus",
+      "group": "distribution",
+      "displayNameEn": "DC bus",
+      "displayNameVi": "Thanh cái điện một chiều",
+      "kind": "system-node",
+      "questionUids": [
+        "AGK-528",
+        "AGK-575",
+        "AGK-584"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "dc-generator",
+      "group": "generation",
+      "displayNameEn": "DC generator",
+      "displayNameVi": "Máy phát điện một chiều",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-542",
+        "AGK-551",
+        "AGK-554",
+        "AGK-555",
+        "AGK-560",
+        "AGK-566",
+        "AGK-570",
+        "AGK-579",
+        "AGK-583",
+        "AGK-584",
+        "AGK-585",
+        "AGK-586",
+        "AGK-615",
+        "AGK-618",
+        "AGK-627",
+        "AGK-638"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-assumed-a321",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "dc-motor",
+      "group": "motors-actuators",
+      "displayNameEn": "DC motor",
+      "displayNameVi": "Động cơ điện một chiều",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-637"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft brushed DC motor armature generic",
+          "batch": "electrics-612-642.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "differential-cut-out",
+      "group": "protection",
+      "displayNameEn": "Differential cut-out",
+      "displayNameVi": "Rơle đóng cắt theo chênh áp nguồn DC",
+      "kind": "part",
+      "questionUids": [
+        "AGK-571",
+        "AGK-614"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-assumed-a321",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "differential-protection",
+      "group": "protection",
+      "displayNameEn": "Differential protection",
+      "displayNameVi": "Bảo vệ vi sai",
+      "kind": "function",
+      "questionUids": [
+        "AGK-710",
+        "AGK-715",
+        "AGK-739"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "section": "DSC-24-20",
+          "pdfPages": [
+            1881
+          ],
+          "effectivity": "Supplied FCOM configuration; optional equipment distinctions retained"
+        }
+      },
+      "locationVi": null,
+      "functionVi": "FCOM xác nhận bảo vệ lỗi vi sai của máy phát; không xác nhận ngưỡng hoặc cấu tạo CT cụ thể.",
+      "functionEn": "Generator differential fault protection is confirmed; exact thresholds and hardware not established.",
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "drive-disconnect",
+      "group": "generation",
+      "displayNameEn": "Drive disconnect mechanism",
+      "displayNameVi": "Cơ cấu tách truyền động",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-705",
+        "AGK-719",
+        "AGK-724"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "section": "DSC-24-20",
+          "pdfPages": [
+            1881
+          ],
+          "effectivity": "Supplied FCOM configuration; optional equipment distinctions retained"
+        }
+      },
+      "locationVi": null,
+      "functionVi": "Tách IDG khỏi trục dẫn động; không diễn giải thành hướng dẫn thao tác.",
+      "functionEn": "Separates IDG from its drive shaft; not an operating procedure.",
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft integrated drive generator disconnect clutch cutaway",
+          "batch": "electrics-710-739.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "earth-return",
+      "group": "distribution",
+      "displayNameEn": "Earth return",
+      "displayNameVi": "Đường hồi dòng qua kết cấu",
+      "kind": "concept",
+      "questionUids": [
+        "AGK-596",
+        "AGK-599",
+        "AGK-600",
+        "AGK-602",
+        "AGK-611",
+        "AGK-633"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft electrical bonding grounding return terminal structure",
+          "batch": "electrics-586-604.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "electric-heater",
+      "group": "motors-actuators",
+      "displayNameEn": "Electric heater",
+      "displayNameVi": "Bộ gia nhiệt điện",
+      "kind": "part",
+      "questionUids": [
+        "AGK-681"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "electrical-conductor",
+      "group": "distribution",
+      "displayNameEn": "Electrical conductor",
+      "displayNameVi": "Dây dẫn điện",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-451",
+        "AGK-494",
+        "AGK-497",
+        "AGK-596",
+        "AGK-597",
+        "AGK-613"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "electromagnet",
+      "group": "motors-actuators",
+      "displayNameEn": "Electromagnet",
+      "displayNameVi": "Nam châm điện",
+      "kind": "part",
+      "questionUids": [
+        "AGK-535",
+        "AGK-537"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft electromagnetic solenoid relay cutaway",
+          "batch": "electrics-529-557.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "emi-screen",
+      "group": "protection",
+      "displayNameEn": "Electromagnetic interference screen",
+      "displayNameVi": "Lớp chắn nhiễu điện từ",
+      "kind": "part",
+      "questionUids": [
+        "AGK-609",
+        "AGK-642"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft avionics connector metal shielding backshell generic",
+          "batch": "electrics-605-611.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "engine-accessory-gearbox",
+      "group": "generation",
+      "displayNameEn": "Engine accessory gearbox",
+      "displayNameVi": "Hộp truyền động phụ kiện động cơ",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-588"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "equalizing-circuit",
+      "group": "distribution",
+      "displayNameEn": "Equalizing circuit",
+      "displayNameVi": "Mạch cân bằng tải",
+      "kind": "system",
+      "questionUids": [
+        "AGK-560",
+        "AGK-615",
+        "AGK-627"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-assumed-a321",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "exciter-generator",
+      "group": "generation",
+      "displayNameEn": "Exciter generator",
+      "displayNameVi": "Máy phát kích từ",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-695",
+        "AGK-708"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "field-coil",
+      "group": "generation",
+      "displayNameEn": "Field coil",
+      "displayNameVi": "Cuộn kích từ",
+      "kind": "part",
+      "questionUids": [
+        "AGK-535",
+        "AGK-539",
+        "AGK-542",
+        "AGK-547",
+        "AGK-550",
+        "AGK-552",
+        "AGK-557",
+        "AGK-628",
+        "AGK-638",
+        "AGK-682",
+        "AGK-686",
+        "AGK-696",
+        "AGK-698",
+        "AGK-736"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft generator excitation rotor field winding",
+          "batch": "electrics-529-557.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "frequency-wild-generator",
+      "group": "generation",
+      "displayNameEn": "Variable-frequency generator",
+      "displayNameVi": "Máy phát tần số biến thiên",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-679",
+        "AGK-681",
+        "AGK-687",
+        "AGK-733"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-assumed-a321",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "friction-clutch",
+      "group": "motors-actuators",
+      "displayNameEn": "Friction clutch",
+      "displayNameVi": "Ly hợp ma sát",
+      "kind": "part",
+      "questionUids": [
+        "AGK-565"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft electromechanical actuator torque limiting friction clutch",
+          "batch": "electrics-558-585.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "fuel-valve",
+      "group": "motors-actuators",
+      "displayNameEn": "Fuel valve",
+      "displayNameVi": "Van nhiên liệu",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-558"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "fuse",
+      "group": "protection",
+      "displayNameEn": "Fuse",
+      "displayNameVi": "Cầu chì",
+      "kind": "part",
+      "questionUids": [
+        "AGK-481",
+        "AGK-489",
+        "AGK-490",
+        "AGK-491",
+        "AGK-492",
+        "AGK-493",
+        "AGK-494",
+        "AGK-495",
+        "AGK-496",
+        "AGK-497",
+        "AGK-600",
+        "AGK-613",
+        "AGK-620",
+        "AGK-636",
+        "AGK-741"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft cartridge HRC fuse ceramic glass cutaway",
+          "batch": "electrics-479-498.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "generator",
+      "group": "generation",
+      "displayNameEn": "Generator",
+      "displayNameVi": "Máy phát điện",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-538",
+        "AGK-541",
+        "AGK-545",
+        "AGK-550",
+        "AGK-556",
+        "AGK-588",
+        "AGK-632"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "generator-control-relay",
+      "group": "generation",
+      "displayNameEn": "Generator control relay",
+      "displayNameVi": "Rơle điều khiển máy phát",
+      "kind": "part",
+      "questionUids": [
+        "AGK-707"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "generator-field-switch",
+      "group": "generation",
+      "displayNameEn": "Generator field switch",
+      "displayNameVi": "Công tắc kích từ",
+      "kind": "control",
+      "questionUids": [
+        "AGK-594"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "generic aircraft DC generator field switch",
+          "batch": "electrics-586-604.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "generator-line-contactor",
+      "group": "generation",
+      "displayNameEn": "Generator line contactor (GLC)",
+      "displayNameVi": "Contactor đường cấp máy phát",
+      "kind": "part",
+      "questionUids": [
+        "AGK-731",
+        "AGK-739"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "section": "DSC-24-10-20 / DSC-24-20",
+          "pdfPages": [
+            1857,
+            1881,
+            1882
+          ],
+          "effectivity": "Supplied FCOM configuration; optional equipment distinctions retained"
+        }
+      },
+      "locationVi": null,
+      "functionVi": "Đóng ngắt đường cấp máy phát theo logic bảo vệ và chất lượng nguồn.",
+      "functionEn": "Connects or isolates generator output according to source and protection logic.",
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Airbus A321 electrical generator line contactor verified part",
+          "batch": "electrics-558-585.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "generator-master-switch",
+      "group": "generation",
+      "displayNameEn": "Generator master switch",
+      "displayNameVi": "Công tắc chính máy phát",
+      "kind": "control",
+      "questionUids": [
+        "AGK-547"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "generator-warning-light",
+      "group": "measurement",
+      "displayNameEn": "Generator warning light",
+      "displayNameVi": "Đèn cảnh báo máy phát",
+      "kind": "indication",
+      "questionUids": [
+        "AGK-579",
+        "AGK-580",
+        "AGK-581",
+        "AGK-587",
+        "AGK-631"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "ground-power-unit",
+      "group": "distribution",
+      "displayNameEn": "Ground power unit (GPU)",
+      "displayNameVi": "Thiết bị cấp điện mặt đất",
+      "kind": "ground-equipment",
+      "questionUids": [
+        "AGK-703",
+        "AGK-731",
+        "AGK-750"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "section": "DSC-24-10-20",
+          "pdfPages": [
+            1857
+          ],
+          "effectivity": "Supplied FCOM configuration; optional equipment distinctions retained"
+        }
+      },
+      "locationVi": null,
+      "functionVi": "FCOM xác nhận đầu nối nguồn ngoài gần bánh mũi; không xác nhận model GPU mặt đất.",
+      "functionEn": "External power connection near the nosewheel; ground equipment model not specified.",
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Airbus A321 airport 400 Hz ground power GPU connector",
+          "batch": "electrics-675-709.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "hot-bus",
+      "group": "distribution",
+      "displayNameEn": "Hot bus",
+      "displayNameVi": "Thanh cái nối thường trực với ắc quy",
+      "kind": "system-node",
+      "questionUids": [
+        "AGK-527",
+        "AGK-590",
+        "AGK-603"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "section": "DSC-24-10-20",
+          "pdfPages": [
+            1858
+          ],
+          "effectivity": "Supplied FCOM configuration; optional equipment distinctions retained"
+        }
+      },
+      "locationVi": null,
+      "functionVi": "HOT BUS tương ứng kết nối thường trực với battery.",
+      "functionEn": "Each hot bus is permanently connected to its corresponding battery.",
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Airbus A321 electrical distribution hot bus schematic verified public source",
+          "batch": "electrics-586-604.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "hydrometer",
+      "group": "battery",
+      "displayNameEn": "Hydrometer",
+      "displayNameVi": "Tỷ trọng kế",
+      "kind": "instrument",
+      "questionUids": [
+        "AGK-507"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-assumed-a321",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "lead acid battery hydrometer generic",
+          "batch": "electrics-499-528.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "idg",
+      "group": "generation",
+      "displayNameEn": "Integrated drive generator (IDG)",
+      "displayNameVi": "Cụm máy phát tích hợp truyền động",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-726"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "section": "DSC-24-10-20 / DSC-24-20",
+          "pdfPages": [
+            1857,
+            1881
+          ],
+          "effectivity": "Supplied FCOM configuration; optional equipment distinctions retained"
+        }
+      },
+      "locationVi": null,
+      "functionVi": "Tích hợp truyền động và máy phát; cơ cấu tách truyền động chỉ được kết nối lại bởi bảo dưỡng.",
+      "functionEn": "Integrated drive and generator; mechanical reconnection is a maintenance function.",
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Airbus A321 integrated drive generator actual engine accessory",
+          "batch": "electrics-529-557.json",
+          "modelHint": null
+        },
+        {
+          "query": "Airbus A321 integrated drive generator verified part",
+          "batch": "electrics-675-709.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "inching-control",
+      "group": "motors-actuators",
+      "displayNameEn": "Inching control",
+      "displayNameVi": "Điều khiển dịch chuyển từng đoạn",
+      "kind": "function",
+      "questionUids": [
+        "AGK-564"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "induction-motor",
+      "group": "motors-actuators",
+      "displayNameEn": "Induction motor",
+      "displayNameVi": "Động cơ cảm ứng",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-761",
+        "AGK-762",
+        "AGK-763",
+        "AGK-767"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "inductor",
+      "group": "electronics",
+      "displayNameEn": "Inductor",
+      "displayNameVi": "Cuộn cảm",
+      "kind": "part",
+      "questionUids": [
+        "AGK-650",
+        "AGK-654",
+        "AGK-655",
+        "AGK-662",
+        "AGK-669",
+        "AGK-671"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft avionics inductors choke coil component",
+          "batch": "electrics-643-674.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "inertia-switch",
+      "group": "protection",
+      "displayNameEn": "Inertia switch",
+      "displayNameVi": "Công tắc quán tính",
+      "kind": "part",
+      "questionUids": [
+        "AGK-640"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft inertia switch crash acceleration switch generic verified component",
+          "batch": "electrics-612-642.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "instrument-transformer",
+      "group": "conversion",
+      "displayNameEn": "Instrument transformer",
+      "displayNameVi": "Biến áp cấp điện cho thiết bị đo",
+      "kind": "part",
+      "questionUids": [
+        "AGK-751"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "isolation-relay",
+      "group": "distribution",
+      "displayNameEn": "Isolation relay",
+      "displayNameVi": "Rơle cách ly",
+      "kind": "part",
+      "questionUids": [
+        "AGK-745"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "lead-acid-battery",
+      "group": "battery",
+      "displayNameEn": "Lead-acid battery",
+      "displayNameVi": "Ắc quy chì-axit",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-506",
+        "AGK-507",
+        "AGK-511",
+        "AGK-512",
+        "AGK-519",
+        "AGK-522",
+        "AGK-623"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-assumed-a321",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft lead acid battery cutaway generic not A321",
+          "batch": "electrics-499-528.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "lightning-protection",
+      "group": "protection",
+      "displayNameEn": "Lightning protection",
+      "displayNameVi": "Bảo vệ chống tác động sét",
+      "kind": "system",
+      "questionUids": [
+        "AGK-611",
+        "AGK-641"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft lightning protection conductive mesh generic composite cross section",
+          "batch": "electrics-605-611.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "limit-microswitch",
+      "group": "motors-actuators",
+      "displayNameEn": "Limit microswitch",
+      "displayNameVi": "Công tắc giới hạn hành trình",
+      "kind": "part",
+      "questionUids": [
+        "AGK-559"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft actuator limit microswitch",
+          "batch": "electrics-558-585.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "linear-actuator",
+      "group": "motors-actuators",
+      "displayNameEn": "Linear actuator",
+      "displayNameVi": "Cơ cấu chấp hành tịnh tiến",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-564"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft linear electromechanical screw jack actuator cutaway",
+          "batch": "electrics-558-585.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "load-meter",
+      "group": "measurement",
+      "displayNameEn": "Load meter",
+      "displayNameVi": "Đồng hồ chỉ tải",
+      "kind": "instrument",
+      "questionUids": [
+        "AGK-722"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "load-sharing",
+      "group": "distribution",
+      "displayNameEn": "Load sharing",
+      "displayNameVi": "Chia sẻ tải giữa nguồn",
+      "kind": "function",
+      "questionUids": [
+        "AGK-697",
+        "AGK-698",
+        "AGK-699",
+        "AGK-706",
+        "AGK-712",
+        "AGK-720",
+        "AGK-721",
+        "AGK-729",
+        "AGK-730",
+        "AGK-736",
+        "AGK-738"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "load-shedding",
+      "group": "distribution",
+      "displayNameEn": "Load shedding",
+      "displayNameVi": "Cắt giảm tải",
+      "kind": "function",
+      "questionUids": [
+        "AGK-617",
+        "AGK-639",
+        "AGK-744"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Airbus A321 ECAM ELEC GALLEY SHED display verified public photo",
+          "batch": "electrics-612-642.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "logic-and",
+      "group": "electronics",
+      "displayNameEn": "AND gate",
+      "displayNameVi": "Cổng AND",
+      "kind": "concept",
+      "questionUids": [
+        "AGK-769",
+        "AGK-771",
+        "AGK-772",
+        "AGK-778",
+        "AGK-781"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "logic-nand",
+      "group": "electronics",
+      "displayNameEn": "NAND gate",
+      "displayNameVi": "Cổng NAND",
+      "kind": "concept",
+      "questionUids": [
+        "AGK-771",
+        "AGK-774"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "logic-nor",
+      "group": "electronics",
+      "displayNameEn": "NOR gate",
+      "displayNameVi": "Cổng NOR",
+      "kind": "concept",
+      "questionUids": [
+        "AGK-770"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "logic-not",
+      "group": "electronics",
+      "displayNameEn": "NOT gate",
+      "displayNameVi": "Cổng NOT",
+      "kind": "concept",
+      "questionUids": [
+        "AGK-777",
+        "AGK-782"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "logic-or",
+      "group": "electronics",
+      "displayNameEn": "OR gate",
+      "displayNameVi": "Cổng OR",
+      "kind": "concept",
+      "questionUids": [
+        "AGK-768",
+        "AGK-773",
+        "AGK-778"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "logic-xor",
+      "group": "electronics",
+      "displayNameEn": "XOR gate",
+      "displayNameVi": "Cổng XOR",
+      "kind": "concept",
+      "questionUids": [
+        "AGK-780"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "neutral",
+      "group": "distribution",
+      "displayNameEn": "Neutral conductor",
+      "displayNameVi": "Dây trung tính",
+      "kind": "concept",
+      "questionUids": [
+        "AGK-694",
+        "AGK-734"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "non-trip-free-cb",
+      "group": "protection",
+      "displayNameEn": "Non-trip-free circuit breaker",
+      "displayNameVi": "Bộ ngắt mạch không có cơ chế trip-free",
+      "kind": "part",
+      "questionUids": [
+        "AGK-479",
+        "AGK-485",
+        "AGK-486"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-assumed-a321",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "oil-system",
+      "group": "shared-cross-topic",
+      "displayNameEn": "Oil system",
+      "displayNameVi": "Hệ thống dầu",
+      "kind": "system",
+      "questionUids": [
+        "AGK-306",
+        "AGK-704",
+        "AGK-726"
+      ],
+      "topics": [
+        "electrics",
+        "powerplant"
+      ],
+      "sharedWithEarlierTaxonomy": true,
+      "aliases": [],
+      "applicability": {
+        "status": "inherit-earlier-metadata",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "oil-temperature-sensor",
+      "group": "measurement",
+      "displayNameEn": "Oil temperature sensor",
+      "displayNameVi": "Cảm biến nhiệt độ dầu",
+      "kind": "part",
+      "questionUids": [
+        "AGK-711"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "section": "DSC-24-20",
+          "pdfPages": [
+            1881
+          ],
+          "effectivity": "Supplied FCOM configuration; optional equipment distinctions retained"
+        }
+      },
+      "locationVi": null,
+      "functionVi": "FCOM xác nhận giám sát nhiệt độ dầu đầu ra IDG; chưa xác nhận part number cảm biến.",
+      "functionEn": "IDG outlet oil temperature monitoring confirmed; sensor part identity remains pending.",
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft IDG oil temperature sensor component verified",
+          "batch": "electrics-710-739.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "permanent-magnet",
+      "group": "electronics",
+      "displayNameEn": "Permanent magnet",
+      "displayNameVi": "Nam châm vĩnh cửu",
+      "kind": "part",
+      "questionUids": [
+        "AGK-531"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "permanent-magnet-generator",
+      "group": "generation",
+      "displayNameEn": "Permanent magnet generator (PMG)",
+      "displayNameVi": "Máy phát nam châm vĩnh cửu",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-685"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft brushless generator PMG exciter main generator cross section",
+          "batch": "electrics-675-709.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "photoelectric-cell",
+      "group": "electronics",
+      "displayNameEn": "Photoelectric cell",
+      "displayNameVi": "Tế bào quang điện",
+      "kind": "part",
+      "questionUids": [
+        "AGK-446"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "photoelectric cell generic",
+          "batch": "electrics-437-478.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "position-indicator",
+      "group": "measurement",
+      "displayNameEn": "Position indicator",
+      "displayNameVi": "Chỉ báo vị trí",
+      "kind": "indication",
+      "questionUids": [
+        "AGK-561"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "press-to-test-light",
+      "group": "measurement",
+      "displayNameEn": "Press-to-test light",
+      "displayNameVi": "Đèn nhấn để thử",
+      "kind": "control",
+      "questionUids": [
+        "AGK-562"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "primary-cell",
+      "group": "battery",
+      "displayNameEn": "Primary cell",
+      "displayNameVi": "Pin sơ cấp không sạc lại",
+      "kind": "part",
+      "questionUids": [
+        "AGK-445"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "primary dry cell cross section generic",
+          "batch": "electrics-437-478.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "quill-drive",
+      "group": "generation",
+      "displayNameEn": "Quill drive",
+      "displayNameVi": "Trục truyền động bảo vệ quá tải",
+      "kind": "part",
+      "questionUids": [
+        "AGK-717",
+        "AGK-737"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft generator quill shaft shear drive component verified",
+          "batch": "electrics-710-739.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "rectifier",
+      "group": "conversion",
+      "displayNameEn": "Rectifier",
+      "displayNameVi": "Bộ chỉnh lưu",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-563",
+        "AGK-683",
+        "AGK-733"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Airbus A321 transformer rectifier unit TRU actual component",
+          "batch": "electrics-558-585.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "relay",
+      "group": "motors-actuators",
+      "displayNameEn": "Relay",
+      "displayNameVi": "Rơle",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-768",
+        "AGK-770",
+        "AGK-773",
+        "AGK-781",
+        "AGK-782"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "resistor",
+      "group": "electronics",
+      "displayNameEn": "Resistor",
+      "displayNameVi": "Điện trở",
+      "kind": "part",
+      "questionUids": [
+        "AGK-454",
+        "AGK-457",
+        "AGK-458",
+        "AGK-461",
+        "AGK-464",
+        "AGK-477",
+        "AGK-478"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft electrical resistor component and circuit symbol",
+          "batch": "electrics-437-478.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "reverse-current-relay",
+      "group": "protection",
+      "displayNameEn": "Reverse current relay",
+      "displayNameVi": "Rơle chống dòng ngược",
+      "kind": "part",
+      "questionUids": [
+        "AGK-566",
+        "AGK-567",
+        "AGK-568",
+        "AGK-569",
+        "AGK-570",
+        "AGK-572",
+        "AGK-573",
+        "AGK-574",
+        "AGK-581",
+        "AGK-586",
+        "AGK-591",
+        "AGK-595",
+        "AGK-629",
+        "AGK-630"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-assumed-a321",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft DC generator reverse current cut out relay schematic generic",
+          "batch": "electrics-558-585.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "rotary-actuator",
+      "group": "motors-actuators",
+      "displayNameEn": "Rotary actuator",
+      "displayNameVi": "Cơ cấu chấp hành quay",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-558",
+        "AGK-561"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Airbus A321 electrically actuated fuel valve motor actuator verified part",
+          "batch": "electrics-558-585.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "rotating-rectifier",
+      "group": "generation",
+      "displayNameEn": "Rotating rectifier",
+      "displayNameVi": "Bộ chỉnh lưu quay",
+      "kind": "part",
+      "questionUids": [
+        "AGK-708"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft brushless alternator rotating diode rectifier assembly",
+          "batch": "electrics-675-709.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "rotor",
+      "group": "generation",
+      "displayNameEn": "Rotor",
+      "displayNameVi": "Phần quay",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-645",
+        "AGK-665",
+        "AGK-678",
+        "AGK-692",
+        "AGK-763",
+        "AGK-764"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft brushless AC generator rotor winding",
+          "batch": "electrics-675-709.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "shielded-cable",
+      "group": "protection",
+      "displayNameEn": "Shielded cable",
+      "displayNameVi": "Cáp có lớp chắn",
+      "kind": "part",
+      "questionUids": [
+        "AGK-609",
+        "AGK-642"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft shielded electrical cable braid cutaway generic",
+          "batch": "electrics-605-611.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "soft-iron-core",
+      "group": "electronics",
+      "displayNameEn": "Soft iron core",
+      "displayNameVi": "Lõi sắt non",
+      "kind": "part",
+      "questionUids": [
+        "AGK-537"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "split-phase-winding",
+      "group": "motors-actuators",
+      "displayNameEn": "Split-phase winding",
+      "displayNameVi": "Cuộn dây khởi động lệch pha",
+      "kind": "part",
+      "questionUids": [
+        "AGK-767"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "split-system-breaker",
+      "group": "distribution",
+      "displayNameEn": "Split system breaker",
+      "displayNameVi": "Bộ ngắt liên kết phân hệ",
+      "kind": "part",
+      "questionUids": [
+        "AGK-748",
+        "AGK-749"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-assumed-a321",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft four generator split system breaker generic",
+          "batch": "electrics-740-757.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "squirrel-cage-rotor",
+      "group": "motors-actuators",
+      "displayNameEn": "Squirrel cage rotor",
+      "displayNameVi": "Rotor lồng sóc",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-765",
+        "AGK-766"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft AC induction motor squirrel cage rotor stator cutaway generic",
+          "batch": "electrics-758-782.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "static-discharger",
+      "group": "protection",
+      "displayNameEn": "Static discharger (static wick)",
+      "displayNameVi": "Que phóng tĩnh điện",
+      "kind": "part",
+      "questionUids": [
+        "AGK-444",
+        "AGK-605"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Airbus A321 wing trailing edge static discharge wick close up",
+          "batch": "electrics-437-478.json",
+          "modelHint": null
+        },
+        {
+          "query": "Airbus A321 static discharge wick wing trailing edge closeup verified aircraft photo",
+          "batch": "electrics-605-611.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "static-inverter",
+      "group": "conversion",
+      "displayNameEn": "Static inverter",
+      "displayNameVi": "Bộ nghịch lưu tĩnh",
+      "kind": "part",
+      "questionUids": [
+        "AGK-508",
+        "AGK-683",
+        "AGK-735",
+        "AGK-744",
+        "AGK-746"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "section": "DSC-24-10-20",
+          "pdfPages": [
+            1857,
+            1858
+          ],
+          "effectivity": "Supplied FCOM configuration; optional equipment distinctions retained"
+        }
+      },
+      "locationVi": null,
+      "functionVi": "Biến đổi DC từ BAT 1 thành AC một pha 115 V 400 Hz, 1 kVA, cấp một phần AC ESS.",
+      "functionEn": "Converts BAT 1 DC into 1 kVA single-phase 115 V 400 Hz AC for part of the essential network.",
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Airbus A320 A321 static inverter unit",
+          "batch": "electrics-499-528.json",
+          "modelHint": null
+        },
+        {
+          "query": "Airbus A321 static inverter aircraft component",
+          "batch": "electrics-740-757.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "stator",
+      "group": "generation",
+      "displayNameEn": "Stator",
+      "displayNameVi": "Phần tĩnh",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-657",
+        "AGK-677",
+        "AGK-692",
+        "AGK-758",
+        "AGK-762"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft three phase generator stator windings",
+          "batch": "electrics-675-709.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "synchronization",
+      "group": "distribution",
+      "displayNameEn": "Synchronization",
+      "displayNameVi": "Đồng bộ nguồn",
+      "kind": "concept",
+      "questionUids": [
+        "AGK-676",
+        "AGK-700",
+        "AGK-706",
+        "AGK-713"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "synchronizing-bus",
+      "group": "distribution",
+      "displayNameEn": "Synchronizing bus",
+      "displayNameVi": "Thanh cái đồng bộ",
+      "kind": "system-node",
+      "questionUids": [
+        "AGK-740",
+        "AGK-748"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-assumed-a321",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "synchronous-motor",
+      "group": "motors-actuators",
+      "displayNameEn": "Synchronous motor",
+      "displayNameVi": "Động cơ đồng bộ",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-758",
+        "AGK-760",
+        "AGK-764"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft synchronous AC motor generic cutaway",
+          "batch": "electrics-758-782.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "thermal-cb",
+      "group": "protection",
+      "displayNameEn": "Thermal circuit breaker",
+      "displayNameVi": "Bộ ngắt mạch nhiệt",
+      "kind": "part",
+      "questionUids": [
+        "AGK-487"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft thermal trip free push pull circuit breaker cutaway",
+          "batch": "electrics-479-498.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "thermocouple",
+      "group": "shared-cross-topic",
+      "displayNameEn": "Thermocouple",
+      "displayNameVi": "Cặp nhiệt điện",
+      "kind": "part",
+      "questionUids": [
+        "AGK-248",
+        "AGK-443"
+      ],
+      "topics": [
+        "electrics",
+        "powerplant"
+      ],
+      "sharedWithEarlierTaxonomy": true,
+      "aliases": [],
+      "applicability": {
+        "status": "inherit-earlier-metadata",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft piston engine cylinder head temperature thermocouple probe",
+          "batch": "powerplant-211-250.json",
+          "modelHint": "generic piston or verified example; not A321"
+        },
+        {
+          "query": "A321 engine EGT thermocouple probe actual engine-specific component",
+          "batch": "electrics-437-478.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "three-phase-generator",
+      "group": "generation",
+      "displayNameEn": "Three-phase generator",
+      "displayNameVi": "Máy phát điện ba pha",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-652",
+        "AGK-657",
+        "AGK-684",
+        "AGK-694",
+        "AGK-709",
+        "AGK-734"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "section": "DSC-24-10-20",
+          "pdfPages": [
+            1857
+          ],
+          "effectivity": "Supplied FCOM configuration; optional equipment distinctions retained"
+        }
+      },
+      "locationVi": null,
+      "functionVi": "Máy phát chính và emergency generator cấp AC ba pha; công suất khác nhau.",
+      "functionEn": "Main and emergency generators supply three-phase AC at different ratings.",
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft AC generator three phase stator rotor cutaway",
+          "batch": "electrics-643-674.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "three-phase-motor",
+      "group": "motors-actuators",
+      "displayNameEn": "Three-phase motor",
+      "displayNameVi": "Động cơ ba pha",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-759"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "transformer",
+      "group": "conversion",
+      "displayNameEn": "Transformer",
+      "displayNameVi": "Máy biến áp",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-648",
+        "AGK-674",
+        "AGK-753",
+        "AGK-754",
+        "AGK-756",
+        "AGK-757"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft 400 Hz transformer component",
+          "batch": "electrics-643-674.json",
+          "modelHint": null
+        },
+        {
+          "query": "400 Hz aircraft transformer windings cutaway",
+          "batch": "electrics-740-757.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "transformer-rectifier",
+      "group": "conversion",
+      "displayNameEn": "Transformer rectifier (TR)",
+      "displayNameVi": "Bộ biến áp chỉnh lưu",
+      "kind": "part",
+      "questionUids": [
+        "AGK-742",
+        "AGK-745"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "section": "DSC-24-10-20",
+          "pdfPages": [
+            1858
+          ],
+          "effectivity": "Supplied FCOM configuration; optional equipment distinctions retained"
+        }
+      },
+      "locationVi": null,
+      "functionVi": "TR1/TR2 tới 200 A DC mỗi bộ; ESS TR là bộ cùng loại phục vụ mạch thiết yếu.",
+      "functionEn": "TR1 and TR2 supply up to 200 A DC each; ESS TR is an identical unit for essential circuits.",
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Airbus A321 transformer rectifier TRU verified component",
+          "batch": "electrics-740-757.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "transistor",
+      "group": "electronics",
+      "displayNameEn": "Transistor",
+      "displayNameVi": "Transistor",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-775"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "bipolar transistor package and internal emitter base collector diagram",
+          "batch": "electrics-758-782.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "trip-free-cb",
+      "group": "protection",
+      "displayNameEn": "Trip-free circuit breaker",
+      "displayNameVi": "Bộ ngắt mạch có cơ chế trip-free",
+      "kind": "part",
+      "questionUids": [
+        "AGK-480",
+        "AGK-482",
+        "AGK-483",
+        "AGK-635"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "truth-table",
+      "group": "electronics",
+      "displayNameEn": "Truth table",
+      "displayNameVi": "Bảng chân trị",
+      "kind": "concept",
+      "questionUids": [
+        "AGK-779"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "two-wire-circuit",
+      "group": "distribution",
+      "displayNameEn": "Two-wire circuit",
+      "displayNameVi": "Mạch hai dây",
+      "kind": "concept",
+      "questionUids": [
+        "AGK-601",
+        "AGK-604",
+        "AGK-634"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "voltage-regulator",
+      "group": "generation",
+      "displayNameEn": "Voltage regulator",
+      "displayNameVi": "Bộ điều chỉnh điện áp",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-545",
+        "AGK-546",
+        "AGK-548",
+        "AGK-549",
+        "AGK-552",
+        "AGK-553",
+        "AGK-556",
+        "AGK-557",
+        "AGK-628",
+        "AGK-682",
+        "AGK-686",
+        "AGK-696",
+        "AGK-716"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "voltmeter",
+      "group": "measurement",
+      "displayNameEn": "Voltmeter",
+      "displayNameVi": "Đồng hồ đo điện áp",
+      "kind": "instrument",
+      "questionUids": [
+        "AGK-455",
+        "AGK-499",
+        "AGK-506",
+        "AGK-511",
+        "AGK-520",
+        "AGK-576",
+        "AGK-578",
+        "AGK-623"
+      ],
+      "topics": [
+        "electrics"
+      ],
+      "sharedWithEarlierTaxonomy": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-type-verification",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft electrical voltmeter component generic",
+          "batch": "electrics-437-478.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    }
+  ],
+  "contextOnlySupplements": [
+    {
+      "id": "gcu",
+      "displayNameEn": "Generator control unit (GCU)",
+      "displayNameVi": "Bộ điều khiển máy phát",
+      "kind": "part",
+      "sourcePages": [
+        1857
+      ],
+      "functionVi": "Điều khiển đầu ra máy phát và bảo vệ mạng thông qua contactor.",
+      "relatedIds": [
+        "ac-generator",
+        "generator-line-contactor",
+        "idg"
+      ],
+      "searchCandidates": [
+        {
+          "id": "gcu",
+          "query": "Airbus A320 A321 generator control unit component",
+          "batch": "electrics-529-557.json",
+          "modelHint": null
+        }
+      ],
+      "status": "context-only-not-bank-mapping",
+      "source": "FCOM DSC-24-10-20",
+      "recognitionAssets": []
+    },
+    {
+      "id": "bcl",
+      "displayNameEn": "Battery charge limiter (BCL)",
+      "displayNameVi": "Bộ giám sát và giới hạn nạp ắc quy",
+      "kind": "part",
+      "sourcePages": [
+        1858
+      ],
+      "functionVi": "Giám sát nạp ắc quy và điều khiển battery contactor.",
+      "relatedIds": [
+        "battery",
+        "battery-contactor",
+        "battery-charger"
+      ],
+      "searchCandidates": [],
+      "status": "context-only-not-bank-mapping",
+      "source": "FCOM DSC-24-10-20",
+      "recognitionAssets": []
+    },
+    {
+      "id": "emergency-generator",
+      "displayNameEn": "Emergency generator",
+      "displayNameVi": "Máy phát điện khẩn cấp",
+      "kind": "assembly",
+      "sourcePages": [
+        1857
+      ],
+      "functionVi": "Nguồn AC khẩn cấp 5 kVA dẫn động bởi hệ thủy lực Blue trong cấu hình được mô tả.",
+      "relatedIds": [
+        "ac-generator",
+        "three-phase-generator",
+        "ac-essential-bus"
+      ],
+      "searchCandidates": [],
+      "status": "context-only-not-bank-mapping",
+      "source": "FCOM DSC-24-10-20",
+      "recognitionAssets": []
+    }
+  ]
+}
