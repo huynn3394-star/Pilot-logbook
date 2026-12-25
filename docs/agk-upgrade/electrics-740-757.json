@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 1,
+  "scope": "AGK-740..757",
+  "status": "draft-not-integrated",
+  "source": "Oxford Electrics and Electronics 2014, physical PDF pages 227–230,237–238 directly rechecked; prior evidence retained",
+  "questions": [
+    {
+      "uid": "AGK-740",
+      "type": "system",
+      "componentIds": [
+        "synchronizing-bus",
+        "bus-tie-contactor"
+      ],
+      "explanationVi": "Synchronizing bus bar trong parallel system của Oxford nối các generator load buses qua BTB để tạo mạng chung cho các nguồn đã đồng bộ. Không đồng nhất với đường bus tie của A321 split-bus.",
+      "explanationEn": "The synchronizing bus links generator load buses through BTBs for parallel operation.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        205,
+        230
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford practical system example; A321 separately referenced"
+    },
+    {
+      "uid": "AGK-741",
+      "type": "component",
+      "componentIds": [
+        "fuse",
+        "circuit-breaker"
+      ],
+      "explanationVi": "Fuse và CB bảo vệ quá dòng trong AC hoặc DC nếu đúng định mức điện áp, dòng và khả năng cắt. Không coi một loại CB dùng được cho mọi nguồn.",
+      "explanationEn": "Overcurrent protection is required for both AC and DC circuits, using devices rated for the circuit.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        43
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford practical system example; A321 separately referenced"
+    },
+    {
+      "uid": "AGK-742",
+      "type": "component",
+      "componentIds": [
+        "transformer-rectifier"
+      ],
+      "explanationVi": "TRU kết hợp biến áp AC và chỉnh lưu để tạo DC. FCOM A321 xác nhận TR1/TR2 mỗi bộ tới 200 A DC và ESS TR là bộ thứ ba cùng loại; TR Entertainment tùy trang bị.",
+      "explanationEn": "TRUs reduce AC voltage and rectify it to the DC supply required by DC buses.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        227
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford practical system example; A321 separately referenced"
+    },
+    {
+      "uid": "AGK-743",
+      "type": "system",
+      "componentIds": [
+        "ac-essential-bus",
+        "changeover-relay"
+      ],
+      "explanationVi": "Key D theo Figure 13.2 Oxford: essential AC lấy từ No.1 AC bus qua changeover relay. FCOM A321 nêu AC ESS BUS thường lấy AC BUS 1, có thể lấy AC BUS 2; auto-switching tùy trang bị. Không gán relay hay logic sơ đồ Oxford nguyên xi cho A321.",
+      "explanationEn": "In this split-bus example, normal essential AC supply comes from bus 1 through a changeover relay.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        227
+      ],
+      "assessment": "supported",
+      "reassessment": "supported-with-architecture-limit",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford practical system example; A321 separately referenced"
+    },
+    {
+      "uid": "AGK-744",
+      "type": "system",
+      "componentIds": [
+        "static-inverter",
+        "load-shedding"
+      ],
+      "explanationVi": "Key A trong sơ đồ Oxford giả định mất hai alternators và không có nguồn thay thế; battery/inverter duy trì nhóm essential. Trên A321 còn APU GEN và emergency generator dẫn động thủy lực Blue; mất GEN1/2 không tự động đồng nghĩa mất mọi non-essential load. Không dùng thời lượng 30 phút của ví dụ Oxford làm endurance A321.",
+      "explanationEn": "Loss of both alternators removes nonessential supplies; batteries retain essential DC and inverter-fed essential AC.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        228,
+        227
+      ],
+      "assessment": "supported",
+      "reassessment": "supported-with-architecture-limit",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford practical system example; A321 separately referenced"
+    },
+    {
+      "uid": "AGK-745",
+      "type": "system",
+      "componentIds": [
+        "transformer-rectifier",
+        "isolation-relay"
+      ],
+      "explanationVi": "Key C theo Figure 13.2 Oxford: hai bus DC nối qua isolation relay trong trạng thái bình thường. A321 có TR1/TR2, ESS TR, các contactor và logic riêng; không đồng nhất hai kiến trúc.",
+      "explanationEn": "Each TRU supplies a DC section; the isolation relay normally links essential and nonessential DC sections.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        228,
+        227
+      ],
+      "assessment": "supported",
+      "reassessment": "supported-with-architecture-limit",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford practical system example; A321 separately referenced"
+    },
+    {
+      "uid": "AGK-746",
+      "type": "system",
+      "componentIds": [
+        "static-inverter",
+        "ac-essential-bus"
+      ],
+      "explanationVi": "Key B theo sơ đồ split-bus Oxford: inverter cấp nhóm essential AC khi nguồn AC chính mất. FCOM A321 xác nhận static inverter từ BAT 1, 1 kVA single-phase 115 V 400 Hz, cấp một phần AC essential bus; không suy ra tất cả essential AC loads.",
+      "explanationEn": "The emergency inverter converts battery DC to AC for essential consumers after normal AC generation is lost.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        227
+      ],
+      "assessment": "supported",
+      "reassessment": "supported-with-architecture-limit",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford practical system example; A321 separately referenced"
+    },
+    {
+      "uid": "AGK-747",
+      "type": "system",
+      "componentIds": [
+        "bus-tie-contactor",
+        "ac-generator"
+      ],
+      "explanationVi": "Trong split-bus mẫu, khi một generator mất, BTB nối hai bus để nguồn còn lại cấp cả hai theo logic bảo vệ. FCOM A321 dùng BTCs tự động để duy trì hai AC BUS, với cấu hình phụ thuộc nguồn APU/EXT PWR và trạng thái BUS TIE. Không phải ghép song song các GEN.",
+      "explanationEn": "A failed source is disconnected, then bus tying lets the remaining generator power both AC sections.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        227
+      ],
+      "assessment": "supported",
+      "reassessment": "supported-with-architecture-limit",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford practical system example; A321 separately referenced"
+    },
+    {
+      "uid": "AGK-748",
+      "type": "system",
+      "componentIds": [
+        "synchronizing-bus",
+        "split-system-breaker"
+      ],
+      "explanationVi": "Key A theo ví dụ bốn generator Figure 13.5 có hai synchronizing buses, có thể tách bằng SSB theo điều kiện hệ thống. Không khái quát đây là cấu hình thường trực của mọi hệ parallel, không gán cho A321.",
+      "explanationEn": "The four-generator example has two synchronizing buses, kept separate when independent power supplies are required.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        230
+      ],
+      "assessment": "supported",
+      "reassessment": "supported-with-architecture-limit",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford practical system example; A321 separately referenced"
+    },
+    {
+      "uid": "AGK-749",
+      "type": "system",
+      "componentIds": [
+        "split-system-breaker",
+        "ac-generator"
+      ],
+      "explanationVi": "Key D chỉ đúng theo ví dụ bốn alternators ở PDF 230: đóng SSB có thể đưa ba nguồn còn lại vào parallel để chia tải sau khi nguồn lỗi cô lập. Không coi là logic thực tế chung hay chỉ dẫn thao tác A321.",
+      "explanationEn": "Closing the split-system breaker joins the surviving three generators so they share the aircraft load.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        230
+      ],
+      "assessment": "supported",
+      "reassessment": "supported-with-architecture-limit",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford practical system example; A321 separately referenced"
+    },
+    {
+      "uid": "AGK-750",
+      "type": "system",
+      "componentIds": [
+        "ground-power-unit",
+        "bus-tie-contactor"
+      ],
+      "explanationVi": "Key C theo Oxford về nguồn ngoài cấp mọi dịch vụ trên mặt đất khi nguồn phù hợp được chấp nhận và kết nối; việc cắm đầu nối không đồng nghĩa đã cấp điện. FCOM A321 xác nhận external power có thể cấp tất cả busbars, hoặc một phía trong cấu hình có engine GEN phía còn lại.",
+      "explanationEn": "In the described ground configuration, external power feeds the distribution system and all electrical services.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        228,
+        227
+      ],
+      "assessment": "supported",
+      "reassessment": "supported-with-architecture-limit",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford practical system example; A321 separately referenced"
+    },
+    {
+      "uid": "AGK-751",
+      "type": "component",
+      "componentIds": [
+        "instrument-transformer"
+      ],
+      "explanationVi": "Key B theo Oxford: instrument autotransformer có thể hạ AC xuống 26 V cho một số thiết bị. Không khẳng định dụng cụ A321 đều dùng 26 V AC.",
+      "explanationEn": "An instrument autotransformer commonly steps the main AC supply down to 26 V AC.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        238,
+        237
+      ],
+      "assessment": "supported",
+      "reassessment": "supported-with-architecture-limit",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general transformer principles; instrument application model-dependent"
+    },
+    {
+      "uid": "AGK-752",
+      "type": "component",
+      "componentIds": [
+        "autotransformer"
+      ],
+      "explanationVi": "Autotransformer có winding chung và tap; một phần winding mang cả dòng primary và secondary theo thiết kế. Không có cách ly điện galvanic giữa input/output.",
+      "explanationEn": "An autotransformer shares one tapped winding between input and output, so they are not electrically isolated.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        238,
+        237
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general transformer principles; instrument application model-dependent"
+    },
+    {
+      "uid": "AGK-753",
+      "type": "system",
+      "componentIds": [
+        "transformer"
+      ],
+      "explanationVi": "Ideal transformer: V2/V1=N2/N1. N2>N1 tạo step-up AC voltage; không làm tăng tần số.",
+      "explanationEn": "Voltage ratio follows turns ratio; more secondary turns than primary produces a higher secondary voltage.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        237
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general transformer principles; instrument application model-dependent"
+    },
+    {
+      "uid": "AGK-754",
+      "type": "calculation",
+      "componentIds": [
+        "transformer"
+      ],
+      "explanationVi": "Ideal transformer: V2=V1/2 nên N2=N1/2. Với cùng apparent power, secondary current lý tưởng gấp đôi primary current.",
+      "explanationEn": "For an ideal transformer, halving voltage requires Nsecondary/Nprimary=1/2.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        237
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general transformer principles; instrument application model-dependent"
+    },
+    {
+      "uid": "AGK-755",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Key C là giả thiết bỏ qua tổn hao trong Oxford. Thực tế Pout=ηPin, η<1; có tổn hao đồng, lõi và các thành phần khác. Biến áp không tạo thêm năng lượng.",
+      "explanationEn": "Input and output power are equal only in the ideal lossless approximation used here; real transformers have small losses.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        238,
+        237
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general transformer principles; instrument application model-dependent"
+    },
+    {
+      "uid": "AGK-756",
+      "type": "system",
+      "componentIds": [
+        "transformer"
+      ],
+      "explanationVi": "Khi secondary open circuit, dòng tải secondary bằng 0, primary vẫn có dòng từ hóa và thành phần tổn hao lõi. Key B nghĩa là no-load input current nhỏ tương đối, không phải mọi thiết kế đều bằng 0.",
+      "explanationEn": "With secondary open, load current is zero; primary still draws a small magnetizing and loss current.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        237
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general transformer principles; instrument application model-dependent"
+    },
+    {
+      "uid": "AGK-757",
+      "type": "component",
+      "componentIds": [
+        "transformer"
+      ],
+      "explanationVi": "Khi Vsecondary>Vprimary, đây là step-up transformer trong chế độ AC thông thường; tỷ số vòng lớn hơn 1.",
+      "explanationEn": "A secondary voltage greater than primary identifies a step-up transformer with turns ratio above one.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        237
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general transformer principles; instrument application model-dependent"
+    }
+  ],
+  "sourceDiagramCandidates": [
+    {
+      "pages": [
+        228,
+        229,
+        230
+      ],
+      "figures": [
+        "13.2",
+        "13.3",
+        "13.4",
+        "13.5"
+      ],
+      "componentIds": [
+        "bus-tie-contactor",
+        "ac-essential-bus",
+        "synchronizing-bus",
+        "split-system-breaker"
+      ],
+      "status": "text/captions checked; image inspection pending; Oxford A320 panel and ECAM are not verified A321 effectivity"
+    },
+    {
+      "pages": [
+        237,
+        238
+      ],
+      "figures": [
+        "14.1",
+        "14.2",
+        "14.3"
+      ],
+      "componentIds": [
+        "transformer",
+        "autotransformer"
+      ],
+      "status": "text checked; visual inspection pending"
+    }
+  ],
+  "a321TypeReference": {
+    "source": "HVN A320/A321 FCOM DSC-24-10-20 P1/4–2/4 18 FEB 26; DSC-24-20 P4/28 26 MAY 26",
+    "pdfPages": [
+      1857,
+      1858,
+      1882
+    ],
+    "verifiedThisPass": true,
+    "summaryVi": "TR1/TR2 up to 200 A DC each; third identical ESS TR; optional TR Entertainment. Emergency generator Blue hydraulic driven 5 kVA three-phase AC. Static inverter BAT1 1 kVA single-phase 115 V 400 Hz supplies part of AC essential bus. AC ESS normally AC BUS1, alternative AC BUS2; automatic transfer effectivity dependent. BTCs reconfigure AC source paths. Distinguish generic Oxford battery-only example from A321 emergency network.",
+    "usage": "Internal study validation; no restricted manual extracts/images republished."
+  },
+  "visualSearchQueue": [
+    {
+      "id": "transformer-rectifier",
+      "query": "Airbus A321 transformer rectifier TRU verified component",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "static-inverter",
+      "query": "Airbus A321 static inverter aircraft component",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "autotransformer",
+      "query": "aircraft instrument autotransformer tapped winding",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "transformer",
+      "query": "400 Hz aircraft transformer windings cutaway",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "split-system-breaker",
+      "query": "aircraft four generator split system breaker generic",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "bus-tie-contactor",
+      "query": "Airbus A321 bus tie contactor verified part",
+      "status": "pending model/photo/license verification"
+    }
+  ],
+  "canonicalFormulas": [
+    "V2/V1=N2/N1 (ideal)",
+    "V1*I1=V2*I2 (ideal apparent power)",
+    "Pout=eta*Pin"
+  ],
+  "learningDesign": "Preserve original scoring. Distinguish split-bus and parallel architectures; reuse prior component IDs and source limitations in both review modes."
+}
