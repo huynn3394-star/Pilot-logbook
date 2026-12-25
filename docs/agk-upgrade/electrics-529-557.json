@@ -1,0 +1,618 @@
+{
+  "schemaVersion": 1,
+  "scope": "AGK-529..557",
+  "status": "draft-not-integrated",
+  "source": "Oxford Electrics and Electronics 2014, physical PDF pages 66,77–82,89–93,96–98,130",
+  "questions": [
+    {
+      "uid": "AGK-529",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Magnetic field là vùng không gian có ảnh hưởng từ, được minh họa bằng các đường sức từ.",
+      "explanationEn": "A magnetic field is the region in which a magnet exerts detectable magnetic influence.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        77
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general magnetism"
+    },
+    {
+      "uid": "AGK-530",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Magnetic saturation là trạng thái vật liệu từ đã tiến gần giới hạn từ hóa; tăng H vẫn có thể tăng B nhưng mức tăng từ hóa nhỏ hơn.",
+      "explanationEn": "Saturation occurs when magnetic domains are aligned so additional excitation adds little further magnetization.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        79,
+        77
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general magnetism"
+    },
+    {
+      "uid": "AGK-531",
+      "type": "component",
+      "componentIds": [
+        "permanent-magnet"
+      ],
+      "explanationVi": "Key A theo Oxford: thép hợp kim cứng giữ từ tính tốt. Nam châm vĩnh cửu hiện đại còn có ferrite và hợp kim đất hiếm.",
+      "explanationEn": "Hard alloy steel retains magnetism, making it suitable for permanent magnets.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        78,
+        77
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general magnetism"
+    },
+    {
+      "uid": "AGK-532",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Đường sức từ ngoài nam châm đi từ N đến S; bên trong khép kín từ S về N.",
+      "explanationEn": "External flux runs from north to south; it returns internally to form continuous loops.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        77
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general magnetism"
+    },
+    {
+      "uid": "AGK-533",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Key C theo mô hình nam châm hai cực lý tưởng; không suy ra mật độ từ thông tại mọi vị trí hai đầu luôn bằng nhau, vì hình dạng và môi trường ảnh hưởng trường.",
+      "explanationEn": "The two poles belong to the same continuous magnetic flux system; neither is an independently stronger source.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        77
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general magnetism"
+    },
+    {
+      "uid": "AGK-534",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Dòng điện tạo từ trường quanh dây dẫn. Đây là nền tảng electromagnet, relay, contactor và máy điện.",
+      "explanationEn": "Electric current produces a surrounding magnetic field, the basis of electromagnetism.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        80,
+        77
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general magnetism"
+    },
+    {
+      "uid": "AGK-535",
+      "type": "system",
+      "componentIds": [
+        "electromagnet",
+        "field-coil"
+      ],
+      "explanationVi": "Trong cùng cuộn dây và hình học, tăng dòng làm tăng sức từ động NI. Từ thông không tăng tuyến tính vô hạn vì bão hòa.",
+      "explanationEn": "For the same coil and core, greater current increases magnetomotive force and field strength before saturation.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        82,
+        77
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general magnetism"
+    },
+    {
+      "uid": "AGK-536",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Các cực khác tên hút nhau; các cực cùng tên đẩy nhau.",
+      "explanationEn": "North and south poles attract; two north or two south poles repel.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        77
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general magnetism"
+    },
+    {
+      "uid": "AGK-537",
+      "type": "component",
+      "componentIds": [
+        "electromagnet",
+        "soft-iron-core"
+      ],
+      "explanationVi": "Lõi sắt non có độ từ thẩm cao, làm tăng mật độ từ thông trong mạch từ trước vùng bão hòa.",
+      "explanationEn": "A high-permeability soft-iron core concentrates flux and increases the coil's magnetic field.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        79,
+        77
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general magnetism"
+    },
+    {
+      "uid": "AGK-538",
+      "type": "system",
+      "componentIds": [
+        "generator"
+      ],
+      "explanationVi": "Chuyển động tương đối giữa dây dẫn và từ trường có thể tạo EMF. Với cuộn dây, Faraday: e = −N dΦ/dt.",
+      "explanationEn": "Relative motion cuts magnetic flux and induces EMF, converting mechanical input into electrical output.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        89
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic generator model; distinguish A321 AC architecture"
+    },
+    {
+      "uid": "AGK-539",
+      "type": "component",
+      "componentIds": [
+        "field-coil"
+      ],
+      "explanationVi": "Trong field coil của máy phát kích từ, thay đổi dòng kích từ làm thay đổi từ trường. Không áp dụng nguyên xi cho permanent-magnet generator.",
+      "explanationEn": "Field-coil current sets electromagnetic field strength; the regulator varies that current.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        98,
+        89
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic generator model; distinguish A321 AC architecture"
+    },
+    {
+      "uid": "AGK-540",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Giữ key B để bảo toàn điểm. Xung đột với Oxford PDF 89–91: không cần dây dẫn quay; chuyển động tịnh tiến phù hợp hoặc từ thông biến thiên cũng tạo EMF. Điều kiện là suất điện động cảm ứng do cắt từ thông hoặc biến thiên từ thông móc vòng. Không chấp nhận chữ only trong key như định luật tổng quát.",
+      "explanationEn": "Source key B is retained. Rotation is sufficient but not necessary: linear motion or changing field flux can also induce EMF, so the keyed 'only when rotates' is too restrictive.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        89,
+        91
+      ],
+      "assessment": "conflict",
+      "reassessment": "conflict-retained-faraday",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "generic generator model; distinguish A321 AC architecture"
+    },
+    {
+      "uid": "AGK-541",
+      "type": "system",
+      "componentIds": [
+        "generator",
+        "armature"
+      ],
+      "explanationVi": "Trong generator vòng dây quay mẫu, EMF trước commutator là AC. Sau commutator lý tưởng, đầu cực nhận DC đập mạch.",
+      "explanationEn": "The rotating armature's induced voltage reverses each half-turn; commutation is required to obtain DC externally.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        91,
+        89
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic generator model; distinguish A321 AC architecture"
+    },
+    {
+      "uid": "AGK-542",
+      "type": "system",
+      "componentIds": [
+        "dc-generator",
+        "field-coil"
+      ],
+      "explanationVi": "DC generator self-excited mẫu dùng từ dư tạo điện áp ban đầu rồi lấy một phần đầu ra để cấp field coil. Không khái quát mọi generator A321 dùng cơ chế này.",
+      "explanationEn": "Residual magnetism initiates voltage buildup, then the generator's own output feeds its field.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        96,
+        89
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic generator model; distinguish A321 AC architecture"
+    },
+    {
+      "uid": "AGK-543",
+      "type": "component",
+      "componentIds": [
+        "commutator"
+      ],
+      "explanationVi": "Commutator đảo kết nối phần ứng với brushes mỗi nửa vòng trong mô hình hai cực, cho output DC đập mạch. Khác chỉnh lưu bán dẫn TR của A321.",
+      "explanationEn": "The commutator reverses connections each half-turn, converting internally alternating EMF to unidirectional terminal output.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        93,
+        89
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic generator model; distinguish A321 AC architecture"
+    },
+    {
+      "uid": "AGK-544",
+      "type": "component",
+      "componentIds": [
+        "armature"
+      ],
+      "explanationVi": "Armature là phần có winding nơi EMF làm việc được cảm ứng; trong DC generator mẫu nó quay. Trong nhiều alternator, armature đứng yên.",
+      "explanationEn": "The rotating conductors in which the useful EMF is induced form the armature.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        91,
+        89
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic generator model; distinguish A321 AC architecture"
+    },
+    {
+      "uid": "AGK-545",
+      "type": "system",
+      "componentIds": [
+        "generator",
+        "voltage-regulator"
+      ],
+      "explanationVi": "Voltage regulator giữ điện áp trong giới hạn, dòng đầu ra thay đổi theo tải trong phạm vi công suất cho phép.",
+      "explanationEn": "Voltage is regulated nearly constant while load demand determines delivered current within rating.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        98
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic generator model; distinguish A321 AC architecture"
+    },
+    {
+      "uid": "AGK-546",
+      "type": "component",
+      "componentIds": [
+        "voltage-regulator"
+      ],
+      "explanationVi": "Voltage regulator đo output voltage (đề gọi pressure), điều chỉnh excitation để giữ điện áp.",
+      "explanationEn": "The regulator senses electrical 'pressure', meaning voltage, and adjusts field current in feedback.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        98
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic generator model; distinguish A321 AC architecture"
+    },
+    {
+      "uid": "AGK-547",
+      "type": "system",
+      "componentIds": [
+        "generator-master-switch",
+        "field-coil"
+      ],
+      "explanationVi": "Key B áp dụng shunt-field DC generator trong sơ đồ giáo trình; master switch ngắt kích từ. Không đồng nhất với GEN pushbutton của A321.",
+      "explanationEn": "The generator master interrupts the lower-current field circuit; the field branch is connected across generator output.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        130,
+        89
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic generator model; distinguish A321 AC architecture"
+    },
+    {
+      "uid": "AGK-548",
+      "type": "component",
+      "componentIds": [
+        "voltage-regulator"
+      ],
+      "explanationVi": "Regulator bù tốc độ và tải trong dải điều chỉnh, không giữ voltage tuyệt đối ngoài giới hạn thiết kế.",
+      "explanationEn": "The regulator compensates speed or load changes by varying field strength to hold voltage.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        98
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic generator model; distinguish A321 AC architecture"
+    },
+    {
+      "uid": "AGK-549",
+      "type": "component",
+      "componentIds": [
+        "voltage-regulator"
+      ],
+      "explanationVi": "Voltage regulator điều chỉnh output voltage theo nguyên lý phản hồi.",
+      "explanationEn": "Output-voltage feedback through a voltage regulator controls the generator's field current.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        98
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic generator model; distinguish A321 AC architecture"
+    },
+    {
+      "uid": "AGK-550",
+      "type": "system",
+      "componentIds": [
+        "generator",
+        "field-coil"
+      ],
+      "explanationVi": "Trong máy phát kích từ điều chỉnh được, thay đổi field current làm thay đổi magnetic flux và EMF.",
+      "explanationEn": "Changing field current changes flux and therefore induced output EMF at a given generator speed.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        98
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic generator model; distinguish A321 AC architecture"
+    },
+    {
+      "uid": "AGK-551",
+      "type": "system",
+      "componentIds": [
+        "dc-generator",
+        "battery"
+      ],
+      "explanationVi": "Key C theo mô hình DC 24 V nominal battery và nguồn nạp 28 V. A321 main generator là AC 115/200 V, 400 Hz; 28 V DC thuộc hệ thống DC sau chuyển đổi, không phải output IDG.",
+      "explanationEn": "A nominal 24 V battery needs a higher charging supply, typically 28 V in this system.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        66,
+        98
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic generator model; distinguish A321 AC architecture"
+    },
+    {
+      "uid": "AGK-552",
+      "type": "system",
+      "componentIds": [
+        "voltage-regulator",
+        "field-coil"
+      ],
+      "explanationVi": "DC voltage regulator điều chỉnh field winding current để giữ áp trong giới hạn khi RPM hoặc tải thay đổi.",
+      "explanationEn": "Field-current feedback compensates engine-speed and load variation while preserving regulated bus voltage.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        98
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic generator model; distinguish A321 AC architecture"
+    },
+    {
+      "uid": "AGK-553",
+      "type": "component",
+      "componentIds": [
+        "voltage-regulator"
+      ],
+      "explanationVi": "Key C theo mục tiêu duy trì voltage phù hợp tải và charging; regulator không chỉ bảo vệ battery.",
+      "explanationEn": "Correct regulated voltage supports battery charging without excessive charging voltage.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        98
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic generator model; distinguish A321 AC architecture"
+    },
+    {
+      "uid": "AGK-554",
+      "type": "system",
+      "componentIds": [
+        "dc-generator",
+        "battery"
+      ],
+      "explanationVi": "Key B theo mô hình hệ DC nhiều generator song song trong đề. Không gán kiến trúc song song này cho AC generators A321; nguồn AC, DC và bus logic phải phân biệt.",
+      "explanationEn": "The generator supplies about 28 V for charging the nominal 24 V battery; paralleled generators share one bus voltage.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        66,
+        98
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic generator model; distinguish A321 AC architecture"
+    },
+    {
+      "uid": "AGK-555",
+      "type": "system",
+      "componentIds": [
+        "dc-generator",
+        "battery"
+      ],
+      "explanationVi": "Key B theo ví dụ lead-acid 12 V nominal với charging bus khoảng 14 V, không phải mọi circuit 12 V đều dùng nguồn 14 V.",
+      "explanationEn": "The charging bus is regulated at about 14 V for a nominal 12 V lead-acid battery.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        66,
+        98
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic generator model; distinguish A321 AC architecture"
+    },
+    {
+      "uid": "AGK-556",
+      "type": "system",
+      "componentIds": [
+        "generator",
+        "voltage-regulator"
+      ],
+      "explanationVi": "Trong DC generator model, output pressure nghĩa là output voltage, được regulator cảm nhận để điều chỉnh kích từ.",
+      "explanationEn": "The sensing quantity is generator output voltage, called electrical pressure in the question.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        98
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic generator model; distinguish A321 AC architecture"
+    },
+    {
+      "uid": "AGK-557",
+      "type": "system",
+      "componentIds": [
+        "voltage-regulator",
+        "field-coil"
+      ],
+      "explanationVi": "Voltage regulator điều khiển field current, qua đó field strength, trong máy phát kích từ của giáo trình.",
+      "explanationEn": "The voltage regulator controls field current, which establishes magnetic field strength.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        98
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "generic generator model; distinguish A321 AC architecture"
+    }
+  ],
+  "visualReferences": [
+    {
+      "page": 93,
+      "figures": [
+        "6.8",
+        "6.9"
+      ],
+      "componentIds": [
+        "dc-generator",
+        "commutator",
+        "armature"
+      ],
+      "visualInspection": "page inspected",
+      "assetStatus": "source page only; not A321 IDG",
+      "existingImageKey": "nx_ELEC_pdf_93"
+    }
+  ],
+  "sourceDiagramCandidates": [
+    {
+      "pages": [
+        82
+      ],
+      "figures": [
+        "5.8"
+      ],
+      "componentIds": [
+        "electromagnet",
+        "relay",
+        "solenoid"
+      ],
+      "status": "text checked; page image not returned"
+    }
+  ],
+  "a321TypeReference": {
+    "source": "HVN A320/A321 FCOM DSC-24-10-20 P1/4, 18 FEB 26",
+    "pdfPages": [
+      1857
+    ],
+    "verifiedThisPass": true,
+    "summaryVi": "GEN 1 và GEN 2 được dẫn qua integrated drive; mỗi máy phát cấp tối đa 90 kVA AC ba pha 115/200 V 400 Hz theo cấu hình FCOM này. GCU điều khiển điện áp/tần số và bảo vệ mạng qua generator line contactor. Không đồng nhất với DC generator có commutator.",
+    "usage": "Internal study validation only; no private manual image or verbatim excerpt republished."
+  },
+  "visualSearchQueue": [
+    {
+      "id": "field-coil",
+      "query": "aircraft generator excitation rotor field winding",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "electromagnet",
+      "query": "aircraft electromagnetic solenoid relay cutaway",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "commutator",
+      "query": "DC aircraft starter generator commutator carbon brushes cutaway generic",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "armature",
+      "query": "DC generator armature winding generic",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "idg",
+      "query": "Airbus A321 integrated drive generator actual engine accessory",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "gcu",
+      "query": "Airbus A320 A321 generator control unit component",
+      "status": "pending model/photo/license verification"
+    }
+  ]
+}
