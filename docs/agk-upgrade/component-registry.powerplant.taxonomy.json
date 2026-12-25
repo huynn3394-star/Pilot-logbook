@@ -1,0 +1,3552 @@
+{
+  "schemaVersion": 1,
+  "status": "taxonomy-draft-not-integrated",
+  "scope": "Powerplant-linked IDs including cross-topic IDs",
+  "notes": "Names and taxonomy draft; no ID merges. Generic example flags refer to main propulsion context, not proof of absence of analogous parts. Shared fuel-tank/tank-vent IDs retain Airframes metadata. No confidential manual figures or direct excerpts republished.",
+  "counts": {
+    "records": 107,
+    "sharedWithAirframes": 2,
+    "uniqueTaxonomyAcrossAirframesPowerplant": 224,
+    "fcomFunctionConfirmed": 9,
+    "verifiedRecognitionAssets": 0
+  },
+  "components": [
+    {
+      "id": "accelerator-pump",
+      "group": "piston-induction-fuel",
+      "displayNameEn": "Accelerator pump",
+      "displayNameVi": "Bơm tăng tốc chế hòa khí",
+      "kind": "part",
+      "questionUids": [
+        "AGK-277",
+        "AGK-284",
+        "AGK-292"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft float carburettor accelerator pump cutaway",
+          "batch": "powerplant-251-290.json",
+          "modelHint": "verified piston example, not A321"
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "annular-combustor",
+      "group": "turbofan-combustion-turbine",
+      "displayNameEn": "Annular combustor",
+      "displayNameVi": "Buồng đốt dạng vành khăn",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-424"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "CFM LEAP-1A TAPS annular combustor actual module",
+          "batch": "powerplant-411-436.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "automatic-boost-control",
+      "group": "piston-boost",
+      "displayNameEn": "Automatic boost control",
+      "displayNameVi": "Điều khiển áp suất tăng áp tự động",
+      "kind": "system",
+      "questionUids": [
+        "AGK-347"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft piston engine automatic boost control throttle mechanism",
+          "batch": "powerplant-331-370.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "axial-compressor",
+      "group": "turbofan-compressor",
+      "displayNameEn": "Axial compressor",
+      "displayNameVi": "Máy nén hướng trục",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-369",
+        "AGK-371",
+        "AGK-377",
+        "AGK-385",
+        "AGK-387",
+        "AGK-397",
+        "AGK-399",
+        "AGK-408",
+        "AGK-410",
+        "AGK-411",
+        "AGK-415"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "bypass-duct",
+      "group": "turbofan-compressor",
+      "displayNameEn": "Bypass duct",
+      "displayNameVi": "Ống dòng khí bypass",
+      "kind": "part",
+      "questionUids": [
+        "AGK-371",
+        "AGK-373",
+        "AGK-378",
+        "AGK-381",
+        "AGK-382"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "camshaft",
+      "group": "piston-mechanics",
+      "displayNameEn": "Camshaft",
+      "displayNameVi": "Trục cam",
+      "kind": "part",
+      "questionUids": [
+        "AGK-213",
+        "AGK-215",
+        "AGK-222",
+        "AGK-227"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "carburettor",
+      "group": "piston-induction-fuel",
+      "displayNameEn": "Carburettor",
+      "displayNameVi": "Bộ chế hòa khí",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-269",
+        "AGK-277",
+        "AGK-278",
+        "AGK-284",
+        "AGK-292"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Marvel Schebler aviation float carburettor cutaway venturi main jet",
+          "batch": "powerplant-251-290.json",
+          "modelHint": "verified piston example, not A321"
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "carburettor-diffuser",
+      "group": "piston-induction-fuel",
+      "displayNameEn": "Carburettor diffuser",
+      "displayNameVi": "Bộ khuếch tán chế hòa khí",
+      "kind": "part",
+      "questionUids": [
+        "AGK-279"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "cascade-vane",
+      "group": "turbofan-compressor",
+      "displayNameEn": "Cascade vane",
+      "displayNameVi": "Cánh trong dãy cánh khí động",
+      "kind": "part",
+      "questionUids": [
+        "AGK-400",
+        "AGK-405"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "centrifugal-compressor",
+      "group": "turbofan-compressor",
+      "displayNameEn": "Centrifugal compressor",
+      "displayNameVi": "Máy nén ly tâm",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-400",
+        "AGK-401",
+        "AGK-403",
+        "AGK-406"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft gas turbine centrifugal compressor diffuser outlet elbow cutaway",
+          "batch": "powerplant-371-410.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "centrifugal-impeller",
+      "group": "piston-boost",
+      "displayNameEn": "Centrifugal impeller",
+      "displayNameVi": "Bánh công tác ly tâm",
+      "kind": "part",
+      "questionUids": [
+        "AGK-309",
+        "AGK-337",
+        "AGK-343",
+        "AGK-352",
+        "AGK-402"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft piston turbocharger centrifugal compressor impeller diffuser",
+          "batch": "powerplant-291-330.json",
+          "modelHint": "verified piston example, not A321"
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "cht-sensor",
+      "group": "lubrication-instruments",
+      "displayNameEn": "Cylinder head temperature sensor (CHT)",
+      "displayNameVi": "Cảm biến nhiệt đầu xi lanh",
+      "kind": "part",
+      "questionUids": [
+        "AGK-271",
+        "AGK-285"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "combustion-chamber",
+      "group": "turbofan-combustion-turbine",
+      "displayNameEn": "Combustion chamber",
+      "displayNameVi": "Buồng đốt",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-369",
+        "AGK-375",
+        "AGK-427"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "combustor-liner",
+      "group": "turbofan-combustion-turbine",
+      "displayNameEn": "Combustor liner",
+      "displayNameVi": "Ống lót buồng đốt",
+      "kind": "part",
+      "questionUids": [
+        "AGK-427"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "combustor-swirl-vane",
+      "group": "turbofan-combustion-turbine",
+      "displayNameEn": "Combustor swirl vane",
+      "displayNameVi": "Cánh tạo xoáy buồng đốt",
+      "kind": "part",
+      "questionUids": [
+        "AGK-426"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "common-rail",
+      "group": "piston-induction-fuel",
+      "displayNameEn": "Common rail",
+      "displayNameVi": "Ống phân phối nhiên liệu chung",
+      "kind": "part",
+      "questionUids": [
+        "AGK-302"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Continental CD diesel aircraft engine common rail fuel injection",
+          "batch": "powerplant-291-330.json",
+          "modelHint": "verified piston example, not A321"
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "compressor-annulus",
+      "group": "turbofan-compressor",
+      "displayNameEn": "Compressor annulus",
+      "displayNameVi": "Đường khí hình vành khăn máy nén",
+      "kind": "feature",
+      "questionUids": [
+        "AGK-395",
+        "AGK-412"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "compressor-blade",
+      "group": "turbofan-compressor",
+      "displayNameEn": "Compressor blade",
+      "displayNameVi": "Lá cánh máy nén",
+      "kind": "part",
+      "questionUids": [
+        "AGK-396",
+        "AGK-398",
+        "AGK-412",
+        "AGK-421"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "compressor-bleed-valve",
+      "group": "turbofan-compressor",
+      "displayNameEn": "Compressor stability bleed valve",
+      "displayNameVi": "Van xả khí ổn định máy nén",
+      "kind": "part",
+      "questionUids": [
+        "AGK-413",
+        "AGK-414",
+        "AGK-415",
+        "AGK-417"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "pdfPages": [
+            3318,
+            3320
+          ],
+          "section": "DSC-70-65 / DSC-70-68",
+          "effectivity": "V2500/PW1100G sections or specified fleet effectivity only; no CFM extrapolation"
+        }
+      },
+      "locationVi": null,
+      "functionVi": "Van xả ổn định dòng máy nén; lịch điều khiển và vị trí lấy khí khác giữa V2500 và PW1100G.",
+      "functionEn": "Stability bleed valves manage compressor airflow; schedules and extraction points differ by engine.",
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "CFM56-5B variable bleed valve VBV actuator engine",
+          "batch": "powerplant-411-436.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "compressor-diffuser",
+      "group": "turbofan-compressor",
+      "displayNameEn": "Compressor diffuser",
+      "displayNameVi": "Bộ khuếch tán dòng khí máy nén",
+      "kind": "part",
+      "questionUids": [
+        "AGK-308",
+        "AGK-319",
+        "AGK-337",
+        "AGK-343",
+        "AGK-379",
+        "AGK-401",
+        "AGK-402"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "compressor-disc",
+      "group": "turbofan-compressor",
+      "displayNameEn": "Compressor disc",
+      "displayNameVi": "Đĩa máy nén",
+      "kind": "part",
+      "questionUids": [
+        "AGK-396"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "compressor-rotor",
+      "group": "turbofan-compressor",
+      "displayNameEn": "Compressor rotor",
+      "displayNameVi": "Rotor máy nén",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-389",
+        "AGK-392"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "CFM56-5B axial compressor rotor disc blades",
+          "batch": "powerplant-371-410.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "compressor-stator",
+      "group": "turbofan-compressor",
+      "displayNameEn": "Compressor stator",
+      "displayNameVi": "Stator máy nén",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-389",
+        "AGK-392"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "V2500-A5 high pressure compressor stator vanes",
+          "batch": "powerplant-371-410.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "condenser",
+      "group": "piston-ignition",
+      "displayNameEn": "Condenser",
+      "displayNameVi": "Tụ điện đánh lửa",
+      "kind": "part",
+      "questionUids": [
+        "AGK-252"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "contact-breaker",
+      "group": "piston-ignition",
+      "displayNameEn": "Contact breaker",
+      "displayNameVi": "Tiếp điểm ngắt đánh lửa",
+      "kind": "part",
+      "questionUids": [
+        "AGK-249",
+        "AGK-252"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "cooling-fin",
+      "group": "piston-mechanics",
+      "displayNameEn": "Cooling fin",
+      "displayNameVi": "Cánh tản nhiệt",
+      "kind": "part",
+      "questionUids": [
+        "AGK-247"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "crankcase-breather",
+      "group": "piston-mechanics",
+      "displayNameEn": "Crankcase breather",
+      "displayNameVi": "Ống thông hơi cácte",
+      "kind": "part",
+      "questionUids": [
+        "AGK-230",
+        "AGK-242"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "crankshaft",
+      "group": "piston-mechanics",
+      "displayNameEn": "Crankshaft",
+      "displayNameVi": "Trục khuỷu",
+      "kind": "part",
+      "questionUids": [
+        "AGK-212",
+        "AGK-224",
+        "AGK-228",
+        "AGK-229"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Lycoming aircraft piston engine crankshaft connecting rods",
+          "batch": "powerplant-211-250.json",
+          "modelHint": "generic piston or verified example; not A321"
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "distributor",
+      "group": "piston-ignition",
+      "displayNameEn": "Distributor",
+      "displayNameVi": "Bộ chia điện đánh lửa",
+      "kind": "part",
+      "questionUids": [
+        "AGK-254"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "dry-sump",
+      "group": "lubrication-instruments",
+      "displayNameEn": "Dry-sump lubrication",
+      "displayNameVi": "Bôi trơn cácte khô",
+      "kind": "system",
+      "questionUids": [
+        "AGK-239"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft reciprocating engine dry sump lubrication diagram",
+          "batch": "powerplant-211-250.json",
+          "modelHint": "generic piston or verified example; not A321"
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "egt-sensor",
+      "group": "lubrication-instruments",
+      "displayNameEn": "Exhaust gas temperature sensor (EGT)",
+      "displayNameVi": "Cảm biến nhiệt khí xả",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-271"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft piston engine EGT CHT thermocouple probes",
+          "batch": "powerplant-251-290.json",
+          "modelHint": "verified piston example, not A321"
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "electric-fuel-pump",
+      "group": "piston-induction-fuel",
+      "displayNameEn": "Electric fuel pump",
+      "displayNameVi": "Bơm nhiên liệu điện",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-299"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "engine-anti-ice",
+      "group": "engine-control-bleed",
+      "displayNameEn": "Engine anti ice",
+      "displayNameVi": "Hệ thống chống đóng băng động cơ",
+      "kind": "system",
+      "questionUids": [
+        "AGK-419"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "pdfPages": [
+            2207,
+            2208
+          ],
+          "section": "DSC-30-30-10",
+          "effectivity": "V2500/PW1100G sections or specified fleet effectivity only; no CFM extrapolation"
+        }
+      },
+      "locationVi": null,
+      "functionVi": "Khí nóng từ HPC bảo vệ cửa hút; cấu hình van khác theo engine effectivity.",
+      "functionEn": "Hot compressor bleed protects the inlet; valve architecture depends on effectivity.",
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "engine-bleed",
+      "group": "engine-control-bleed",
+      "displayNameEn": "Engine bleed",
+      "displayNameVi": "Hệ thống khí trích động cơ",
+      "kind": "system",
+      "questionUids": [
+        "AGK-419"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "pdfPages": [
+            3317,
+            3318,
+            3319,
+            3320
+          ],
+          "section": "DSC-70-65 / DSC-70-68",
+          "effectivity": "V2500/PW1100G sections or specified fleet effectivity only; no CFM extrapolation"
+        }
+      },
+      "locationVi": null,
+      "functionVi": "Khí trích phục vụ pneumatic, làm mát và ổn định động cơ; phân biệt từng đường khí.",
+      "functionEn": "Bleed air supports pneumatic supply, cooling and stability through distinct paths.",
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "engine-driven-fuel-pump",
+      "group": "piston-induction-fuel",
+      "displayNameEn": "Engine driven fuel pump",
+      "displayNameVi": "Bơm nhiên liệu dẫn động động cơ",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-283"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "engine-inlet",
+      "group": "turbofan-compressor",
+      "displayNameEn": "Engine inlet",
+      "displayNameVi": "Cửa hút động cơ",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-385",
+        "AGK-386"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "pdfPages": [
+            2207,
+            2208
+          ],
+          "section": "DSC-30-30-10",
+          "effectivity": "V2500/PW1100G sections or specified fleet effectivity only; no CFM extrapolation"
+        }
+      },
+      "locationVi": null,
+      "functionVi": "Cửa hút đưa không khí vào động cơ; FCOM xác nhận vùng cửa hút được bảo vệ chống băng.",
+      "functionEn": "Admits airflow; inlet anti-icing is confirmed.",
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "engine-module",
+      "group": "turbofan-compressor",
+      "displayNameEn": "Engine module",
+      "displayNameVi": "Module động cơ",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-372"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "CFM LEAP-1A modular engine exploded cutaway",
+          "batch": "powerplant-371-410.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "exhaust-cone",
+      "group": "turbofan-combustion-turbine",
+      "displayNameEn": "Exhaust cone",
+      "displayNameVi": "Côn thoát khí xả",
+      "kind": "part",
+      "questionUids": [
+        "AGK-432"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "V2500 A5 exhaust centerbody tail cone",
+          "batch": "powerplant-411-436.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "exhaust-system",
+      "group": "turbofan-combustion-turbine",
+      "displayNameEn": "Exhaust system",
+      "displayNameVi": "Hệ thống khí xả",
+      "kind": "system",
+      "questionUids": [
+        "AGK-310"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "exhaust-valve",
+      "group": "piston-mechanics",
+      "displayNameEn": "Exhaust valve",
+      "displayNameVi": "Van xả xi lanh",
+      "kind": "part",
+      "questionUids": [
+        "AGK-214",
+        "AGK-215",
+        "AGK-221",
+        "AGK-222",
+        "AGK-227",
+        "AGK-237"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "fadec",
+      "group": "engine-control-bleed",
+      "displayNameEn": "Full authority digital engine control (FADEC)",
+      "displayNameVi": "Hệ điều khiển điện tử toàn quyền động cơ",
+      "kind": "system",
+      "questionUids": [
+        "AGK-410"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "pdfPages": [
+            3279,
+            3318,
+            3320
+          ],
+          "section": "DSC-70-30-10 / DSC-70-65 / DSC-70-68",
+          "effectivity": "V2500/PW1100G sections or specified fleet effectivity only; no CFM extrapolation"
+        }
+      },
+      "locationVi": null,
+      "functionVi": "Điều khiển thrust và các chức năng động cơ theo cấu hình.",
+      "functionEn": "Controls thrust and engine functions according to engine configuration.",
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "fan",
+      "group": "turbofan-compressor",
+      "displayNameEn": "Turbofan fan",
+      "displayNameVi": "Quạt fan động cơ turbofan",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-370",
+        "AGK-371",
+        "AGK-373",
+        "AGK-378",
+        "AGK-380",
+        "AGK-381",
+        "AGK-382"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Airbus A321 CFM56-5B fan module cutaway",
+          "batch": "powerplant-331-370.json",
+          "modelHint": null
+        },
+        {
+          "query": "CFM LEAP-1A actual fan blades module",
+          "batch": "powerplant-371-410.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "fixed-pitch-propeller",
+      "group": "propeller",
+      "displayNameEn": "Fixed pitch propeller",
+      "displayNameVi": "Cánh quạt bước cố định",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-356",
+        "AGK-357"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "float-chamber",
+      "group": "piston-induction-fuel",
+      "displayNameEn": "Float chamber",
+      "displayNameVi": "Buồng phao",
+      "kind": "part",
+      "questionUids": [
+        "AGK-283"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft carburetor float needle valve cutaway",
+          "batch": "powerplant-251-290.json",
+          "modelHint": "verified piston example, not A321"
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "flyweight",
+      "group": "propeller",
+      "displayNameEn": "Flyweight",
+      "displayNameVi": "Quả văng bộ điều tốc",
+      "kind": "part",
+      "questionUids": [
+        "AGK-361"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "free-power-turbine",
+      "group": "propeller",
+      "displayNameEn": "Free power turbine",
+      "displayNameVi": "Turbine công suất tự do",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-431"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Pratt Whitney PT6A free power turbine cutaway not Airbus A321",
+          "batch": "powerplant-411-436.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "fuel-control-unit",
+      "group": "engine-control-bleed",
+      "displayNameEn": "Fuel control unit",
+      "displayNameVi": "Bộ điều khiển nhiên liệu",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-294",
+        "AGK-297",
+        "AGK-312",
+        "AGK-349",
+        "AGK-410"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "fuel-injection",
+      "group": "piston-induction-fuel",
+      "displayNameEn": "Fuel injection",
+      "displayNameVi": "Hệ thống phun nhiên liệu",
+      "kind": "system",
+      "questionUids": [
+        "AGK-293",
+        "AGK-301"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "fuel-injector",
+      "group": "piston-induction-fuel",
+      "displayNameEn": "Fuel injector",
+      "displayNameVi": "Vòi phun nhiên liệu",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-296",
+        "AGK-298",
+        "AGK-299"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Lycoming aircraft continuous flow fuel injector nozzle",
+          "batch": "powerplant-291-330.json",
+          "modelHint": "verified piston example, not A321"
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "fuel-manifold-valve",
+      "group": "piston-induction-fuel",
+      "displayNameEn": "Fuel manifold valve",
+      "displayNameVi": "Van phân phối nhiên liệu",
+      "kind": "part",
+      "questionUids": [
+        "AGK-300"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Bendix RSA aircraft fuel injection flow divider spider valve",
+          "batch": "powerplant-291-330.json",
+          "modelHint": "verified piston example, not A321"
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "fuel-strainer",
+      "group": "piston-induction-fuel",
+      "displayNameEn": "Fuel strainer",
+      "displayNameVi": "Lưới lọc nhiên liệu",
+      "kind": "part",
+      "questionUids": [
+        "AGK-290"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "fuel-tank",
+      "group": "shared-fuel",
+      "displayNameEn": "Fuel tank",
+      "displayNameVi": "Thùng nhiên liệu",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-185",
+        "AGK-261"
+      ],
+      "topics": [
+        "airframes",
+        "powerplant"
+      ],
+      "sharedWithAirframes": true,
+      "aliases": [],
+      "applicability": {
+        "status": "inherit-airframes-metadata",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "high-pressure-turbine",
+      "group": "turbofan-combustion-turbine",
+      "displayNameEn": "High-pressure turbine (HPT)",
+      "displayNameVi": "Turbine cao áp",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-377"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "pdfPages": [
+            3318,
+            3320
+          ],
+          "section": "DSC-70-65 / DSC-70-68",
+          "effectivity": "V2500/PW1100G sections or specified fleet effectivity only; no CFM extrapolation"
+        }
+      },
+      "locationVi": null,
+      "functionVi": "Trích công để dẫn động spool cao áp; có làm mát và kiểm soát khe hở.",
+      "functionEn": "Extracts work for the high-pressure spool; cooling and clearance control confirmed.",
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "ignition-switch",
+      "group": "piston-ignition",
+      "displayNameEn": "Ignition switch",
+      "displayNameVi": "Công tắc đánh lửa",
+      "kind": "control",
+      "questionUids": [
+        "AGK-250",
+        "AGK-251",
+        "AGK-253",
+        "AGK-255"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "ignition-timing",
+      "group": "piston-ignition",
+      "displayNameEn": "Ignition timing",
+      "displayNameVi": "Thời điểm đánh lửa",
+      "kind": "concept",
+      "questionUids": [
+        "AGK-256"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "impulse-coupling",
+      "group": "piston-ignition",
+      "displayNameEn": "Impulse coupling",
+      "displayNameVi": "Khớp tăng tốc đánh lửa khởi động",
+      "kind": "part",
+      "questionUids": [
+        "AGK-257"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Bendix aircraft magneto impulse coupling spring assembly",
+          "batch": "powerplant-251-290.json",
+          "modelHint": "verified piston example, not A321"
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "induction-manifold",
+      "group": "piston-induction-fuel",
+      "displayNameEn": "Induction manifold",
+      "displayNameVi": "Ống góp khí nạp",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-276",
+        "AGK-281",
+        "AGK-295"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "induction-system",
+      "group": "piston-induction-fuel",
+      "displayNameEn": "Induction system",
+      "displayNameVi": "Hệ thống nạp khí",
+      "kind": "system",
+      "questionUids": [
+        "AGK-219",
+        "AGK-233",
+        "AGK-301"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "inlet-valve",
+      "group": "piston-mechanics",
+      "displayNameEn": "Inlet valve",
+      "displayNameVi": "Van nạp xi lanh",
+      "kind": "part",
+      "questionUids": [
+        "AGK-213",
+        "AGK-214",
+        "AGK-215",
+        "AGK-221",
+        "AGK-222",
+        "AGK-227",
+        "AGK-237"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "intercooler",
+      "group": "piston-boost",
+      "displayNameEn": "Intercooler",
+      "displayNameVi": "Bộ làm mát khí nạp",
+      "kind": "part",
+      "questionUids": [
+        "AGK-307",
+        "AGK-311"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "turbocharged aircraft piston engine intercooler",
+          "batch": "powerplant-291-330.json",
+          "modelHint": "verified piston example, not A321"
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "internal-supercharger",
+      "group": "piston-boost",
+      "displayNameEn": "Internal supercharger",
+      "displayNameVi": "Bộ tăng áp dẫn động trong động cơ",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-325",
+        "AGK-327",
+        "AGK-332",
+        "AGK-338",
+        "AGK-345",
+        "AGK-346"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "liquid-cooling",
+      "group": "piston-mechanics",
+      "displayNameEn": "Liquid cooling",
+      "displayNameVi": "Làm mát bằng chất lỏng",
+      "kind": "system",
+      "questionUids": [
+        "AGK-247"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "low-pressure-compressor",
+      "group": "turbofan-compressor",
+      "displayNameEn": "Low-pressure compressor (LPC)",
+      "displayNameVi": "Máy nén thấp áp",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-423"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "pdfPages": [
+            3318,
+            3320
+          ],
+          "section": "DSC-70-65 / DSC-70-68",
+          "effectivity": "V2500/PW1100G sections or specified fleet effectivity only; no CFM extrapolation"
+        }
+      },
+      "locationVi": null,
+      "functionVi": "Tầng nén thấp áp; FCOM mô tả chức năng xả khí ổn định LPC.",
+      "functionEn": "Low-pressure compressor; stability bleed functions confirmed.",
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "low-pressure-turbine",
+      "group": "turbofan-combustion-turbine",
+      "displayNameEn": "Low-pressure turbine (LPT)",
+      "displayNameVi": "Turbine thấp áp",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-370",
+        "AGK-377",
+        "AGK-380",
+        "AGK-423"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "pdfPages": [
+            3318,
+            3320
+          ],
+          "section": "DSC-70-65 / DSC-70-68",
+          "effectivity": "V2500/PW1100G sections or specified fleet effectivity only; no CFM extrapolation"
+        }
+      },
+      "locationVi": null,
+      "functionVi": "Trích công dẫn động spool thấp áp; có làm mát và kiểm soát khe hở. Với GTF, fan qua hộp giảm tốc.",
+      "functionEn": "Extracts work for the low-pressure spool; cooling and clearance control confirmed. Geared fan architecture differs.",
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Airbus A321 LEAP-1A low pressure turbine cutaway",
+          "batch": "powerplant-331-370.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "magneto",
+      "group": "piston-ignition",
+      "displayNameEn": "Magneto",
+      "displayNameVi": "Máy phát điện đánh lửa magneto",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-249",
+        "AGK-250",
+        "AGK-251",
+        "AGK-252",
+        "AGK-253",
+        "AGK-254",
+        "AGK-255",
+        "AGK-257"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Bendix Slick aviation magneto cutaway contact breaker",
+          "batch": "powerplant-211-250.json",
+          "modelHint": "generic piston or verified example; not A321"
+        },
+        {
+          "query": "Slick aircraft magneto contact breaker condenser distributor cutaway",
+          "batch": "powerplant-251-290.json",
+          "modelHint": "verified piston example, not A321"
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "main-jet",
+      "group": "piston-induction-fuel",
+      "displayNameEn": "Main jet",
+      "displayNameVi": "Giclơ chính",
+      "kind": "part",
+      "questionUids": [
+        "AGK-280",
+        "AGK-290"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "manifold-pressure-gauge",
+      "group": "piston-boost",
+      "displayNameEn": "Manifold pressure gauge",
+      "displayNameVi": "Đồng hồ áp suất ống nạp",
+      "kind": "indication",
+      "questionUids": [
+        "AGK-303",
+        "AGK-330",
+        "AGK-333",
+        "AGK-348"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft piston engine manifold absolute pressure instrument inches mercury",
+          "batch": "powerplant-291-330.json",
+          "modelHint": "verified piston example, not A321"
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "mixture-control",
+      "group": "piston-induction-fuel",
+      "displayNameEn": "Mixture control",
+      "displayNameVi": "Điều khiển tỷ lệ hòa khí",
+      "kind": "control",
+      "questionUids": [
+        "AGK-269",
+        "AGK-271",
+        "AGK-278",
+        "AGK-285",
+        "AGK-287",
+        "AGK-294",
+        "AGK-297"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Cessna piston aircraft red mixture control cockpit",
+          "batch": "powerplant-251-290.json",
+          "modelHint": "verified piston example, not A321"
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "nozzle-guide-vane",
+      "group": "turbofan-combustion-turbine",
+      "displayNameEn": "Nozzle guide vane (NGV)",
+      "displayNameVi": "Cánh hướng dòng turbine",
+      "kind": "part",
+      "questionUids": [
+        "AGK-429"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "CFM56-5B high pressure turbine nozzle guide vane assembly",
+          "batch": "powerplant-411-436.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "oil-dipstick",
+      "group": "lubrication-instruments",
+      "displayNameEn": "Oil dipstick",
+      "displayNameVi": "Que thăm dầu",
+      "kind": "part",
+      "questionUids": [
+        "AGK-246"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "oil-pressure-pump",
+      "group": "lubrication-instruments",
+      "displayNameEn": "Oil pressure pump",
+      "displayNameVi": "Bơm cấp dầu bôi trơn",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-239",
+        "AGK-241",
+        "AGK-244",
+        "AGK-364"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "oil-relief-valve",
+      "group": "lubrication-instruments",
+      "displayNameEn": "Oil relief valve",
+      "displayNameVi": "Van xả quá áp dầu",
+      "kind": "part",
+      "questionUids": [
+        "AGK-241",
+        "AGK-243"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "oil-sensors",
+      "group": "lubrication-instruments",
+      "displayNameEn": "Oil sensors",
+      "displayNameVi": "Các cảm biến dầu",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-239"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "oil-system",
+      "group": "lubrication-instruments",
+      "displayNameEn": "Oil system",
+      "displayNameVi": "Hệ thống dầu",
+      "kind": "system",
+      "questionUids": [
+        "AGK-306",
+        "AGK-704",
+        "AGK-726"
+      ],
+      "topics": [
+        "electrics",
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "overboost-protection",
+      "group": "piston-boost",
+      "displayNameEn": "Overboost protection",
+      "displayNameVi": "Bảo vệ quá áp tăng áp",
+      "kind": "function",
+      "questionUids": [
+        "AGK-330"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "piston-cylinder",
+      "group": "piston-mechanics",
+      "displayNameEn": "Piston and cylinder",
+      "displayNameVi": "Piston và xi lanh",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-211",
+        "AGK-212",
+        "AGK-214",
+        "AGK-216",
+        "AGK-218",
+        "AGK-228",
+        "AGK-234"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Lycoming horizontally opposed aircraft piston cylinder cutaway",
+          "batch": "powerplant-211-250.json",
+          "modelHint": "generic piston or verified example; not A321"
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "piston-ring",
+      "group": "piston-mechanics",
+      "displayNameEn": "Piston ring",
+      "displayNameVi": "Xéc-măng",
+      "kind": "part",
+      "questionUids": [
+        "AGK-231"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft reciprocating engine piston compression oil control rings",
+          "batch": "powerplant-211-250.json",
+          "modelHint": "generic piston or verified example; not A321"
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "pitch-stop",
+      "group": "propeller",
+      "displayNameEn": "Pitch stop",
+      "displayNameVi": "Cữ giới hạn góc bước cánh quạt",
+      "kind": "part",
+      "questionUids": [
+        "AGK-360",
+        "AGK-366"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "primer-pump",
+      "group": "piston-induction-fuel",
+      "displayNameEn": "Primer pump",
+      "displayNameVi": "Bơm mồi nhiên liệu",
+      "kind": "part",
+      "questionUids": [
+        "AGK-281"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "propeller",
+      "group": "propeller",
+      "displayNameEn": "Propeller",
+      "displayNameVi": "Cánh quạt tạo lực kéo",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-359"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "propeller-blade",
+      "group": "propeller",
+      "displayNameEn": "Propeller blade",
+      "displayNameVi": "Lá cánh quạt",
+      "kind": "part",
+      "questionUids": [
+        "AGK-353",
+        "AGK-354",
+        "AGK-358",
+        "AGK-365"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Hartzell aircraft propeller blade twist root tip",
+          "batch": "powerplant-331-370.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "propeller-governor",
+      "group": "propeller",
+      "displayNameEn": "Propeller governor",
+      "displayNameVi": "Bộ điều tốc cánh quạt",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-361",
+        "AGK-362",
+        "AGK-363",
+        "AGK-364"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft constant speed propeller governor flyweights speeder spring cutaway",
+          "batch": "powerplant-331-370.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "propeller-reduction-gear",
+      "group": "propeller",
+      "displayNameEn": "Propeller reduction gear",
+      "displayNameVi": "Hộp giảm tốc cánh quạt",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-224"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "propelling-nozzle",
+      "group": "turbofan-combustion-turbine",
+      "displayNameEn": "Propelling nozzle",
+      "displayNameVi": "Ống phụt tạo lực đẩy",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-435"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "rocker-arm",
+      "group": "piston-mechanics",
+      "displayNameEn": "Rocker arm",
+      "displayNameVi": "Cò mổ",
+      "kind": "part",
+      "questionUids": [
+        "AGK-226"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "scavenge-filter",
+      "group": "lubrication-instruments",
+      "displayNameEn": "Scavenge filter",
+      "displayNameVi": "Bộ lọc dầu hồi",
+      "kind": "part",
+      "questionUids": [
+        "AGK-240"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "scavenge-pump",
+      "group": "lubrication-instruments",
+      "displayNameEn": "Scavenge pump",
+      "displayNameVi": "Bơm hồi dầu",
+      "kind": "part",
+      "questionUids": [
+        "AGK-240",
+        "AGK-244"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "spark-plug",
+      "group": "piston-ignition",
+      "displayNameEn": "Spark plug",
+      "displayNameVi": "Bugi động cơ piston",
+      "kind": "part",
+      "questionUids": [
+        "AGK-216",
+        "AGK-249"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "speeder-spring",
+      "group": "propeller",
+      "displayNameEn": "Speeder spring",
+      "displayNameVi": "Lò xo đặt tốc độ bộ điều tốc",
+      "kind": "part",
+      "questionUids": [
+        "AGK-361"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "spool",
+      "group": "turbofan-compressor",
+      "displayNameEn": "Spool",
+      "displayNameVi": "Cụm rotor đồng trục động cơ",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-370",
+        "AGK-377",
+        "AGK-380",
+        "AGK-423"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Pratt Whitney PW1100G-JM geared turbofan cutaway",
+          "batch": "powerplant-331-370.json",
+          "modelHint": null
+        },
+        {
+          "query": "PW1100G-JM geared turbofan fan reduction gearbox cutaway",
+          "batch": "powerplant-371-410.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "spring-drive-unit",
+      "group": "piston-boost",
+      "displayNameEn": "Spring drive unit",
+      "displayNameVi": "Cụm truyền động lò xo",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-327"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "stator-shroud",
+      "group": "turbofan-compressor",
+      "displayNameEn": "Stator shroud",
+      "displayNameVi": "Vành đỡ cánh tĩnh",
+      "kind": "part",
+      "questionUids": [
+        "AGK-394"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "supercharger",
+      "group": "piston-boost",
+      "displayNameEn": "Supercharger",
+      "displayNameVi": "Bộ tăng áp cơ khí",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-311",
+        "AGK-312",
+        "AGK-316",
+        "AGK-322",
+        "AGK-349",
+        "AGK-350"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "tank-vent",
+      "group": "shared-fuel",
+      "displayNameEn": "Fuel tank vent",
+      "displayNameVi": "Đường thông hơi thùng nhiên liệu",
+      "kind": "part",
+      "questionUids": [
+        "AGK-197",
+        "AGK-261"
+      ],
+      "topics": [
+        "airframes",
+        "powerplant"
+      ],
+      "sharedWithAirframes": true,
+      "aliases": [],
+      "applicability": {
+        "status": "inherit-airframes-metadata",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "thermocouple",
+      "group": "lubrication-instruments",
+      "displayNameEn": "Thermocouple",
+      "displayNameVi": "Cặp nhiệt điện",
+      "kind": "part",
+      "questionUids": [
+        "AGK-248",
+        "AGK-443"
+      ],
+      "topics": [
+        "electrics",
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft piston engine cylinder head temperature thermocouple probe",
+          "batch": "powerplant-211-250.json",
+          "modelHint": "generic piston or verified example; not A321"
+        },
+        {
+          "query": "A321 engine EGT thermocouple probe actual engine-specific component",
+          "batch": "electrics-437-478.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "throttle-valve",
+      "group": "piston-induction-fuel",
+      "displayNameEn": "Throttle valve",
+      "displayNameVi": "Van bướm điều tiết khí nạp",
+      "kind": "part",
+      "questionUids": [
+        "AGK-276",
+        "AGK-278",
+        "AGK-295",
+        "AGK-332",
+        "AGK-341",
+        "AGK-345",
+        "AGK-347",
+        "AGK-351"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "turbine",
+      "group": "turbofan-combustion-turbine",
+      "displayNameEn": "Turbine",
+      "displayNameVi": "Turbine",
+      "kind": "component-family",
+      "questionUids": [
+        "AGK-428"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "turbine-blade",
+      "group": "turbofan-combustion-turbine",
+      "displayNameEn": "Turbine blade",
+      "displayNameVi": "Lá cánh turbine",
+      "kind": "part",
+      "questionUids": [
+        "AGK-430"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "fcom-function-confirmed-photo-pending",
+        "source": {
+          "document": "HVN A320/A321 FCOM supplied project reference",
+          "pdfPages": [
+            3318,
+            3320
+          ],
+          "section": "DSC-70-65 / DSC-70-68",
+          "effectivity": "V2500/PW1100G sections or specified fleet effectivity only; no CFM extrapolation"
+        }
+      },
+      "locationVi": null,
+      "functionVi": "Lá cánh rotor turbine nhận năng lượng từ khí nóng; làm mát và kiểm soát khe hở.",
+      "functionEn": "Rotating turbine blades extract work; cooling and clearance management confirmed.",
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "A321 engine high pressure turbine blade cooling holes",
+          "batch": "powerplant-411-436.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "function-reviewed-draft"
+    },
+    {
+      "id": "turbine-rear-support-strut",
+      "group": "turbofan-combustion-turbine",
+      "displayNameEn": "Turbine rear support strut",
+      "displayNameVi": "Thanh đỡ phía sau turbine",
+      "kind": "part",
+      "questionUids": [
+        "AGK-436"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "turbocharger",
+      "group": "piston-boost",
+      "displayNameEn": "Turbocharger",
+      "displayNameVi": "Bộ tăng áp bằng turbine khí xả",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-304",
+        "AGK-305",
+        "AGK-306",
+        "AGK-310",
+        "AGK-313",
+        "AGK-314",
+        "AGK-318",
+        "AGK-320",
+        "AGK-323",
+        "AGK-326",
+        "AGK-328",
+        "AGK-329",
+        "AGK-331",
+        "AGK-335",
+        "AGK-336",
+        "AGK-341",
+        "AGK-342",
+        "AGK-344",
+        "AGK-351"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Continental TSIO aircraft piston engine turbocharger turbine compressor cutaway",
+          "batch": "powerplant-291-330.json",
+          "modelHint": "verified piston example, not A321"
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "valve-clearance",
+      "group": "piston-mechanics",
+      "displayNameEn": "Valve clearance",
+      "displayNameVi": "Khe hở van",
+      "kind": "concept",
+      "questionUids": [
+        "AGK-226"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "diagram-or-context",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "valve-spring",
+      "group": "piston-mechanics",
+      "displayNameEn": "Valve spring",
+      "displayNameVi": "Lò xo van",
+      "kind": "part",
+      "questionUids": [
+        "AGK-223",
+        "AGK-225"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Lycoming aircraft cylinder rocker arm valve springs",
+          "batch": "powerplant-211-250.json",
+          "modelHint": "generic piston or verified example; not A321"
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "variable-inlet-guide-vane",
+      "group": "turbofan-compressor",
+      "displayNameEn": "Variable inlet guide vane",
+      "displayNameVi": "Cánh hướng dòng vào điều chỉnh được",
+      "kind": "part",
+      "questionUids": [
+        "AGK-391",
+        "AGK-420"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "pending-engine-effectivity",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "A321 engine compressor variable stator vane actuating ring",
+          "batch": "powerplant-371-410.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "variable-pitch-propeller",
+      "group": "propeller",
+      "displayNameEn": "Variable pitch propeller",
+      "displayNameVi": "Cánh quạt thay đổi bước",
+      "kind": "assembly",
+      "questionUids": [
+        "AGK-360",
+        "AGK-362",
+        "AGK-363",
+        "AGK-366"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Hartzell variable pitch propeller hub cutaway",
+          "batch": "powerplant-331-370.json",
+          "modelHint": null
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "venturi",
+      "group": "piston-induction-fuel",
+      "displayNameEn": "Venturi",
+      "displayNameVi": "Họng Venturi",
+      "kind": "feature",
+      "questionUids": [
+        "AGK-280"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "wastegate",
+      "group": "piston-boost",
+      "displayNameEn": "Wastegate",
+      "displayNameVi": "Van bypass khí xả turbine tăng áp",
+      "kind": "part",
+      "questionUids": [
+        "AGK-305",
+        "AGK-313",
+        "AGK-314",
+        "AGK-318",
+        "AGK-321",
+        "AGK-326",
+        "AGK-328",
+        "AGK-329",
+        "AGK-335",
+        "AGK-336",
+        "AGK-339",
+        "AGK-344"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "aircraft piston engine turbocharger exhaust bypass wastegate valve",
+          "batch": "powerplant-291-330.json",
+          "modelHint": "verified piston example, not A321"
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    },
+    {
+      "id": "wet-sump",
+      "group": "lubrication-instruments",
+      "displayNameEn": "Wet-sump lubrication",
+      "displayNameVi": "Bôi trơn cácte ướt",
+      "kind": "system",
+      "questionUids": [
+        "AGK-245",
+        "AGK-246"
+      ],
+      "topics": [
+        "powerplant"
+      ],
+      "sharedWithAirframes": false,
+      "aliases": [],
+      "applicability": {
+        "status": "generic-atpl-example-not-a321-main-engine",
+        "source": null
+      },
+      "locationVi": null,
+      "functionVi": null,
+      "functionEn": null,
+      "principleVi": null,
+      "principleEn": null,
+      "visualPolicy": "photo-or-labelled-diagram",
+      "recognitionAssets": [],
+      "searchCandidates": [
+        {
+          "query": "Lycoming aircraft wet sump engine oil sump",
+          "batch": "powerplant-211-250.json",
+          "modelHint": "generic piston or verified example; not A321"
+        }
+      ],
+      "reviewStatus": "taxonomy-draft"
+    }
+  ],
+  "publicSourceCandidates": [
+    {
+      "id": "fan",
+      "url": "https://app.prattwhitney.com/2012-10-26-Pratt-Whitney-Completes-First-PurePower-R-PW1100G-JM-Engine-for-Airbus-A320neo-Family-of-Aircraft",
+      "role": "manufacturer principle source; not image license",
+      "note": "Gear permits fan speed to differ from LPC/LPT."
+    },
+    {
+      "id": "engine-inlet",
+      "url": "https://commons.wikimedia.org/wiki/File:RP-C9928_engine_MNL_2025-06-04.jpg",
+      "claimedModel": "Airbus A321-231 IAE V2500",
+      "declaredLicense": "CC BY-SA 4.0",
+      "status": "source metadata candidate; photo inspection, author/credit and packaging pending"
+    }
+  ]
+}
