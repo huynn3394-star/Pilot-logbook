@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "status": "original-illustration-draft-not-integrated",
+  "batch": "illustration-001",
+  "standard": "TECHNICAL-ILLUSTRATION-STANDARD.md",
+  "items": [
+    {
+      "id": "cutaway-hydraulic-actuator",
+      "componentIds": [
+        "actuator"
+      ],
+      "visualType": "cutaway",
+      "modelScope": "Generic double-acting hydraulic actuator; not verified A321 geometry",
+      "sources": [
+        {
+          "document": "Oxford Airframes and Systems 2014",
+          "pdfPages": [
+            54,
+            55,
+            56
+          ],
+          "scope": "hydraulic force, piston/cylinder, actuator application; double-acting depiction is general illustrative construction"
+        }
+      ],
+      "captionVi": "Cơ cấu chấp hành thủy lực hai chiều — hình cắt bổ tổng quát. Áp suất tác dụng lên piston tạo lực và chuyển động.",
+      "captionEn": "Generic double-acting hydraulic actuator cutaway; pressure acting on the piston produces force and motion.",
+      "altVi": "Xi lanh với hai buồng dầu, piston, cần piston và hai cổng dầu.",
+      "altEn": "Cylinder with two hydraulic chambers, piston, piston rod and two fluid ports.",
+      "limits": "No actual A321 mounting, valve design, seals, dimensions or part number claimed. No specific electric actuator implied by shared ID.",
+      "repoPath": "docs/agk-upgrade/visual-assets/cutaway-hydraulic-actuator.svg",
+      "commit": "6b1d8210ecd9a250b7ee4e17603ddb35ea4d79d3",
+      "status": "draft-source-checked-render-pending",
+      "creator": "AviLog original educational illustration",
+      "rightsStatus": "original drawing; final redistribution review pending",
+      "relatedQuestionUids": [
+        "AGK-021",
+        "AGK-027",
+        "AGK-040",
+        "AGK-042",
+        "AGK-047",
+        "AGK-065",
+        "AGK-066",
+        "AGK-559",
+        "AGK-565"
+      ],
+      "review": {
+        "source": "checked scope",
+        "geometry": "not approved for recognition",
+        "technical": "pending final",
+        "render": "pending",
+        "offline": "pending",
+        "parity": "pending"
+      }
+    },
+    {
+      "id": "location-cabin-pressure-a321",
+      "componentIds": [
+        "outflow-valve",
+        "safety-valve"
+      ],
+      "visualType": "location",
+      "modelScope": "A320/A321 FCOM location relationships, schematic only",
+      "sources": [
+        {
+          "document": "HVN A320/A321 FCOM",
+          "section": "DSC-21-20-20 P1/2",
+          "pdfPages": [
+            309
+          ],
+          "scope": "right aft fuselage OFV below flotation line; rear pressure bulkhead safety valves above flotation line"
+        }
+      ],
+      "captionVi": "Vùng lắp Outflow Valve và Safety Valves trên A321 theo quan hệ vị trí trong FCOM. Không phải sơ đồ lắp đặt hoặc kích thước thực.",
+      "captionEn": "A321 pressure valve location relationships from FCOM; conceptual, not installation geometry.",
+      "altVi": "Mặt cắt giản lược thân sau, van điều tiết ở vùng thân phải thấp hơn đường nổi, van an toàn trên vách chịu áp sau.",
+      "altEn": "Conceptual aft fuselage with outflow valve region below flotation line and safety valve region on rear pressure bulkhead above it.",
+      "limits": "Positions are qualitative regions only. Neither actual door geometry nor exact coordinates are depicted.",
+      "repoPath": "docs/agk-upgrade/visual-assets/location-cabin-pressure-a321.svg",
+      "commit": "3e1b4dae39270cfdaec67cb7ddde29b845a3a2b6",
+      "status": "draft-source-checked-render-pending",
+      "creator": "AviLog original educational illustration",
+      "rightsStatus": "original drawing; final redistribution review pending",
+      "relatedQuestionUids": [
+        "AGK-106",
+        "AGK-107",
+        "AGK-109",
+        "AGK-120",
+        "AGK-121",
+        "AGK-126",
+        "AGK-128",
+        "AGK-130",
+        "AGK-133",
+        "AGK-134",
+        "AGK-137",
+        "AGK-138",
+        "AGK-139",
+        "AGK-141",
+        "AGK-144",
+        "AGK-145",
+        "AGK-149"
+      ],
+      "review": {
+        "source": "checked scope",
+        "geometry": "not approved for recognition",
+        "technical": "pending final",
+        "render": "pending",
+        "offline": "pending",
+        "parity": "pending"
+      }
+    },
+    {
+      "id": "principle-ac-dc-conversion-a321",
+      "componentIds": [
+        "transformer-rectifier",
+        "static-inverter"
+      ],
+      "visualType": "principle",
+      "modelScope": "A320/A321 supplied FCOM electrical conversion functions",
+      "sources": [
+        {
+          "document": "HVN A320/A321 FCOM",
+          "section": "DSC-24-10-20 P1/4–2/4",
+          "pdfPages": [
+            1857,
+            1858
+          ],
+          "scope": "TR main DC output and BAT1 static inverter single-phase AC output"
+        }
+      ],
+      "captionVi": "Phân biệt TR (AC → DC) và Static Inverter (DC → AC). Đây là hai chức năng chuyển đổi, không phải sơ đồ đấu nối hoàn chỉnh.",
+      "captionEn": "TR converts AC to DC; static inverter converts DC to AC. Functional illustration, not a wiring diagram.",
+      "altVi": "Hai hàng khối: nguồn AC qua TR thành DC; BAT1 qua Static Inverter thành AC thiết yếu một pha.",
+      "altEn": "Two conversion chains: AC through TR to DC, and BAT 1 through static inverter to single-phase essential AC.",
+      "limits": "No full bus/contactor or activation logic; no equipment housing geometry or exact part number.",
+      "repoPath": "docs/agk-upgrade/visual-assets/principle-ac-dc-conversion-a321.svg",
+      "commit": "4719498600adb04013e70e54a07e2ad11af33b29",
+      "status": "draft-source-checked-render-pending",
+      "creator": "AviLog original educational illustration",
+      "rightsStatus": "original drawing; final redistribution review pending",
+      "relatedQuestionUids": [
+        "AGK-508",
+        "AGK-683",
+        "AGK-735",
+        "AGK-742",
+        "AGK-744",
+        "AGK-745",
+        "AGK-746"
+      ],
+      "review": {
+        "source": "checked scope",
+        "geometry": "not approved for recognition",
+        "technical": "pending final",
+        "render": "pending",
+        "offline": "pending",
+        "parity": "pending"
+      }
+    }
+  ],
+  "stats": {
+    "newOriginalAssets": 3,
+    "linkedQuestions": 33,
+    "verifiedRecognitionAssets": 0,
+    "acceptedAssets": 0
+  }
+}
