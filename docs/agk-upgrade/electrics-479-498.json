@@ -1,0 +1,454 @@
+{
+  "schemaVersion": 1,
+  "scope": "AGK-479..498",
+  "status": "draft-not-integrated",
+  "source": "Oxford Electrics and Electronics 2014, physical PDF pages 36,43–47",
+  "questions": [
+    {
+      "uid": "AGK-479",
+      "type": "system",
+      "componentIds": [
+        "circuit-breaker",
+        "non-trip-free-cb"
+      ],
+      "explanationVi": "Theo Oxford PDF 46, cơ cấu non-trip-free có thể bị ép giữ tiếp điểm đóng khi lỗi vẫn tồn tại. Đây là đặc tính nguy hiểm, không phải thao tác được phép; tuyệt đối không dùng câu này để hướng dẫn giữ hoặc reset CB trên A321.",
+      "explanationEn": "A non-trip-free mechanism can be forced closed by holding its button despite the fault, unlike trip-free protection.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        46,
+        47
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general circuit protection; A321-specific monitoring separately referenced; not operating instructions"
+    },
+    {
+      "uid": "AGK-480",
+      "type": "system",
+      "componentIds": [
+        "circuit-breaker",
+        "trip-free-cb"
+      ],
+      "explanationVi": "Trip-free có thể reset bằng tay về mặt cơ khí khi lỗi đã được xử lý. Không đồng nghĩa tổ lái được phép reset trong mọi tình huống; thực tế theo tài liệu được phê chuẩn.",
+      "explanationEn": "With the fault removed, manual resetting can latch a tripped breaker closed again.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        47,
+        46
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general circuit protection; A321-specific monitoring separately referenced; not operating instructions"
+    },
+    {
+      "uid": "AGK-481",
+      "type": "component",
+      "componentIds": [
+        "circuit-breaker",
+        "fuse"
+      ],
+      "explanationVi": "CB và fuse dùng được cho AC hoặc DC nếu có định mức đúng loại dòng, điện áp, khả năng cắt và đặc tính bảo vệ.",
+      "explanationEn": "Overcurrent protection responds to excessive current and is used in both AC and DC circuits within device ratings.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        43
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general circuit protection; A321-specific monitoring separately referenced; not operating instructions"
+    },
+    {
+      "uid": "AGK-482",
+      "type": "component",
+      "componentIds": [
+        "trip-free-cb"
+      ],
+      "explanationVi": "Trip-free: cơ cấu bảo vệ vẫn mở tiếp điểm khi điều kiện trip tồn tại dù cơ cấu thao tác ngoài bị giữ; phân biệt với non-trip-free.",
+      "explanationEn": "Trip-free contacts open under the continuing fault even if the operating button is held in.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        47,
+        46
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general circuit protection; A321-specific monitoring separately referenced; not operating instructions"
+    },
+    {
+      "uid": "AGK-483",
+      "type": "system",
+      "componentIds": [
+        "trip-free-cb"
+      ],
+      "explanationVi": "Trong mô hình câu hỏi, sau khi đã loại bỏ lỗi, cơ cấu reset có thể giữ tiếp điểm đóng. Không phải hướng dẫn reset CB thực tế.",
+      "explanationEn": "After the fault clears, a manual reset allows the breaker contacts to remain closed.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        47,
+        46
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general circuit protection; A321-specific monitoring separately referenced; not operating instructions"
+    },
+    {
+      "uid": "AGK-484",
+      "type": "component",
+      "componentIds": [
+        "circuit-breaker"
+      ],
+      "explanationVi": "Circuit breaker tự mở mạch khi điều kiện quá dòng/lỗi đạt đặc tính trip; bảo vệ dây dẫn và thiết bị theo thiết kế.",
+      "explanationEn": "A circuit breaker disconnects the load when overcurrent trips its protection mechanism.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        46,
+        43
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general circuit protection; A321-specific monitoring separately referenced; not operating instructions"
+    },
+    {
+      "uid": "AGK-485",
+      "type": "component",
+      "componentIds": [
+        "non-trip-free-cb"
+      ],
+      "explanationVi": "Giữ key A theo lựa chọn nguồn, nhưng khả năng đóng bằng tay không phải đặc điểm duy nhất phân biệt non-trip-free. Điểm phân biệt là có thể bị ép giữ đóng dù còn lỗi; không thực hiện thao tác đó.",
+      "explanationEn": "A non-trip-free breaker can be manually closed and even held against a persisting trip demand.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        46,
+        47
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general circuit protection; A321-specific monitoring separately referenced; not operating instructions"
+    },
+    {
+      "uid": "AGK-486",
+      "type": "system",
+      "componentIds": [
+        "non-trip-free-cb"
+      ],
+      "explanationVi": "Giữ nguyên key D để bảo toàn scoring. CONFLICT: Oxford PDF 46–47 nói non-trip-free có thể bị giữ đóng khi lỗi tồn tại, còn trip-free thì không. Về lý thuyết, lựa chọn C phù hợp hơn với định nghĩa sách và AGK-479. Không diễn giải C thành khuyến nghị thao tác. Không reset/giữ CB khi lỗi còn tồn tại.",
+      "explanationEn": "Source key D is retained. The source prose explicitly allows a non-trip-free breaker to be held closed under fault; this contradicts the keyed claim that it cannot be reset.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        46,
+        47
+      ],
+      "assessment": "conflict",
+      "reassessment": "conflict-retained-textbook-supports-C",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general circuit protection; A321-specific monitoring separately referenced; not operating instructions"
+    },
+    {
+      "uid": "AGK-487",
+      "type": "component",
+      "componentIds": [
+        "thermal-cb",
+        "bimetallic-element"
+      ],
+      "explanationVi": "Thermal CB dùng cơ cấu cảm nhiệt, thường là bimetal với hai kim loại có hệ số giãn nở khác nhau. Dòng quá mức gây nóng, làm cơ cấu trip; còn có thiết kế khác.",
+      "explanationEn": "Different thermal expansion of bonded metals bends the trip element as current heats it.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        36,
+        43
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general circuit protection; A321-specific monitoring separately referenced; not operating instructions"
+    },
+    {
+      "uid": "AGK-488",
+      "type": "system",
+      "componentIds": [
+        "circuit-breaker"
+      ],
+      "explanationVi": "CB nối tiếp với nhánh được bảo vệ để khi tiếp điểm mở, dòng cấp tới nhánh bị ngắt.",
+      "explanationEn": "The breaker must carry the load current in series so opening it interrupts that current path.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        46,
+        43
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general circuit protection; A321-specific monitoring separately referenced; not operating instructions"
+    },
+    {
+      "uid": "AGK-489",
+      "type": "component",
+      "componentIds": [
+        "fuse"
+      ],
+      "explanationVi": "Fuse mở mạch khi phần tử nóng chảy theo đặc tính thời gian–dòng. Không phải chỉ cần dòng vượt định mức tức thời là đứt ngay.",
+      "explanationEn": "Excess current heats and melts the fuse element, opening the circuit.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        44,
+        43
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general circuit protection; A321-specific monitoring separately referenced; not operating instructions"
+    },
+    {
+      "uid": "AGK-490",
+      "type": "system",
+      "componentIds": [
+        "fuse"
+      ],
+      "explanationVi": "Fuse mắc nối tiếp với nhánh tải để dòng của nhánh đi qua phần tử cầu chì.",
+      "explanationEn": "A fuse sits in series so all load current passes through it and melting disconnects the load.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        44,
+        43
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general circuit protection; A321-specific monitoring separately referenced; not operating instructions"
+    },
+    {
+      "uid": "AGK-491",
+      "type": "component",
+      "componentIds": [
+        "fuse"
+      ],
+      "explanationVi": "Fuse quá dòng làm nóng chảy phần tử dẫn, tạo mạch hở; không cần vỡ vỏ.",
+      "explanationEn": "The fuse blows by melting its conducting element rather than mechanically tripping like a breaker.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        44,
+        43
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general circuit protection; A321-specific monitoring separately referenced; not operating instructions"
+    },
+    {
+      "uid": "AGK-492",
+      "type": "system",
+      "componentIds": [
+        "fuse"
+      ],
+      "explanationVi": "Giữ C theo đề, nhưng việc chọn/thay fuse thực tế phải đúng part/rating được phê chuẩn, gồm dòng, điện áp, khả năng cắt và đặc tính thời gian–dòng. Chỉ biết dòng thiết bị là chưa đủ.",
+      "explanationEn": "Replacement must match the specified rating based on normal load current and cable/equipment protection limits.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        44,
+        43
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general circuit protection; A321-specific monitoring separately referenced; not operating instructions"
+    },
+    {
+      "uid": "AGK-493",
+      "type": "calculation",
+      "componentIds": [
+        "fuse"
+      ],
+      "explanationVi": "I=P/V=72/24=3 A trong mạch DC. Trong các lựa chọn 24, 10, 5, 15 A, key C (5 A) là lựa chọn thấp nhất trên dòng tải. Đây là bài toán trắc nghiệm, không phải tiêu chuẩn tự chọn fuse cho aircraft wiring.",
+      "explanationEn": "Load current is 72/24=3 A; 5 A is the smallest offered value above normal current, though an actual installation requires its specified fuse.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        44,
+        43
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general circuit protection; A321-specific monitoring separately referenced; not operating instructions"
+    },
+    {
+      "uid": "AGK-494",
+      "type": "system",
+      "componentIds": [
+        "fuse",
+        "electrical-conductor"
+      ],
+      "explanationVi": "Giữ D và cảnh báo ambiguous. Công suất cùng điện áp cho dòng tải, nhưng giới hạn dòng dây dẫn/thiết bị, đặc tính tải và khả năng cắt quyết định phối hợp bảo vệ. PDF 44 nói rating phải không dưới dòng bình thường và phải bảo vệ trước giới hạn an toàn của thiết bị hoặc dây; không đủ để xác định D là yếu tố duy nhất.",
+      "explanationEn": "Source key D is retained. Power and voltage determine normal current, but cable safety also governs fuse selection; the stem's single 'governing factor' is oversimplified.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        44,
+        43
+      ],
+      "assessment": "ambiguous",
+      "reassessment": "ambiguous-retained",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general circuit protection; A321-specific monitoring separately referenced; not operating instructions"
+    },
+    {
+      "uid": "AGK-495",
+      "type": "component",
+      "componentIds": [
+        "fuse"
+      ],
+      "explanationVi": "Dòng qua fuse tạo nhiệt I²R; quá dòng đủ lâu có thể làm phần tử đứt theo đặc tính thời gian–dòng.",
+      "explanationEn": "Excess current produces enough I²R heating to rupture the fuse element.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        44,
+        43
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general circuit protection; A321-specific monitoring separately referenced; not operating instructions"
+    },
+    {
+      "uid": "AGK-496",
+      "type": "component",
+      "componentIds": [
+        "fuse"
+      ],
+      "explanationVi": "Key A theo mô tả fuse thường của Oxford; một số fuse chuyên dụng có vật liệu và đặc tính khác, không khái quát mọi fuse có điểm nóng chảy thấp.",
+      "explanationEn": "A deliberately low-melting element opens before protected wiring or equipment reaches its unsafe current limit.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        44,
+        43
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general circuit protection; A321-specific monitoring separately referenced; not operating instructions"
+    },
+    {
+      "uid": "AGK-497",
+      "type": "system",
+      "componentIds": [
+        "fuse",
+        "electrical-conductor"
+      ],
+      "explanationVi": "Theo Oxford PDF 44, fuse phối hợp bảo vệ cả dây và thiết bị theo giới hạn an toàn tương ứng. Không phải mọi fuse đều bảo vệ thiết bị khỏi tất cả kiểu lỗi.",
+      "explanationEn": "The specified fuse limits excessive current below the safety limit of both equipment and cable.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        44,
+        43
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general circuit protection; A321-specific monitoring separately referenced; not operating instructions"
+    },
+    {
+      "uid": "AGK-498",
+      "type": "component",
+      "componentIds": [
+        "current-limiter"
+      ],
+      "explanationVi": "Key C theo thuật ngữ current limiter kiểu Airfuse của Oxford PDF 45: phần tử có điểm nóng chảy cao, chịu quá dòng ngắn theo đặc tính thiết kế, dùng trong heavy-duty distribution. Không đồng nhất với mọi thiết bị hạn dòng điện tử hay current-limiting fuse hiện đại.",
+      "explanationEn": "A current-limiter fuse tolerates short heavy transients and ruptures on sustained overload according to its time-current curve.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        45,
+        43
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general circuit protection; A321-specific monitoring separately referenced; not operating instructions"
+    }
+  ],
+  "visualReferences": [
+    {
+      "page": 45,
+      "figure": "3.2",
+      "componentIds": [
+        "current-limiter"
+      ],
+      "captionVi": "Current limiter kiểu Airfuse trong giáo trình",
+      "existingImageKey": "nx_ELEC_pdf_45",
+      "visualInspection": "page inspected",
+      "assetStatus": "existing source-page reference; not licensed recognition asset"
+    },
+    {
+      "page": 46,
+      "figure": "3.3",
+      "componentIds": [
+        "circuit-breaker"
+      ],
+      "captionVi": "Hai kiểu CB phổ biến trong giáo trình",
+      "existingImageKey": "nx_ELEC_pdf_46",
+      "visualInspection": "page inspected",
+      "assetStatus": "existing source-page reference; not licensed recognition asset"
+    }
+  ],
+  "a321TypeReference": {
+    "source": "HVN A320/A321 FCOM DSC-24-10-20, C/Bs, P2/4–3/4, 18 FEB 26",
+    "pdfPages": [
+      1858,
+      1859
+    ],
+    "verifiedThisPass": true,
+    "summaryVi": "FCOM phân biệt C/B xanh lá được giám sát và C/B đen không được giám sát. C/B xanh lá ở trạng thái out trên 1 phút kích hoạt cảnh báo ECAM C/B TRIPPED; chỉ báo vị trí panel liên quan. WTB C/B có nắp đỏ chống reset. Xóa cảnh báo ECAM không đồng nghĩa xử lý được lỗi hay đóng lại C/B.",
+    "usage": "Internal study validation; no restricted document text or image republished. No reset procedure implied."
+  },
+  "visualSearchQueue": [
+    {
+      "id": "circuit-breaker",
+      "query": "Airbus A321 cockpit rear panel green black circuit breakers actual photo",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "thermal-cb",
+      "query": "aircraft thermal trip free push pull circuit breaker cutaway",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "fuse",
+      "query": "aircraft cartridge HRC fuse ceramic glass cutaway",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "current-limiter",
+      "query": "aircraft Airfuse current limiter ceramic inspection window",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "bimetallic-element",
+      "query": "aircraft thermal circuit breaker bimetal mechanism schematic",
+      "status": "pending model/photo/license verification"
+    }
+  ]
+}
