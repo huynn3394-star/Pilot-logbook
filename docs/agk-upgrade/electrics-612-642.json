@@ -1,0 +1,636 @@
+{
+  "schemaVersion": 1,
+  "scope": "AGK-612..642",
+  "status": "draft-not-integrated",
+  "source": "Oxford Electrics and Electronics 2014; physical PDF pages referenced per question; earlier DC chapter references reused",
+  "questions": [
+    {
+      "uid": "AGK-612",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Key C theo quy định lịch sử trong Oxford PDF 44. Không coi đây là yêu cầu pháp lý hiện hành áp dụng chung cho A321; phạm vi và số lượng cần kiểm tra theo quy định hiện hành và cấu hình tàu.",
+      "explanationEn": "The 2014 book specifies mandatory spare-fuse carriage and a minimum quantity; this is a statement about the supplied historical source.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        44
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    },
+    {
+      "uid": "AGK-613",
+      "type": "system",
+      "componentIds": [
+        "fuse",
+        "electrical-conductor"
+      ],
+      "explanationVi": "Giữ key D, ambiguous như AGK-494. Công suất và điện áp xác định dòng tải danh định, nhưng chọn fuse còn phụ thuộc giới hạn dây dẫn, tải, khả năng cắt và đặc tính thời gian–dòng. Không tự chọn fuse theo công suất đơn độc.",
+      "explanationEn": "Source key D is retained. Power demand determines normal current at the design voltage, but fuse selection also depends on cable and equipment limits.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        44
+      ],
+      "assessment": "ambiguous",
+      "reassessment": "ambiguous-retained",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    },
+    {
+      "uid": "AGK-614",
+      "type": "system",
+      "componentIds": [
+        "differential-cut-out"
+      ],
+      "explanationVi": "Trong mô hình DC generator song song, differential cut-out kiểm tra chênh áp giữa nguồn generator sắp nối và battery bus đang có điện. Không áp dụng logic/ngưỡng DC mẫu cho mạng AC A321.",
+      "explanationEn": "A differential cut-out compares the incoming generator bus voltage with the battery/live bus voltage before connection.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        130,
+        101
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    },
+    {
+      "uid": "AGK-615",
+      "type": "system",
+      "componentIds": [
+        "dc-generator",
+        "equalizing-circuit"
+      ],
+      "explanationVi": "Circulating current trong hai DC generators mắc song song có thể chạy từ nguồn điện áp cao hơn sang nguồn thấp hơn vì chênh áp. Đây không phải dòng tải hữu ích.",
+      "explanationEn": "Unequal parallel generator voltages cause current from the higher-voltage machine into the lower-voltage one.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        101
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    },
+    {
+      "uid": "AGK-616",
+      "type": "calculation",
+      "componentIds": [],
+      "explanationVi": "1 MΩ = 10^6 Ω = 1 000 000 Ω.",
+      "explanationEn": "Mega denotes a factor of one million: 1 MΩ=1000000 Ω.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        12,
+        98
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    },
+    {
+      "uid": "AGK-617",
+      "type": "system",
+      "componentIds": [
+        "bus-bar",
+        "load-shedding"
+      ],
+      "explanationVi": "Load shedding giảm tổng nhu cầu điện bằng cách loại bớt tải theo mức ưu tiên. Có thể tự động hoặc theo logic hệ thống. FCOM A321 DSC-24-20 mô tả GALLEY SHED trong một số cấu hình một nguồn phát; không tự suy ra thao tác.",
+      "explanationEn": "Load shedding turns off nonessential consumers to reduce demand on the remaining supply.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        137
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    },
+    {
+      "uid": "AGK-618",
+      "type": "system",
+      "componentIds": [
+        "ammeter",
+        "dc-generator"
+      ],
+      "explanationVi": "Generator load ammeter hiển thị dòng cấp từ generator trong sơ đồ mẫu; 10 A là dòng, không phải công suất. Muốn tính công suất cần điện áp và loại mạng điện.",
+      "explanationEn": "A generator load ammeter reports current it supplies; 10 A is its electrical load contribution.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        132
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    },
+    {
+      "uid": "AGK-619",
+      "type": "calculation",
+      "componentIds": [],
+      "explanationVi": "Mạch DC thuần trở: P=VI=I²R=V²/R. Công suất tác dụng AC còn phụ thuộc power factor.",
+      "explanationEn": "Combining P=VI with V=IR gives the equivalent resistive formulas P=I²R and P=V²/R.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        14,
+        13
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    },
+    {
+      "uid": "AGK-620",
+      "type": "system",
+      "componentIds": [
+        "fuse"
+      ],
+      "explanationVi": "Key D theo hướng dẫn lịch sử Oxford PDF 44; không dùng làm chỉ dẫn thay fuse trong chuyến bay. Việc can thiệp bảo vệ mạch phải tuân theo quy trình được phê chuẩn và đúng thẩm quyền.",
+      "explanationEn": "The source allows one replacement with the specified fuse; repeat failure requires investigation instead of repeated replacement.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        44
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    },
+    {
+      "uid": "AGK-621",
+      "type": "calculation",
+      "componentIds": [],
+      "explanationVi": "Với R không đổi và phần tử tuân Ohm, I=V/R. Điện áp gấp đôi thì dòng gấp đôi.",
+      "explanationEn": "At unchanged resistance, I=V/R makes current double when voltage doubles.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        13
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    },
+    {
+      "uid": "AGK-622",
+      "type": "calculation",
+      "componentIds": [],
+      "explanationVi": "P=I²R=4²×5=80 W.",
+      "explanationEn": "Power is I²R=4²×5=80 W, not simply I×R.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        14,
+        13
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    },
+    {
+      "uid": "AGK-623",
+      "type": "system",
+      "componentIds": [
+        "lead-acid-battery",
+        "voltmeter"
+      ],
+      "explanationVi": "On-load voltage check trong mô hình lead-acid dùng voltmeter và tải quy định. Không tự thực hiện thử tải ngoài quy trình được phê chuẩn.",
+      "explanationEn": "Rated-load voltage checks the battery's ability to supply useful current without excessive terminal-voltage collapse.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        65,
+        132
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    },
+    {
+      "uid": "AGK-624",
+      "type": "calculation",
+      "componentIds": [
+        "battery"
+      ],
+      "explanationVi": "Hai battery giống nhau mắc nối tiếp trong mô hình lý tưởng: điện áp cộng, dung lượng Ah giữ nguyên.",
+      "explanationEn": "Series connection sums the voltages while the common current leaves ampere-hour capacity unchanged.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        60
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    },
+    {
+      "uid": "AGK-625",
+      "type": "calculation",
+      "componentIds": [
+        "battery"
+      ],
+      "explanationVi": "I=C/t=60 Ah/10 h=6 A theo giả thiết đề; dung lượng thật phụ thuộc nhiệt độ và chế độ xả.",
+      "explanationEn": "At nominal capacity, 60 Ah divided by 10 h gives a 6 A discharge current.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        65,
+        60
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    },
+    {
+      "uid": "AGK-626",
+      "type": "system",
+      "componentIds": [
+        "battery",
+        "battery-charger"
+      ],
+      "explanationVi": "Ni-Cd thermal runaway có thể xảy ra khi nhiệt sinh ra vượt khả năng tản nhiệt, tạo phản hồi tăng nhiệt/dòng nạp trong điều kiện phù hợp. Nhiệt độ cao là dấu hiệu có thể có, không đủ để xác định riêng thermal runaway. Quy trình thực tế theo ECAM/QRH/SOP.",
+      "explanationEn": "Heat lowers NiCad internal resistance, increasing charge current and producing still more heat: thermal runaway feedback.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        64
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    },
+    {
+      "uid": "AGK-627",
+      "type": "system",
+      "componentIds": [
+        "dc-generator",
+        "equalizing-circuit"
+      ],
+      "explanationVi": "DC generators song song cần điện áp tương thích và điều khiển chia tải. Với AC song song còn phải xét tần số, pha, thứ tự pha và điều khiển. Không coi các IDG A321 là hai nguồn song song trên một bus.",
+      "explanationEn": "Equal bus voltages are necessary to avoid circulating current and allow intended load sharing.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        101
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    },
+    {
+      "uid": "AGK-628",
+      "type": "system",
+      "componentIds": [
+        "voltage-regulator",
+        "field-coil"
+      ],
+      "explanationVi": "Key A theo regulator điện cơ có variable resistance nối tiếp field winding của Oxford; regulator điện tử có thể dùng phương pháp khác. Mục tiêu là điều chỉnh field current.",
+      "explanationEn": "Changing field-circuit resistance changes excitation current, regulating output despite speed or load changes.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        98
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    },
+    {
+      "uid": "AGK-629",
+      "type": "component",
+      "componentIds": [
+        "reverse-current-relay"
+      ],
+      "explanationVi": "Reverse-current cut-out DC cô lập nguồn generator khi có dòng ngược vượt điều kiện thiết kế, tránh battery cấp ngược qua generator.",
+      "explanationEn": "The cut-out isolates a weak generator before the battery discharges backward through it.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        129,
+        101
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    },
+    {
+      "uid": "AGK-630",
+      "type": "system",
+      "componentIds": [
+        "reverse-current-relay"
+      ],
+      "explanationVi": "Trong mô hình DC mẫu, output voltage tăng đến ngưỡng thì cut-out đóng. Không suy ra mức ngưỡng phổ quát.",
+      "explanationEn": "Generator voltage buildup energizes the closing coil and brings the machine on line.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        129,
+        101
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    },
+    {
+      "uid": "AGK-631",
+      "type": "system",
+      "componentIds": [
+        "ammeter",
+        "generator-warning-light"
+      ],
+      "explanationVi": "Warning light kèm generator load meter về zero hoặc battery ammeter chỉ discharge có thể báo mất generator theo loại hệ thống. Không phải dấu hiệu duy nhất hay bố trí ECAM A321.",
+      "explanationEn": "Failure normally illuminates the generator warning and removes its positive current contribution.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        138,
+        101
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    },
+    {
+      "uid": "AGK-632",
+      "type": "system",
+      "componentIds": [
+        "generator"
+      ],
+      "explanationVi": "Key D giả thiết lỗi riêng generator không kéo theo lỗi cơ khí hoặc lỗi động cơ khác. Hỏng generator không tự đồng nghĩa hỏng động cơ.",
+      "explanationEn": "An isolated generator electrical failure need not stop its engine; both engines can continue mechanical operation.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        89,
+        101
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    },
+    {
+      "uid": "AGK-633",
+      "type": "system",
+      "componentIds": [
+        "earth-return"
+      ],
+      "explanationVi": "Trong mô hình single-pole negative-earth DC, cực âm nối kết cấu làm đường hồi. Không mặc định tất cả mạch của A321 có cấu hình này.",
+      "explanationEn": "In the described single-pole DC system, the negative terminal bonds to the conducting structure for return current.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        128
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    },
+    {
+      "uid": "AGK-634",
+      "type": "system",
+      "componentIds": [
+        "two-wire-circuit",
+        "circuit-protection"
+      ],
+      "explanationVi": "Nối tắt hai conductor cấp/hồi có thể gây quá dòng; fuse hoặc CB tác động theo trở kháng lỗi và đặc tính bảo vệ. Không bảo đảm ngắt tức thì ở mọi lỗi.",
+      "explanationEn": "Bridging supply and return creates a short circuit, increasing current until the protective device opens.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        44
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    },
+    {
+      "uid": "AGK-635",
+      "type": "component",
+      "componentIds": [
+        "circuit-breaker",
+        "trip-free-cb"
+      ],
+      "explanationVi": "Giữ key A, ambiguous: đúng về khả năng giữ đóng của trip-free CB khi lỗi còn tồn tại; câu không phân biệt non-trip-free. Không dùng đặc tính cơ khí làm quyền reset CB; theo quy trình được phê chuẩn.",
+      "explanationEn": "Source key A is retained. A trip-free breaker cannot remain reset against an active fault; the unqualified stem does not distinguish non-trip-free designs.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        47,
+        44
+      ],
+      "assessment": "ambiguous",
+      "reassessment": "ambiguous-retained",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    },
+    {
+      "uid": "AGK-636",
+      "type": "component",
+      "componentIds": [
+        "fuse"
+      ],
+      "explanationVi": "Key D: fuse thay thế phải đúng part/rating và đặc tính được phê chuẩn. Không chỉ xét ampere, không tự thay trong khai thác.",
+      "explanationEn": "The replacement must use the specified rating so protection is not defeated by an oversized fuse.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        44
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    },
+    {
+      "uid": "AGK-637",
+      "type": "system",
+      "componentIds": [
+        "dc-motor"
+      ],
+      "explanationVi": "Ở DC motor, back EMF E_b≈kΦω; nếu từ thông không đổi thì tăng tốc độ làm tăng back EMF. Nó đối kháng nguồn cấp trong chế độ motor.",
+      "explanationEn": "Faster rotation cuts flux more rapidly and raises the motor's induced back EMF.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        113
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    },
+    {
+      "uid": "AGK-638",
+      "type": "system",
+      "componentIds": [
+        "dc-generator",
+        "field-coil"
+      ],
+      "explanationVi": "Key B là gần đúng: Oxford PDF 95 cho terminal voltage của shunt generator giảm tương đối ít khi tải tăng, không hoàn toàn không đổi. Điều áp giữ điện áp trong giới hạn.",
+      "explanationEn": "A shunt generator has approximately flat voltage with load, but regulation is needed to hold an exact value.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        95,
+        98
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    },
+    {
+      "uid": "AGK-639",
+      "type": "system",
+      "componentIds": [
+        "load-shedding",
+        "bus-bar"
+      ],
+      "explanationVi": "Load shedding giảm tổng tải để duy trì cấp điện ưu tiên khi nguồn hạn chế, không đồng nghĩa chỉ chuyển tải giữa các nguồn. Liên hệ GALLEY SHED A321 theo FCOM DSC-24-20.",
+      "explanationEn": "Reducing total demand by disconnecting nonessential loads conserves the available electrical supply.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        137
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    },
+    {
+      "uid": "AGK-640",
+      "type": "component",
+      "componentIds": [
+        "inertia-switch"
+      ],
+      "explanationVi": "Giữ key C, insufficient. Inertia switch phản ứng gia tốc/giảm tốc vượt điều kiện thiết kế; tìm trong giáo trình chỉ thấy chính câu hỏi ở PDF 161, chưa có nguồn giải thích trực tiếp. Không suy ra ngưỡng, chức năng kích hoạt hay sự hiện diện trên A321.",
+      "explanationEn": "Source key C is retained. An inertia switch responds to crash-level deceleration; the cited switch introduction does not establish its detailed operation or threshold.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        35
+      ],
+      "assessment": "insufficient",
+      "reassessment": "insufficient-retained",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    },
+    {
+      "uid": "AGK-641",
+      "type": "system",
+      "componentIds": [
+        "bonding-strap",
+        "lightning-protection"
+      ],
+      "explanationVi": "Bonding tạo liên kết trở kháng thấp để giảm chênh áp cục bộ, hỗ trợ đường hồi được thiết kế và bảo vệ sét. Không phải toàn bộ hệ thống chống sét.",
+      "explanationEn": "Bonding makes structural connections low resistance, preventing isolated charge buildup and providing a lightning-current path.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        151
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    },
+    {
+      "uid": "AGK-642",
+      "type": "component",
+      "componentIds": [
+        "shielded-cable",
+        "emi-screen"
+      ],
+      "explanationVi": "Screening dùng lớp chắn dẫn điện và cấu tạo/kết cuối phù hợp nhằm giảm ghép nhiễu điện từ tới hoặc từ thiết bị. Không đồng nghĩa bảo vệ quá dòng.",
+      "explanationEn": "Screening confines interference from electrical equipment so it does not disturb radio reception.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        151
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC revision; distinguish A321 AC distribution and approved procedures"
+    }
+  ],
+  "sourceDiagramCandidates": [
+    {
+      "pages": [
+        95,
+        113,
+        137
+      ],
+      "figures": [
+        "6.12",
+        "7.4",
+        "8.10"
+      ],
+      "componentIds": [
+        "dc-generator",
+        "dc-motor",
+        "bus-bar",
+        "load-shedding"
+      ],
+      "status": "source text checked; visual inspection pending; generic not A321"
+    }
+  ],
+  "a321TypeReference": {
+    "source": "HVN A320/A321 FCOM DSC-24-20 P27/28, 26 MAY 26",
+    "pdfPages": [
+      1905
+    ],
+    "verifiedThisPass": true,
+    "summaryVi": "GALLEY SHED indication relates to galley switch state or main-galley shedding in specified single-generator configurations. This is a type-reference for load prioritization, not an operating procedure.",
+    "usage": "Internal validation; no restricted manual images or excerpts republished."
+  },
+  "visualSearchQueue": [
+    {
+      "id": "inertia-switch",
+      "query": "aircraft inertia switch crash acceleration switch generic verified component",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "dc-motor",
+      "query": "aircraft brushed DC motor armature generic",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "load-shedding",
+      "query": "Airbus A321 ECAM ELEC GALLEY SHED display verified public photo",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "battery",
+      "query": "aircraft nickel cadmium battery generic verified model",
+      "status": "pending model/photo/license verification"
+    }
+  ],
+  "learningDesign": "Reuse component IDs from earlier batches; preserve original answer keys; link repeated concepts to a single explanation/visual registry during integration."
+}
