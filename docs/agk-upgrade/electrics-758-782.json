@@ -1,0 +1,611 @@
+{
+  "schemaVersion": 1,
+  "scope": "AGK-758..782",
+  "status": "draft-not-integrated",
+  "source": "Oxford Electrics and Electronics 2014, physical PDF pages 247–250,264–265,269–275 directly rechecked; original question figure assets opened from pack-008.json",
+  "questions": [
+    {
+      "uid": "AGK-758",
+      "type": "system",
+      "componentIds": [
+        "synchronous-motor",
+        "stator"
+      ],
+      "explanationVi": "Theo Oxford, synchronous motor ba pha có trường quay stator và rotor đồng bộ với trường. Có thiết kế một pha hoặc permanent magnet khác; không khái quát mọi motor.",
+      "explanationEn": "Three-phase stator excitation creates the rotating field that a synchronous rotor follows.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        247
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general AC motor and digital logic principles; no specific A321 component identity claimed"
+    },
+    {
+      "uid": "AGK-759",
+      "type": "system",
+      "componentIds": [
+        "three-phase-motor"
+      ],
+      "explanationVi": "Đổi chỗ hai pha làm đảo phase sequence, đổi chiều trường quay và chiều motor ba pha trong mô hình thông thường. Đây là nguyên lý, không phải hướng dẫn thay đổi dây điện máy bay.",
+      "explanationEn": "Swapping any two phases reverses phase sequence and therefore rotating-field and motor direction.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        249,
+        247
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general AC motor and digital logic principles; no specific A321 component identity claimed"
+    },
+    {
+      "uid": "AGK-760",
+      "type": "calculation",
+      "componentIds": [
+        "synchronous-motor"
+      ],
+      "explanationVi": "Tốc độ đồng bộ ns=120f/p rpm, p là tổng số cực. Với p cố định, tốc độ phụ thuộc supply frequency. Ví dụ Oxford 400 Hz, 4 poles cho 12000 rpm.",
+      "explanationEn": "At fixed pole count, synchronous speed follows n=120f/p, so supply frequency determines running speed.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        248,
+        247
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general AC motor and digital logic principles; no specific A321 component identity claimed"
+    },
+    {
+      "uid": "AGK-761",
+      "type": "system",
+      "componentIds": [
+        "induction-motor"
+      ],
+      "explanationVi": "Giữ D, ambiguous. Oxford PDF 250 nói motor cảm ứng tải nhẹ có thể tiếp tục chạy khi mất một pha, mô tả khoảng nửa tốc độ; không phải quy luật chung. Tốc độ, torque, nhiệt, khả năng khởi động và protection phụ thuộc tải và thiết kế; mất pha có thể làm motor dừng hoặc hỏng.",
+      "explanationEn": "Source key D is retained. The book's stated half-speed continuation is conditional on light load; phase loss also removes normal self-starting ability.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        250,
+        247
+      ],
+      "assessment": "ambiguous",
+      "reassessment": "ambiguous-retained",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general AC motor and digital logic principles; no specific A321 component identity claimed"
+    },
+    {
+      "uid": "AGK-762",
+      "type": "system",
+      "componentIds": [
+        "induction-motor",
+        "stator"
+      ],
+      "explanationVi": "Trong three-phase induction motor, dòng stator ba pha tạo rotating magnetic field, cảm ứng dòng rotor và sinh torque.",
+      "explanationEn": "The stator's rotating field induces rotor currents whose magnetic interaction creates torque.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        247
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general AC motor and digital logic principles; no specific A321 component identity claimed"
+    },
+    {
+      "uid": "AGK-763",
+      "type": "system",
+      "componentIds": [
+        "induction-motor",
+        "rotor"
+      ],
+      "explanationVi": "Dòng AC được cảm ứng trong rotor do slip giữa rotor và rotating field. Với squirrel-cage motor không có nguồn cấp trực tiếp rotor.",
+      "explanationEn": "Rotor current is induced by relative field motion, rather than delivered through an external rotor supply.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        249,
+        247
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general AC motor and digital logic principles; no specific A321 component identity claimed"
+    },
+    {
+      "uid": "AGK-764",
+      "type": "component",
+      "componentIds": [
+        "synchronous-motor",
+        "rotor"
+      ],
+      "explanationVi": "Key A theo synchronous motor kích DC trong Oxford; rotor khóa đồng bộ với trường stator. Các synchronous motor dùng nam châm vĩnh cửu hoặc reluctance là thiết kế khác.",
+      "explanationEn": "DC rotor excitation creates fixed magnetic poles which lock to the rotating stator field.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        247
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general AC motor and digital logic principles; no specific A321 component identity claimed"
+    },
+    {
+      "uid": "AGK-765",
+      "type": "component",
+      "componentIds": [
+        "squirrel-cage-rotor"
+      ],
+      "explanationVi": "Key C theo squirrel-cage induction motor của Oxford: rotor khép kín không cần slip rings/brushes. Wound-rotor induction motor có thể có slip rings, nên không khái quát tất cả.",
+      "explanationEn": "The described squirrel-cage induction rotor needs no brushes or slip rings because its current is induced internally.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        249,
+        247
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general AC motor and digital logic principles; no specific A321 component identity claimed"
+    },
+    {
+      "uid": "AGK-766",
+      "type": "component",
+      "componentIds": [
+        "squirrel-cage-rotor"
+      ],
+      "explanationVi": "Squirrel cage gồm thanh dẫn trở thấp nối bằng end rings; dòng được cảm ứng, không kết nối trực tiếp nguồn cấp.",
+      "explanationEn": "Closed conducting cage bars receive induced current and have no direct connection to the supply.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        249,
+        247
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general AC motor and digital logic principles; no specific A321 component identity claimed"
+    },
+    {
+      "uid": "AGK-767",
+      "type": "system",
+      "componentIds": [
+        "induction-motor",
+        "split-phase-winding"
+      ],
+      "explanationVi": "Key B theo phân loại starting methods Oxford PDF 250. Split-phase winding dùng chênh pha tạo starting torque. Sách cũng liệt kê capacitance starting; công suất và cấu tạo quyết định phương pháp, không phải tiêu chuẩn tuyệt đối.",
+      "explanationEn": "A phase-shifting start winding creates a rotating starting field; resistance/inductance is one listed method.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        250,
+        247
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general AC motor and digital logic principles; no specific A321 component identity claimed"
+    },
+    {
+      "uid": "AGK-768",
+      "type": "system",
+      "componentIds": [
+        "logic-or",
+        "relay"
+      ],
+      "explanationVi": "Hình gốc đã mở: control switch và test switch song song cấp relay; một hoặc cả hai ON thì relay energized, logic OR.",
+      "explanationEn": "The inspected circuit has parallel control and test switches; either energizes the relay, so its logic is OR.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        271,
+        269
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "original-figure-rechecked-not-mode-tested",
+      "applicability": "general AC motor and digital logic principles; no specific A321 component identity claimed"
+    },
+    {
+      "uid": "AGK-769",
+      "type": "system",
+      "componentIds": [
+        "logic-and"
+      ],
+      "explanationVi": "Hình gốc đã mở: switches A và B nối tiếp với đèn C, cả hai phải đóng để đèn sáng, AND.",
+      "explanationEn": "The inspected lamp circuit requires both series switches A and B closed, giving AND logic.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        270,
+        269
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "original-figure-rechecked-not-mode-tested",
+      "applicability": "general AC motor and digital logic principles; no specific A321 component identity claimed"
+    },
+    {
+      "uid": "AGK-770",
+      "type": "system",
+      "componentIds": [
+        "logic-nor",
+        "relay"
+      ],
+      "explanationVi": "Hình gốc và bốn hình đáp án đã mở: SW1/SW2 song song kích relay mở đường đèn normally closed. Đèn sáng chỉ khi cả hai OFF, NOR. Option C đúng ký hiệu OR có inversion bubble; giữ nguyên hình đáp án.",
+      "explanationEn": "The inspected parallel inputs energize a relay that opens the lamp path; output is high only with both inputs low, so NOR. The printed C symbol is image6.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        274,
+        269
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "original-figure-rechecked-not-mode-tested",
+      "applicability": "general AC motor and digital logic principles; no specific A321 component identity claimed"
+    },
+    {
+      "uid": "AGK-771",
+      "type": "abstract",
+      "componentIds": [
+        "logic-and",
+        "logic-nand"
+      ],
+      "explanationVi": "Hình gốc đã mở: ký hiệu AND phía trên, AND kèm vòng đảo đầu ra phía dưới là NAND.",
+      "explanationEn": "The top inspected symbol is AND; the lower adds an output inversion bubble, making NAND.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        273,
+        269
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "original-figure-rechecked-not-mode-tested",
+      "applicability": "general AC motor and digital logic principles; no specific A321 component identity claimed"
+    },
+    {
+      "uid": "AGK-772",
+      "type": "abstract",
+      "componentIds": [
+        "logic-and"
+      ],
+      "explanationVi": "AND cho output HIGH chỉ khi tất cả inputs HIGH.",
+      "explanationEn": "AND outputs one only when every input is one; any zero forces output zero.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        270,
+        269
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-photo-diagram-useful",
+      "applicability": "general AC motor and digital logic principles; no specific A321 component identity claimed"
+    },
+    {
+      "uid": "AGK-773",
+      "type": "system",
+      "componentIds": [
+        "logic-or",
+        "relay"
+      ],
+      "explanationVi": "Hình gốc đã mở: hai switches song song cấp relay và đường motor qua tiếp điểm, OR theo trạng thái input.",
+      "explanationEn": "The inspected parallel-switch circuit energizes the common output when either switch is closed, implementing OR.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        271,
+        269
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "original-figure-rechecked-not-mode-tested",
+      "applicability": "general AC motor and digital logic principles; no specific A321 component identity claimed"
+    },
+    {
+      "uid": "AGK-774",
+      "type": "abstract",
+      "componentIds": [
+        "logic-nand"
+      ],
+      "explanationVi": "Hình gốc đã mở: D-shaped AND kèm inversion bubble, NAND. Z=NOT(X AND Y), chỉ bằng 0 khi X=Y=1.",
+      "explanationEn": "The inspected symbol is NAND, so Z=NOT(X AND Y); Z becomes zero only for X=1 and Y=1.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        273,
+        269
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "original-figure-rechecked-not-mode-tested",
+      "applicability": "general AC motor and digital logic principles; no specific A321 component identity claimed"
+    },
+    {
+      "uid": "AGK-775",
+      "type": "component",
+      "componentIds": [
+        "transistor"
+      ],
+      "explanationVi": "Transistor bán dẫn có thể hoạt động như switch hoặc amplifier theo mạch bias và thiết kế; BJT dùng base-emitter để điều khiển collector current.",
+      "explanationEn": "A small base-emitter signal controls a larger collector-emitter current, allowing switching or amplification.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        265,
+        264
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general AC motor and digital logic principles; no specific A321 component identity claimed"
+    },
+    {
+      "uid": "AGK-776",
+      "type": "component",
+      "componentIds": [
+        "bipolar-transistor"
+      ],
+      "explanationVi": "Key A theo BJT: emitter, base, collector là ba vùng bán dẫn, base nằm giữa. Không đồng nhất với MOSFET terminals.",
+      "explanationEn": "A bipolar transistor has three semiconductor regions named emitter, base and collector.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        264
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general AC motor and digital logic principles; no specific A321 component identity claimed"
+    },
+    {
+      "uid": "AGK-777",
+      "type": "abstract",
+      "componentIds": [
+        "logic-not"
+      ],
+      "explanationVi": "Key B theo sáu loại gate của Oxford: NOT có một input và output, đảo 0 thành 1 và ngược lại. Không phải mọi mạch một input một output đều là NOT; buffer cũng tồn tại.",
+      "explanationEn": "NOT inverts a single input: zero becomes one and one becomes zero.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        272,
+        269
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-photo-diagram-useful",
+      "applicability": "general AC motor and digital logic principles; no specific A321 component identity claimed"
+    },
+    {
+      "uid": "AGK-778",
+      "type": "abstract",
+      "componentIds": [
+        "logic-and",
+        "logic-or"
+      ],
+      "explanationVi": "Giữ C, ambiguous: Oxford PDF 269 liệt kê sáu loại thông dụng, không xếp AND/OR đứng đầu theo tần suất. AND và OR là hai hàm cơ bản; mức sử dụng phụ thuộc thiết kế.",
+      "explanationEn": "Source key C is retained. AND and OR are fundamental multi-input combining functions; the text lists six common types without independently ranking the two as most frequent.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        270,
+        269
+      ],
+      "assessment": "ambiguous",
+      "reassessment": "ambiguous-retained",
+      "acceptance": "pending",
+      "visualStatus": "na-photo-diagram-useful",
+      "applicability": "general AC motor and digital logic principles; no specific A321 component identity claimed"
+    },
+    {
+      "uid": "AGK-779",
+      "type": "abstract",
+      "componentIds": [
+        "truth-table"
+      ],
+      "explanationVi": "Truth table liệt kê output tương ứng với từng tổ hợp inputs; không phải timeline operation.",
+      "explanationEn": "A truth table lists each input combination and its corresponding logical output.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        269
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-photo-diagram-useful",
+      "applicability": "general AC motor and digital logic principles; no specific A321 component identity claimed"
+    },
+    {
+      "uid": "AGK-780",
+      "type": "abstract",
+      "componentIds": [
+        "logic-xor"
+      ],
+      "explanationVi": "Hình gốc đã mở: ký hiệu OR có thêm đường cong phía input, XOR; hai inputs khác nhau thì output=1.",
+      "explanationEn": "The inspected OR-shaped symbol has an extra curved input line: XOR, high when its two inputs differ.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        275,
+        269
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "original-figure-rechecked-not-mode-tested",
+      "applicability": "general AC motor and digital logic principles; no specific A321 component identity claimed"
+    },
+    {
+      "uid": "AGK-781",
+      "type": "system",
+      "componentIds": [
+        "logic-and",
+        "relay"
+      ],
+      "explanationVi": "Hình gốc đã mở: AND gate điều khiển relay; coil energized khi A=B=1.",
+      "explanationEn": "The inspected AND gate drives the relay coil; both A and B must be logic one to energize it.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        270,
+        269
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "original-figure-rechecked-not-mode-tested",
+      "applicability": "general AC motor and digital logic principles; no specific A321 component identity claimed"
+    },
+    {
+      "uid": "AGK-782",
+      "type": "system",
+      "componentIds": [
+        "logic-not",
+        "relay"
+      ],
+      "explanationVi": "Hình gốc đã mở: một switch kích relay làm mở đường đèn normally closed, output đảo input, NOT.",
+      "explanationEn": "The inspected relay uses a normally closed lamp path: input one opens it, making output zero and implementing NOT.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        272,
+        269
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "original-figure-rechecked-not-mode-tested",
+      "applicability": "general AC motor and digital logic principles; no specific A321 component identity claimed"
+    }
+  ],
+  "originalFigureChecks": [
+    {
+      "uid": "AGK-768",
+      "role": "stem",
+      "option": null,
+      "imageKey": "nx_native_636d12f7cfe7543ed62f",
+      "status": "visually-rechecked-from-existing-bank-media"
+    },
+    {
+      "uid": "AGK-769",
+      "role": "stem",
+      "option": null,
+      "imageKey": "nx_native_1b954a9c07779743cbb8",
+      "status": "visually-rechecked-from-existing-bank-media"
+    },
+    {
+      "uid": "AGK-770",
+      "role": "stem",
+      "option": null,
+      "imageKey": "nx_native_6610f17c0dc1bae4fc54",
+      "status": "visually-rechecked-from-existing-bank-media"
+    },
+    {
+      "uid": "AGK-770",
+      "role": "option",
+      "option": "A",
+      "imageKey": "nx_native_8ce1adc81e259b1f8d0b",
+      "status": "visually-rechecked-from-existing-bank-media"
+    },
+    {
+      "uid": "AGK-770",
+      "role": "option",
+      "option": "C",
+      "imageKey": "nx_native_f0b36d8bbf61e7482226",
+      "status": "visually-rechecked-from-existing-bank-media"
+    },
+    {
+      "uid": "AGK-770",
+      "role": "option",
+      "option": "B",
+      "imageKey": "nx_native_8d1ba8b4bc3bdbde1cae",
+      "status": "visually-rechecked-from-existing-bank-media"
+    },
+    {
+      "uid": "AGK-770",
+      "role": "option",
+      "option": "D",
+      "imageKey": "nx_native_d86f0f831ccc2198ad30",
+      "status": "visually-rechecked-from-existing-bank-media"
+    },
+    {
+      "uid": "AGK-771",
+      "role": "stem",
+      "option": null,
+      "imageKey": "nx_native_596a00dc941aa1f98937",
+      "status": "visually-rechecked-from-existing-bank-media"
+    },
+    {
+      "uid": "AGK-773",
+      "role": "stem",
+      "option": null,
+      "imageKey": "nx_native_f2b8b1609a4047728546",
+      "status": "visually-rechecked-from-existing-bank-media"
+    },
+    {
+      "uid": "AGK-774",
+      "role": "stem",
+      "option": null,
+      "imageKey": "nx_native_1e16a928c5704b178683",
+      "status": "visually-rechecked-from-existing-bank-media"
+    },
+    {
+      "uid": "AGK-780",
+      "role": "stem",
+      "option": null,
+      "imageKey": "nx_native_9d5abd81b6bab5fd76eb",
+      "status": "visually-rechecked-from-existing-bank-media"
+    },
+    {
+      "uid": "AGK-781",
+      "role": "stem",
+      "option": null,
+      "imageKey": "nx_native_ea769564dab15359cee5",
+      "status": "visually-rechecked-from-existing-bank-media"
+    },
+    {
+      "uid": "AGK-782",
+      "role": "stem",
+      "option": null,
+      "imageKey": "nx_native_498cea6fe7ab1d0edc6c",
+      "status": "visually-rechecked-from-existing-bank-media"
+    }
+  ],
+  "visualSearchQueue": [
+    {
+      "id": "squirrel-cage-rotor",
+      "query": "aircraft AC induction motor squirrel cage rotor stator cutaway generic",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "synchronous-motor",
+      "query": "aircraft synchronous AC motor generic cutaway",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "transistor",
+      "query": "bipolar transistor package and internal emitter base collector diagram",
+      "status": "pending model/photo/license verification"
+    }
+  ],
+  "canonicalFormulas": [
+    "ns=120*f/p",
+    "slip=(ns-n)/ns",
+    "AND=A&B",
+    "OR=A|B",
+    "NAND=!(A&B)",
+    "NOR=!(A|B)",
+    "XOR=A!=B",
+    "NOT=!A"
+  ],
+  "learningDesign": "Keep native stem and option figures unchanged including image-only AGK-770; display truth table and explanation only on reveal. Original figures rechecked, not an assertion of UI mode parity. A321 examples require separate part/effectivity evidence."
+}
