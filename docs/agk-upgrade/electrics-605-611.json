@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "scope": "AGK-605..611",
+  "status": "draft-not-integrated",
+  "source": "Oxford Electrics and Electronics 2014, physical PDF pages 151–152",
+  "questions": [
+    {
+      "uid": "AGK-605",
+      "type": "component",
+      "componentIds": [
+        "static-discharger"
+      ],
+      "explanationVi": "Static wick tạo đường phóng điện corona có kiểm soát từ máy bay ra không khí, giảm nhiễu vô tuyến do điện tích tích tụ. Thường đặt ở mép sau cánh và bề mặt điều khiển; vị trí/số lượng tùy cấu hình. Không phải thiết bị chống sét trực tiếp.",
+      "explanationEn": "Wicks dissipate accumulated static charge in a controlled manner, reducing radio interference.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        151
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general airframe electrical bonding/screening; A321 photo and effectivity pending"
+    },
+    {
+      "uid": "AGK-606",
+      "type": "system",
+      "componentIds": [
+        "bonding-strap"
+      ],
+      "explanationVi": "Bonding tạo đường dẫn trở kháng thấp giữa các phần dẫn điện nhằm giảm chênh lệch điện thế và nguy cơ hồ quang. Không đồng nhất với việc nối toàn bộ máy bay xuống đất.",
+      "explanationEn": "Low-resistance bonding equalizes potential between metal parts and prevents dangerous static arcing.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        151
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general airframe electrical bonding/screening; A321 photo and effectivity pending"
+    },
+    {
+      "uid": "AGK-607",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Điện tích tích tụ có thể tạo chênh lệch điện thế đủ gây phóng tia lửa, có nguy cơ mồi cháy khi có hỗn hợp dễ cháy. Không phải mọi phóng điện tĩnh đều gây cháy.",
+      "explanationEn": "A large potential difference can discharge as a spark capable of igniting flammable vapour.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        151
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "general airframe electrical bonding/screening; A321 photo and effectivity pending"
+    },
+    {
+      "uid": "AGK-608",
+      "type": "system",
+      "componentIds": [
+        "bonding-strap"
+      ],
+      "explanationVi": "Bonding giúp cân bằng điện thế giữa các phần dẫn điện, hạn chế tích tụ điện tích cục bộ. Static discharge và grounding là chức năng liên quan nhưng không đồng nghĩa.",
+      "explanationEn": "Bonding provides conductive connections so local static charges do not leave isolated parts at different potentials.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        151
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general airframe electrical bonding/screening; A321 photo and effectivity pending"
+    },
+    {
+      "uid": "AGK-609",
+      "type": "component",
+      "componentIds": [
+        "shielded-cable",
+        "emi-screen"
+      ],
+      "explanationVi": "Screening dùng lớp chắn dẫn điện được thiết kế phù hợp để hạn chế ghép nhiễu điện từ giữa dây/thiết bị và môi trường. Hiệu quả phụ thuộc tần số, cấu tạo và cách kết cuối; không phải chỉ hấp thụ năng lượng.",
+      "explanationEn": "A conductive screen absorbs or confines interfering electromagnetic energy before it reaches radio circuits.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        151
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general airframe electrical bonding/screening; A321 photo and effectivity pending"
+    },
+    {
+      "uid": "AGK-610",
+      "type": "system",
+      "componentIds": [
+        "bonding-strap"
+      ],
+      "explanationVi": "Bonding giảm chênh lệch điện thế giữa các phần liên kết. Trong thực tế luôn tồn tại trở kháng hữu hạn; không bảo đảm điện thế bằng nhau tuyệt đối khi có dòng xung lớn.",
+      "explanationEn": "Electrical bonding keeps interconnected structural parts at substantially the same potential.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        151
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general airframe electrical bonding/screening; A321 photo and effectivity pending"
+    },
+    {
+      "uid": "AGK-611",
+      "type": "system",
+      "componentIds": [
+        "bonding-strap",
+        "lightning-protection",
+        "earth-return"
+      ],
+      "explanationVi": "Giữ D theo đề. Bonding có thể hỗ trợ đường hồi dòng được thiết kế và phân bố điện tích, đồng thời là một phần của hệ bảo vệ sét. Bảo vệ sét còn cần cấu tạo đường dòng, shielding, surge protection và thiết kế riêng; không coi bonding đơn độc là đủ.",
+      "explanationEn": "Bonding gives low-resistance paths for normal earth return and for safe distribution of static or lightning currents.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        151
+      ],
+      "assessment": "supported",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general airframe electrical bonding/screening; A321 photo and effectivity pending"
+    }
+  ],
+  "visualSearchQueue": [
+    {
+      "id": "static-discharger",
+      "query": "Airbus A321 static discharge wick wing trailing edge closeup verified aircraft photo",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "bonding-strap",
+      "query": "Airbus A321 aircraft control surface bonding jumper braided strap verified part",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "shielded-cable",
+      "query": "aircraft shielded electrical cable braid cutaway generic",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "emi-screen",
+      "query": "aircraft avionics connector metal shielding backshell generic",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "lightning-protection",
+      "query": "aircraft lightning protection conductive mesh generic composite cross section",
+      "status": "pending model/photo/license verification"
+    }
+  ],
+  "learningDesign": "Separate bonding (equipotential connections), static discharge (charge to atmosphere), grounding (earth connection), and screening (electromagnetic interference reduction). Do not label generic parts as A321 without verification."
+}
