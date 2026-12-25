@@ -1,0 +1,642 @@
+{
+  "schemaVersion": 1,
+  "scope": "AGK-710..739",
+  "status": "draft-not-integrated",
+  "source": "Oxford Electrics and Electronics 2014, physical PDF pages 197,201–204,207–212,227–230 directly rechecked; earlier references retained",
+  "questions": [
+    {
+      "uid": "AGK-710",
+      "type": "system",
+      "componentIds": [
+        "differential-protection",
+        "current-transformer"
+      ],
+      "explanationVi": "Differential protection so sánh dòng ở các biên vùng được bảo vệ qua current transformers; chênh lệch bất thường có thể chỉ lỗi trong vùng, như phase-to-earth hoặc phase-to-phase. Không phải cơ chế duy nhất cho mọi lỗi.",
+      "explanationEn": "Current transformers compare flow at generator and bus boundaries so earth or phase faults can be isolated.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        208
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford AC generator architecture; A321 FCOM distinctions separately verified"
+    },
+    {
+      "uid": "AGK-711",
+      "type": "system",
+      "componentIds": [
+        "constant-speed-drive",
+        "oil-temperature-sensor"
+      ],
+      "explanationVi": "Oxford mô tả đèn cảnh báo quá nhiệt dầu CSDU. FCOM A321 DSC-24-20 phân biệt IDG FAULT và chỉ báo nhiệt độ dầu outlet trên ECAM ELEC; không gán panel cũ cho A321.",
+      "explanationEn": "Cockpit drive indications include a dedicated overheat warning associated with monitored CSD/IDG oil temperature.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        212,
+        201
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford AC generator architecture; A321 FCOM distinctions separately verified"
+    },
+    {
+      "uid": "AGK-712",
+      "type": "system",
+      "componentIds": [
+        "ac-generator",
+        "load-sharing"
+      ],
+      "explanationVi": "Hệ máy phát đồng bộ song song cần chức năng đồng bộ và chia real/reactive load nên phức tạp hơn hệ split bus. CSDU là giải pháp trong kiến trúc cổ điển, không bắt buộc trong mọi hệ AC hiện đại.",
+      "explanationEn": "Parallel operation needs synchronization plus real and reactive sharing controls, adding complexity beyond isolated buses.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        204,
+        207
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford AC generator architecture; A321 FCOM distinctions separately verified"
+    },
+    {
+      "uid": "AGK-713",
+      "type": "system",
+      "componentIds": [
+        "ac-generator",
+        "synchronization"
+      ],
+      "explanationVi": "Khớp frequency và phase khi ghép giúp tránh dòng tuần hoàn và xung mômen. Khi đã đồng bộ, các máy phát chia sẻ tần số chung; điều khiển điện áp và công suất vẫn cần thiết.",
+      "explanationEn": "Frequency or phase mismatch produces large cross-currents and mechanical torque disturbances between connected sources.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        204
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford AC generator architecture; A321 FCOM distinctions separately verified"
+    },
+    {
+      "uid": "AGK-714",
+      "type": "system",
+      "componentIds": [
+        "apu-generator",
+        "bus-bar"
+      ],
+      "explanationVi": "Key D đúng theo kiến trúc Oxford PDF 210: không ghép APU alternator song song với engine alternator trên cùng bus. FCOM A321 DSC-24-20 P4/28 cho phép một engine GEN cấp bus của nó đồng thời APU GEN cấp phía còn lại; do đó không hiểu D là cấm APU GEN hoạt động khi một engine GEN còn online.",
+      "explanationEn": "In the specific architecture described, the APU replaces other bus sources and is not paralleled with engine generators.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        210,
+        211
+      ],
+      "assessment": "supported",
+      "reassessment": "supported-generic-A321-distinction",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford AC generator architecture; A321 FCOM distinctions separately verified"
+    },
+    {
+      "uid": "AGK-715",
+      "type": "system",
+      "componentIds": [
+        "differential-protection",
+        "current-transformer"
+      ],
+      "explanationVi": "Differential protection dùng current transformers tại các biên vùng bảo vệ để so dòng cùng pha sau khi quy đổi tỷ số và chiều; dòng sai lệch vượt điều kiện thiết kế dẫn đến cô lập lỗi. Không chỉ so giá trị tổng tải của toàn mạng.",
+      "explanationEn": "Differential protection compares generator output current with current received at the bus, detecting faults within that zone.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        208
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford AC generator architecture; A321 FCOM distinctions separately verified"
+    },
+    {
+      "uid": "AGK-716",
+      "type": "system",
+      "componentIds": [
+        "constant-speed-drive",
+        "voltage-regulator"
+      ],
+      "explanationVi": "CSDU ổn định tốc độ/frequency; voltage controller điều chỉnh kích từ để giữ voltage. Hai chức năng khác nhau.",
+      "explanationEn": "Constant speed controls frequency; a separate voltage controller still regulates field excitation.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        199,
+        203
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford AC generator architecture; A321 FCOM distinctions separately verified"
+    },
+    {
+      "uid": "AGK-717",
+      "type": "component",
+      "componentIds": [
+        "quill-drive"
+      ],
+      "explanationVi": "Quill drive là khâu truyền mômen có điểm yếu được thiết kế nhằm bảo vệ drive khi quá tải cơ khí lớn. Không phải mọi malfunction đều làm trục gãy; key C theo tình huống cơ khí Oxford.",
+      "explanationEn": "The quill is a designed mechanical weak link that fractures to protect the drive from a seized alternator.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        201
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford AC generator architecture; A321 FCOM distinctions separately verified"
+    },
+    {
+      "uid": "AGK-718",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "kVAR là đơn vị reactive power, không phải true power (kW) hay apparent power (kVA).",
+      "explanationEn": "Selecting kVAR displays reactive rather than real generator load.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        209
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "Oxford AC generator architecture; A321 FCOM distinctions separately verified"
+    },
+    {
+      "uid": "AGK-719",
+      "type": "system",
+      "componentIds": [
+        "constant-speed-drive",
+        "drive-disconnect"
+      ],
+      "explanationVi": "Key C theo dấu hiệu lỗi CSDU trong Oxford. FCOM A321 có cảnh báo IDG oil overheat/low pressure và các điều kiện riêng. Không dùng câu ATPL làm chỉ dẫn disconnect; theo ECAM/QRH/SOP và cấu hình tàu bay.",
+      "explanationEn": "Low oil pressure or excessive temperature threatens CSD operation; disconnect isolates its mechanical drive under the prescribed procedure.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        201
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford AC generator architecture; A321 FCOM distinctions separately verified"
+    },
+    {
+      "uid": "AGK-720",
+      "type": "system",
+      "componentIds": [
+        "constant-speed-drive",
+        "load-sharing"
+      ],
+      "explanationVi": "Trong hệ đồng bộ ghép song song, tăng mômen cơ dẫn động làm tăng phần real power (kW) nguồn cung cấp trong giới hạn, không duy trì tần số riêng khác bus.",
+      "explanationEn": "Increasing shaft torque increases the generator's real kW share while it remains synchronized to the common bus.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        203
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford AC generator architecture; A321 FCOM distinctions separately verified"
+    },
+    {
+      "uid": "AGK-721",
+      "type": "system",
+      "componentIds": [
+        "load-sharing"
+      ],
+      "explanationVi": "Load-sharing circuits phục vụ phối hợp các nguồn đang ghép song song. Hệ split bus không cần chia tải kiểu này giữa hai nguồn độc lập.",
+      "explanationEn": "Sharing loops matter when generators are electrically paralleled and can influence each other's load.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        204,
+        203
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford AC generator architecture; A321 FCOM distinctions separately verified"
+    },
+    {
+      "uid": "AGK-722",
+      "type": "component",
+      "componentIds": [
+        "load-meter"
+      ],
+      "explanationVi": "Oxford mô tả load meter theo từng alternator trong hệ song song; chỉ báo có thể là kW/kVAR hoặc phần trăm tùy thiết kế. Không đồng nhất với ECAM.",
+      "explanationEn": "Each generator's load must be indicated so its contribution and balance with the others can be monitored.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        209
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford AC generator architecture; A321 FCOM distinctions separately verified"
+    },
+    {
+      "uid": "AGK-723",
+      "type": "system",
+      "componentIds": [
+        "ac-generator",
+        "bus-tie-contactor"
+      ],
+      "explanationVi": "Constant-frequency generators có thể ghép song song hoặc cấp split buses tùy thiết kế. Oxford PDF 227 nêu split bus; FCOM A321 xác nhận bus tie logic tách/cấp nguồn từng phía.",
+      "explanationEn": "Constant frequency permits paralleling but does not require it; split-bus systems deliberately keep sources isolated.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        227,
+        207
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford AC generator architecture; A321 FCOM distinctions separately verified"
+    },
+    {
+      "uid": "AGK-724",
+      "type": "system",
+      "componentIds": [
+        "drive-disconnect"
+      ],
+      "explanationVi": "Oxford mô tả drive disconnect nối lại thủ công trên mặt đất sau shutdown. FCOM A321 DSC-24-20 P3/28 xác nhận chỉ maintenance personnel có thể reconnect IDG; không phải thao tác reset của tổ lái.",
+      "explanationEn": "The disconnect cannot normally be reset in flight; reconnection is manual on the ground after engine shutdown.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        202,
+        201
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford AC generator architecture; A321 FCOM distinctions separately verified"
+    },
+    {
+      "uid": "AGK-725",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "kW biểu thị real power, công suất tác dụng.",
+      "explanationEn": "A kW selection indicates the real working power supplied by the alternator.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        209
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "Oxford AC generator architecture; A321 FCOM distinctions separately verified"
+    },
+    {
+      "uid": "AGK-726",
+      "type": "system",
+      "componentIds": [
+        "idg",
+        "oil-system"
+      ],
+      "explanationVi": "Oxford mô tả dầu CSDU riêng với engine oil; IDG/IDU có mạch dầu riêng phục vụ truyền động, bôi trơn/làm mát theo thiết kế. Không suy ra loại dầu hoặc quy trình bảo dưỡng cụ thể.",
+      "explanationEn": "The integrated drive's working/lubricating oil system is self-contained rather than supplied by the engine's oil circuit.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        201
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford AC generator architecture; A321 FCOM distinctions separately verified"
+    },
+    {
+      "uid": "AGK-727",
+      "type": "system",
+      "componentIds": [
+        "ac-generator",
+        "constant-speed-drive"
+      ],
+      "explanationVi": "Theo Oxford PDF 207, alternator có CSD rời thường làm mát bằng không khí, còn IDG/IDU dùng dầu làm mát stator. Đây là mô tả thiết kế điển hình, không quy tắc cho mọi thiết bị.",
+      "explanationEn": "A separate non-integrated CSD installation normally cools generator windings with air; IDG windings may use oil cooling.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        207,
+        201
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford AC generator architecture; A321 FCOM distinctions separately verified"
+    },
+    {
+      "uid": "AGK-728",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Trong mô hình AC song song, kW biểu thị real load, kVAR biểu thị reactive load; apparent power đo kVA.",
+      "explanationEn": "AC load sharing monitors both real kW and reactive kVAR, not just current magnitude.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        209
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "Oxford AC generator architecture; A321 FCOM distinctions separately verified"
+    },
+    {
+      "uid": "AGK-729",
+      "type": "system",
+      "componentIds": [
+        "load-sharing"
+      ],
+      "explanationVi": "Điều chỉnh torque và excitation giúp chia real/reactive load, giảm quá tải và dòng tuần hoàn giữa nguồn; không chỉ dựa trên điện áp bằng nhau.",
+      "explanationEn": "Torque balancing shares real power while excitation balancing prevents excessive reactive circulating currents.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        203
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford AC generator architecture; A321 FCOM distinctions separately verified"
+    },
+    {
+      "uid": "AGK-730",
+      "type": "system",
+      "componentIds": [
+        "ac-generator",
+        "load-sharing"
+      ],
+      "explanationVi": "Theo mô hình nhiều nguồn ghép song song, công suất khả dụng tổng và khả năng chia tải có thể giúp đáp ứng transient load trong giới hạn từng nguồn và protection. Không mặc định khả năng này cho split-bus A321.",
+      "explanationEn": "Paralleled sources combine available capacity and share transient load demand; the cited DC parallel principle supports the capacity benefit generally.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        101,
+        207
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford AC generator architecture; A321 FCOM distinctions separately verified"
+    },
+    {
+      "uid": "AGK-731",
+      "type": "system",
+      "componentIds": [
+        "ground-power-unit",
+        "generator-line-contactor"
+      ],
+      "explanationVi": "Key C theo liên động nguồn ngoài Oxford PDF 211. FCOM A321 DSC-24-20 P4/28 cho phép một engine GEN cấp AC BUS riêng trong khi EXT PWR cấp bus còn lại. Không suy ra mọi engine GEN phải offline khi external power đang cấp một phía.",
+      "explanationEn": "The described ground-power interlock prevents simultaneous supply from external power and aircraft generators.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        211
+      ],
+      "assessment": "supported",
+      "reassessment": "supported-generic-A321-distinction",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford AC generator architecture; A321 FCOM distinctions separately verified"
+    },
+    {
+      "uid": "AGK-732",
+      "type": "abstract",
+      "componentIds": [],
+      "explanationVi": "Hệ ba pha có thể cấp tải ba pha và tải một pha theo điện áp/đường dây được thiết kế, ví dụ line-neutral hoặc line-line. Không đồng nghĩa mọi thiết bị tương thích.",
+      "explanationEn": "A star three-phase supply can feed single-phase loads phase-to-neutral as well as three-phase loads across the phases.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        197
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "na-abstract",
+      "applicability": "Oxford AC generator architecture; A321 FCOM distinctions separately verified"
+    },
+    {
+      "uid": "AGK-733",
+      "type": "system",
+      "componentIds": [
+        "frequency-wild-generator",
+        "rectifier"
+      ],
+      "explanationVi": "Frequency-wild AC độc lập không ghép song song trực tiếp trong mô hình Oxford; DC sau chỉnh lưu có thể cấp bus chung nếu thiết kế phối hợp nguồn/bảo vệ phù hợp. Không áp dụng chữ never cho các hệ có chuyển đổi đồng bộ riêng.",
+      "explanationEn": "Raw varying-frequency AC sources cannot be directly paralleled; rectified DC outputs may feed a common bus with suitable controls.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        201,
+        204
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford AC generator architecture; A321 FCOM distinctions separately verified"
+    },
+    {
+      "uid": "AGK-734",
+      "type": "system",
+      "componentIds": [
+        "three-phase-generator",
+        "neutral"
+      ],
+      "explanationVi": "Giữ key D, ambiguous. Lỗi một pha trong star system có thể làm mất cân bằng điện áp/dòng của hệ; có ảnh hưởng hoặc ngắt các pha khác hay không tùy vị trí, trở kháng, neutral và bảo vệ. Không mặc định mất cả ba pha.",
+      "explanationEn": "Source key D is retained. A phase-to-earth fault unbalances the common system, but whether all phase supplies are lost depends on protection and fault location; the stem is underspecified.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        197
+      ],
+      "assessment": "ambiguous",
+      "reassessment": "ambiguous-retained",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford AC generator architecture; A321 FCOM distinctions separately verified"
+    },
+    {
+      "uid": "AGK-735",
+      "type": "component",
+      "componentIds": [
+        "static-inverter"
+      ],
+      "explanationVi": "Inverter chuyển DC thành AC. FCOM A321 xác nhận static inverter từ BAT 1 có công suất 1 kVA, single-phase 115 V 400 Hz; không gán thông số inverter ba pha generic Oxford PDF 211.",
+      "explanationEn": "An inverter converts DC input into alternating output; a static unit does so electronically.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        130,
+        203
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford AC generator architecture; A321 FCOM distinctions separately verified"
+    },
+    {
+      "uid": "AGK-736",
+      "type": "system",
+      "componentIds": [
+        "field-coil",
+        "load-sharing"
+      ],
+      "explanationVi": "Reactive load sharing trong hệ đồng bộ song song điều chỉnh field excitation/voltage để phân phối kvar theo thiết kế.",
+      "explanationEn": "Reactive-load feedback changes field excitation to correct a generator carrying too little or too much reactive current.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        207,
+        203
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford AC generator architecture; A321 FCOM distinctions separately verified"
+    },
+    {
+      "uid": "AGK-737",
+      "type": "component",
+      "componentIds": [
+        "quill-drive"
+      ],
+      "explanationVi": "Quill drive là khâu bảo vệ truyền động trước quá tải mômen cơ khí trong mô hình Oxford; không mặc định mọi lỗi generator đều làm gãy shaft.",
+      "explanationEn": "A sacrificial quill drive fractures under mechanical seizure before major CSD damage occurs.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        201
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford AC generator architecture; A321 FCOM distinctions separately verified"
+    },
+    {
+      "uid": "AGK-738",
+      "type": "system",
+      "componentIds": [
+        "constant-speed-drive",
+        "load-sharing"
+      ],
+      "explanationVi": "Tăng drive torque trong hệ đồng bộ song song làm tăng real power (kW) nguồn đảm nhận trong giới hạn.",
+      "explanationEn": "More drive torque increases the real power supplied by that synchronized alternator.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        203
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford AC generator architecture; A321 FCOM distinctions separately verified"
+    },
+    {
+      "uid": "AGK-739",
+      "type": "system",
+      "componentIds": [
+        "bus-tie-contactor",
+        "generator-line-contactor",
+        "differential-protection"
+      ],
+      "explanationVi": "Theo sơ đồ parallel bus Oxford PDF 230, cô lập bus bị earth fault cần ngắt cả đường nguồn generator (GCB) và đường cấp từ synchronizing bus (BTB). Đây là logic bảo vệ sơ đồ mẫu, không phải checklist thao tác A321.",
+      "explanationEn": "Opening only the GCB leaves other generators feeding the faulty bus through its BTB; both paths must be opened.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        230
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "Oxford AC generator architecture; A321 FCOM distinctions separately verified"
+    }
+  ],
+  "sourceDiagramCandidates": [
+    {
+      "page": 202,
+      "figure": "12.9",
+      "componentIds": [
+        "drive-disconnect",
+        "constant-speed-drive"
+      ],
+      "status": "page visually inspected; source reference only",
+      "existingImageKey": "nx_ELEC_pdf_202"
+    },
+    {
+      "pages": [
+        207,
+        208,
+        230
+      ],
+      "componentIds": [
+        "load-sharing",
+        "differential-protection",
+        "bus-tie-contactor"
+      ],
+      "status": "text checked; figures pending inspection"
+    }
+  ],
+  "a321TypeReference": {
+    "source": "HVN A320/A321 FCOM DSC-24-10-20 P1/4 18 FEB 26; DSC-24-20 P3/28, P4/28, P26/28 26 MAY 26",
+    "pdfPages": [
+      1857,
+      1881,
+      1882,
+      1904
+    ],
+    "verifiedThisPass": true,
+    "summaryVi": "GEN 1/2 each up to 90 kVA three-phase 115/200 V 400 Hz. APU GEN or EXT PWR may supply one AC BUS while the associated other engine GEN supplies its own AC BUS, as controlled by BTCs. IDG disconnect is mechanical; reconnection only by maintenance personnel. Static inverter 1 kVA single-phase 115 V 400 Hz. FCOM indication thresholds and operating restrictions not generalized to other variants.",
+    "usage": "Internal validation; no restricted manual excerpts or images republished."
+  },
+  "visualSearchQueue": [
+    {
+      "id": "current-transformer",
+      "query": "aircraft AC generator differential current transformer toroidal aerospace component",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "quill-drive",
+      "query": "aircraft generator quill shaft shear drive component verified",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "drive-disconnect",
+      "query": "aircraft integrated drive generator disconnect clutch cutaway",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "oil-temperature-sensor",
+      "query": "aircraft IDG oil temperature sensor component verified",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "bus-tie-contactor",
+      "query": "Airbus A321 electrical bus tie contactor verified part",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "apu-generator",
+      "query": "Airbus A321 APU generator verified component",
+      "status": "pending model/photo/license verification"
+    }
+  ],
+  "learningDesign": "Distinguish A321 split bus source routing from Oxford paralleled generators; keep original answer keys and highlight conditions on AGK-714/731/734."
+}
