@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "status": "draft-not-integrated",
+  "batch": "visual-003",
+  "policy": "No uninspected image may be approved. Exact engine effectivity and image-visible parts required. Licensed adaptations require credit, change notice and share-alike. Original schematic is a concept only.",
+  "blocker": "V2500 thumbnail endpoint failed via web click; no image bytes retrieved this pass.",
+  "candidates": [
+    {
+      "id": "v2500-cutaway",
+      "source": "https://commons.wikimedia.org/wiki/File:IAE_V2500_engine_cutaway_model_2010_The_Sky_and_Space.jpg",
+      "author": "Morio",
+      "license": "CC-BY-SA-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "model": "IAE V2500 cutaway model; exact subvariant not specified",
+      "date": "2010-12-24",
+      "ids": [
+        "fan",
+        "axial-compressor",
+        "combustion-chamber",
+        "turbine",
+        "bypass-duct",
+        "spool"
+      ],
+      "note": "Whole-engine context only until image inspection; not an identified A321-231 installed engine.",
+      "metadataStatus": "source-page-checked",
+      "pixelInspection": "pending-download",
+      "status": "candidate-not-approved",
+      "localAsset": null,
+      "sha256": null,
+      "relatedQuestionUids": [
+        "AGK-369",
+        "AGK-370",
+        "AGK-371",
+        "AGK-373",
+        "AGK-375",
+        "AGK-377",
+        "AGK-378",
+        "AGK-380",
+        "AGK-381",
+        "AGK-382",
+        "AGK-385",
+        "AGK-387",
+        "AGK-397",
+        "AGK-399",
+        "AGK-408",
+        "AGK-410",
+        "AGK-411",
+        "AGK-415",
+        "AGK-423",
+        "AGK-427",
+        "AGK-428"
+      ]
+    },
+    {
+      "id": "a321neo-pw1100g",
+      "source": "https://commons.wikimedia.org/wiki/File:RP-C9934_MNL_(002)_2024-07-27.jpg",
+      "author": "LMP 2001",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "model": "Philippine Airlines A321neo PW1100G",
+      "date": "2024-07-27",
+      "ids": [
+        "engine-inlet",
+        "fan"
+      ],
+      "note": "External engine context; do not identify internal fan or gearbox without visibility.",
+      "metadataStatus": "source-page-checked",
+      "pixelInspection": "pending-download",
+      "status": "candidate-not-approved",
+      "localAsset": null,
+      "sha256": null,
+      "relatedQuestionUids": [
+        "AGK-370",
+        "AGK-371",
+        "AGK-373",
+        "AGK-378",
+        "AGK-380",
+        "AGK-381",
+        "AGK-382",
+        "AGK-385",
+        "AGK-386"
+      ]
+    },
+    {
+      "id": "v2500-lpt",
+      "source": "https://commons.wikimedia.org/wiki/File:V2500_Turbine_MTU-Museum_20231112_05w.jpg",
+      "author": "Zenwort",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "model": "V2500 LPT components, museum; exact effectivity unknown",
+      "date": "2023-11-12",
+      "ids": [
+        "low-pressure-turbine",
+        "turbine-blade"
+      ],
+      "note": "Search metadata describes parts of LPT; full source page unavailable; individual blade identity pending.",
+      "metadataStatus": "search-metadata-only",
+      "pixelInspection": "pending-download",
+      "status": "candidate-not-approved",
+      "localAsset": null,
+      "sha256": null,
+      "relatedQuestionUids": [
+        "AGK-370",
+        "AGK-377",
+        "AGK-380",
+        "AGK-423",
+        "AGK-430"
+      ]
+    },
+    {
+      "id": "j79-stator",
+      "source": "https://commons.wikimedia.org/wiki/File:Compressor_case_from_turbojet.jpg",
+      "author": "Olivier Cleynen",
+      "license": "CC-BY-SA-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "model": "GE J79 turbojet; not A321",
+      "date": "2011-07-19",
+      "ids": [
+        "compressor-stator",
+        "axial-compressor"
+      ],
+      "note": "Generic stator vane example. Current file rotated in 2025; check orientation before labeling.",
+      "metadataStatus": "source-page-checked",
+      "pixelInspection": "pending-download",
+      "status": "candidate-not-approved",
+      "localAsset": null,
+      "sha256": null,
+      "relatedQuestionUids": [
+        "AGK-369",
+        "AGK-371",
+        "AGK-377",
+        "AGK-385",
+        "AGK-387",
+        "AGK-389",
+        "AGK-392",
+        "AGK-397",
+        "AGK-399",
+        "AGK-408",
+        "AGK-410",
+        "AGK-411",
+        "AGK-415"
+      ]
+    },
+    {
+      "id": "jt9d-combustor",
+      "source": "https://commons.wikimedia.org/wiki/File:Cannular_combustor_on_a_Pratt_%26_Whitney_JT9D_turbofan.jpg",
+      "author": "Olivier Cleynen",
+      "license": "CC-BY-SA-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "model": "JT9D cannular combustor; not A321",
+      "date": "2011-07-19",
+      "ids": [
+        "combustion-chamber"
+      ],
+      "note": "Cannular example only; do not map to annular-combustor or A321 geometry.",
+      "metadataStatus": "source-page-checked",
+      "pixelInspection": "pending-download",
+      "status": "candidate-not-approved",
+      "localAsset": null,
+      "sha256": null,
+      "relatedQuestionUids": [
+        "AGK-369",
+        "AGK-375",
+        "AGK-427"
+      ]
+    }
+  ],
+  "originalSchematics": [
+    {
+      "id": "principle-geared-turbofan",
+      "ids": [
+        "fan",
+        "low-pressure-compressor",
+        "low-pressure-turbine",
+        "spool"
+      ],
+      "repoPath": "docs/agk-upgrade/visual-assets/principle-geared-turbofan.svg",
+      "status": "original-schematic-draft-render-test-pending",
+      "source": "Pratt & Whitney official GTF explanation; generic mechanical concept",
+      "sourceUrl": "https://app.prattwhitney.com/2017-07-19-Pratt-Whitneys-PurePower-R-Geared-Turbofan-TM-the-Future-of-Aviation-Visits-the-Nations-Capital",
+      "relatedQuestionUids": [
+        "AGK-370",
+        "AGK-371",
+        "AGK-373",
+        "AGK-377",
+        "AGK-378",
+        "AGK-380",
+        "AGK-381",
+        "AGK-382",
+        "AGK-423"
+      ]
+    }
+  ],
+  "stats": {
+    "newPhotoCandidates": 5,
+    "cumulativePhotoCandidates": 12,
+    "cumulativeSourcePagesChecked": 10,
+    "originalSchematicsSaved": 3,
+    "potentialPhotoQuestionCoverage": 65,
+    "schematicLinkedQuestions": 36,
+    "acceptedPhotos": 0,
+    "acceptedSchematics": 0
+  }
+}
