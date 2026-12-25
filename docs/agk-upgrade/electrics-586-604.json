@@ -1,0 +1,457 @@
+{
+  "schemaVersion": 1,
+  "scope": "AGK-586..604",
+  "status": "draft-not-integrated",
+  "source": "Oxford Electrics and Electronics 2014, physical PDF pages 44,127–130,132–136,138; earlier basic DC references",
+  "questions": [
+    {
+      "uid": "AGK-586",
+      "type": "system",
+      "componentIds": [
+        "dc-generator",
+        "reverse-current-relay"
+      ],
+      "explanationVi": "Trong DC generator mẫu, tăng output voltage đến ngưỡng thiết kế làm reverse-current cut-out đóng và nối nguồn vào bus. Không gán ngưỡng hoặc cơ chế relay này cho A321 AC generator.",
+      "explanationEn": "Rising generator voltage energizes the closing coil until cut-out contacts connect it to the bus.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        129
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical distribution; A321 battery and AC generation architecture separately verified"
+    },
+    {
+      "uid": "AGK-587",
+      "type": "system",
+      "componentIds": [
+        "ammeter",
+        "generator-warning-light"
+      ],
+      "explanationVi": "Key B theo Oxford PDF 138: warning light và generator load meter giảm về zero hoặc battery centre-zero ammeter báo discharge. Chỉ báo phụ thuộc loại đồng hồ và logic nguồn; không phải chẩn đoán duy nhất.",
+      "explanationEn": "Generator failure removes its current contribution, lowering the load indication and illuminating its warning.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        138,
+        132
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical distribution; A321 battery and AC generation architecture separately verified"
+    },
+    {
+      "uid": "AGK-588",
+      "type": "system",
+      "componentIds": [
+        "generator",
+        "engine-accessory-gearbox"
+      ],
+      "explanationVi": "Hỏng riêng generator không đồng nghĩa động cơ mất khả năng sinh công. Key C giả thiết không có lỗi cơ khí hoặc hư hỏng liên quan; không cam kết mọi trường hợp động cơ vẫn bình thường.",
+      "explanationEn": "A generator is an accessory electrical source; its electrical failure alone does not imply mechanical engine failure.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        89,
+        129
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical distribution; A321 battery and AC generation architecture separately verified"
+    },
+    {
+      "uid": "AGK-589",
+      "type": "system",
+      "componentIds": [
+        "bus-bar"
+      ],
+      "explanationVi": "Các tải bus mắc song song nhận điện áp bus chung; có thể ngắt riêng từng tải để giảm tổng dòng. Key C theo các lựa chọn; mắc song song tự nó không làm dòng tổng giảm.",
+      "explanationEn": "Parallel loads can be switched independently, permitting nonessential loads to be shed and total demand reduced.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        15,
+        129
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical distribution; A321 battery and AC generation architecture separately verified"
+    },
+    {
+      "uid": "AGK-590",
+      "type": "system",
+      "componentIds": [
+        "battery-contactor",
+        "hot-bus"
+      ],
+      "explanationVi": "Trong sơ đồ DC mẫu, battery master switch tách battery khỏi bus được đóng cắt. FCOM A321 DSC-24-10-20 xác nhận HOT BUS 1/2 nối thường trực với battery tương ứng; BAT OFF không bảo đảm mọi đường điện battery mất điện.",
+      "explanationEn": "The battery master opens the battery branch to the bus while other sources can remain connected.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        101,
+        129
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical distribution; A321 battery and AC generation architecture separately verified"
+    },
+    {
+      "uid": "AGK-591",
+      "type": "system",
+      "componentIds": [
+        "reverse-current-relay"
+      ],
+      "explanationVi": "Mở generator cut-out trong sơ đồ DC tách generator khỏi bus. A321 dùng GCU và generator line contactor; không áp dụng thao tác DC mẫu vào A321.",
+      "explanationEn": "Opening the cut-out removes the generator output from the distribution bus, taking it off line.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        130,
+        129
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical distribution; A321 battery and AC generation architecture separately verified"
+    },
+    {
+      "uid": "AGK-592",
+      "type": "system",
+      "componentIds": [
+        "ammeter"
+      ],
+      "explanationVi": "Giữ key D, ambiguous. +5 A sau shutdown có thể là chỉ báo sai nếu thật sự không còn nguồn nạp và đó là centre-zero battery ammeter. Nếu có external power hoặc nguồn nạp khác, chỉ báo dương có thể hợp lệ. Không đủ dữ kiện để kết luận hỏng đồng hồ.",
+      "explanationEn": "Source key D is retained. With all generating sources stopped, a charging indication is implausible; diagnosis still depends on meter wiring and any external supply, which the stem omits.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        132
+      ],
+      "assessment": "ambiguous",
+      "reassessment": "ambiguous-retained-missing-operating-context",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical distribution; A321 battery and AC generation architecture separately verified"
+    },
+    {
+      "uid": "AGK-593",
+      "type": "system",
+      "componentIds": [
+        "ammeter",
+        "battery"
+      ],
+      "explanationVi": "Giữ key D, ambiguous. Battery đã đầy có thể có dòng nạp gần zero; cần biết loại ammeter, trạng thái nguồn và điều kiện charging trước khi kết luận đồng hồ hỏng.",
+      "explanationEn": "Source key D is retained. A fully charged battery can legitimately show near-zero charge current; meter type and actual charging evidence are needed before declaring it defective.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        132
+      ],
+      "assessment": "ambiguous",
+      "reassessment": "ambiguous-retained-missing-operating-context",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical distribution; A321 battery and AC generation architecture separately verified"
+    },
+    {
+      "uid": "AGK-594",
+      "type": "component",
+      "componentIds": [
+        "generator-field-switch"
+      ],
+      "explanationVi": "Field switch của DC generator mẫu điều khiển mạch kích từ; khi mạch kích từ bị ngắt, đầu ra có thể giảm về mức từ dư. Không đồng nhất với mọi GEN pushbutton.",
+      "explanationEn": "Opening the field switch removes excitation and reduces generator output to residual level.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        130,
+        129
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical distribution; A321 battery and AC generation architecture separately verified"
+    },
+    {
+      "uid": "AGK-595",
+      "type": "system",
+      "componentIds": [
+        "ammeter",
+        "reverse-current-relay"
+      ],
+      "explanationVi": "Ammeter có thể phản ánh dòng bất thường do cut-out malfunction; không đủ để xác nhận riêng một linh kiện lỗi.",
+      "explanationEn": "A cut-out fault changes whether current reaches or leaves the generator, making the ammeter a useful indication.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        132
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical distribution; A321 battery and AC generation architecture separately verified"
+    },
+    {
+      "uid": "AGK-596",
+      "type": "system",
+      "componentIds": [
+        "electrical-conductor",
+        "earth-return"
+      ],
+      "explanationVi": "Trong mô hình single-pole earth-return, dây cấp chạm kết cấu dẫn điện làm xuất hiện đường trở về nguồn trở kháng thấp, bỏ qua tải; tùy vị trí và trở kháng lỗi, protection sẽ tác động.",
+      "explanationEn": "In an earth-return system, a positive wire touching structure bypasses the load and forms a short to the return.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        128,
+        127
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical distribution; A321 battery and AC generation architecture separately verified"
+    },
+    {
+      "uid": "AGK-597",
+      "type": "system",
+      "componentIds": [
+        "electrical-conductor",
+        "circuit-protection"
+      ],
+      "explanationVi": "Short giữa hai dây cấp/hồi thường làm tải mất điện áp hữu ích và có thể kích hoạt overcurrent protection. Key B theo mạch lý tưởng; không khẳng định không có nguy cơ hư hỏng khác.",
+      "explanationEn": "Bridging supply and return wires shorts around the load; protection opens and the component loses its normal voltage.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        43,
+        127
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical distribution; A321 battery and AC generation architecture separately verified"
+    },
+    {
+      "uid": "AGK-598",
+      "type": "component",
+      "componentIds": [
+        "current-shunt",
+        "ammeter"
+      ],
+      "explanationVi": "Shunt điện trở thấp mắc song song với cơ cấu ammeter kiểu moving-coil, chia phần lớn dòng để mở rộng thang đo. Không nhầm với mắc song song toàn bộ load.",
+      "explanationEn": "A calibrated parallel shunt carries most current while the meter measures a proportional small fraction.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        133,
+        127
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical distribution; A321 battery and AC generation architecture separately verified"
+    },
+    {
+      "uid": "AGK-599",
+      "type": "system",
+      "componentIds": [
+        "earth-return"
+      ],
+      "explanationVi": "Earth-return là dùng kết cấu hoặc mạng dẫn điện được thiết kế làm đường hồi dòng. Không suy ra mọi mạch A321 dùng airframe return; tùy vật liệu, bonding và thiết kế từng hệ.",
+      "explanationEn": "Earth return uses the conductive airframe as the negative return path, reducing separate wiring.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        128,
+        127
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical distribution; A321 battery and AC generation architecture separately verified"
+    },
+    {
+      "uid": "AGK-600",
+      "type": "system",
+      "componentIds": [
+        "earth-return",
+        "fuse"
+      ],
+      "explanationVi": "Key B: chạm dây dương vào đường hồi kết cấu có thể tạo overcurrent làm fuse ngắt theo time-current characteristic. Không bảo đảm mọi ground fault làm fuse đứt tức thời.",
+      "explanationEn": "A positive-to-structure short gives a low-resistance fault path; excessive current opens the fuse.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        44,
+        127
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical distribution; A321 battery and AC generation architecture separately verified"
+    },
+    {
+      "uid": "AGK-601",
+      "type": "system",
+      "componentIds": [
+        "two-wire-circuit"
+      ],
+      "explanationVi": "Double-pole/two-wire circuit trong đề có dây cấp và dây hồi riêng; khác với thuật ngữ double-pole switch.",
+      "explanationEn": "The two-wire system sends current out on one conductor and returns it on another.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        127
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical distribution; A321 battery and AC generation architecture separately verified"
+    },
+    {
+      "uid": "AGK-602",
+      "type": "system",
+      "componentIds": [
+        "earth-return"
+      ],
+      "explanationVi": "Open circuit trên đường dòng làm mất mạch kín, tải không hoạt động trong sơ đồ đơn giản. Không nhất thiết gây quá dòng.",
+      "explanationEn": "An open conductor breaks the complete current path, so an earth-return load cannot operate.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        43,
+        127
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical distribution; A321 battery and AC generation architecture separately verified"
+    },
+    {
+      "uid": "AGK-603",
+      "type": "component",
+      "componentIds": [
+        "hot-bus"
+      ],
+      "explanationVi": "Hot bus là bus nối thường trực với battery theo thiết kế. FCOM A321 phân biệt HOT BUS 1/2 với DC BAT BUS; không đồng nhất các bus này.",
+      "explanationEn": "A hot battery bus remains directly connected to the battery even when other switched buses are disconnected.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        136,
+        127
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical distribution; A321 battery and AC generation architecture separately verified"
+    },
+    {
+      "uid": "AGK-604",
+      "type": "system",
+      "componentIds": [
+        "two-wire-circuit"
+      ],
+      "explanationVi": "Dipole/two-wire circuit là hệ có hai conductor riêng cho đường cấp và hồi theo định nghĩa Oxford.",
+      "explanationEn": "A dipole circuit provides separate supply and return wires rather than using the structure as return.",
+      "enRevisionNeeded": true,
+      "sourcePages": [
+        127
+      ],
+      "assessment": "supported",
+      "reassessment": "pending-final",
+      "acceptance": "pending",
+      "visualStatus": "pending-recognition",
+      "applicability": "general DC electrical distribution; A321 battery and AC generation architecture separately verified"
+    }
+  ],
+  "sourceDiagramCandidates": [
+    {
+      "pages": [
+        127,
+        128
+      ],
+      "figures": [
+        "8.1",
+        "8.2"
+      ],
+      "componentIds": [
+        "two-wire-circuit",
+        "earth-return"
+      ],
+      "status": "source text checked; figure inspection pending"
+    },
+    {
+      "pages": [
+        129,
+        132,
+        133
+      ],
+      "figures": [
+        "8.3",
+        "8.5",
+        "8.6"
+      ],
+      "componentIds": [
+        "reverse-current-relay",
+        "current-shunt",
+        "ammeter"
+      ],
+      "status": "source text checked; figure inspection pending"
+    },
+    {
+      "pages": [
+        134,
+        135,
+        136
+      ],
+      "componentIds": [
+        "bus-bar",
+        "hot-bus"
+      ],
+      "status": "generic DC distribution; figure inspection pending"
+    }
+  ],
+  "a321TypeReference": {
+    "source": "HVN A320/A321 FCOM DSC-24-10-20 P2/4, 18 FEB 26",
+    "pdfPages": [
+      1858
+    ],
+    "verifiedThisPass": true,
+    "summaryVi": "Hai battery chính 23 Ah được nối thường trực với hai hot bus tương ứng. BCL điều khiển battery contactor. Không đánh đồng HOT BUS với DC BAT BUS hoặc bus DC chung trong giáo trình.",
+    "usage": "Internal study validation; no restricted manual excerpts or images republished."
+  },
+  "visualSearchQueue": [
+    {
+      "id": "bus-bar",
+      "query": "aircraft electrical distribution copper busbar insulated assembly",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "current-shunt",
+      "query": "aircraft DC current shunt calibrated resistor component",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "earth-return",
+      "query": "aircraft electrical bonding grounding return terminal structure",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "hot-bus",
+      "query": "Airbus A321 electrical distribution hot bus schematic verified public source",
+      "status": "pending model/photo/license verification"
+    },
+    {
+      "id": "generator-field-switch",
+      "query": "generic aircraft DC generator field switch",
+      "status": "pending model/photo/license verification"
+    }
+  ],
+  "learningDesign": "Keep original answer keys and scoring. Display uncertainty for AGK-592/593 in both review modes; show generic circuit diagrams separately from A321-specific architecture."
+}
