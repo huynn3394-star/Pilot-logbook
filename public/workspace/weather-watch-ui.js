@@ -78,9 +78,13 @@ export function mountWeatherWatch({element,watch,getGroups,onGroups,viewState={}
   for(const node of cards.querySelectorAll('[data-airport-review]')){
    const row=node.closest('[data-weather-station]'),station=row?.dataset.weatherStation;
    if(!station||!row.open||row.hidden||row.closest('[data-weather-group]')?.hidden||!row.closest('[data-weather-group]')?.querySelector(':scope>details')?.open)continue;
+   const detailKey='airport-wind:'+row.closest('[data-weather-group]')?.dataset.weatherGroup+':'+station;
+   const detail=node.querySelector('[data-airport-wind-details]');
+   if(detail)viewState.open[detailKey]=detail.open;
    requestTropopause(station);const trop=tropopauseCache.get(station);const state=airportReviews.get(station),manual=notesScope?readAirportVariation(window.localStorage,notesScope,station):null;requestModelVariation(station,state,manual);const context=airportWindContext(snapshot.reports[station],{offline:navigator.onLine===false,error:snapshot.errors[station]}),display=state?.data?{...state,data:{...state.data,stale:state.data.stale||now-Date.parse(state.data.fetchedAt)>=AIRPORT_REVIEW_TTL_MS}}:state,html=airportReviewHTML(station,display||(navigator.onLine===false?{error:'Chưa có dữ liệu sân bay lưu trên thiết bị. Xem mLido/AIP.'}:null),esc,context,trop?.data&&Math.abs(Date.parse(trop.data.validAt)-now)<=3*3600000?{data:trop.data}:navigator.onLine===false?{error:true,reason:'offline'}:trop?.error?{error:true,reason:trop.reason}:null,{enabled:Boolean(notesScope),value:manual,model:modelVariations.get(station)?.value,modelState:modelDisabled?'disabled':modelPending.has(station)?'pending':modelVariations.has(station)&&!modelVariations.get(station).value?'unavailable':null});
    const noteHost=row.querySelector('[data-airport-notes]');if(noteHost&&notesScope){let notes={};try{notes=readAirportNotes(window.localStorage,notesScope,station);}catch{}const noteHTML=airportNotesHTML(notes,esc);if(noteHost.innerHTML!==noteHTML)noteHost.innerHTML=noteHTML;}
-   if(node.innerHTML!==html)node.innerHTML=html;
+   // Compare the generated closed markup, not the DOM's serialized open attribute.
+   if(node.airportReviewHTML!==html){const focused=detail?.querySelector('summary')===document.activeElement;node.innerHTML=html;node.airportReviewHTML=html;const next=node.querySelector('[data-airport-wind-details]');if(next){next.dataset.openKey=detailKey;next.open=viewState.open[detailKey]===true;if(focused)next.querySelector('summary')?.focus({preventScroll:true});}}
   }
  }
 

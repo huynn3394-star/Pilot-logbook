@@ -98,6 +98,8 @@ jobs:
         if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' && matrix.suite == 'core' }}
       - run: node scripts/verify-weather-attention.cjs
         if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' && matrix.suite == 'core' }}
+      - run: node scripts/verify-weather-upgrade.cjs
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' && matrix.suite == 'core' }}
       - run: node scripts/verify-pdf-import.cjs
         if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' && matrix.suite == 'core' }}
       - run: node scripts/verify-visible-flight-scan.cjs
