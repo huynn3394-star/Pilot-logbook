@@ -49,7 +49,12 @@ function contrast(a, b) {
           // Do not contact weather, fonts or identity providers during visual checks.
           await page.route('**/*', route => route.request().url().startsWith(origin + '/') ? route.continue() : route.abort());
           await page.goto(origin, { waitUntil: 'domcontentloaded' });
-          await page.locator('[data-tab="logbook"]:visible').first().click();
+          // Fresh guest contexts must explicitly pass the first-run welcome screen.
+          const guest = page.locator('[data-welcome-guest]:visible');
+          const logbook = page.locator('[data-tab="logbook"]:visible').first();
+          await guest.or(logbook).first().waitFor({ state: 'visible' });
+          if (await guest.isVisible()) await guest.click();
+          await logbook.click();
           await page.locator('[data-action="add"]:visible').first().click();
           await page.locator('#modal.flight-editor-modal[open]').waitFor();
           await page.locator('#flight-form [name="flightNo"]').fill('VN9999');
