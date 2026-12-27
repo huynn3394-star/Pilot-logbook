@@ -13,7 +13,10 @@ export function agkVisualHTML(q){
  const entry=AGK_VISUAL_PREVIEW.questions[uid];
  const svg=AGK_VISUAL_PREVIEW.drawings[entry.visual];
  const approved=Object.hasOwn(AGK_APPROVED_ART,entry.visual)?AGK_APPROVED_ART[entry.visual]:null;
- if(!svg&&!approved)return '';
+ if(!approved){
+  const note=entry.visual==='ultimate'?'Ultimate load = 1,5 × limit load. Limit load là giới hạn thiết kế; khi vượt giới hạn này có thể biến dạng vĩnh viễn. Hệ số 1,5 không phải biên độ được phép khai thác.':entry.caption;
+  return '<figure class="agk-compact-note" data-agk-visual="'+esc(uid)+'" data-agk-art="draft" style="margin:10px 0;max-width:none"><figcaption style="font-size:14px;line-height:1.5"><span style="font-weight:600">Ghi nhớ:</span> '+esc(note)+'</figcaption></figure>';
+ }
  const drawing=approved?'<a href="'+esc(approved.url)+'" target="_blank" rel="noopener"><img src="'+esc(approved.url)+'" alt="'+esc(approved.alt)+'" width="'+approved.width+'" height="'+approved.height+'" decoding="async" style="display:block;width:100%;height:auto"></a>':svg.replace('<svg ','<svg style="display:block;width:100%;height:auto" ');
  const label=approved?'Hình minh họa kỹ thuật 3D':'Sơ đồ nguyên lý — bản tạm';
  return '<figure data-agk-visual="'+esc(uid)+'" data-agk-art="'+(approved?'approved':'draft')+'" style="margin:12px 0 14px;max-width:820px"><div style="font-weight:600;font-size:14px;margin-bottom:6px">'+label+'</div><div style="border-radius:10px;overflow:hidden;background:#f4f7fa">'+drawing+'</div><figcaption style="font-size:12px;line-height:1.5;margin-top:6px">'+esc(entry.caption)+' · '+(approved?(entry.visual==='act'?'Actuator hai chiều một cần, minh họa nguyên lý ATPL; không phải bản vẽ lắp đặt A321. Màu dầu chỉ minh họa':entry.visual==='pump'?'Bơm axial piston biến dung tích, minh họa nguyên lý ATPL; không phải bản vẽ lắp đặt hoặc cấu tạo đã xác minh của A321':entry.visual==='reservoir'?'Reservoir minh họa nguyên lý ATPL; màu dầu chỉ minh họa, không xác nhận cấu tạo hoặc vị trí lắp A321':entry.visual==='acc'?'Bình tích áp kiểu piston tổng quát; không phải bản vẽ lắp đặt A321':'Kết cấu tổng quát, ngoại hình A321 minh họa'):'Chưa nghiệm thu phong cách hình')+'</figcaption></figure>';
