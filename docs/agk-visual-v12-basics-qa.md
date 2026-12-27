@@ -1,0 +1,3 @@
+# AGK V12 — Hydraulic fundamentals review
+
+Three questions share an authored vector teaching plate. Gauge is representative and not a specific A321 display. Fluid colors are historical textbook examples, never an approved-fluid selection criterion. Free-air compression is illustrative, not a servicing procedure. Sources: Oxford Airframes and Systems pp.51–52,73 and question 3; Instrumentation fig.38.17. AGK-041 stays unchanged: Oxford p.65 locates full-flow relief downstream of the pump but does not establish ordering relative to ACOV. Keep draft pending rendered visual and CI checks; V9–V11 gates remain open.
