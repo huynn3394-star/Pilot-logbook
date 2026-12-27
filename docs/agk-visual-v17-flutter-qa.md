@@ -1,0 +1,3 @@
+# AGK V17 — Flutter and mass balance
+
+Oxford Airframes and Systems ch.8 p.172 fig.8.12; Principles of Flight ch.11 p.340 and ch.14 pp.477–478. Original schematic, not A321 geometry. Mass balance attaches to the moving control surface ahead of its hinge, reduces static mass unbalance and adverse inertial coupling, and does not guarantee elimination of all flutter. Curves illustrate positive versus negative net damping, not actual predicted frequencies, deflections or aircraft limits. Keep collapsed review status. Preserve original keys and prior artwork. Render and visually inspect before approval.
