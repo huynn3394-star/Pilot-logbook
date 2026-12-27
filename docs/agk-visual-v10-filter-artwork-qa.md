@@ -13,3 +13,6 @@ AGK-033 (pressure filter) and AGK-037 (case drain filter) share one artwork. Pre
 
 ## Release gates
 Visual inspection of media and all flow paths; image checksum, correct 2-question mapping, offline cache and CI. V9 valve artwork approval remains an independent release gate; do not merge V10 merely because V9 CI is green.
+
+## V10.2 review candidate
+Generated first image was not accepted: case drain and service return were visually ambiguous. Candidate retains only representative exterior crop; authored sectional diagram isolates dirty annulus, pleated media and clean core, with separate case-drain and service-return paths to the reservoir. This is a hybrid functional section, not a fully photorealistic cutaway or verified component. Keep data-agk-art=draft until visual approval. No question, key, previous registry entry or source changed.
