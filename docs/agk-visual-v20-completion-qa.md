@@ -1,0 +1,3 @@
+# AGK V20 — complete first-pass learning coverage
+
+AGK-020: original scaled mass breakdown shows an independent MZFM violation despite TOM below example MTOM. Values are hypothetical, not A321 specifications. ZFM excludes usable fuel; DOM includes applicable unusable fuel. AGK-004 intentionally remains compact explanatory text in response to user feedback about decorative placeholder diagrams. 49/50 have meaningful image mappings, all 50 have explanations; do not inflate image coverage to 100%. All review images remain optional and unapproved. V19 failed a Weather SPECI browser visibility test; cumulative V20 CI and rendered review remain required before release. Preserve original scoring keys and V14 production.
