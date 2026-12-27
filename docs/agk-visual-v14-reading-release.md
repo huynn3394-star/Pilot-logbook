@@ -1,0 +1,3 @@
+# AGK V14 reading release candidate
+
+User requested larger images and publishing completed material. The candidate preserves all 50 original mappings, shows 37 enhanced illustrations across 12 assets, and labels the six unapproved artwork groups as review material (not final cutaways). V8's six approved artwork groups remain approved. Wider images use available card width; a shared native dialog supports fit, 2×, 3×, scrolling, original link and focus restoration. No image is resampled or artificially sharpened. Browser/CI and review gates remain required. No claim of approval for the pending 16 questions.
