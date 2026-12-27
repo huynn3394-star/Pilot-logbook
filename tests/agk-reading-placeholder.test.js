@@ -16,7 +16,7 @@ test('Approved AGK wing art is retained',()=>{
 });
 
 test('all unmapped AGK questions use compact notes without visual placeholders or answer emphasis',()=>{
- const ids=["AGK-004","AGK-015","AGK-019","AGK-020"];
+ const ids=["AGK-004","AGK-020"];
  for(const uid of ids){const html=agkVisualHTML({uid});assert.match(html,/agk-compact-note/,uid);assert.doesNotMatch(html,/<svg|<img|<strong>/,uid);assert.match(html,/Ghi nhớ:/,uid);}
 });
 
@@ -34,3 +34,5 @@ test('three structural fatigue concepts share one collapsed review asset',()=>{f
 test('flutter and mass balance share a collapsed technical review asset',()=>{for(const uid of ['AGK-016','AGK-017']){const html=agkVisualHTML({uid});assert.match(html,/agk-flutter-balance-review-v1\.svg/,uid);assert.match(html,/data-agk-art="draft"/,uid);assert.match(html,/<details class="agk-review-art"><summary>/,uid);assert.doesNotMatch(html,/agk-compact-note|<strong>/,uid);}});
 
 test('airframe location and windscreen use separate review assets',()=>{for(const [uid,asset] of [['AGK-011','agk-coordinates-review-v1.svg'],['AGK-012','agk-windscreen-review-v1.svg']]){const html=agkVisualHTML({uid});assert.ok(html.includes(asset),uid);assert.match(html,/data-agk-art="draft"/,uid);assert.match(html,/<details class="agk-review-art">/,uid);assert.doesNotMatch(html,/agk-compact-note|<strong>/,uid);}});
+
+test('rib lightening hole reuses the approved wing image and materials stays in review',()=>{const rib=agkVisualHTML({uid:'AGK-015'});assert.match(rib,/agk-wing-cutaway-approved-v1\.webp/);assert.match(rib,/data-agk-art="approved"/);assert.match(rib,/không mặc nhiên/);const materials=agkVisualHTML({uid:'AGK-019'});assert.match(materials,/agk-structural-materials-review-v1\.svg/);assert.match(materials,/data-agk-art="draft"/);assert.match(materials,/<details class="agk-review-art">/);});
