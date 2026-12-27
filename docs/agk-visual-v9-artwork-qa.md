@@ -17,3 +17,7 @@ Status: HOLD, despite passing CI on ec1194d11ba62faf87b15e542d37e95f0b0c59cd. Au
 2. Review corrected full-resolution images against Oxford Airframes and Systems, Chapter 2, pp. 65–69, figures 2.18, 2.20–2.24. FCOM A320/A321 DSC-29-10-20 confirms priority-valve function, not internal construction.
 3. Recompute checksums, verify mapping of seven questions and all offline assets; run all CI workflows after replacement. Do not mark ready or merge until visual defects are resolved.
 4. AGK-041 ACOV ordering remains unresolved; leave original key and caveat unchanged.
+
+## V9.6 hybrid review candidate
+
+Replaced the two draft images with v2 candidates. Representative 3D exterior crops are separated from explicitly authored functional state diagrams; internal geometry and unverified circuit symbols are not represented as certified hardware. Direction and blocked branches are shown separately in all ten states. The images are not yet approved photorealistic cutaways. Retain Draft until the user accepts this hybrid style and technical review is complete. All seven question IDs and prior six image entries are unchanged. The v1 assets remain in Git history, not the new offline asset list.
