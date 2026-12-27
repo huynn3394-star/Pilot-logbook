@@ -18,7 +18,7 @@ export function agkVisualHTML(q){
  const artwork=approved||candidate;
  if(!artwork){
   const note=entry.visual==='ultimate'?'Ultimate load = 1,5 × limit load. Limit load là giới hạn thiết kế; khi vượt giới hạn này có thể biến dạng vĩnh viễn. Hệ số 1,5 không phải biên độ được phép khai thác.':entry.caption;
-  return '<figure class="agk-compact-note" data-agk-visual="'+esc(uid)+'" data-agk-art="draft" style="margin:10px 0;max-width:none"><figcaption style="font-size:14px;line-height:1.5"><strong>Ghi nhớ:</strong> '+esc(note)+'</figcaption></figure>';
+  return '<figure class="agk-compact-note" data-agk-visual="'+esc(uid)+'" data-agk-art="draft" style="margin:10px 0;max-width:none"><figcaption style="font-size:14px;line-height:1.5"><span style="font-weight:600">Ghi nhớ:</span> '+esc(note)+'</figcaption></figure>';
  }
  const drawing=artwork?'<a class="agk-image-link" data-agk-zoom href="'+esc(artwork.url)+'" target="_blank" rel="noopener" aria-label="Phóng to hình kỹ thuật"><img src="'+esc(artwork.url)+'" alt="'+esc(artwork.alt)+'" width="'+artwork.width+'" height="'+artwork.height+'" decoding="async" style="display:block;width:100%;height:auto"></a>':svg.replace('<svg ','<svg style="display:block;width:100%;height:auto" ');
  const zoomLink=artwork?'<a class="agk-zoom-action" data-agk-zoom href="'+esc(artwork.url)+'" target="_blank" rel="noopener">Phóng to hình ↗</a>':'';
