@@ -7,7 +7,7 @@
 <path d="M140 312H1140" stroke="#8199a4" stroke-width="2" stroke-dasharray="8 6"/>
 <text x="1070" y="336" class="s">Unloaded datum</text>
 <path d="M265 295Q410 292 565 270L565 294Q410 314 265 312Z" class="gold"/>
-<text x="405" y="338" class="s" text-anchor="middle">Fuel mass in wing</text>
+<text x="420" y="372" class="s" text-anchor="middle">Fuel mass in wing</text>
 <path d="M205 280v-70" class="lift"/><path d="M325 280v-72" class="lift"/><path d="M445 273v-67" class="lift"/><path d="M565 266v-63" class="lift"/><path d="M685 249v-56" class="lift"/><path d="M805 224v-48" class="lift"/><path d="M925 202v-41" class="lift"/><path d="M1045 183v-30" class="lift"/>
 <path d="M310 305v36" class="wt"/><path d="M420 302v36" class="wt"/><path d="M530 290v36" class="wt"/>
 <path d="M155 266A42 42 0 1 1 166 338" stroke="#405762" stroke-width="4" fill="none" marker-end="url(#m)"/>

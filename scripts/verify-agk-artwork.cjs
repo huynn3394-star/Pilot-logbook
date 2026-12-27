@@ -1,0 +1,50 @@
+/* AGK browser render regression. Local isolated harness; no live accounts or progress writes. */
+const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path');
+const {chromium,webkit}=require('playwright');
+(async()=>{
+ const out=path.resolve('test-results/agk-artwork');await fs.mkdir(out,{recursive:true});
+ const report={scope:'Local actual AGK module and styles, synthetic container; not physical device or professional artwork acceptance',checks:[],errors:[]};
+ const {createServer}=await import('../server.js'),server=createServer({firebaseConfig:{enabled:false}});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
+ let phase='';
+ try{
+  for(const [name,engine] of Object.entries({chromium,webkit})){
+   const browser=await engine.launch({headless:true});
+   try{for(const width of [390,820,1440]){
+    phase=name+' '+width;const context=await browser.newContext({viewport:{width,height:1000}}),page=await context.newPage();
+    try{
+     await page.route('**/*',r=>{
+      const url=r.request().url();
+      if(url===origin+'/__agk-qa')return r.fulfill({contentType:'text/html',body:'<!doctype html><html lang="vi" data-theme="dark"><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/atpl/atpl.css"><link rel="stylesheet" href="/ui/system.css"><link rel="stylesheet" href="/ui/study-shell.css"></head><body class="study-shell"><main class="app" style="box-sizing:border-box;width:100%;max-width:100%;margin:0;padding:12px"><div id="qa" style="min-width:0;width:100%"></div></main></body></html>'});
+      return url.startsWith(origin+'/')?r.continue():r.abort();
+     });
+     await page.goto(origin+'/__agk-qa');await page.evaluate(async()=>{window.qaModule=await import('/atpl/quick-review.js');window.qaModule.mountAGKImageViewer(document);});
+     const mappings=await page.evaluate(()=>Array.from({length:50},(_,i)=>{const uid='AGK-'+String(i+1).padStart(3,'0'),template=document.createElement('template');template.innerHTML=window.qaModule.agkVisualHTML({uid});const f=template.content.querySelector('figure'),img=f?.querySelector('img');return{uid,art:f?.dataset.agkArt,src:img?.getAttribute('src')||null,note:!!f?.classList.contains('agk-compact-note'),collapsed:!!f?.querySelector('details:not([open])')};}));
+     assert.equal(mappings.length,50);assert.deepEqual(mappings.filter(m=>m.note).map(m=>m.uid),['AGK-004']);assert.equal(mappings.filter(m=>m.art==='approved').length,22);assert.equal(mappings.filter(m=>m.src&&m.collapsed).length,27);
+     const assets=[...new Map(mappings.filter(m=>m.src).map(m=>[m.src,m])).values()];assert.equal(assets.length,19);
+     for(const asset of assets){
+      phase=name+' '+width+' '+asset.uid;
+      await page.evaluate(uid=>document.getElementById('qa').innerHTML=window.qaModule.agkVisualHTML({uid}),asset.uid);
+      const fig=page.locator('#qa figure'),img=fig.locator('img');
+      if(asset.collapsed){assert(!(await img.isVisible()),asset.uid+' draft initially hidden');await fig.locator('summary').click();}
+      await img.evaluate(im=>im.decode());assert(await img.isVisible());
+      const geometry=await img.evaluate(im=>{const r=im.getBoundingClientRect(),f=im.closest('figure').getBoundingClientRect();return{width:r.width,height:r.height,nw:im.naturalWidth,nh:im.naturalHeight,declaredWidth:Number(im.getAttribute('width')),declaredHeight:Number(im.getAttribute('height')),fits:r.width<=f.width+1,ratioError:Math.abs(r.width/r.height-im.naturalWidth/im.naturalHeight)};});
+      assert(geometry.nw>0&&geometry.nh>0&&geometry.width>0&&geometry.height>0&&geometry.fits&&geometry.ratioError<.02,JSON.stringify(geometry));
+      assert.equal(geometry.nw,geometry.declaredWidth);assert.equal(geometry.nh,geometry.declaredHeight);
+      const key=asset.src.split('/').pop().replace(/\.[^.]+$/,'');
+      if(name==='chromium'&&width===1440)await img.screenshot({path:path.join(out,key+'.png')});
+      if(/agk-wing-cutaway|agk-windscreen-review/.test(key)){
+       const opener=fig.locator('.agk-zoom-action');await opener.click();
+       const dialog=page.locator('.agk-image-dialog[open]'),stage=dialog.locator('.agk-viewer-scroll');await dialog.locator('img').evaluate(im=>im.decode());
+       for(const scale of ['2','3']){await dialog.locator('[data-agk-scale="'+scale+'"]').click();assert.equal(await dialog.locator('[data-agk-scale="'+scale+'"]').getAttribute('aria-pressed'),'true');assert(await stage.evaluate(n=>n.scrollWidth>n.clientWidth*1.8));await stage.evaluate(n=>n.scrollLeft=n.scrollWidth);assert(await stage.evaluate(n=>n.scrollLeft>0));}
+       if(width===820)await page.screenshot({path:path.join(out,name+'-820-'+key+'-zoom.png')});
+       await dialog.locator('[data-agk-scale="fit"]').click();assert(await stage.evaluate(n=>n.scrollWidth<=n.clientWidth+2));await dialog.locator('[data-agk-close]').click();await dialog.waitFor({state:'hidden'});assert(await opener.evaluate(n=>document.activeElement===n));
+      }
+      report.checks.push({browser:name,width,uid:asset.uid,asset:key,decoded:true,aspectPreserved:true,geometry,zoomChecked:/agk-wing-cutaway|agk-windscreen-review/.test(key)});
+     }
+    }finally{await context.close();}
+   }}finally{await browser.close();}
+  }
+ }catch(e){report.errors.push({phase,error:e.stack||String(e)});process.exitCode=1;}
+ finally{server.closeAllConnections();await new Promise(r=>server.close(r));await fs.writeFile(path.join(out,'QA.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({checks:report.checks.length,errors:report.errors}));}
+})().catch(e=>{console.error(e);process.exitCode=1;});
