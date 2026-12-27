@@ -1,0 +1,3 @@
+# AGK V13 — ACOV evidence and review
+
+Resolved the earlier source ambiguity by inspecting Oxford Airframes and Systems p.74 Figure 2.29. The full-flow relief branch is downstream of the dashed constant-volume-system ACOV assembly and upstream of HP filter. This supports option A in Chapter 2 question 21 for that arrangement, not a universal installation rule. The question/answer bank was not changed. Pages 62 and 65 support unloading and overpressure protection functions. Diagram is an original simplified functional interpretation, not a literal reproduction or an A321 maintenance schematic. Distinct cut-in/out panels show NRV isolation and accumulator function. Final visual inspection and CI required; earlier release gates remain open.
