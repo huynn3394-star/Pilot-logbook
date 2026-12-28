@@ -28,7 +28,17 @@ const rows=[{time:now-86400000,raw:'METAR VVTS 211015Z 36020KT 3000 TSRA BKN020C
     const row=p.locator('[data-weather-station=VVTS]').first();await row.waitFor({state:'attached'});await p.waitForFunction(()=>!document.querySelector('[data-watch-refresh]').disabled);
     const manage=p.locator('[data-weather-manage]');if(await manage.evaluate(n=>n.open))await manage.locator(':scope>summary').click();
     await row.evaluate(n=>{n.closest('.weather-group').querySelector(':scope>details').open=true;n.open=true;});
-    await row.locator('.airport-heading-source').filter({hasText:'Approximate'}).first().waitFor();
+    const detail=row.locator('[data-airport-wind-details]'),summary=detail.locator(':scope>summary');
+    await summary.waitFor();assert.equal(await detail.evaluate(n=>n.open),false);
+    assert.equal(await detail.locator('.airport-heading-source').first().isVisible(),false);
+    assert.equal(await row.locator('.airport-wind-values').first().isVisible(),true);
+    assert.equal(await row.locator('.airport-wind-range-max').first().isVisible(),true);
+    assert.match(await summary.innerText(),/More details/);
+    await summary.click();await row.locator('.airport-heading-source').filter({hasText:'Approximate'}).first().waitFor();
+    assert.match(await summary.innerText(),/Hide details/);
+    await p.getByRole('button',{name:'Cập nhật tất cả',exact:true}).click();
+    await p.waitForFunction(()=>!document.querySelector('[data-watch-refresh]').disabled);
+    assert.equal(await detail.evaluate(n=>n.open),true,'Disclosure must remain expanded after refresh');
     assert.equal(await row.locator('.airport-runway-row').count(),4);assert.match(await row.locator('.airport-heading-source').allTextContents().then(x=>x.join(' ')),/Calculated/);assert.match(await row.locator('.airport-heading-source').allTextContents().then(x=>x.join(' ')),/Estimated/);
     assert.match(await row.locator('.airport-wind-range').first().innerText(),/330V030/);
     // The compact design deliberately removes visible absolute-date metadata.
@@ -48,7 +58,12 @@ const rows=[{time:now-86400000,raw:'METAR VVTS 211015Z 36020KT 3000 TSRA BKN020C
     for(const theme of ['light','dark']){
      await p.evaluate(async theme=>(await import('/lib/appearance.js')).setAppearance({theme}),theme);
      const label=name+'-'+width+'-'+theme;
-     await row.locator('.airport-heading-source').first().waitFor();assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),label+' watchlist overflow');
+     if(!await detail.evaluate(n=>n.open))await summary.click();
+     await row.locator('.airport-heading-source').first().waitFor();assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),label+' expanded watchlist overflow');
+     await p.screenshot({path:path.join(out,label+'-airport-details.png'),fullPage:true,animations:'disabled'});
+     await summary.click();assert.equal(await detail.evaluate(n=>n.open),false);assert.equal(await detail.locator('.airport-heading-source').first().isVisible(),false);
+     assert.equal(await row.locator('.airport-wind-values').first().isVisible(),true);
+     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),label+' compact watchlist overflow');
      await p.screenshot({path:path.join(out,label+'-airport.png'),fullPage:true,animations:'disabled'});
      await p.locator('[data-wx-tab=trend]').click();await p.locator('[data-trend-add]').waitFor();
      if(!await p.locator('[data-trend-station=VVTS]').count()){await p.getByLabel('Sân bay theo dõi trend').fill(station);await p.locator('[data-trend-add] button').click();}
