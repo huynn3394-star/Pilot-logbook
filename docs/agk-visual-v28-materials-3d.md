@@ -1,0 +1,5 @@
+# AGK V28 — Structural materials 3D examples
+
+Original VTK geometry: overlapping sheets with six rivets, stepped pin, lug with a through bore, and four exploded fibre-composite plies with 0, +45, -45 and 90 degree illustrative orientations. Models represent general engineering forms, not actual A321 components, material grades, approved layup or repair instructions. Material cannot be identified by appearance alone. Oxford Airframes and Systems ch.1 Materials Used, Composite Materials, Q19 and answer C pp.42–44. Local render inspected, adjusted lighting and caption spacing; controlled geometry is schematic rather than photorealistic.
+
+2100 × 1500 WebP, 193518 bytes, SHA-256 c003a9668643efd78c3934bcfc7303b8fdb47e616a86398be1b1b519ab988f5a. Replaces old materials SVG in active registry/cache; other 18 assets, 50 question entries and approved registry unchanged. Exact mapping regression and expanded representative zoom selection. Optional review status retained. V28 CI and aesthetic acceptance pending. No Main/Railway change.
