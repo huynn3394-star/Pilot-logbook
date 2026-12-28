@@ -40,3 +40,5 @@ test('rib lightening hole reuses the approved wing image and materials stays in 
 test('MZFM illustrates its independent limit and design load remains compact',()=>{const html=agkVisualHTML({uid:'AGK-020'});assert.match(html,/agk-mzfm-review-v1\.svg/);assert.match(html,/data-agk-art="draft"/);assert.match(html,/<details class="agk-review-art">/);assert.match(html,/ZFM 64 t/);assert.match(html,/vượt 2 t/);assert.match(agkVisualHTML({uid:'AGK-004'}),/agk-compact-note/);});
 
 test('five flow-control questions share the controlled 3D valve plate',()=>{for(const uid of ['AGK-024','AGK-026','AGK-039','AGK-040','AGK-049']){const html=agkVisualHTML({uid});assert.match(html,/agk-flow-valves-3d-review-v3\.webp/,uid);assert.match(html,/data-agk-art="draft"/,uid);assert.match(html,/<details class="agk-review-art">/,uid);}});
+
+test('pressure control questions share controlled cutaway and functional plate',()=>{for(const uid of ['AGK-030','AGK-046']){const html=agkVisualHTML({uid});assert.match(html,/agk-pressure-valves-3d-review-v3\.webp/,uid);assert.match(html,/data-agk-art="draft"/,uid);assert.match(html,/<details class="agk-review-art">/,uid);}});
