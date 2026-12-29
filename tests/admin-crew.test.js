@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {planCrewCodeTransfer,createCrewTransfer,validateCrewTransferInput} from '../lib/admin-crew.js';
+import {planCrewCodeTransfer,createCrewTransfer,validateCrewTransferInput,createCrewTransferBackend} from '../lib/admin-crew.js';
 const record=(id,name,note='',archived=false)=>({schemaVersion:1,kind:'person',id,revision:1,archived,data:{id,name,rank:'FO',note}});
 test('admin transfer copies only code, preserves destination note, skips duplicates and archived records',()=>{
  const src=[record('a','Pilot A','Crew Code: 00123\nPhone: 0900000000\nEmail: a@example.test\nprivate'),record('b','Pilot B','Crew Code: 00999'),record('c','Pilot C','Crew Code: 00555'),record('d','Pilot D','Crew Code: 00001')];
@@ -21,4 +21,25 @@ test('only source account can supply data; commit needs exact preview and audits
  const q=await transfer(account,body);await transfer(account,{...body,confirmation:q.confirmation});assert.equal(writes,1);assert.deepEqual(events,['start','success']);
  assert.throws(()=>validateCrewTransferInput({...body,source:'someone'},account.email));
  assert.throws(()=>validateCrewTransferInput({targets:[account.email]},account.email));
+});
+
+test('dedicated account reader has no Crew write methods, uses auth-only scope and paginates',async()=>{
+ const {generateKeyPairSync}=await import('node:crypto');
+ const {privateKey}=generateKeyPairSync('rsa',{modulusLength:2048,privateKeyEncoding:{type:'pkcs8',format:'pem'},publicKeyEncoding:{type:'spki',format:'pem'}});
+ let calls=0;
+ const fetchImpl=async(url,options)=>{
+  if(url==='https://oauth2.googleapis.com/token'){
+   const assertion=options.body.get('assertion'),claims=JSON.parse(Buffer.from(assertion.split('.')[1],'base64url'));
+   assert.equal(claims.scope,'https://www.googleapis.com/auth/identitytoolkit');
+   return Response.json({access_token:'fixture',expires_in:3600});
+  }
+  const u=new URL(url);assert.equal(u.hostname,'identitytoolkit.googleapis.com');
+  assert.match(u.pathname,/accounts:batchGet$/);assert.equal(options.method,'GET');
+  calls++;
+  return Response.json(calls===1?{users:[{localId:'a',email:'a@example.test',createdAt:'10'}],nextPageToken:'next'}:{users:[{localId:'b',email:'b@example.test',createdAt:'20'}]});
+ };
+ const reader=createCrewTransferBackend({projectId:'demo-admin',credential:{type:'service_account',project_id:'demo-admin',client_email:'reader@example.test',private_key:privateKey},fetchImpl,accountListOnly:true});
+ assert.deepEqual(Object.keys(reader),['listAccounts']);
+ assert.deepEqual((await reader.listAccounts()).map(a=>a.uid),['a','b']);
+ assert.equal(calls,2);await reader.listAccounts();assert.equal(calls,2);
 });
