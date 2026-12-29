@@ -26,7 +26,7 @@ test('only source account can supply data; commit needs exact preview and audits
 test('dedicated account reader has no Crew write methods, uses auth-only scope and paginates',async()=>{
  const {generateKeyPairSync}=await import('node:crypto');
  const {privateKey}=generateKeyPairSync('rsa',{modulusLength:2048,privateKeyEncoding:{type:'pkcs8',format:'pem'},publicKeyEncoding:{type:'spki',format:'pem'}});
- let calls=0;
+ let calls=0,time=Date.now();
  const fetchImpl=async(url,options)=>{
   if(url==='https://oauth2.googleapis.com/token'){
    const assertion=options.body.get('assertion'),claims=JSON.parse(Buffer.from(assertion.split('.')[1],'base64url'));
@@ -38,8 +38,8 @@ test('dedicated account reader has no Crew write methods, uses auth-only scope a
   calls++;
   return Response.json(calls===1?{users:[{localId:'a',email:'a@example.test',createdAt:'10'}],nextPageToken:'next'}:{users:[{localId:'b',email:'b@example.test',createdAt:'20'}]});
  };
- const reader=createCrewTransferBackend({projectId:'demo-admin',credential:{type:'service_account',project_id:'demo-admin',client_email:'reader@example.test',private_key:privateKey},fetchImpl,accountListOnly:true});
- assert.deepEqual(Object.keys(reader),['listAccounts']);
+ const reader=createCrewTransferBackend({projectId:'demo-admin',credential:{type:'service_account',project_id:'demo-admin',client_email:'reader@example.test',private_key:privateKey},fetchImpl,now:()=>time,accountListOnly:true});
+ assert.deepEqual(Object.keys(reader),['listAccounts','getAccountListAt']);
  assert.deepEqual((await reader.listAccounts()).map(a=>a.uid),['a','b']);
- assert.equal(calls,2);await reader.listAccounts();assert.equal(calls,2);
+ assert.equal(calls,2);await reader.listAccounts();assert.equal(calls,2);assert.equal(reader.getAccountListAt(),time);time+=5001;await reader.listAccounts({force:true});assert.equal(calls,3);time+=30001;await reader.listAccounts();assert.equal(calls,4);
 });
