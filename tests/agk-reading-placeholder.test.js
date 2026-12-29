@@ -16,7 +16,7 @@ test('Approved AGK wing art is retained',()=>{
 });
 
 test('all unmapped AGK questions use compact notes without visual placeholders or answer emphasis',()=>{
- const ids=["AGK-004","AGK-051","AGK-054","AGK-070"];
+ const ids=["AGK-004","AGK-051","AGK-054","AGK-070","AGK-091"];
  for(const uid of ids){const html=agkVisualHTML({uid});assert.match(html,/agk-compact-note/,uid);assert.doesNotMatch(html,/<svg|<img|<strong>/,uid);assert.match(html,/Ghi nhớ:/,uid);}
 });
 
@@ -48,3 +48,5 @@ test('filter questions share cutaway, cartridge and independent flow paths',()=>
 test('hydraulic fundamentals questions share the controlled 3D teaching plate',()=>{for(const uid of ['AGK-023','AGK-025','AGK-032']){const html=agkVisualHTML({uid});assert.match(html,/agk-hydraulic-basics-3d-review-v2\.webp/,uid);assert.match(html,/data-agk-art="draft"/,uid);assert.match(html,/<details class="agk-review-art">/,uid);}});
 
 test('AGK-051 through 070 cover the remaining basic hydraulics questions without new artwork',()=>{const notes=["AGK-051","AGK-054","AGK-070"];for(let n=51;n<=70;n++){const uid='AGK-'+String(n).padStart(3,'0'),html=agkVisualHTML({uid});assert.ok(html.includes('data-agk-visual="'+uid+'"'),uid);assert.equal(html.includes('agk-compact-note'),notes.includes(uid),uid);assert.doesNotMatch(html,/<strong>/,uid);}assert.match(agkVisualHTML({uid:'AGK-066'}),/37,5 J/);assert.match(agkVisualHTML({uid:'AGK-067'}),/bất nhất/);});
+
+test('landing gear shares two review plates and keeps castoring compact',()=>{for(const [id,asset] of [[71,'oleo-strut'],[72,'oleo-strut'],[87,'oleo-strut'],[73,'gear-locks'],[74,'gear-locks'],[85,'gear-locks'],[90,'gear-locks']]){const uid='AGK-'+String(id).padStart(3,'0'),html=agkVisualHTML({uid});assert.ok(html.includes('agk-'+asset+'-review-v1.svg'),uid);assert.match(html,/data-agk-art="draft"/);assert.match(html,/<details class="agk-review-art">/);}assert.match(agkVisualHTML({uid:'AGK-091'}),/agk-compact-note/);});

@@ -19,9 +19,9 @@ const {chromium,webkit}=require('playwright');
       return url.startsWith(origin+'/')?r.continue():r.abort();
      });
      await page.goto(origin+'/__agk-qa');await page.evaluate(async()=>{window.qaModule=await import('/atpl/quick-review.js');window.qaModule.mountAGKImageViewer(document);});
-     const mappings=await page.evaluate(()=>Array.from({length:70},(_,i)=>{const uid='AGK-'+String(i+1).padStart(3,'0'),template=document.createElement('template');template.innerHTML=window.qaModule.agkVisualHTML({uid});const f=template.content.querySelector('figure'),img=f?.querySelector('img');return{uid,art:f?.dataset.agkArt,src:img?.getAttribute('src')||null,note:!!f?.classList.contains('agk-compact-note'),collapsed:!!f?.querySelector('details:not([open])')};}));
-     assert.equal(mappings.length,70);assert.deepEqual(mappings.filter(m=>m.note).map(m=>m.uid),["AGK-004","AGK-051","AGK-054","AGK-070"]);assert.equal(mappings.filter(m=>m.art==='approved').length,30);assert.equal(mappings.filter(m=>m.src&&m.collapsed).length,36);
-     const assets=[...new Map(mappings.filter(m=>m.src).map(m=>[m.src,m])).values()];assert.equal(assets.length,19);
+     const mappings=await page.evaluate(()=>Array.from({length:78},(_,i)=>{const uid='AGK-'+String(i+1).padStart(3,'0'),template=document.createElement('template');template.innerHTML=window.qaModule.agkVisualHTML({uid});const f=template.content.querySelector('figure'),img=f?.querySelector('img');return{uid,art:f?.dataset.agkArt,src:img?.getAttribute('src')||null,note:!!f?.classList.contains('agk-compact-note'),collapsed:!!f?.querySelector('details:not([open])')};}));
+     assert.equal(mappings.length,78);assert.deepEqual(mappings.filter(m=>m.note).map(m=>m.uid),["AGK-004","AGK-051","AGK-054","AGK-070","AGK-091"]);assert.equal(mappings.filter(m=>m.art==='approved').length,30);assert.equal(mappings.filter(m=>m.src&&m.collapsed).length,43);
+     const assets=[...new Map(mappings.filter(m=>m.src).map(m=>[m.src,m])).values()];assert.equal(assets.length,21);
      for(const asset of assets){
       phase=name+' '+width+' '+asset.uid;
       await page.evaluate(uid=>document.getElementById('qa').innerHTML=window.qaModule.agkVisualHTML({uid}),asset.uid);
@@ -33,14 +33,14 @@ const {chromium,webkit}=require('playwright');
       assert.equal(geometry.nw,geometry.declaredWidth);assert.equal(geometry.nh,geometry.declaredHeight);
       const key=asset.src.split('/').pop().replace(/\.[^.]+$/,'');
       if(name==='chromium'&&width===1440)await img.screenshot({path:path.join(out,key+'.png')});
-      if(/agk-wing-cutaway|agk-windscreen-3d-review|agk-flow-valves-3d-review|agk-pressure-valves-3d-review|agk-filters-3d-review|agk-structural-materials-3d-review|agk-hydraulic-basics-3d-review/.test(key)){
+      if(/agk-wing-cutaway|agk-windscreen-3d-review|agk-flow-valves-3d-review|agk-pressure-valves-3d-review|agk-filters-3d-review|agk-structural-materials-3d-review|agk-hydraulic-basics-3d-review|agk-oleo-strut-review|agk-gear-locks-review/.test(key)){
        const opener=fig.locator('.agk-zoom-action');await opener.click();
        const dialog=page.locator('.agk-image-dialog[open]'),stage=dialog.locator('.agk-viewer-scroll');await dialog.locator('img').evaluate(im=>im.decode());
        for(const scale of ['2','3']){await dialog.locator('[data-agk-scale="'+scale+'"]').click();assert.equal(await dialog.locator('[data-agk-scale="'+scale+'"]').getAttribute('aria-pressed'),'true');assert(await stage.evaluate(n=>n.scrollWidth>n.clientWidth*1.8));await stage.evaluate(n=>n.scrollLeft=n.scrollWidth);assert(await stage.evaluate(n=>n.scrollLeft>0));}
        if(width===820)await page.screenshot({path:path.join(out,name+'-820-'+key+'-zoom.png')});
        await dialog.locator('[data-agk-scale="fit"]').click();assert(await stage.evaluate(n=>n.scrollWidth<=n.clientWidth+2));await dialog.locator('[data-agk-close]').click();await dialog.waitFor({state:'hidden'});assert(await opener.evaluate(n=>document.activeElement===n));
       }
-      report.checks.push({browser:name,width,uid:asset.uid,asset:key,decoded:true,aspectPreserved:true,geometry,zoomChecked:/agk-wing-cutaway|agk-windscreen-3d-review|agk-flow-valves-3d-review|agk-pressure-valves-3d-review|agk-filters-3d-review|agk-structural-materials-3d-review|agk-hydraulic-basics-3d-review/.test(key)});
+      report.checks.push({browser:name,width,uid:asset.uid,asset:key,decoded:true,aspectPreserved:true,geometry,zoomChecked:/agk-wing-cutaway|agk-windscreen-3d-review|agk-flow-valves-3d-review|agk-pressure-valves-3d-review|agk-filters-3d-review|agk-structural-materials-3d-review|agk-hydraulic-basics-3d-review|agk-oleo-strut-review|agk-gear-locks-review/.test(key)});
      }
     }finally{await context.close();}
    }}finally{await browser.close();}
