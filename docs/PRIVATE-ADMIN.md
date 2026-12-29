@@ -33,3 +33,16 @@ Public event writes require the exact same origin, JSON, bounded bodies and enum
 - `bash scripts/verify-admin-container.sh`: actual Docker image, application PID running as UID 1000, routed/protected admin API and anonymous collection without a volume. No production login or data is used.
 
 Reference: [Firebase Auth get user data](https://firebase.google.com/docs/reference/rest/auth#section-get-account-info).
+
+## Live account directory (Admin sync fix)
+
+To replace the historical account snapshot with the authoritative Firebase Authentication list, configure `AVILOG_ACCOUNT_LIST_SERVICE_ACCOUNT_JSON` in the existing AviLog Railway service using a dedicated service account belonging to Firebase project `avilog-atpl`. Grant only Firebase Authentication read access (user listing); no Owner/Editor, authentication write permissions, or Firestore access is required for this credential. Set the key in Railway's private variables, never in GitHub or chat. Do not reuse the Crew transfer writer.
+
+The server requests only the Identity Toolkit scope and exposes only the listing method internally. The account list uses paginated reads and a five-minute cache. The Admin Accounts and Shared tabs reload every 30 seconds while visible. The timestamp is the dashboard response time, not necessarily the time the authentication provider was queried. A fallback is labeled incomplete; it must not be counted as the full user population.
+
+Acceptance after deployment:
+- Confirm the source reads "Firebase Authentication đầy đủ" in Admin.
+- Compare the account total and accounts created since 15 December 2026 to Firebase Authentication, including users who have not opened the new app version.
+- Confirm newly registered test users appear after the cache expires; verify disabled accounts remain marked and Crew grants work by UID.
+- Verify access still requires the configured owner and no key is present in client config or logs.
+- Confirm the storage warning remains honest: interaction counts are temporary in memory mode; historical interactions lost across earlier restarts cannot be reconstructed from authentication records. Persistent analytics is a separate change and requires an explicitly configured durable store.
