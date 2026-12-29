@@ -16,6 +16,7 @@ export function createSyncController({account,openBank,transportFactory=(identit
   if(!account.config.enabled){set({kind:'disabled'});return;}
   if(!online()){set({kind:'offline'});return;}
   if(!uid){set({kind:'reauth'});return;}
+  if(!code&&!codes.length){set({kind:'error',message:'Chưa có dữ liệu định danh môn học. Tải lại khi có mạng.'});return;}
   set({kind:'syncing',code});let pending=false;
   try{
    await account.validateSession?.();if(!valid(token,uid))return;

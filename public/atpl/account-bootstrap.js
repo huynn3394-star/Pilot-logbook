@@ -17,3 +17,28 @@ export async function bootstrapBank(identity){
  addEventListener('pagehide',()=>{unsubscribe();bank.release();},{once:true});
  return bank;
 }
+
+// Read the exact installed public bank metadata without a document Fetch API
+// request when controlled. WebKit can report an offline intercepted fetch as a
+// document pageerror even when the rejected promise is caught.
+export async function loadBankIdentities({worker=globalThis.navigator?.serviceWorker?.controller,cacheStorage=globalThis.caches,Channel=globalThis.MessageChannel,fetchImpl=globalThis.fetch,online=globalThis.navigator?.onLine!==false,timeout=3000}={}){
+ const valid=value=>value&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).length>0&&Object.entries(value).every(([code,id])=>id?.code===code&&typeof id.bankSHA256==='string'&&id.questions&&typeof id.questions==='object');
+ try{
+  let response;
+  if(worker){
+   if(!Channel||!cacheStorage)return {};
+   const version=await new Promise(resolve=>{
+    const channel=new Channel();let finished=false,timer;
+    const finish=value=>{if(finished)return;finished=true;clearTimeout(timer);channel.port1.close();resolve(value);};
+    timer=setTimeout(()=>finish(null),timeout);
+    channel.port1.onmessage=event=>finish(event.data?.version);
+    channel.port1.onmessageerror=()=>finish(null);
+    try{worker.postMessage({type:'avilog-shell-version'},[channel.port2]);}catch{channel.port2.close();finish(null);}
+   });
+   if(typeof version!=='string'||!version.startsWith('avilog-shell-'))return {};
+   response=await cacheStorage.match('/atpl/identities.json',{cacheName:version});
+  }else if(online)response=await fetchImpl('/atpl/identities.json',{signal:AbortSignal.timeout(8000)});
+  if(response?.ok){const value=await response.json();if(valid(value))return value;}
+ }catch{}
+ return {};
+}

@@ -1,0 +1,3 @@
+# AGK V16 — Structural fatigue philosophies
+
+Oxford Airframes and Systems ch.1 pp.5–6 fig.1.4 and questions 7, 8, 18. Safe life does not predict an exact failure cycle. Fail-safe redundancy is not permission to fly with known damage. Damage tolerance uses residual strength, crack growth and detection assumptions to establish inspection requirements. The three-panel schematic illustrates abstract mechanisms, not specific A321 hardware, approved intervals or service limits. Keep candidate artwork collapsed until rendered and technically reviewed. Preserve all existing artwork, scoring keys and V14 production. No claim of professional visual approval.

@@ -1,0 +1,3 @@
+# AGK V18 — coordinates and windscreen
+
+Sources: Oxford Airframes and Systems ch.1 pp.8–9 fig.1.7, p.18 and questions 11–12; Mass and Balance ch.4. Coordinates use generic reference planes rather than actual Airbus station dimensions; structural stations need not equal balance arms. Windscreen is the textbook two-pane example, not an A321 bill of materials: outer strengthened glass, conductive heating coating at inner face, clear vinyl interlayer, inner strengthened glass, peripheral pressure seal. No approved repair instructions. Both original vector plates are candidates, collapsed by default. Verify layout, leader lines, layer order and common WL in the two views before visual acceptance. Keep all existing approved artwork and source scoring keys unchanged.

@@ -16,13 +16,33 @@ test('Approved AGK wing art is retained',()=>{
 });
 
 test('all unmapped AGK questions use compact notes without visual placeholders or answer emphasis',()=>{
- const ids=["AGK-004","AGK-006","AGK-007","AGK-008","AGK-011","AGK-012","AGK-013","AGK-015","AGK-016","AGK-017","AGK-018","AGK-019","AGK-020"];
+ const ids=["AGK-004"];
  for(const uid of ids){const html=agkVisualHTML({uid});assert.match(html,/agk-compact-note/,uid);assert.doesNotMatch(html,/<svg|<img|<strong>/,uid);assert.match(html,/Ghi nhớ:/,uid);}
 });
 
 test('review artwork stays collapsed, and approved artwork is directly viewable with zoom',()=>{
- for(const uid of ['AGK-024','AGK-030','AGK-033','AGK-034','AGK-023','AGK-041']){
+ for(const uid of ['AGK-024','AGK-030','AGK-033','AGK-034','AGK-023','AGK-041','AGK-006','AGK-013']){
   const html=agkVisualHTML({uid});assert.match(html,/data-agk-art="draft"/,uid);assert.match(html,/<details class="agk-review-art"><summary>Xem hình đang rà soát<\/summary>/,uid);assert.match(html,/<img /,uid);assert.match(html,/data-agk-zoom/,uid);
  }
  const approved=agkVisualHTML({uid:'AGK-001'});assert.match(approved,/data-agk-art="approved"/);assert.match(approved,/data-agk-zoom/);assert.doesNotMatch(approved,/agk-review-art/);
 });
+
+test('cantilever and bending share one review asset without claiming A321 loads',()=>{for(const uid of ['AGK-006','AGK-013']){const html=agkVisualHTML({uid});assert.match(html,/agk-wing-loads-review-v1\.svg/);assert.match(html,/data-agk-art="draft"/);assert.doesNotMatch(html,/agk-compact-note/);}assert.match(agkVisualHTML({uid:'AGK-004'}),/không phải biên độ được phép khai thác/);});
+
+test('three structural fatigue concepts share one collapsed review asset',()=>{for(const uid of ['AGK-007','AGK-008','AGK-018']){const html=agkVisualHTML({uid});assert.match(html,/agk-structural-fatigue-review-v1\.svg/,uid);assert.match(html,/data-agk-art="draft"/,uid);assert.match(html,/<details class="agk-review-art"><summary>/,uid);assert.doesNotMatch(html,/agk-compact-note|<strong>/,uid);}});
+
+test('flutter and mass balance share a collapsed technical review asset',()=>{for(const uid of ['AGK-016','AGK-017']){const html=agkVisualHTML({uid});assert.match(html,/agk-flutter-balance-review-v1\.svg/,uid);assert.match(html,/data-agk-art="draft"/,uid);assert.match(html,/<details class="agk-review-art"><summary>/,uid);assert.doesNotMatch(html,/agk-compact-note|<strong>/,uid);}});
+
+test('airframe location and windscreen use separate review assets',()=>{for(const [uid,asset] of [['AGK-011','agk-coordinates-review-v1.svg'],['AGK-012','agk-windscreen-3d-review-v2.webp']]){const html=agkVisualHTML({uid});assert.ok(html.includes(asset),uid);assert.match(html,/data-agk-art="draft"/,uid);assert.match(html,/<details class="agk-review-art">/,uid);assert.doesNotMatch(html,/agk-compact-note|<strong>/,uid);}});
+
+test('rib lightening hole reuses the approved wing image and materials stays in review',()=>{const rib=agkVisualHTML({uid:'AGK-015'});assert.match(rib,/agk-wing-cutaway-approved-v1\.webp/);assert.match(rib,/data-agk-art="approved"/);assert.match(rib,/không mặc nhiên/);const materials=agkVisualHTML({uid:'AGK-019'});assert.match(materials,/agk-structural-materials-3d-review-v2\.webp/);assert.match(materials,/data-agk-art="draft"/);assert.match(materials,/<details class="agk-review-art">/);});
+
+test('MZFM illustrates its independent limit and design load remains compact',()=>{const html=agkVisualHTML({uid:'AGK-020'});assert.match(html,/agk-mzfm-review-v1\.svg/);assert.match(html,/data-agk-art="draft"/);assert.match(html,/<details class="agk-review-art">/);assert.match(html,/ZFM 64 t/);assert.match(html,/vượt 2 t/);assert.match(agkVisualHTML({uid:'AGK-004'}),/agk-compact-note/);});
+
+test('five flow-control questions share the controlled 3D valve plate',()=>{for(const uid of ['AGK-024','AGK-026','AGK-039','AGK-040','AGK-049']){const html=agkVisualHTML({uid});assert.match(html,/agk-flow-valves-3d-review-v3\.webp/,uid);assert.match(html,/data-agk-art="draft"/,uid);assert.match(html,/<details class="agk-review-art">/,uid);}});
+
+test('pressure control questions share controlled cutaway and functional plate',()=>{for(const uid of ['AGK-030','AGK-046']){const html=agkVisualHTML({uid});assert.match(html,/agk-pressure-valves-3d-review-v3\.webp/,uid);assert.match(html,/data-agk-art="draft"/,uid);assert.match(html,/<details class="agk-review-art">/,uid);}});
+
+test('filter questions share cutaway, cartridge and independent flow paths',()=>{for(const uid of ['AGK-033','AGK-037']){const html=agkVisualHTML({uid});assert.match(html,/agk-filters-3d-review-v2\.webp/,uid);assert.match(html,/data-agk-art="draft"/,uid);assert.match(html,/<details class="agk-review-art">/,uid);}});
+
+test('hydraulic fundamentals questions share the controlled 3D teaching plate',()=>{for(const uid of ['AGK-023','AGK-025','AGK-032']){const html=agkVisualHTML({uid});assert.match(html,/agk-hydraulic-basics-3d-review-v2\.webp/,uid);assert.match(html,/data-agk-art="draft"/,uid);assert.match(html,/<details class="agk-review-art">/,uid);}});

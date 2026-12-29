@@ -1,0 +1,3 @@
+# AGK V15 — Design loads and cantilever
+
+Sources: Oxford Airframes and Systems ch.1 p.5 and pp.21–22; Principles of Flight ch.14 p.462. Preserve original scoring keys. AGK-004 remains compact text: distinguish design limit load, ultimate load and safety factor, which is not an operating margin. AGK-006 and 013 use one controlled mechanics schematic; same lift resultant and same total fuel weight in both illustrative moment cases, fuel shifts from root to 3 m, 80 minus 30 = 50 kN m. Diagram is deliberately not a 3D cutaway or A321 load data. Validate rendering, arrows, labels and calculation before approval. No claim of final artwork approval. V14 released artwork stays unchanged.

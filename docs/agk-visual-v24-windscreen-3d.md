@@ -1,0 +1,7 @@
+# AGK V24 — controlled 3D windscreen model
+
+V23 CI: all three workflows passed. Shared artifact 18010672451 contains 114 successful image checks, no errors. Reopened Materials screenshot and verified the composite and titanium captions no longer overlap the illustrations.
+
+AGK-012: replace the former flat SVG with an original computer-rendered 3D educational model (1800 × 1120 WebP, 133392 bytes; SHA-256 fe61315ecdfbf2942369d71862bd936eed200cc03bc01f7a74817e8499f3ac1b). Geometry constructed as beveled slabs and perimeter frame/seal mesh, with controlled layer order. Assembled pane, exploded view, separate contiguous edge section. Conductive heating coating on inside face of outer strengthened glass, vinyl interlayer, inner strengthened glass. Colors, spacing, fasteners, dimensions and frame details illustrative only; no actual A321 part geometry or certified glass specification. Source: Oxford Airframes and Systems ch.1 p.18 and question 12. Existing caption and question keys unchanged.
+
+Visually inspected the local rendered image and corrected edge-section title clearance. Not photorealistic; keep optional review status pending user aesthetic approval. Previous SVG retained in repository history but removed from active cache and registry. Updated regression test asset path and the existing zoom test pattern to exercise replacement. 19 current assets, 49 mappings, 50 captions. V24 CI and real browser decode pending. No production deployment.
