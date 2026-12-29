@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {createServer} from '../server.js';
-import {readAdminConfig,createUsageStore,createAdminService} from '../lib/admin.js';
+import {readAdminConfig,createUsageStore,createAdminService,resolveAdminAccounts} from '../lib/admin.js';
 
 const firebaseConfig={enabled:true,projectId:'demo-avilog',apiKey:'public-test-key',appId:'test-app',appOrigin:'http://127.0.0.1',authDomain:'127.0.0.1'};
 const owner={localId:'owner-uid',email:'owner@example.test',emailVerified:true,displayName:'Owner',providerUserInfo:[{providerId:'google.com'}]};
@@ -69,4 +69,21 @@ test('admin landing is index-excluded and uncached; an unconfigured deployment s
 test('memory mode uses no volume and explicitly starts empty after restart',()=>{
  let store=createUsageStore({memoryOnly:true});try{store.record(event());assert.equal(store.overview().summary.today,1);}finally{store.close();}
  store=createUsageStore({memoryOnly:true});try{const report=store.overview();assert.equal(report.summary.today,0);assert.equal(report.daily.filter(d=>d.available).length,1);assert(report.daily.some(d=>!d.available));}finally{store.close();}
+});
+
+test('complete Firebase account list does not depend on the old snapshot and preserves latest activity',async()=>{
+ const observed=[{uid:'new',interactions:4,last_seen:200},{uid:'old-deleted',interactions:1,last_seen:500}];
+ const result=await resolveAdminAccounts({observed,source:{registry:async()=>{throw Error('snapshot unavailable');}},accountReader:{listAccounts:async()=>[{uid:'new',first_seen:10,last_seen:300},{uid:'unseen',first_seen:40,last_seen:40}]}});
+ assert.equal(result.scope,'firebase-all');
+ assert.equal(result.accountListError,false);
+ assert.deepEqual(result.accounts.map(a=>[a.uid,a.interactions,a.last_seen]),[['new',4,300],['unseen',0,40]]);
+});
+test('failed or invalid Firebase account reader reports incomplete fallback',async()=>{
+ const observed=[{uid:'new'}],source={registry:async()=>[{uid:'baseline'},{uid:'new'}]};
+ const a=await resolveAdminAccounts({observed,source,accountReader:{listAccounts:async()=>{throw Error('IAM');}}});
+ assert.equal(a.scope,'firestore');assert.equal(a.accountListError,true);assert.equal(a.accounts.length,2);
+ const b=await resolveAdminAccounts({observed,source:{},accountReaderConfigured:true});
+ assert.equal(b.scope,'verified-observed');assert.equal(b.accountListError,true);
+ const c=await resolveAdminAccounts({observed,source});
+ assert.equal(c.scope,'firestore');assert.equal(c.accountListError,false);
 });
