@@ -18,7 +18,7 @@ function render(value){
 }
 async function refresh(){
  if(busy||!client?.currentUser())return;busy=true;const current=client.currentUser(),epoch=generation;request=new AbortController();$('refresh').disabled=true;
- try{const token=await current.getIdToken();const response=await fetch('/api/admin/overview?days='+$('days').value,{headers:{Authorization:'Bearer '+token},cache:'no-store',signal:AbortSignal.any([request.signal,AbortSignal.timeout(15000)])});const value=await response.json();if(epoch!==generation||client.currentUser()?.uid!==current.uid)return;if(!response.ok){clear();throw Error(value.error||'Chưa đọc được thống kê.');}render(value);status('');if(!accountDirectory)loadAccounts();}
+ try{const token=await current.getIdToken();const response=await fetch('/api/admin/overview?days='+$('days').value,{headers:{Authorization:'Bearer '+token},cache:'no-store',signal:AbortSignal.any([request.signal,AbortSignal.timeout(15000)])});const value=await response.json();if(epoch!==generation||client.currentUser()?.uid!==current.uid)return;if(!response.ok){clear();throw Error(value.error||'Chưa đọc được thống kê.');}render(value);status('');if(!accountDirectory||['accounts','shared'].includes(activeView))loadAccounts();}
  catch(error){if(epoch===generation&&error.name!=='AbortError')status(error.message||'Chưa đọc được thống kê.',true);}finally{busy=false;$('refresh').disabled=false;if(epoch!==generation&&client.currentUser())queueMicrotask(refresh);}
 }
 $('login').addEventListener('click',async()=>{try{$('login').disabled=true;status('Đang mở đăng nhập Google…');await client.login();}catch(error){status(error.message,true);}finally{$('login').disabled=false;}});
@@ -65,7 +65,18 @@ function drawAccounts(){
  $('shared-grant-form').hidden=!directory.persistent;
  $('shared-grants').innerHTML=directory.grants.map(g=>'<div class="stat-row"><span>'+escape(g.email)+(g.uid?'':' · Chờ xác thực')+'</span><button type="button" data-revoke-email="'+escape(g.email)+'" '+(grantBusy?'disabled':'')+'>Thu hồi</button></div>').join('');
 }
-async function loadAccounts(){if(accountsBusy||!client?.currentUser())return;accountsBusy=true;const epoch=generation;try{const value=await crewRequest('/api/admin/accounts?days='+$('days').value);if(epoch!==generation)return;accountDirectory=value;drawAccounts();$('accounts-status').textContent=number(value.accounts.length)+(value.scope==='firestore'?' tài khoản · Firebase ngày 14/12/2026 và các tài khoản đã ghi nhận sau đó':value.scope==='firebase-all'?' tài khoản Firebase':' tài khoản đã ghi nhận · chưa có danh sách Firebase đầy đủ')+(value.accountListError?' · Không đọc được Firebase':'');}catch(e){if(epoch===generation)$('accounts-status').textContent=e.message;}finally{accountsBusy=false;}}
+async function loadAccounts(){
+ if(accountsBusy||!client?.currentUser())return;
+ accountsBusy=true;const epoch=generation,days=$('days').value;
+ try{
+  const value=await crewRequest('/api/admin/accounts?days='+days);
+  if(epoch!==generation||days!==$('days').value)return;
+  accountDirectory=value;drawAccounts();
+  const source=value.scope==='firebase-all'?'Firebase Authentication đầy đủ':value.scope==='firestore'?'Danh sách nền Firestore + tài khoản đã ghi nhận (chưa đầy đủ)':'Chỉ tài khoản đã ghi nhận (chưa đầy đủ)';
+  $('accounts-status').textContent=number(value.accounts.length)+' tài khoản · '+source+' · Tải lúc '+date(value.generatedAt||Date.now())+(value.accountListError?' · Lỗi đồng bộ Firebase':value.scope!=='firebase-all'?' · Cần cấu hình quyền đọc Firebase Authentication':'')+(value.activityPersistent===false?' · Tương tác chỉ từ phiên máy chủ hiện tại':'');
+ }catch(e){if(epoch===generation)$('accounts-status').textContent=(accountDirectory?'Dữ liệu cũ · Làm mới thất bại: ':'')+e.message;}
+ finally{accountsBusy=false;if((epoch!==generation||days!==$('days').value)&&client?.currentUser())queueMicrotask(loadAccounts);}
+}
 async function changeGrant(email,allow){if(grantBusy)return;grantBusy=true;const epoch=generation;drawAccounts();try{const directory=await crewRequest('/api/admin/shared-crew',{action:'grant',email,allow});if(epoch!==generation)return;if(accountDirectory)accountDirectory.directory=directory;await loadAccounts();$('accounts-status').textContent+=' · Đã cập nhật quyền.';}catch(e){if(epoch===generation){$('shared-info').textContent=e.message;$('accounts-status').textContent=e.message;}}finally{grantBusy=false;if(epoch===generation)drawAccounts();}}
 $('accounts-refresh').onclick=loadAccounts;const filterAccounts=()=>{accountPage=0;drawAccounts();};$('accounts-search').oninput=filterAccounts;$('accounts-filter').onchange=filterAccounts;$('account-prev').onclick=()=>{accountPage--;drawAccounts();};$('account-next').onclick=()=>{accountPage++;drawAccounts();};$('accounts-list').onclick=e=>{const b=e.target.closest('[data-grant-email]');if(b&&confirm((b.dataset.allow==='true'?'Cấp':'Thu hồi')+' quyền Crew Code cho '+b.dataset.grantEmail+'?'))changeGrant(b.dataset.grantEmail,b.dataset.allow==='true');};$('audit-refresh').onclick=async()=>{const epoch=generation;try{const value=await crewRequest('/api/admin/crew-transfer/audit');if(epoch!==generation)return;$('audit-status').textContent=value.entries.length+' lần chuyển';$('audit-entries').innerHTML=value.entries.map(x=>row(date(x.at)+' · '+x.target,x.status+' · '+x.planned)).join('');}catch(error){if(epoch===generation)$('audit-status').textContent=error.message;}};
 $('shared-grant-form').onsubmit=async e=>{e.preventDefault();const email=$('shared-email').value.trim();if(confirm('Cấp quyền đọc thư viện Crew Code cho '+email+'?'))await changeGrant(email,true);};
