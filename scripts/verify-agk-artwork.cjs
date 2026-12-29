@@ -19,8 +19,8 @@ const {chromium,webkit}=require('playwright');
       return url.startsWith(origin+'/')?r.continue():r.abort();
      });
      await page.goto(origin+'/__agk-qa');await page.evaluate(async()=>{window.qaModule=await import('/atpl/quick-review.js');window.qaModule.mountAGKImageViewer(document);});
-     const mappings=await page.evaluate(()=>Array.from({length:50},(_,i)=>{const uid='AGK-'+String(i+1).padStart(3,'0'),template=document.createElement('template');template.innerHTML=window.qaModule.agkVisualHTML({uid});const f=template.content.querySelector('figure'),img=f?.querySelector('img');return{uid,art:f?.dataset.agkArt,src:img?.getAttribute('src')||null,note:!!f?.classList.contains('agk-compact-note'),collapsed:!!f?.querySelector('details:not([open])')};}));
-     assert.equal(mappings.length,50);assert.deepEqual(mappings.filter(m=>m.note).map(m=>m.uid),['AGK-004']);assert.equal(mappings.filter(m=>m.art==='approved').length,22);assert.equal(mappings.filter(m=>m.src&&m.collapsed).length,27);
+     const mappings=await page.evaluate(()=>Array.from({length:70},(_,i)=>{const uid='AGK-'+String(i+1).padStart(3,'0'),template=document.createElement('template');template.innerHTML=window.qaModule.agkVisualHTML({uid});const f=template.content.querySelector('figure'),img=f?.querySelector('img');return{uid,art:f?.dataset.agkArt,src:img?.getAttribute('src')||null,note:!!f?.classList.contains('agk-compact-note'),collapsed:!!f?.querySelector('details:not([open])')};}));
+     assert.equal(mappings.length,70);assert.deepEqual(mappings.filter(m=>m.note).map(m=>m.uid),["AGK-004","AGK-051","AGK-054","AGK-070"]);assert.equal(mappings.filter(m=>m.art==='approved').length,30);assert.equal(mappings.filter(m=>m.src&&m.collapsed).length,36);
      const assets=[...new Map(mappings.filter(m=>m.src).map(m=>[m.src,m])).values()];assert.equal(assets.length,19);
      for(const asset of assets){
       phase=name+' '+width+' '+asset.uid;
