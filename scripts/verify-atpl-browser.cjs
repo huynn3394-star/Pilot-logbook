@@ -114,6 +114,23 @@ const accountReady=p=>p.waitForFunction(()=>!!document.querySelector('[data-acco
    }
    assert(!(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2)),b.code+' overflow');
    await p.reload();await p.locator('[data-action="resume"]').first().click();await jump(p,id);assert.equal(await p.locator('[data-action="bookmark"]').innerText(),'★');await accountReady(p);
+   if(b.code==='AGK'){
+    await p.locator('[data-action=home]').first().click();
+    await p.locator('[data-quick-review]').click();
+    const mappings=await p.evaluate(async()=>{const m=await import('/atpl/quick-review.js'),q=Object.values(JSON.parse(document.getElementById('bank-data').textContent))[0].questions;return m.questionList(q).flatMap((item,index)=>{const t=document.createElement('template');t.innerHTML=m.agkVisualHTML(item);const f=t.content.querySelector('figure[data-agk-visual]'),img=f?.querySelector('img');return f?[{uid:item.uid,index:index+1,src:img?.getAttribute('src')||null}]:[];});});
+    assert.equal(mappings.length,50);const unique=[...new Map(mappings.filter(m=>m.src).map(m=>[m.src,m])).values()];assert.equal(unique.length,19);
+    const clear=p.locator('#quick-review [data-review-clear]');await p.locator('#quick-review .quick-review-filter-box summary').click();await clear.click();await p.locator('#quick-review .quick-review-filter-box summary').click();
+    for(const m of unique){
+     await p.locator('#quick-review-number').fill(String(m.index));await p.locator('[data-review-jump] button').click();
+     const f=p.locator('#quick-review [data-agk-visual="'+m.uid+'"]');await f.waitFor();
+     const summary=f.locator('details summary');if(await summary.count())await summary.click();
+     const img=f.locator('img');await img.evaluate(im=>im.decode());assert(await img.isVisible());assert.equal(await img.getAttribute('src'),m.src);
+     assert(await img.evaluate(im=>im.naturalWidth>0&&im.naturalHeight>0));
+     if(/wing-cutaway|hydraulic-basics-3d/.test(m.src)){await f.locator('.agk-zoom-action').click();const dialog=p.locator('.agk-image-dialog[open]');await dialog.locator('img').evaluate(im=>im.decode());await dialog.locator('[data-agk-scale="3"]').click();assert.equal(await dialog.locator('[data-agk-scale="3"]').getAttribute('aria-pressed'),'true');await dialog.locator('[data-agk-close]').click();await dialog.waitFor({state:'hidden'});}
+    }
+    const note=mappings.find(m=>m.uid==='AGK-004');assert(note&&!note.src);await p.locator('#quick-review-number').fill(String(note.index));await p.locator('[data-review-jump] button').click();assert(await p.locator('#quick-review [data-agk-visual="AGK-004"].agk-compact-note').isVisible());
+    await p.locator('[data-review-back]').click();console.log('AGK OFFLINE ARTWORK PASS',name,unique.length);
+   }
    if(b.code==='MB')assert.equal(await p.locator('.mb-mode-link,.bank-edition,.mb-edition').count(),0,'MB shows only the Word-source edition');
    if(b.code==='COM'){
     const target=await p.evaluate(id=>Object.values(JSON.parse(document.getElementById('bank-data').textContent))[0].questions.find(q=>q.valid&&q.id!==id&&Object.keys(q.options).some(k=>k!==q.answer)),id);
@@ -134,6 +151,7 @@ const accountReady=p=>p.waitForFunction(()=>!!document.querySelector('[data-acco
   await p.goto(base);await require('./ui-controls.cjs').enterWorkspace(p);const after=await p.evaluate(async()=>{const m=await import('/lib/storage.js');return JSON.stringify(await m.readState())});assert.equal(after,state,'Logbook IndexedDB unchanged');
   await p.locator('[data-action="tab"][data-tab="atpl"]:visible').first().click();await p.waitForURL('**/atpl/');await p.locator('iframe[data-companion-frame]').waitFor({state:'attached'});const offlineLibrary=await(await p.locator('iframe[data-companion-frame]').elementHandle()).contentFrame();await offlineLibrary.locator('[data-bank="POF"] [data-ready]').filter({hasText:'✓'}).waitFor();await p.screenshot({path:path.join(out,name+'-ipad-offline.png'),fullPage:true});
   await accountReady(offlineLibrary);
+  const identities=await offlineLibrary.evaluate(async()=>{const m=await import('/atpl/account-bootstrap.js');let attempts=0;const value=await m.loadBankIdentities({fetchImpl:()=>{attempts++;throw Error('Document fetch must not run under controlling worker')}});return {attempts,codes:Object.keys(value),hasAGK:!!value.AGK?.questions};});assert.equal(identities.attempts,0);assert.equal(identities.codes.length,14);assert(identities.hasAGK);
   assert(!(await offlineLibrary.locator('#atpl-status').innerText()).includes('load failed'),'Offline must not display a script registration error');
   assert.deepEqual(errors,[],name);report.browsers[name]={version:browser.version(),offlineMode:name==='chromium'?'context.setOffline(true)':'All origin connections refused; Playwright WebKit issue 42775',blockedOriginRequests,banks,popupCount,cancellation:true,httpFailure:true,quotaFailure:true,missingAssetRepair:true,workerUpdateRetainsDownloads:true,logbookUnchanged:true,errors};fs.writeFileSync(path.join(out,'Browser_QA.json'),JSON.stringify(report,null,2));await browser.close();originUnavailable=false;
  }}finally{server.close()}

@@ -1,4 +1,4 @@
-import {getCoordinator} from './account-bootstrap.js';
+import {getCoordinator,loadBankIdentities} from './account-bootstrap.js';
 import {topLevelLogin} from '../ui/companion-navigation.js';
 import {getAccountClient} from './account.js';
 import {publishAreaStatus} from '../account/coordinator.js';
@@ -23,8 +23,8 @@ export function mountAccountUI({element,account,controller,coordinator,store=nul
    });
   }
   let recoveryCode;
-  if(!store&&user){const label=document.createElement('label');label.textContent='Môn cần khôi phục ';recoveryCode=document.createElement('select');recoveryCode.setAttribute('aria-label','Môn cần khôi phục');for(const code of Object.keys(identities)){const option=document.createElement('option');option.value=code;option.textContent=code;recoveryCode.append(option);}label.append(recoveryCode);actions.append(label);}
-  if(user)button('Dùng bản trên máy chủ',async()=>{
+  if(!store&&user&&Object.keys(identities).length){const label=document.createElement('label');label.textContent='Môn cần khôi phục ';recoveryCode=document.createElement('select');recoveryCode.setAttribute('aria-label','Môn cần khôi phục');for(const code of Object.keys(identities)){const option=document.createElement('option');option.value=code;option.textContent=code;recoveryCode.append(option);}label.append(recoveryCode);actions.append(label);}
+  if(user&&(store||recoveryCode))button('Dùng bản trên máy chủ',async()=>{
    const code=store?.identity.code||recoveryCode.value,identity=identities[code];
    const restored=await controller.restoreFromCloud(code,{backup:envelope=>downloads(`ATPL_${code}_truoc_khoi_phuc_${Date.now()}.json`,{format:`atpl-${code.toLowerCase()}-backup`,subject:code,bankSHA256:identity.bankSHA256,version:2,state:envelope.state,accountEnvelope:envelope}),confirm:summary=>confirm(`Đã tạo bản sao phục hồi. Dùng bản trên máy chủ (${Object.keys(summary.remote.progress).length} câu) thay bản trên máy này (${Object.keys(summary.local.progress).length} câu)? Phần chưa gửi chỉ còn trong file sao lưu. Bạn có thể nhập lại sau khi xem xét. Trang sẽ tải lại.`)});if(restored)location.reload();
   });
@@ -37,10 +37,11 @@ export function mountAccountUI({element,account,controller,coordinator,store=nul
  return {update:s=>{status.textContent=statusText(s);},render};
 }
 export async function setupAccountUI({element,bankStore=null}={}){
- const coordinator=getCoordinator();let identities={};if(bankStore?.identity)identities[bankStore.identity.code]=bankStore.identity;else try{identities=await(await fetch('/atpl/identities.json')).json();}catch{}
+ const coordinator=getCoordinator();const identities=bankStore?.identity?{[bankStore.identity.code]:bankStore.identity}:await loadBankIdentities();
  const account=await getAccountClient();let ui;
  const controller=createSyncController({account,codes:bankStore?.identity?[bankStore.identity.code]:Object.keys(identities),openBank:async code=>{
   if(bankStore?.uid&&code===bankStore.identity.code)return bankStore;
+  if(!identities[code])throw new Error('Chưa có dữ liệu định danh môn học. Tải lại khi có mạng.');
   const store=await openAccountBank({storage:localStorage,uid:account.currentUser().uid,identity:identities[code],locks:navigator.locks});store.releaseAfterSync=true;return store;
  },onStatus:s=>{const uid=bankStore?.uid||account.currentUser()?.uid;if(uid&&uid===coordinator.getCachedSelection()?.uid){const code=s.code||bankStore?.identity?.code||'ALL';publishAreaStatus({uid,area:'atpl',code,status:{...s,...(!bankStore&&!s.code&&s.kind==='synced'?{checkedCodes:Object.keys(identities)}:{})}});}ui?.update(s);dispatchEvent(new Event('atpl-sync-status'));}});
  const warning=bankStore?document.createElement('p'):null;if(warning){warning.dataset.bankSyncWarning='';warning.className='storage-line';warning.setAttribute('role','status');warning.hidden=true;document.getElementById('storage-line')?.after(warning);}
