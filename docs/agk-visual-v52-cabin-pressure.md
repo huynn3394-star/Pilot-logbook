@@ -1,0 +1,3 @@
+# AGK V52 — cabin pressurization fundamentals
+
+13 new definitions and explanations (105–108,111,113,122,124,131,132,136,143,148). Oxford ch.11 pp.219–224 and Q1–44; FCOM DSC-21-20-20 safety-valve context. Two conceptual pressure-zone and altitude-profile SVGs, reuse existing fatigue plate for 113/136, compact notes for condensation and oxygen fraction. Example values are hypothetical, not Airbus limits or schedules. Preserve scoring and existing 104 entries. 117 notes, 105 image mappings (30 approved links and 75 review links), 12 compact, 31 distinct cached images. Sparse QA scans 150 IDs and filters mapped entries. No actual aircraft pressure boundary verified. New rendering and CI pending. V49 remains production.
