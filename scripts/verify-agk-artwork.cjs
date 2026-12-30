@@ -34,14 +34,14 @@ const {chromium,webkit}=require('playwright');
       assert.equal(geometry.nw,geometry.declaredWidth);assert.equal(geometry.nh,geometry.declaredHeight);
       const key=asset.src.split('/').pop().replace(/\.[^.]+$/,'');
       if(name==='chromium'&&width===1440)await img.screenshot({path:path.join(out,key+'.png')});
-      if(/agk-wing-cutaway|agk-windscreen-3d-review|agk-flow-valves-3d-review|agk-pressure-valves-3d-review|agk-filters-3d-review|agk-structural-materials-3d-review|agk-hydraulic-basics-3d-review|agk-oleo-strut-3d-review|agk-gear-locks-3d-review|agk-cantilever-definition-review|agk-tyres-3d-review|agk-brake-stack-review|agk-antiskid-review|agk-aquaplaning-review|agk-cable-controls-review|agk-control-stops-review/.test(key)){
+      if(/agk-wing-cutaway|agk-windscreen-3d-review|agk-flow-valves-3d-review|agk-pressure-valves-3d-review|agk-filters-3d-review|agk-structural-materials-3d-review|agk-hydraulic-basics-3d-review|agk-oleo-strut-3d-review|agk-gear-locks-3d-review|agk-cantilever-definition-review|agk-tyres-3d-review|agk-brake-stack-3d-review|agk-antiskid-review|agk-aquaplaning-review|agk-cable-controls-review|agk-control-stops-review/.test(key)){
        const opener=fig.locator('.agk-zoom-action');await opener.click();
        const dialog=page.locator('.agk-image-dialog[open]'),stage=dialog.locator('.agk-viewer-scroll');await dialog.locator('img').evaluate(im=>im.decode());
        for(const scale of ['2','3']){await dialog.locator('[data-agk-scale="'+scale+'"]').click();assert.equal(await dialog.locator('[data-agk-scale="'+scale+'"]').getAttribute('aria-pressed'),'true');assert(await stage.evaluate(n=>n.scrollWidth>n.clientWidth*1.8));await stage.evaluate(n=>n.scrollLeft=n.scrollWidth);assert(await stage.evaluate(n=>n.scrollLeft>0));}
        if(width===820)await page.screenshot({path:path.join(out,name+'-820-'+key+'-zoom.png')});
        await dialog.locator('[data-agk-scale="fit"]').click();assert(await stage.evaluate(n=>n.scrollWidth<=n.clientWidth+2));await dialog.locator('[data-agk-close]').click();await dialog.waitFor({state:'hidden'});assert(await opener.evaluate(n=>document.activeElement===n));
       }
-      report.checks.push({browser:name,width,uid:asset.uid,asset:key,decoded:true,aspectPreserved:true,geometry,zoomChecked:/agk-wing-cutaway|agk-windscreen-3d-review|agk-flow-valves-3d-review|agk-pressure-valves-3d-review|agk-filters-3d-review|agk-structural-materials-3d-review|agk-hydraulic-basics-3d-review|agk-oleo-strut-3d-review|agk-gear-locks-3d-review|agk-cantilever-definition-review|agk-tyres-3d-review|agk-brake-stack-review|agk-antiskid-review|agk-aquaplaning-review|agk-cable-controls-review|agk-control-stops-review/.test(key)});
+      report.checks.push({browser:name,width,uid:asset.uid,asset:key,decoded:true,aspectPreserved:true,geometry,zoomChecked:/agk-wing-cutaway|agk-windscreen-3d-review|agk-flow-valves-3d-review|agk-pressure-valves-3d-review|agk-filters-3d-review|agk-structural-materials-3d-review|agk-hydraulic-basics-3d-review|agk-oleo-strut-3d-review|agk-gear-locks-3d-review|agk-cantilever-definition-review|agk-tyres-3d-review|agk-brake-stack-3d-review|agk-antiskid-review|agk-aquaplaning-review|agk-cable-controls-review|agk-control-stops-review/.test(key)});
      }
     }finally{await context.close();}
    }}finally{await browser.close();}
