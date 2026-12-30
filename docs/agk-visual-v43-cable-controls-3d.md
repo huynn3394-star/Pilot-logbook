@@ -1,0 +1,7 @@
+# AGK V43 — Mechanical cable components 3D teaching plate
+
+V42: UI workflows passed, browser(atpl) and browser(shared) passed. Browser(core) and browser(scan) failed; unit-build npm audit reported 10 findings (3 high). Do not bypass release gates.
+
+Original controlled VTK geometry: grooved pulley with axle and quarter-wrap cable, stationary annular fairlead with straight cable through bore, turnbuckle barrel and opposed threaded terminals. Brackets, installed supports, internal threads and locking devices are omitted; geometry and dimensions representative only. No rigging, installation or maintenance instructions. Two independent functional diagrams compare opposite command directions and dominant pull branches; both branches may remain tensioned. Locally inspected, corrected viewing angle to reveal cable in pulley groove, corrected direction arrows. Generic ATPL mechanical transmission; not A321 cable routing or Fly-by-Wire geometry. Oxford Airframes and Systems ch.7 and ch.9 Q1,4,5,6.
+
+2100 × 1500 WebP, 159660 bytes, SHA-256 869136e22185547d8fde99c238c768f72bd508b21d585ec2af48ed2ec18aa396. AGK-095/098/099/100. All 100 entries, approvals and other 27 assets unchanged. Replace active registry/cache, update mapping and zoom regression. All five V38 planned 3D upgrades now integrated as optional review candidates; no promotion to approved. V43 CI and cumulative rendered review pending; V31 production unchanged.
