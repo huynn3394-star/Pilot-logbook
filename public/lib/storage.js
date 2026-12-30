@@ -24,12 +24,32 @@ export async function connect() {
   }).finally(()=>{pending=undefined;});
   return pending;
 }
+// A connection can open successfully yet the first read transaction fail
+// during WebKit offline navigation. Retry ONLY the idempotent read; do not
+// replay writes, clear storage or substitute an empty workspace.
+export async function readWorkspaceState(getConnection,invalidate,{attempts=3,delay=ms=>new Promise(r=>setTimeout(r,ms))}={}){
+  for(let i=0;;i++){
+    const connection=await getConnection();
+    try{
+      return await new Promise((resolve,reject)=>{
+        const t=connection.transaction("workspace","readonly");
+        const r=t.objectStore("workspace").get("state");
+        t.oncomplete=()=>resolve(r.result);
+        r.onerror=()=>reject(r.error);
+        t.onerror=()=>reject(t.error||r.error);
+        t.onabort=()=>reject(t.error||r.error||new DOMException("Read aborted","AbortError"));
+      });
+    }catch(error){
+      if(i+1>=attempts||!['UnknownError','AbortError','InvalidStateError'].includes(error?.name))throw error;
+      invalidate(connection);
+      await delay(250*(i+1));
+    }
+  }
+}
 export async function readState() {
-  const d = await connect();
-  return new Promise((resolve, reject) => {
-    const r = d.transaction("workspace").objectStore("workspace").get("state");
-    r.onsuccess = () => resolve(r.result);
-    r.onerror = () => reject(r.error);
+  return readWorkspaceState(connect,connection=>{
+    // close() waits for existing transactions; no deletion or reset.
+    if(db===connection){db=undefined;connection.close();}
   });
 }
 export async function writeState(state) {
