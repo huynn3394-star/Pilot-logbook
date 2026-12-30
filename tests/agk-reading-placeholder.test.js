@@ -16,7 +16,7 @@ test('Approved AGK wing art is retained',()=>{
 });
 
 test('all unmapped AGK questions use compact notes without visual placeholders or answer emphasis',()=>{
- const ids=["AGK-004","AGK-051","AGK-054","AGK-070","AGK-076","AGK-077","AGK-079","AGK-091","AGK-093"];
+ const ids=["AGK-004","AGK-051","AGK-054","AGK-070","AGK-076","AGK-077","AGK-078","AGK-079","AGK-091","AGK-093"];
  for(const uid of ids){const html=agkVisualHTML({uid});assert.match(html,/agk-compact-note/,uid);assert.doesNotMatch(html,/<svg|<img|<strong>/,uid);assert.match(html,/Ghi nhớ:/,uid);}
 });
 
@@ -52,3 +52,5 @@ test('AGK-051 through 070 cover the remaining basic hydraulics questions without
 test('landing gear shares two review plates and keeps castoring compact',()=>{for(const [id,asset] of [[71,'oleo-strut'],[72,'oleo-strut'],[87,'oleo-strut'],[73,'gear-locks'],[74,'gear-locks'],[85,'gear-locks'],[90,'gear-locks']]){const uid='AGK-'+String(id).padStart(3,'0'),html=agkVisualHTML({uid});assert.ok(html.includes('agk-'+asset+'-review-v1.svg'),uid);assert.match(html,/data-agk-art="draft"/);assert.match(html,/<details class="agk-review-art">/);}assert.match(agkVisualHTML({uid:'AGK-091'}),/agk-compact-note/);});
 
 test('tyre notes preserve textbook distinctions',()=>{for(const uid of ['AGK-075','AGK-088','AGK-094']){const html=agkVisualHTML({uid});assert.match(html,/agk-tyres-review-v1\.svg/);assert.match(html,/data-agk-art="draft"/);}assert.match(agkVisualHTML({uid:'AGK-079'}),/4%/);assert.match(agkVisualHTML({uid:'AGK-093'}),/10%/);assert.match(agkVisualHTML({uid:'AGK-094'}),/32 PR/);});
+
+test('brakes, antiskid and aquaplaning define terms before optional art',()=>{for(const [uid,asset] of [["AGK-080","agk-brake-stack-review-v1.svg"],["AGK-081","agk-brake-stack-review-v1.svg"],["AGK-082","agk-antiskid-review-v1.svg"],["AGK-083","agk-aquaplaning-review-v1.svg"],["AGK-084","agk-aquaplaning-review-v1.svg"],["AGK-086","agk-brake-stack-review-v1.svg"],["AGK-089","agk-antiskid-review-v1.svg"],["AGK-092","agk-antiskid-review-v1.svg"]]){const html=agkVisualHTML({uid});assert.ok(html.includes(asset),uid);assert.ok(html.indexOf('Định nghĩa:')>=0&&html.indexOf('Định nghĩa:')<html.indexOf('<details'),uid);assert.match(html,/data-agk-art="draft"/);}assert.match(agkVisualHTML({uid:'AGK-078'}),/Định nghĩa:/);assert.match(agkVisualHTML({uid:'AGK-084'}),/135 kt/);assert.match(agkVisualHTML({uid:'AGK-092'}),/20 kt ground speed/);});
