@@ -16,7 +16,7 @@ test('Approved AGK wing art is retained',()=>{
 });
 
 test('all unmapped AGK questions use compact notes without visual placeholders or answer emphasis',()=>{
- const ids=["AGK-004"];
+ const ids=["AGK-004","AGK-051","AGK-054","AGK-070","AGK-076","AGK-077","AGK-078","AGK-079","AGK-091","AGK-093"];
  for(const uid of ids){const html=agkVisualHTML({uid});assert.match(html,/agk-compact-note/,uid);assert.doesNotMatch(html,/<svg|<img|<strong>/,uid);assert.match(html,/Ghi nhớ:/,uid);}
 });
 
@@ -27,7 +27,7 @@ test('review artwork stays collapsed, and approved artwork is directly viewable 
  const approved=agkVisualHTML({uid:'AGK-001'});assert.match(approved,/data-agk-art="approved"/);assert.match(approved,/data-agk-zoom/);assert.doesNotMatch(approved,/agk-review-art/);
 });
 
-test('cantilever and bending share one review asset without claiming A321 loads',()=>{for(const uid of ['AGK-006','AGK-013']){const html=agkVisualHTML({uid});assert.match(html,/agk-wing-loads-review-v1\.svg/);assert.match(html,/data-agk-art="draft"/);assert.doesNotMatch(html,/agk-compact-note/);}assert.match(agkVisualHTML({uid:'AGK-004'}),/không phải biên độ được phép khai thác/);});
+test('cantilever defines root support before optional artwork; bending retains its asset',()=>{const html=agkVisualHTML({uid:'AGK-013'});assert.match(html,/agk-cantilever-definition-review-v1\.svg/);assert.match(html,/data-agk-art="draft"/);assert.match(html,/mỗi nửa cánh được đỡ/);assert.match(html,/đầu còn lại tự do/);assert.ok(html.indexOf('Định nghĩa:')<html.indexOf('<details'));assert.match(agkVisualHTML({uid:'AGK-006'}),/agk-wing-loads-review-v1\.svg/);assert.match(agkVisualHTML({uid:'AGK-004'}),/không phải biên độ được phép khai thác/);});
 
 test('three structural fatigue concepts share one collapsed review asset',()=>{for(const uid of ['AGK-007','AGK-008','AGK-018']){const html=agkVisualHTML({uid});assert.match(html,/agk-structural-fatigue-review-v1\.svg/,uid);assert.match(html,/data-agk-art="draft"/,uid);assert.match(html,/<details class="agk-review-art"><summary>/,uid);assert.doesNotMatch(html,/agk-compact-note|<strong>/,uid);}});
 
@@ -46,3 +46,15 @@ test('pressure control questions share controlled cutaway and functional plate',
 test('filter questions share cutaway, cartridge and independent flow paths',()=>{for(const uid of ['AGK-033','AGK-037']){const html=agkVisualHTML({uid});assert.match(html,/agk-filters-3d-review-v2\.webp/,uid);assert.match(html,/data-agk-art="draft"/,uid);assert.match(html,/<details class="agk-review-art">/,uid);}});
 
 test('hydraulic fundamentals questions share the controlled 3D teaching plate',()=>{for(const uid of ['AGK-023','AGK-025','AGK-032']){const html=agkVisualHTML({uid});assert.match(html,/agk-hydraulic-basics-3d-review-v2\.webp/,uid);assert.match(html,/data-agk-art="draft"/,uid);assert.match(html,/<details class="agk-review-art">/,uid);}});
+
+test('AGK-051 through 070 cover the remaining basic hydraulics questions without new artwork',()=>{const notes=["AGK-051","AGK-054","AGK-070"];for(let n=51;n<=70;n++){const uid='AGK-'+String(n).padStart(3,'0'),html=agkVisualHTML({uid});assert.ok(html.includes('data-agk-visual="'+uid+'"'),uid);assert.equal(html.includes('agk-compact-note'),notes.includes(uid),uid);assert.doesNotMatch(html,/<strong>/,uid);}assert.match(agkVisualHTML({uid:'AGK-066'}),/37,5 J/);assert.match(agkVisualHTML({uid:'AGK-067'}),/bất nhất/);});
+
+test('landing gear shares two review plates and keeps castoring compact',()=>{for(const [id,asset] of [[71,'oleo-strut'],[72,'oleo-strut'],[87,'oleo-strut'],[73,'gear-locks'],[74,'gear-locks'],[85,'gear-locks'],[90,'gear-locks']]){const uid='AGK-'+String(id).padStart(3,'0'),html=agkVisualHTML({uid});assert.ok(html.includes(asset==='oleo-strut'?'agk-oleo-strut-3d-review-v2.webp':'agk-gear-locks-3d-review-v2.webp'),uid);assert.match(html,/data-agk-art="draft"/);assert.match(html,/<details class="agk-review-art">/);}assert.match(agkVisualHTML({uid:'AGK-091'}),/agk-compact-note/);});
+
+test('tyre notes preserve textbook distinctions',()=>{for(const uid of ['AGK-075','AGK-088','AGK-094']){const html=agkVisualHTML({uid});assert.match(html,/agk-tyres-3d-review-v2\.webp/);assert.match(html,/data-agk-art="draft"/);}assert.match(agkVisualHTML({uid:'AGK-079'}),/4%/);assert.match(agkVisualHTML({uid:'AGK-093'}),/10%/);assert.match(agkVisualHTML({uid:'AGK-094'}),/32 PR/);});
+
+test('brakes, antiskid and aquaplaning define terms before optional art',()=>{for(const [uid,asset] of [["AGK-080","agk-brake-stack-3d-review-v2.webp"],["AGK-081","agk-brake-stack-3d-review-v2.webp"],["AGK-082","agk-antiskid-review-v1.svg"],["AGK-083","agk-aquaplaning-review-v1.svg"],["AGK-084","agk-aquaplaning-review-v1.svg"],["AGK-086","agk-brake-stack-3d-review-v2.webp"],["AGK-089","agk-antiskid-review-v1.svg"],["AGK-092","agk-antiskid-review-v1.svg"]]){const html=agkVisualHTML({uid});assert.ok(html.includes(asset),uid);assert.ok(html.indexOf('Định nghĩa:')>=0&&html.indexOf('Định nghĩa:')<html.indexOf('<details'),uid);assert.match(html,/data-agk-art="draft"/);}assert.match(agkVisualHTML({uid:'AGK-078'}),/Định nghĩa:/);assert.match(agkVisualHTML({uid:'AGK-084'}),/135 kt/);assert.match(agkVisualHTML({uid:'AGK-092'}),/20 kt ground speed/);});
+
+test('mechanical control notes complete first 100 and define terms before optional art',()=>{for(const [uid,asset] of [["AGK-095","agk-cable-controls-3d-review-v2.webp"],["AGK-096","agk-control-stops-review-v1.svg"],["AGK-097","agk-control-stops-review-v1.svg"],["AGK-098","agk-cable-controls-3d-review-v2.webp"],["AGK-099","agk-cable-controls-3d-review-v2.webp"],["AGK-100","agk-cable-controls-3d-review-v2.webp"]]){const html=agkVisualHTML({uid});assert.ok(html.includes(asset),uid);assert.ok(html.indexOf('Định nghĩa:')>=0&&html.indexOf('Định nghĩa:')<html.indexOf('<details'),uid);assert.match(html,/data-agk-art="draft"/);}assert.match(agkVisualHTML({uid:'AGK-100'}),/không truyền lực đẩy/);assert.match(agkVisualHTML({uid:'AGK-099'}),/Turnbuckle/);assert.match(agkVisualHTML({uid:'AGK-097'}),/liên kết còn nguyên vẹn/);for(let n=1;n<=100;n++)assert.ok(agkVisualHTML({uid:'AGK-'+String(n).padStart(3,'0')}));});
+
+test('all 100 AGK learning notes expose a definition without expanding candidate art',()=>{for(let n=1;n<=100;n++){const uid='AGK-'+String(n).padStart(3,'0'),html=agkVisualHTML({uid});assert.match(html,/Định nghĩa:/,uid);if(html.includes('<img ')){assert.match(html,/class="agk-definition"/,uid);assert.ok(html.indexOf('Định nghĩa:')<html.indexOf('<img '),uid);}else assert.match(html,/agk-compact-note/,uid);}});
