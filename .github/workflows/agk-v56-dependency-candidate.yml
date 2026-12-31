@@ -1,0 +1,88 @@
+name: AGK V56 dependency candidate
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/agk-v56-dependency-candidate.yml'
+permissions:
+  contents: read
+jobs:
+  candidate:
+    if: github.event.pull_request.head.ref == 'agk/visual-v50-101-150' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.12.0
+      - name: Resolve targeted versions from npm registry
+        run: |
+          mkdir -p candidate
+          cp package.json /tmp/original-package.json
+          node --input-type=module <<'NODE'
+          import {execFileSync} from 'node:child_process';
+          import fs from 'node:fs';
+          const p=JSON.parse(fs.readFileSync('package.json','utf8'));
+          function resolve(name,range){
+            const result=JSON.parse(execFileSync('npm',['view',name+'@'+range,'version','--json'],{encoding:'utf8'}));
+            const version=Array.isArray(result)?result.at(-1):result;
+            if(typeof version!=='string'||!/^\d+\.\d+\.\d+$/.test(version))throw Error('No stable version: '+name);
+            console.log(name,version);return version;
+          }
+          p.overrides.glob['.']=resolve('glob','>=15.0.4 <16.0.0');
+          p.overrides['js-yaml']=resolve('js-yaml','>=4.3.3 <5.0.0');
+          p.overrides.ws=resolve('ws','>=8.23.2 <9.0.0');
+          fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n');
+          NODE
+      - name: Generate lockfile with Docker builder toolchain
+        run: |
+          docker pull node:24-bookworm-slim
+          docker image inspect node:24-bookworm-slim --format '{{json .RepoDigests}}'
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/app" -w /app node:24-bookworm-slim sh -ec 'node --version; npm --version; npm install --package-lock-only --ignore-scripts --include=dev --include=optional; npm audit --audit-level=moderate'
+          cp package.json package-lock.json candidate/
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const before=JSON.parse(fs.readFileSync('/tmp/original-package.json'));
+          const after=JSON.parse(fs.readFileSync('package.json'));
+          const lock=JSON.parse(fs.readFileSync('package-lock.json'));
+          assert.deepEqual(after.dependencies,before.dependencies);
+          assert.deepEqual(after.devDependencies,before.devDependencies);
+          for(const [k,v] of Object.entries(before.overrides)){
+            if(!['glob','ws'].includes(k))assert.deepEqual(after.overrides[k],v);
+          }
+          assert.equal(after.overrides.glob.minimatch,before.overrides.glob.minimatch);
+          for(const [k,v] of Object.entries(lock.packages)){
+            if(v.resolved)assert(v.resolved.startsWith('https://registry.npmjs.org/'),'Unexpected source: '+k);
+          }
+          console.log('Preserved direct dependencies and existing unrelated overrides');
+          NODE
+      - name: Verify actual production container
+        run: bash scripts/verify-admin-container.sh
+      - name: Verify pinned CI toolchain and original question bank
+        run: |
+          node --version
+          npm --version
+          npm ci --ignore-scripts
+          npm run build:atpl-account
+          npm test
+          npm audit --audit-level=moderate
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify Firebase emulator compatibility
+        run: |
+          npm run test:rules
+          npm run test:workspace-rules
+          npm run test:evidence-rules
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agk-v56-dependency-candidate
+          path: candidate/
+          retention-days: 7
+          if-no-files-found: warn
