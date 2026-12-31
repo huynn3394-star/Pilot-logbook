@@ -1,0 +1,5 @@
+# AGK V70 — final recognition label corrections
+
+V69 all three workflows passed (CI 52933451066), 577/577 unit tests, zero npm audit findings, four browser groups, Firebase rules and Docker. Actual shared browser artifact 18317576421 contains 294 checks, no rendering errors. Visually reviewed all five expanded recognition plates. Float bowl label overlapped the footer note, Venturi insert label was too close to the part, rocker path had unintended fill, some callout leaders crossed labels or parts. Corrected these recognition details only; all five functional diagrams retained byte-for-byte, 300 definitions and bank unchanged. Review SVGs are illustrative perspective, not verified manufacturer cutaways. Cache revised. V70 requires fresh CI and render review before merging. Physical iPad and user aesthetic acceptance not performed. Production unchanged.
+
+Next batch 301–450 inventoried: 52 piston performance/general, 15 propeller/related, 69 turbine/related, 14 electrical fundamentals. Existing audits mark 146 supported and 4 ambiguous (330/355/358/399), independent recheck pending.
