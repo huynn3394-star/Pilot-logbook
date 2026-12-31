@@ -76,3 +76,5 @@ test('V58 reuses the 3D heat exchanger and duct relief plate',()=>{for(const uid
 test('V59 reuses the 3D outflow valve plate without changing definitions',()=>{for(const uid of ['AGK-109','AGK-116','AGK-120','AGK-133','AGK-139','AGK-141','AGK-145','AGK-149']){const html=agkVisualHTML({uid});assert.match(html,/agk-outflow-control-3d-review-v2\.webp/,uid);assert.ok(html.indexOf('Định nghĩa:')<html.indexOf('<details'),uid);}});
 
 test('V60 reuses the 3D cabin safety valve plate on seven related questions',()=>{for(const uid of ['AGK-121','AGK-126','AGK-128','AGK-130','AGK-134','AGK-137','AGK-138']){const html=agkVisualHTML({uid});assert.match(html,/agk-cabin-safety-valves-3d-review-v2\.webp/,uid);assert.ok(html.indexOf('Định nghĩa:')<html.indexOf('<details'),uid);}});
+
+test('V61 reuses the 3D pressure vessel plate on seven related questions',()=>{for(const uid of ['AGK-105','AGK-106','AGK-107','AGK-108','AGK-124','AGK-131','AGK-148']){const html=agkVisualHTML({uid});assert.match(html,/agk-cabin-pressure-3d-review-v2\.webp/,uid);assert.ok(html.indexOf('Định nghĩa:')<html.indexOf('<details'),uid);}});
