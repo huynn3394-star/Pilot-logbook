@@ -1,0 +1,7 @@
+# AGK V63 — adopt verified security candidate
+
+V62 candidate workflow 52923171303 job 163847910942 completed successfully. All three exact candidate versions were available. Adopt glob 15.0.14 (previous 14.0.6), js-yaml 4.3.3 (previous 4.3.2), ws 8.23.4 (previous 8.23.0). Existing Firebase Tools 15.34.0 and direct dependency versions preserved; existing minimatch override retained. No audit threshold reduction or forced downgrade.
+
+Candidate results: clean install, account build, 574/574 unit tests, npm audit 0 vulnerabilities, Firebase rules 13/13, workspace rules 19/19, evidence rules 4/4, actual admin container smoke all passed. Artifact 18312467892 ZIP SHA256 35be5ae6c69d1492b2a7e64d8ab588d14ecbebe36c65c9f12cb05b96e031550a. Extracted exact package.json SHA256 7ccdb59513a124dea5ad6c2da2b8200595408119b5617683bcd4a3ff1c262380 (2072 bytes); package-lock.json SHA256 49b94aee5035084055761b1157a6c920069cb13ca64c36931221f7fff43c3ff2 (335150 bytes). Verified locally and by exact Git blob hashes before adoption. Lock generated in production Docker image, then tested under CI toolchain. Remove temporary candidate workflow.
+
+No AGK notes, question bank, 37 artwork assets, cache, tests or application code changed. V63 still requires ordinary CI at current head, including browser and offline checks, before merge. User visual approval and physical iPad testing remain separate. No Main or Railway change.
