@@ -1,0 +1,70 @@
+name: AGK V62 security candidate
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  candidate:
+    if: github.event.pull_request.number == 54
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.12.0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify exact candidate versions exist
+        run: |
+          set -eu
+          test "$(npm view glob@15.0.14 version)" = 15.0.14
+          test "$(npm view js-yaml@4.3.3 version)" = 4.3.3
+          test "$(npm view ws@8.23.4 version)" = 8.23.4
+      - name: Prepare isolated candidate manifest
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const p=JSON.parse(fs.readFileSync('package.json','utf8'));
+          if(p.overrides.glob['.']!=='14.0.6'||p.overrides.ws!=='8.23.0'||p.overrides['js-yaml'])throw Error('Baseline changed');
+          p.overrides.glob['.']='15.0.14';
+          p.overrides.ws='8.23.4';
+          p.overrides['js-yaml']='4.3.3';
+          fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n');
+          JS
+      - name: Regenerate lock using production image
+        run: |
+          docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/app" -w /app node:24-bookworm-slim npm install --package-lock-only --ignore-scripts --no-audit
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const p=JSON.parse(fs.readFileSync('package-lock.json','utf8')).packages;
+          for(const [n,v] of Object.entries({glob:'15.0.14','js-yaml':'4.3.3',ws:'8.23.4'})){
+            const matches=Object.entries(p).filter(([k])=>k.endsWith('node_modules/'+n));
+            if(!matches.length||matches.some(([,x])=>x.version!==v))throw Error(n+' candidate mismatch');
+            console.log(n,matches.map(([k,x])=>k+'@'+x.version));
+          }
+          JS
+      - run: npm ci --ignore-scripts
+      - run: npm run build:atpl-account
+      - run: npm test
+      - run: npm audit --audit-level=moderate
+      - run: npm run test:rules
+      - run: npm run test:workspace-rules
+      - run: npm run test:evidence-rules
+      - run: bash scripts/verify-admin-container.sh
+      - name: Candidate evidence
+        run: sha256sum package.json package-lock.json | tee agk-v62-checksums.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agk-v62-security-candidate
+          path: |
+            package.json
+            package-lock.json
+            agk-v62-checksums.txt
+          retention-days: 7
