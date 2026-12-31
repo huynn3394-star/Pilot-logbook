@@ -38,7 +38,7 @@
       "uuid": "11.1.1"
     },
     "glob": {
-      ".": "14.0.6",
+      ".": "15.0.20",
       "minimatch": "11.0.31"
     },
     "@google-cloud/pubsub": {
@@ -47,8 +47,9 @@
     "cross-spawn": "7.1.2",
     "tar": "8.2.3",
     "websocket-driver": "0.8.3",
-    "ws": "8.23.0",
-    "hono": "4.13.28"
+    "ws": "8.23.4",
+    "hono": "4.13.28",
+    "js-yaml": "4.3.3"
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "6.0.0",
