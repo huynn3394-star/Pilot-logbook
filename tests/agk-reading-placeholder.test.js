@@ -16,7 +16,7 @@ test('Approved AGK wing art is retained',()=>{
 });
 
 test('all unmapped AGK questions use compact notes without visual placeholders or answer emphasis',()=>{
- const ids=["AGK-004","AGK-051","AGK-054","AGK-070","AGK-076","AGK-077","AGK-078","AGK-079","AGK-091","AGK-093","AGK-114","AGK-122","AGK-129","AGK-132"];
+ const ids=["AGK-004","AGK-051","AGK-054","AGK-070","AGK-076","AGK-077","AGK-078","AGK-079","AGK-091","AGK-093","AGK-114","AGK-122","AGK-128","AGK-129","AGK-132","AGK-142","AGK-143"];
  for(const uid of ids){const html=agkVisualHTML({uid});assert.match(html,/agk-compact-note/,uid);assert.doesNotMatch(html,/<svg|<img|<strong>/,uid);assert.match(html,/Ghi nhớ:/,uid);}
 });
 
@@ -59,6 +59,8 @@ test('mechanical control notes complete first 100 and define terms before option
 
 test('all 100 AGK learning notes expose a definition without expanding candidate art',()=>{for(let n=1;n<=100;n++){const uid='AGK-'+String(n).padStart(3,'0'),html=agkVisualHTML({uid});assert.match(html,/Định nghĩa:/,uid);if(html.includes('<img ')){assert.match(html,/class="agk-definition"/,uid);assert.ok(html.indexOf('Định nghĩa:')<html.indexOf('<img '),uid);}else assert.match(html,/agk-compact-note/,uid);}});
 
-test('V50 mechanical and cabin foundations retain explicit definitions and scope',()=>{for(const uid of ["AGK-101","AGK-102","AGK-103","AGK-104","AGK-105","AGK-106","AGK-107","AGK-108","AGK-109","AGK-113","AGK-121","AGK-124","AGK-126","AGK-130","AGK-131","AGK-132"]){const html=agkVisualHTML({uid});assert.match(html,/Định nghĩa:/,uid);assert.match(html,/data-agk-art="draft"/,uid);}assert.match(agkVisualHTML({uid:'AGK-102'}),/agk-roll-yaw-review/);assert.match(agkVisualHTML({uid:'AGK-109'}),/agk-cabin-pressure-review/);assert.match(agkVisualHTML({uid:'AGK-132'}),/16 phút/);assert.equal(agkVisualHTML({uid:'AGK-111'}),'');});
+test('V50 mechanical and cabin foundations retain explicit definitions and scope',()=>{for(const uid of ["AGK-101","AGK-102","AGK-103","AGK-104","AGK-105","AGK-106","AGK-107","AGK-108","AGK-109","AGK-113","AGK-121","AGK-124","AGK-126","AGK-130","AGK-131","AGK-132"]){const html=agkVisualHTML({uid});assert.match(html,/Định nghĩa:/,uid);assert.match(html,/data-agk-art="draft"/,uid);}assert.match(agkVisualHTML({uid:'AGK-102'}),/agk-roll-yaw-review/);assert.match(agkVisualHTML({uid:'AGK-109'}),/agk-cabin-pressure-review/);assert.match(agkVisualHTML({uid:'AGK-132'}),/16 phút/);assert.equal(agkVisualHTML({uid:'AGK-151'}),'');});
 
 test('V51 air cycle and moisture notes separate generic ATPL and A320/A321',()=>{for(const uid of ["AGK-110","AGK-112","AGK-114","AGK-117","AGK-118","AGK-119","AGK-122","AGK-123","AGK-125","AGK-127","AGK-129","AGK-135","AGK-140","AGK-146","AGK-150"]){const html=agkVisualHTML({uid});assert.match(html,/Định nghĩa:/,uid);assert.match(html,/data-agk-art="draft"/,uid);}for(const uid of ['AGK-110','AGK-119','AGK-123','AGK-146'])assert.match(agkVisualHTML({uid}),/agk-air-cycle-pack-review/);assert.match(agkVisualHTML({uid:'AGK-118'}),/trước turbine/);assert.match(agkVisualHTML({uid:'AGK-125'}),/không làm không khí bão hòa/);assert.match(agkVisualHTML({uid:'AGK-114'}),/agk-compact-note/);});
+
+test('V52 completes all first 150 definition-first AGK notes',()=>{for(let n=1;n<=150;n++){const uid='AGK-'+String(n).padStart(3,'0'),html=agkVisualHTML({uid});assert.match(html,/Định nghĩa:/,uid);}for(const uid of ['AGK-111','AGK-115','AGK-133','AGK-147'])assert.match(agkVisualHTML({uid}),/agk-cabin-indications-review/);assert.match(agkVisualHTML({uid:'AGK-133'}),/0,1 psi/);assert.match(agkVisualHTML({uid:'AGK-139'}),/manual không tự đóng/);assert.match(agkVisualHTML({uid:'AGK-120'}),/không có nghĩa van luôn mở hoàn toàn/);assert.match(agkVisualHTML({uid:'AGK-143'}),/PO2/);});
