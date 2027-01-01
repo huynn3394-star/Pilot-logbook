@@ -1,0 +1,3 @@
+# AGK V76 — turbine component recognition
+
+V75 all three workflows passed (53079181375, 53079181324, 53079181333). Four original editable SVG recognition panels: fan/nacelle, axial rotor/stator, annular combustor sector, turbine NGV/rotor/blade. Underwing locator is approximate A321-family and engine details generic, not CFM/IAE/LEAP/PW specific. Perspective drawings are teaching illustrations, not verified manufacturer cutaways. Retain V75 functional sections byte-for-byte, 450 definitions and original scoring unchanged. Increase intrinsic image size to 1600 × 1550; retain asset paths and update cache. Add regression checks. V76 CI and render review pending; no production changes.
