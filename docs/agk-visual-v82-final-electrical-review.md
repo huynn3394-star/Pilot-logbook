@@ -1,0 +1,3 @@
+# AGK V82 — final electrical diagram review
+
+V81 CI passed all three workflows, 585/585 unit tests, zero audit findings, four browser groups, Firebase and Docker. Artifact 18418199578 AGK artwork QA contains 456 checks, zero errors. All 12 new diagram renders inspected. V82 clarifies battery plate crossover and separates crowded captions, repositions parallel-battery result box, shifts rectifier load and AC label, marks generator rotation axis as mechanical rather than an electrical conductor, and separates magnetic core label from flux arrow. No question bank, learning notes, scoring or mappings changed. Cache revised. V82 requires fresh CI and rendering before release. These remain conceptual teaching diagrams, not approved manufacturer drawings. No production merge.
