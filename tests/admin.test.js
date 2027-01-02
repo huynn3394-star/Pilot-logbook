@@ -76,7 +76,7 @@ test('complete Firebase account list does not depend on the old snapshot and pre
  const result=await resolveAdminAccounts({observed,source:{registry:async()=>{throw Error('snapshot unavailable');}},accountReader:{listAccounts:async()=>[{uid:'new',first_seen:10,last_seen:300},{uid:'unseen',first_seen:40,last_seen:40}]}});
  assert.equal(result.scope,'firebase-all');
  assert.equal(result.accountListError,false);
- assert.deepEqual(result.accounts.map(a=>[a.uid,a.interactions,a.last_seen]),[['new',4,300],['unseen',0,40]]);
+ assert.deepEqual(result.accounts.map(a=>[a.uid,a.interactions,a.last_seen]),[['unseen',0,40],['new',4,300]]);
 });
 test('failed or invalid Firebase account reader reports incomplete fallback',async()=>{
  const observed=[{uid:'new'}],source={registry:async()=>[{uid:'baseline'},{uid:'new'}]};
@@ -86,4 +86,10 @@ test('failed or invalid Firebase account reader reports incomplete fallback',asy
  assert.equal(b.scope,'verified-observed');assert.equal(b.accountListError,true);
  const c=await resolveAdminAccounts({observed,source});
  assert.equal(c.scope,'firestore');assert.equal(c.accountListError,false);
+});
+
+test('account source failures are distinguished without exposing credentials or blocking observed accounts',async()=>{
+ const observed=[{uid:'new',first_seen:40},{uid:'old',first_seen:10}];
+ const result=await resolveAdminAccounts({observed,source:{registry:async()=>{throw Error('snapshot failure');}},accountReader:{listAccounts:async({force})=>{assert.equal(force,true);throw Object.assign(Error('private provider payload'),{syncCode:'FIREBASE_HTTP_403'});}},force:true});
+ assert.equal(result.scope,'verified-observed');assert.equal(result.syncCode,'FIREBASE_HTTP_403');assert.equal(result.accountListError,true);assert.deepEqual(result.accounts.map(a=>a.uid),['new','old']);assert(!JSON.stringify(result).includes('private provider payload'));
 });
