@@ -1,0 +1,3 @@
+# AGK V80 — actuators and electrical distribution (558–600)
+
+Completes batch 451–600 with 43 definition-first notes. Cumulative 600 definitions, 528 image mappings (498 optional review), 72 compact, 76 illustrations. Six conceptual plates: actuators, rectifier, generator cut-out, DC bus, instruments, return circuits. Original bank/scoring and previous 557 notes preserved. Oxford item audits and targeted chapter 7/8 source review. Historical key AGK-573 26 V not universal; AGK-589 current claim corrected, AGK-592/593 ambiguous diagnostic assumptions flagged, AGK-583/585 no operational procedure. V79 UI and typography workflows passed at initial check; full CI still running. V80 CI and visual inspection required; no production merge. Remaining AGK-601–782.
